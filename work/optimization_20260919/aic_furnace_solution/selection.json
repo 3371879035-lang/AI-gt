@@ -1,0 +1,41 @@
+{
+  "selected_on": [
+    "2024-09",
+    "2024-10"
+  ],
+  "outer_holdout": "2024-11",
+  "seed": 42,
+  "selection_rule": "rank models by mean two-month score; equal-weight top 1/2/3 with naive shrinkage 0/25/50/75%; select highest mean score",
+  "weights": {
+    "cat_rate": 1.0
+  },
+  "model_configs": {
+    "cat_rate": {
+      "kind": "cat",
+      "loss": "MAE",
+      "iterations": 400,
+      "depth": 4,
+      "history": true,
+      "compact": true,
+      "target_mode": "rate"
+    }
+  },
+  "dev_mean_score": 84.14126236179838,
+  "dev_monthly_scores": [
+    85.21920614622982,
+    83.06331857736694
+  ],
+  "single_model_ranking": {
+    "cat_mae": 83.74714216347363,
+    "cat_nohist": 83.71274895787016,
+    "cat_recent": 83.65184480088756,
+    "lgb_mae": 83.4189304604545,
+    "lgb_rmse": 83.1675196982317,
+    "mlp": 77.84380329465239,
+    "cat_compact": 83.95433591635224,
+    "cat_rate": 84.14126236179838,
+    "cat_residual": 83.58679758541028
+  },
+  "hourly_delay_hours": 1,
+  "history_policy": "frozen_at_calendar_month_start"
+}
