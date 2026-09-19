@@ -3,6 +3,7 @@ from duration_ordinal import (
     training_quantile_scheme,
     survival_to_class_probabilities,
     probability_median,
+    fit_distribution,
 )
 
 
@@ -17,7 +18,7 @@ def test_training_quantiles_and_representatives_use_training_values_only():
 def test_survival_probabilities_are_monotone_and_form_valid_classes():
     survival = np.array([[0.8, 0.3], [0.2, 0.7], [1.2, -0.1]])
     classes = survival_to_class_probabilities(survival)
-    np.testing.assert_allclose(classes, [[0.2, 0.5, 0.3], [0.8, 0.0, 0.2], [0.0, 1.0, 0.0]])
+    np.testing.assert_allclose(classes, [[0.2, 0.5, 0.3], [0.55, 0.0, 0.45], [0.0, 1.0, 0.0]])
     np.testing.assert_allclose(classes.sum(axis=1), 1)
     assert (classes >= 0).all()
 
@@ -36,3 +37,17 @@ def test_quantile_scheme_rejects_collapsed_bins():
         assert 'distinct' in str(exc)
     else:
         raise AssertionError('collapsed bins must be rejected')
+
+
+def test_distribution_models_return_valid_probabilities_from_training_scheme():
+    rng = np.random.default_rng(7)
+    x = rng.normal(size=(90, 3))
+    y = 110 + 12 * x[:, 0] + rng.normal(scale=2, size=90)
+    valid = np.array([[-2.0, 0, 0], [0.0, 0, 0], [2.0, 0, 0]])
+    for method, bins in [('multiclass', 3), ('ordinal', 3), ('ordinal', 5)]:
+        result = fit_distribution(x, y, valid, method=method, bins=bins, iterations=40)
+        assert result['probabilities'].shape == (3, bins)
+        np.testing.assert_allclose(result['probabilities'].sum(axis=1), 1)
+        assert (result['probabilities'] >= 0).all()
+        assert np.all(np.diff(result['representatives']) > 0)
+        assert result['durations'][0] <= result['durations'][-1]

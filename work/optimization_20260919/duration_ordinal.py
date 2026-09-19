@@ -1,5 +1,7 @@
 """Utilities for training-fold-only duration distributions."""
 import numpy as np
+from catboost import CatBoostClassifier
+from sklearn.isotonic import isotonic_regression
 
 
 def training_quantile_scheme(values, bins):
@@ -18,7 +20,9 @@ def survival_to_class_probabilities(survival):
     survival = np.asarray(survival, dtype=float)
     if survival.ndim != 2 or survival.shape[1] < 1:
         raise ValueError('survival must have shape (samples, thresholds)')
-    survival = np.minimum.accumulate(np.clip(survival, 0, 1), axis=1)
+    survival = np.clip(survival, 0, 1)
+    survival = np.vstack([isotonic_regression(row, increasing=False, y_min=0, y_max=1)
+                          for row in survival])
     return np.column_stack([1 - survival[:, 0],
                             survival[:, :-1] - survival[:, 1:],
                             survival[:, -1]])
@@ -33,3 +37,27 @@ def probability_median(probabilities, representatives):
         raise ValueError('invalid probability distribution')
     indices = (np.cumsum(probabilities, axis=1) >= 0.5).argmax(axis=1)
     return representatives[indices]
+
+
+def fit_distribution(x_train, y_train, x_valid, method, bins, iterations=400, seed=42):
+    cuts, reps, labels = training_quantile_scheme(y_train, bins)
+    params = dict(iterations=iterations, depth=4, learning_rate=.035,
+                  l2_leaf_reg=10, random_strength=.5, thread_count=4,
+                  random_seed=seed, verbose=False, allow_writing_files=False)
+    if method == 'multiclass':
+        model = CatBoostClassifier(loss_function='MultiClass', **params)
+        model.fit(x_train, labels)
+        if not np.array_equal(model.classes_, np.arange(bins)):
+            raise ValueError('all duration classes must appear in training')
+        probabilities = model.predict_proba(x_valid)
+    elif method == 'ordinal':
+        survival = []
+        for cut in cuts:
+            model = CatBoostClassifier(loss_function='Logloss', **params)
+            model.fit(x_train, np.asarray(y_train) > cut)
+            survival.append(model.predict_proba(x_valid)[:, 1])
+        probabilities = survival_to_class_probabilities(np.column_stack(survival))
+    else:
+        raise ValueError(f'unknown distribution method: {method}')
+    return dict(cuts=cuts, representatives=reps, probabilities=probabilities,
+                durations=probability_median(probabilities, reps))
