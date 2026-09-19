@@ -6,7 +6,7 @@ import pandas as pd
 from run_experiments import prepare
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'quantile_ordinal_isotonic'
+OUT = ROOT / 'quantile_ordinal_consistent'
 
 
 def score(y, prediction):

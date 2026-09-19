@@ -4,6 +4,7 @@ from duration_ordinal import (
     survival_to_class_probabilities,
     probability_median,
     fit_distribution,
+    ordinal_threshold_targets,
 )
 
 
@@ -51,3 +52,9 @@ def test_distribution_models_return_valid_probabilities_from_training_scheme():
         assert (result['probabilities'] >= 0).all()
         assert np.all(np.diff(result['representatives']) > 0)
         assert result['durations'][0] <= result['durations'][-1]
+
+
+def test_ordinal_targets_put_threshold_ties_in_upper_class():
+    values = np.array([1.0, 3.0, 5.0, 7.0])
+    targets = ordinal_threshold_targets(values, np.array([3.0, 5.0]))
+    np.testing.assert_array_equal(targets, [[0, 0], [1, 0], [1, 1], [1, 1]])

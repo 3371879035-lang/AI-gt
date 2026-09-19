@@ -39,6 +39,11 @@ def probability_median(probabilities, representatives):
     return representatives[indices]
 
 
+def ordinal_threshold_targets(values, cuts):
+    labels = np.digitize(np.asarray(values, dtype=float), np.asarray(cuts, dtype=float), right=False)
+    return np.column_stack([labels > k for k in range(len(cuts))]).astype(int)
+
+
 def fit_distribution(x_train, y_train, x_valid, method, bins, iterations=400, seed=42):
     cuts, reps, labels = training_quantile_scheme(y_train, bins)
     params = dict(iterations=iterations, depth=4, learning_rate=.035,
@@ -52,9 +57,10 @@ def fit_distribution(x_train, y_train, x_valid, method, bins, iterations=400, se
         probabilities = model.predict_proba(x_valid)
     elif method == 'ordinal':
         survival = []
-        for cut in cuts:
+        targets = ordinal_threshold_targets(y_train, cuts)
+        for k in range(len(cuts)):
             model = CatBoostClassifier(loss_function='Logloss', **params)
-            model.fit(x_train, np.asarray(y_train) > cut)
+            model.fit(x_train, targets[:, k])
             survival.append(model.predict_proba(x_valid)[:, 1])
         probabilities = survival_to_class_probabilities(np.column_stack(survival))
     else:

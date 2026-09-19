@@ -10,7 +10,7 @@ from duration_ordinal import fit_distribution
 from core import metrics
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'quantile_ordinal_isotonic'
+OUT = ROOT / 'quantile_ordinal_consistent'
 OUT.mkdir(exist_ok=True)
 CASES = [('quantile3_multiclass', 'multiclass', 3),
          ('quantile3_ordinal', 'ordinal', 3),
