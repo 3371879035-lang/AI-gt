@@ -1,0 +1,21 @@
+{
+  "method": "Dream-RSI-lite V3 time-surface: freeze online-proven V2 iron; upgrade time with explicit 2D coal_rate x all_quality tensor-spline surface plus simpler residual CatBoost",
+  "train_rows": 2754,
+  "test_rows": 322,
+  "seeds": [42,137,271],
+  "iron": "bitwise predictions inherited from result_dreamrsi_lite_v2.csv (model output values unchanged)",
+  "time_features": ["total_press_diff","furnace_throat_temp","hot_air_temp","coal_rate","all_quality","air_press_ratio","spout_no"],
+  "time_formula": "0.70*(pair6 additive-main residual CatBoost depth2) + 0.30 direct log-target CatBoost",
+  "additive_main": {"n_knots":5,"degree":3,"ridge_alpha":1.0},
+  "interaction_surface": {"features":["coal_rate","all_quality"],"tensor_spline_knots":6,"degree":3,"knots":"quantile","ridge_alpha":100.0},
+  "time_residual_cat": {"depth":2,"iterations":1800,"learning_rate":0.025,"l2_leaf_reg":20,"loss_function":"RMSE"},
+  "time_direct_cat": {"depth":4,"iterations":1100,"learning_rate":0.035,"l2_leaf_reg":6,"loss_function":"RMSE"},
+  "validation": {
+    "full_accept_2026092303": {"v2":96.3819685490954,"v3_all_changes":96.41403472460168,"time_only_expected_gain":0.0350049056179218},
+    "full_accept_2026092304": {"v2":96.2595454087338,"v3_all_changes":96.3238012665524,"time_only_expected_gain":0.066017831037851},
+    "old_confirmation_time": {"v2_wmape_time":0.038791369018281674,"v3_pair6_d2_wmape_time":0.03824605738753556,"score_gain_from_time_only":0.0272655815373057}
+  },
+  "v2_online_reference": {"score":96.3589,"wmape_iron":0.036544,"wmape_time":0.036279},
+  "csv_sha256":"9d46b949fb8786a526adb4475955abe17cad0d1e27199d7ce090580974b5533a",
+  "zip_sha256":"554d61d97e71b0b7fbd3e0f81ca0af89479081dd5356942304a2afec5162c343"
+}
