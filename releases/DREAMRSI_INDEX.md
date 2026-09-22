@@ -7,6 +7,7 @@ This index exists to prevent version/score confusion during the long competition
 | Historical pre-Dream-RSI V2 | official | 96.2534 | `work/round2_v2_20260922_96.2534/` |
 | Dream-RSI-lite V2 | **official** | **96.3589** | `work/dreamrsi_round2_v2_20260922_96.3589/` |
 | Dream-RSI-lite V3 time-surface | **official** | **96.3723** | `work/dreamrsi_round2_v3_20260923_candidate/` |
+| Dream-RSI × RRSI-lite V4 | **candidate** | — | `work/dreamrsi_rrsi_round2_v4_20260923_candidate/` |
 
 Rules:
 
