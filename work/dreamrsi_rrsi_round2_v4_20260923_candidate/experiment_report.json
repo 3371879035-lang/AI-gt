@@ -1,0 +1,20 @@
+{
+  "method": "Dream-RSI x RRSI-lite V4: explicit iron all_quality x coal_rate surface; RRSI-pruned depth-1 residual; V3 time frozen",
+  "parent_online": {"score": 96.3723, "wmape_iron": 0.036544, "wmape_time": 0.036010},
+  "train_rows": 2754,
+  "test_rows": 322,
+  "seeds": [42, 137, 271],
+  "iron_features": ["air_volume","oxygen","pig","total_press_diff","consumption","fuel_rate","furnace_throat_temp","hot_air_temp","all_quality","lower_press_diff","coal_rate","air_press_ratio"],
+  "iron_main": {"additive_spline_knots": 5, "additive_ridge_alpha": 1.0, "interaction": ["all_quality","coal_rate"], "interaction_knots": 4, "interaction_ridge_alpha": 30.0},
+  "iron_residual": {"depth": 1, "iterations": 2400, "learning_rate": 0.02, "l2_leaf_reg": 30, "loss_function": "RMSE"},
+  "iron_direct": {"depth": 4, "iterations": 1100, "learning_rate": 0.035, "l2_leaf_reg": 6, "loss_function": "RMSE"},
+  "iron_formula": "0.70*(0.70 pair-surface residual + 0.30 direct CatBoost) + 0.30 frozen V1 all-feature iron",
+  "time": "inherited exactly from official V3 result; no V4 time edit survived RRSI audit",
+  "full_critic_score_contribution_gains": [0.021571339077167823,0.02366164869364029,0.026895475384512008],
+  "final_world_score_contribution_gains": [0.021966962422843156,0.025672374775295367,0.013931791317602776],
+  "three_seed_audit": {"split": 2026092591, "base_wmape": 0.03747734079369118, "candidate_wmape": 0.037022426742382236, "score_gain": 0.022745702565447196},
+  "pruned": ["time second interactions after full residual family","time depth-1 residual after audit","iron second interaction","RBF-SVR","raw residual learning","log-MAE residual after audit","global scale/shift calibration"],
+  "csv_sha256": "3b4971af5bdd26130dfadbca928d35722824b50c0cc47997daedf474e2bb16f7",
+  "zip_sha256": "790e885862416d6d3d6198b00344111c49277ff365c5458ae0d747abf3f5fb09",
+  "diff_vs_v3": {"iron_mean_abs": 1.9093308101983983, "iron_max_abs": 11.461327776885469, "time_max_abs": 0.0}
+}
