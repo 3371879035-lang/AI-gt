@@ -8,6 +8,19 @@
 | Dream-RSI × RRSI-lite V4 | official / rejected branch | 96.3619 | `work/dreamrsi_rrsi_round2_v4_20260923_candidate/` |
 | Dream-RSI × RRSI-v2 V5 clipping | official / rejected branch | 96.3690 | `work/dreamrsi_rrsi_v5_20260923_candidate/` |
 | Dream-RSI × RRSI-v2 V6 latent-joint | official | 96.3848 | `work/dreamrsi_rrsi_v6_20260923_candidate/` |
+| Dream-RSI × RRSI-v2 V7A SBCO | **official / current best** | **96.3936** | `work/rsi_tournament_20260923/V7A/` |
+| Dream-RSI × MGM V7B latent-family | candidate / not submitted | — | `work/rsi_tournament_20260923/V7B/` |
+
+## Current external leaderboard reference
+User-provided official leaderboard screenshot on 2026-09-23 shows top score **96.4633**. This is recorded only as an externally demonstrated attainable score / research target; it is not used to infer hidden test labels. See `work/rsi_tournament_20260923/EXTERNAL_LEADERBOARD_20260923.md`.
+
+## Tournament archive
+- Full method report: `work/rsi_tournament_20260923/REPORT.md`
+- Tournament summary: `work/rsi_tournament_20260923/TOURNAMENT_SUMMARY.csv`
+- Rebuild code: `work/rsi_tournament_20260923/train_v7a_v7b.py`
+- Model/data/artifact hashes: `work/rsi_tournament_20260923/MODEL_MANIFEST.json`
+- Repro instructions: `work/rsi_tournament_20260923/REPRODUCE.md`
+- Exact submission restore/verification: `work/rsi_tournament_20260923/restore_artifacts.py`
 
 Rules:
 1. Never overwrite frozen recipes or submission artifacts.
@@ -15,8 +28,3 @@ Rules:
 3. Rejected online branches remain as negative examples.
 4. Local evaluation is for screening; small local score differences are not treated as guaranteed online gains.
 5. Successful online branches remain preferred replay parents for Dream-RSI.
-
-## Current local promotion candidates (2026-09-23)
-| Dream-RSI × RRSI-v2 V7A SBCO | **official / current best** | **96.3936** | `work/rsi_tournament_20260923/V7A_SBCO_STATUS.json` |
-- V7B MGM candidate: `work/rsi_tournament_20260923/V7B_MGM_STATUS.json`
-- Multi-RSI tournament report: `work/rsi_tournament_20260923/REPORT.md`
