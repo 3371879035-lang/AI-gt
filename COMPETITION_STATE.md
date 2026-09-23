@@ -4,26 +4,26 @@
 
 ## 当前正式最优
 
-**V13 — Matern32 joint / V10 descendant**
+**V14 — IMQ joint / V10 descendant**
 
-- 官方分数：**96.4345**
-- Iron WMAPE：`0.035724`
+- 官方分数：**96.4411**
+- Iron WMAPE：`0.035591`
 - Time WMAPE：`0.035587`
 - 官方 split：`synthetic_round2_v2`
-- 精确提交 ZIP SHA-256：`abc1b17061c509addb6e4633302f5bf7c60fbca9efe502caa43cb31d93f57751`
-- 精确 result.csv SHA-256：`660db5e4b654d141ede407c6bc62ac8613c4a38c9b1e072e3c2841058b619a2c`
+- 精确提交 ZIP SHA-256：`0a7994afa56d52fd6cccd68b13984607c80a54f4be74807f17a4c33a8246fb36`
+- 精确 result.csv SHA-256：`7dcd46f695ffa121a1b615a1be060b73a0ded62767817b25b31663591454a1e6`
 - canonical archive：`work/greedy_parallel_v13_v15_20260924/`
 
 **任何新版本在没有拿到更高官方分数前，都不能替换 CURRENT BEST。**
 
 ## 当前首选未提交候选
 
-**V14_imq_joint**
+**V15_imq_fuel_quality_pair**
 
 - 归档：`work/greedy_parallel_v13_v15_20260924/`
-- ZIP SHA-256：`0a7994afa56d52fd6cccd68b13984607c80a54f4be74807f17a4c33a8246fb36`
+- ZIP SHA-256：`26242cc01710d56dcab972ad5371d8cce6a482f4e945220381213d2c036587e8`
 - 状态：**unscored**
-- 本地证据：15/15 paired holdouts 优于 V10；直接对 V13/Matern 的本地比较中 IMQ 11/15 胜。
+- 更高风险：相对 V10 的 proposal+critic 为 10/10 正，但直接相对无 pair 的 IMQ 只有 5/10 胜。
 
 ## 其它保留候选
 
