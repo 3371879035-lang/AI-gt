@@ -8,7 +8,7 @@ This index exists to prevent version/score confusion during the long competition
 | Dream-RSI-lite V2 | **official** | **96.3589** | `work/dreamrsi_round2_v2_20260922_96.3589/` |
 | Dream-RSI-lite V3 time-surface | **official / current best** | **96.3723** | `work/dreamrsi_round2_v3_20260923_candidate/` |
 | Dream-RSI × RRSI-lite V4 | **official / rejected branch** | **96.3619** | `work/dreamrsi_rrsi_round2_v4_20260923_candidate/` |
-| Dream-RSI × RRSI-v2 V5 clipping | **candidate** | — | `work/dreamrsi_rrsi_v5_20260923_candidate/` |
+| Dream-RSI × RRSI-v2 V5 clipping | **official / rejected branch** | **96.3690** | `work/dreamrsi_rrsi_v5_20260923_candidate/` |
 
 Rules:
 
