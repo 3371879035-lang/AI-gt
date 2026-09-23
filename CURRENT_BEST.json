@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-23",
+  "updated_at": "2026-09-24",
   "competition": "2026AIC AI+钢铁 高炉铁次预测",
   "stage": "复赛",
   "dataset": "synthetic_round2_v2",
@@ -15,23 +15,42 @@
     "result_csv_sha256": "2988521bafa051c3b5dc7251916da3f8b102d4d99d635b442f5fa84a1a0601b9"
   },
   "current_candidate": {
-    "version": "V10_additive_mgm_joint",
-    "method": "V7A + 75% additive-kernel Time + geometric latent family c=.35/.50",
+    "version": "V13_matern32_joint",
+    "method": "V10 + Matern-3/2 joint finite-basis Iron diversity",
     "status": "candidate_unscored",
     "official_score": null,
-    "archive": "work/parallel_rsi_v10_20260923/",
-    "submission_zip_sha256": "72da38b63eda4092fe59e2da6596338c16d7b124d2630c303efab11302615246",
-    "result_csv_sha256": "f46b1666bedae15fcfd38c61f26b799591b546d4bd5f2f9975347fd19a987e35",
-    "pipeline_sha256": "9f359201612ab938c3f50b2910087a60667489327da26feb0ba2ec91214aa5b7",
-    "evidence": "3 later five-fold stages all 5/5 positive; mean gains 0.051483/0.054264/0.050212 vs fold-local V7A; historical rows reused"
+    "archive": "work/greedy_parallel_v13_v15_20260924/",
+    "submission_zip_sha256": "abc1b17061c509addb6e4633302f5bf7c60fbca9efe502caa43cb31d93f57751",
+    "result_csv_sha256": "660db5e4b654d141ede407c6bc62ac8613c4a38c9b1e072e3c2841058b619a2c",
+    "evidence": "10/11 fresh splits positive; fresh 95% LCB positive; exposure-adjusted robust score positive"
   },
   "other_candidates": [
+    {
+      "version": "V14_imq_joint",
+      "method": "V10 + IMQ joint finite-basis Iron diversity",
+      "status": "candidate_unscored",
+      "archive": "work/greedy_parallel_v13_v15_20260924/",
+      "submission_zip_sha256": "0a7994afa56d52fd6cccd68b13984607c80a54f4be74807f17a4c33a8246fb36"
+    },
+    {
+      "version": "V15_imq_fuel_quality_pair",
+      "method": "V14-style IMQ joint + fuel_rate×all_quality pair block",
+      "status": "candidate_unscored",
+      "archive": "work/greedy_parallel_v13_v15_20260924/",
+      "submission_zip_sha256": "26242cc01710d56dcab972ad5371d8cce6a482f4e945220381213d2c036587e8"
+    },
+    {
+      "version": "V10_additive_mgm_joint",
+      "method": "V7A + 75% additive-kernel Time + geometric latent family c=.35/.50",
+      "status": "candidate_unscored",
+      "archive": "work/parallel_rsi_v10_20260923/",
+      "submission_zip_sha256": "72da38b63eda4092fe59e2da6596338c16d7b124d2630c303efab11302615246"
+    },
     {
       "version": "V9",
       "method": "single c=.35 additive latent + 75% additive Time",
       "status": "candidate_unscored",
-      "archive": "work/parallel_rsi_v10_20260923/",
-      "submission_zip_sha256": "f605f06f51a8e96618f243931dac5820ef4ae89c7e83c29db790a98d1a6b88bc"
+      "archive": "work/parallel_rsi_v10_20260923/"
     },
     {
       "version": "V8_additive_dual",
