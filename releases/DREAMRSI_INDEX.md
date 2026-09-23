@@ -38,3 +38,7 @@ Rules:
 | **V10 additive-MGM joint** | **preferred candidate / unscored** | — | `work/parallel_rsi_v10_20260923/V10/` |
 
 Exact ZIP bytes for V8/V9/V10 are stored as base64 in their archives and can be hash-verified before submission. V7A remains the official current best until a platform score exceeds 96.3936.
+
+| V13 Matern32 joint | **official / current best** | **96.4345** | `work/greedy_parallel_v13_v15_20260924/` |
+| V14 IMQ joint | candidate / unscored | — | `work/greedy_parallel_v13_v15_20260924/` |
+| V15 IMQ pair | candidate / unscored | — | `work/greedy_parallel_v13_v15_20260924/` |
