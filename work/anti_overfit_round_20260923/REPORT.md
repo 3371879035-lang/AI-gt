@@ -51,3 +51,18 @@ A fully fresh 10-fold run that rebuilt the complete V7A ancestry plus multiple O
 Do not create V13 from this round.
 V10 remains the preferred unscored candidate.
 Rejected hypotheses are preserved so future RSI agents do not repeatedly rediscover them.
+
+
+## Cross-partition low-capacity stack check
+
+A two-predictor Huber stack was trained on one frozen OOF partition and evaluated on the other, then reversed.
+
+- Full two-target stack: pooled gain +0.003247 (proposal->critic) and +0.001238 (critic->proposal); Time worsened in one direction, so the full stack was not promoted.
+- Iron-only Huber stack with Time locked to V9:
+  - proposal evaluation: pooled +0.002322; fold gains [+0.003255, -0.002507, +0.006908, +0.003600, +0.000306] = 4/5 positive.
+  - critic evaluation: pooled +0.002742; fold gains [+0.005930, +0.003259, +0.005732, -0.000377, -0.000789] = 3/5 positive.
+  - proposal LCB95 = -0.000815; critic LCB95 = -0.000075.
+  - exposure-adjusted robust score (exposure=3) = -0.002201.
+  - **reject; no V13 created.**
+
+This is intentionally recorded as a rejected small-gain idea so later agents do not promote it from pooled mean alone.
