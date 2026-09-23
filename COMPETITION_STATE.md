@@ -4,30 +4,26 @@
 
 ## 当前正式最优
 
-**V7A — Dream-RSI × RRSI-v2 / SBCO**
+**V13 — Matern32 joint / V10 descendant**
 
-- 官方分数：**96.3936**
-- Iron WMAPE：`0.036118`
-- Time WMAPE：`0.036010`
+- 官方分数：**96.4345**
+- Iron WMAPE：`0.035724`
+- Time WMAPE：`0.035587`
 - 官方 split：`synthetic_round2_v2`
-- 精确提交 ZIP SHA-256：`2195e118d5d2dd8b7ffcfb3cdb36a4d6e7cdeb0218aac4fc50365abf87a35654`
-- 精确 result.csv SHA-256：`2988521bafa051c3b5dc7251916da3f8b102d4d99d635b442f5fa84a1a0601b9`
-- canonical archive：`work/rsi_tournament_20260923/V7A/`
-- audited end-to-end reproduction：`work/rsi_tournament_20260923/final_v7a_repro/`
+- 精确提交 ZIP SHA-256：`abc1b17061c509addb6e4633302f5bf7c60fbca9efe502caa43cb31d93f57751`
+- 精确 result.csv SHA-256：`660db5e4b654d141ede407c6bc62ac8613c4a38c9b1e072e3c2841058b619a2c`
+- canonical archive：`work/greedy_parallel_v13_v15_20260924/`
 
 **任何新版本在没有拿到更高官方分数前，都不能替换 CURRENT BEST。**
 
 ## 当前首选未提交候选
 
-**V10_additive_mgm_joint**
+**V14_imq_joint**
 
-- 归档：`work/parallel_rsi_v10_20260923/`
-- exact submission ZIP：`work/parallel_rsi_v10_20260923/V10/submission.zip.b64`
-- ZIP SHA-256：`72da38b63eda4092fe59e2da6596338c16d7b124d2630c303efab11302615246`
-- result.csv SHA-256：`f46b1666bedae15fcfd38c61f26b799591b546d4bd5f2f9975347fd19a987e35`
-- code-model recovery ZIP SHA-256：`2f0cd7876443b0b240baf40587d20b74be18bd66a769a930b5e2ba1029172e94`
-- pipeline.joblib SHA-256：`9f359201612ab938c3f50b2910087a60667489327da26feb0ba2ec91214aa5b7`
-- 状态：**unscored**，不能写成官方提升。
+- 归档：`work/greedy_parallel_v13_v15_20260924/`
+- ZIP SHA-256：`0a7994afa56d52fd6cccd68b13984607c80a54f4be74807f17a4c33a8246fb36`
+- 状态：**unscored**
+- 本地证据：15/15 paired holdouts 优于 V10；直接对 V13/Matern 的本地比较中 IMQ 11/15 胜。
 
 ## 其它保留候选
 
