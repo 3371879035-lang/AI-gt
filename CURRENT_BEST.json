@@ -4,31 +4,31 @@
   "stage": "复赛",
   "dataset": "synthetic_round2_v2",
   "current_best": {
-    "version": "V13_matern32_joint",
-    "method": "V10 + Matern-3/2 joint finite-basis Iron diversity",
-    "score": 96.4345,
-    "wmape_iron": 0.035724,
-    "wmape_time": 0.035587,
-    "archive": "work/greedy_parallel_v13_v15_20260924/",
-    "submission_zip_sha256": "abc1b17061c509addb6e4633302f5bf7c60fbca9efe502caa43cb31d93f57751",
-    "result_csv_sha256": "660db5e4b654d141ede407c6bc62ac8613c4a38c9b1e072e3c2841058b619a2c"
-  },
-  "current_candidate": {
     "version": "V14_imq_joint",
     "method": "V10 + IMQ joint finite-basis Iron diversity",
+    "score": 96.4411,
+    "wmape_iron": 0.035591,
+    "wmape_time": 0.035587,
+    "archive": "work/greedy_parallel_v13_v15_20260924/",
+    "submission_zip_sha256": "0a7994afa56d52fd6cccd68b13984607c80a54f4be74807f17a4c33a8246fb36",
+    "result_csv_sha256": "7dcd46f695ffa121a1b615a1be060b73a0ded62767817b25b31663591454a1e6"
+  },
+  "current_candidate": {
+    "version": "V15_imq_fuel_quality_pair",
+    "method": "V14-style IMQ joint + fuel_rate×all_quality pair block",
     "status": "candidate_unscored",
     "official_score": null,
     "archive": "work/greedy_parallel_v13_v15_20260924/",
-    "submission_zip_sha256": "0a7994afa56d52fd6cccd68b13984607c80a54f4be74807f17a4c33a8246fb36",
-    "evidence": "15/15 paired holdouts positive vs V10; direct IMQ > Matern32 on 11/15"
+    "submission_zip_sha256": "26242cc01710d56dcab972ad5371d8cce6a482f4e945220381213d2c036587e8",
+    "evidence": "10/10 positive vs V10 across proposal+critic, but only 5/10 beats no-pair IMQ; higher-risk sibling"
   },
   "other_candidates": [
     {
-      "version": "V15_imq_fuel_quality_pair",
-      "method": "V14-style IMQ joint + fuel_rate×all_quality pair block",
-      "status": "candidate_unscored",
-      "archive": "work/greedy_parallel_v13_v15_20260924/",
-      "submission_zip_sha256": "26242cc01710d56dcab972ad5371d8cce6a482f4e945220381213d2c036587e8"
+      "version": "V13_matern32_joint",
+      "method": "V10 + Matern32 joint basis",
+      "status": "official_scored",
+      "score": 96.4345,
+      "archive": "work/greedy_parallel_v13_v15_20260924/"
     },
     {
       "version": "V10_additive_mgm_joint",
@@ -48,12 +48,6 @@
       "method": "V7A plus target-specific additive-kernel ridge branches",
       "status": "candidate_unscored",
       "archive": "work/parallel_rsi_v8_20260923/"
-    },
-    {
-      "version": "V7B",
-      "method": "MGM latent-family",
-      "status": "not_submitted",
-      "archive": "work/rsi_tournament_20260923/V7B/"
     }
   ],
   "deadlines": {
