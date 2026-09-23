@@ -15,3 +15,8 @@ Rules:
 3. Rejected online branches remain as negative examples.
 4. Local evaluation is for screening; small local score differences are not treated as guaranteed online gains.
 5. Successful online branches remain preferred replay parents for Dream-RSI.
+
+## Current local promotion candidates (2026-09-23)
+- V7A SBCO candidate: `work/rsi_tournament_20260923/V7A_SBCO_STATUS.json`
+- V7B MGM candidate: `work/rsi_tournament_20260923/V7B_MGM_STATUS.json`
+- Multi-RSI tournament report: `work/rsi_tournament_20260923/REPORT.md`
