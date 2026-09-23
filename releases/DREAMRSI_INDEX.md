@@ -28,3 +28,13 @@ Rules:
 3. Rejected online branches remain as negative examples.
 4. Local evaluation is for screening; small local score differences are not treated as guaranteed online gains.
 5. Successful online branches remain preferred replay parents for Dream-RSI.
+
+## Parallel continuation candidates — 2026-09-23
+
+| Version | Status | Score | Frozen location |
+|---|---|---:|---|
+| V8 additive-dual | candidate / unscored | — | `work/parallel_rsi_v8_20260923/` |
+| V9 additive latent + enhanced Time | candidate / unscored | — | `work/parallel_rsi_v10_20260923/V9/` |
+| **V10 additive-MGM joint** | **preferred candidate / unscored** | — | `work/parallel_rsi_v10_20260923/V10/` |
+
+Exact ZIP bytes for V8/V9/V10 are stored as base64 in their archives and can be hash-verified before submission. V7A remains the official current best until a platform score exceeds 96.3936.
