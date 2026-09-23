@@ -42,3 +42,5 @@ Exact ZIP bytes for V8/V9/V10 are stored as base64 in their archives and can be 
 | V13 Matern32 joint | **official / current best** | **96.4345** | `work/greedy_parallel_v13_v15_20260924/` |
 | V14 IMQ joint | candidate / unscored | — | `work/greedy_parallel_v13_v15_20260924/` |
 | V15 IMQ pair | candidate / unscored | — | `work/greedy_parallel_v13_v15_20260924/` |
+
+| V14 IMQ joint | **official / current best** | **96.4411** | `work/greedy_parallel_v13_v15_20260924/` |
