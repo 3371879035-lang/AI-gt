@@ -4,14 +4,14 @@
 
 ## 当前正式最优
 
-**V14 — IMQ joint / V10 descendant**
+**V15 — IMQ joint + fuel_rate × all_quality**
 
-- 官方分数：**96.4411**
-- Iron WMAPE：`0.035591`
+- 官方分数：**96.4431**
+- Iron WMAPE：`0.035552`
 - Time WMAPE：`0.035587`
 - 官方 split：`synthetic_round2_v2`
-- 精确提交 ZIP SHA-256：`0a7994afa56d52fd6cccd68b13984607c80a54f4be74807f17a4c33a8246fb36`
-- 精确 result.csv SHA-256：`7dcd46f695ffa121a1b615a1be060b73a0ded62767817b25b31663591454a1e6`
+- 精确提交 ZIP SHA-256：`26242cc01710d56dcab972ad5371d8cce6a482f4e945220381213d2c036587e8`
+- 精确 result.csv SHA-256：`2aebac6929e2673b91dc77b1dcf4aded08b87bdc0b93dddd3bd80d9f4947bb98`
 - canonical archive：`work/greedy_parallel_v13_v15_20260924/`
 
 **任何新版本在没有拿到更高官方分数前，都不能替换 CURRENT BEST。**
@@ -50,3 +50,6 @@
 2. 历史版本总表：`releases/DREAMRSI_INDEX.md`
 3. 历史提交账本：`SUBMISSION_LEDGER.csv`
 4. 截止前检查表：`FINAL_SUBMISSION_CHECKLIST.md`
+
+## 2026-09-24 latest official
+V15 improved only Iron relative to V14: 0.035591 -> 0.035552; Time stayed 0.035587. This validates the fuel_rate × all_quality sibling as a small real gain, not a new broad redesign.
