@@ -4,7 +4,7 @@
 
 ## 当前正式最优
 
-**V15 — IMQ joint + fuel_rate × all_quality**
+**V15 — IMQ joint + fuel_rate×all_quality**
 
 - 官方分数：**96.4431**
 - Iron WMAPE：`0.035552`
