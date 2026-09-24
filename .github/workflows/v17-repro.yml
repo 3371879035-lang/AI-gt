@@ -1,0 +1,45 @@
+name: V17 reproducibility audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'work/v17_bagged_latent_20260925/final_repro/**'
+      - '.github/workflows/v17-repro.yml'
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+          cache-dependency-path: work/v17_bagged_latent_20260925/final_repro/requirements.txt
+      - name: Install dependencies
+        run: pip install -r work/v17_bagged_latent_20260925/final_repro/requirements.txt
+      - name: Cold-start train
+        working-directory: work/v17_bagged_latent_20260925/final_repro
+        run: |
+          rm -rf models_ci ci_result.csv
+          python train.py --data-dir ../../round2_v2_20260922_96.2534/data --model-dir models_ci
+      - name: Predict
+        working-directory: work/v17_bagged_latent_20260925/final_repro
+        run: python predict.py --data-dir ../../round2_v2_20260922_96.2534/data --model-dir models_ci --output ci_result.csv
+      - name: Verify canonical prediction
+        working-directory: work/v17_bagged_latent_20260925/final_repro
+        run: python verify.py --generated ci_result.csv
+      - name: Restore and verify exact submitted ZIP
+        working-directory: work/v17_bagged_latent_20260925/final_repro
+        run: python restore_submission.py
+      - name: Upload fitted model and reproduced prediction
+        uses: actions/upload-artifact@v4
+        with:
+          name: V17-code-model-reproduction
+          path: |
+            work/v17_bagged_latent_20260925/final_repro/models_ci/
+            work/v17_bagged_latent_20260925/final_repro/ci_result.csv
+          retention-days: 90
