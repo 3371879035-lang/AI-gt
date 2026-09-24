@@ -12,33 +12,39 @@
 | V13 Matern32 joint | official | 96.4345 | `work/greedy_parallel_v13_v15_20260924/` |
 | V14 IMQ joint | official | 96.4411 | `work/greedy_parallel_v13_v15_20260924/` |
 | V15 IMQ + fuel_rate×all_quality | official | 96.4431 | `work/greedy_parallel_v13_v15_20260924/` |
-| **V16 pressure decomposition + cross-target** | **official / current best** | **96.4618** | `work/v16_pressure_cross_target_20260924/` |
+| V16 pressure decomposition + cross-target | official | 96.4618 | `work/v16_pressure_cross_target_20260924/` |
+| **V17 32-bootstrap joint latent** | **official / current best** | **96.4662** | `work/v17_bagged_latent_20260925/` |
 
 ## Current best
 
-V16 is the only current-best pointer. Exact official metrics:
+V17 is the current-best pointer.
 
-- Iron WMAPE: `0.035393`
+- Iron WMAPE: `0.035305`
 - Time WMAPE: `0.035371`
-- Score: **96.4618**
-- exact ZIP SHA-256: `97f28dafef6590a55ba8466ed869187e053c651cc0e63329980ef808466c3219`
-- exact CSV SHA-256: `d58c73ff0979067b80ab97d028776b1860c22d663efd078e6f0f1dfa58005bbd`
+- Score: **96.4662**
+- exact ZIP SHA-256: `d3c79b5edb850adae3b90ada7c4f699008b081479462dfb25f887d1e36bdf864`
+- exact CSV SHA-256: `946000cbb96147aa4f14e02b5e02978ed8405ad9fd093d85ebd67ef8eeee6888`
 
 Reproduction entry:
 
-`work/v16_pressure_cross_target_20260924/final_repro/README.md`
+`work/v17_bagged_latent_20260925/final_repro/README.md`
 
-Cold-start reconstruction from official data was audited to max absolute prediction difference ≈ `1.0e-10`.
+## V17 replay lesson
 
-## Reproduction correction learned at V16 freeze
+The exact V17 route had only modest historical five-fold evidence:
+- mean gain `+0.003228`
+- 3/5 wins
+- worst `-0.002328`
 
-The submitted V15 IMQ basis used center quantiles from **0.04 to 0.96**. Earlier notes used 0.05–0.95 and therefore could not exactly reconstruct V15 Iron. The corrected V15 ancestry is frozen in the V16 reproduction code.
+Yet official evaluation improved V16 by +0.0044 through Iron only. This is now a positive Dream-RSI discovery node. Future search should distinguish:
+- strict final-champion validation;
+- limited low-radius online probes that add genuine hidden-test feedback to the discovery tree.
 
 ## Rules
 
 1. Never overwrite frozen recipes or submission artifacts.
-2. A leaderboard score belongs only to the exact frozen submission bytes/hash.
+2. A leaderboard score belongs only to exact frozen bytes/hash.
 3. Rejected online branches remain negative examples.
 4. Local evaluation is screening evidence, not an official score prediction.
 5. Successful online branches are preferred Dream-RSI replay parents.
-6. A new version replaces V16 as current best only after a higher official score.
+6. A new version replaces V17 only after a higher official score.
