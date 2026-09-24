@@ -53,3 +53,14 @@
 
 ## 2026-09-24 latest official
 V15 improved only Iron relative to V14: 0.035591 -> 0.035552; Time stayed 0.035587. This validates the fuel_rate × all_quality sibling as a small real gain, not a new broad redesign.
+
+## 2026-09-24 下一候选
+
+**V16A_air_speed_delta — unscored**
+
+- 路径：`work/v16_air_speed_20260924/`
+- ZIP SHA-256：`14e423e48f8fbe76dc89a0dac986a5fa8afc1c5b09523ea9ed4e42f26d61b796`
+- CSV SHA-256：`e0781e06be1fac6a1867c6076b00e950cfc81d6e75ae97d832b68149f3f137f5`
+- 24/30 direct wins vs compact UC basis；两套 fresh audit 为 8/10、9/10。
+- V17 air_speed 二阶交互未稳定超过 V16A，已 prune。
+- V15 仍是 official best，V16A 在拿到官方分前不得升级为 best。
