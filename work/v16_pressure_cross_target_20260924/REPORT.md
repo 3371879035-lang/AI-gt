@@ -1,78 +1,73 @@
-# V16 candidate — pressure-decomposed Time + cross-target propagation
+# V16 — pressure-decomposed Time + cross-target propagation
 
 Date: 2026-09-24
 
-## Status
+## Official status
 
-- **candidate_unscored**
-- Official best remains **V15 = 96.4431**
-- V16 does not replace CURRENT_BEST until an official score exceeds V15.
+**official_scored_current_best**
+
+- score: **96.4618**
+- Iron WMAPE: **0.035393**
+- Time WMAPE: **0.035371**
+- split: `synthetic_round2_v2`
+- samples: 322
+- answer SHA-256: `ef2a5fa946f504b39e952c0d27875e0fd563e0800fdeaa6b85ea1dc82bcc03d7`
+- exact submission ZIP SHA-256: `97f28dafef6590a55ba8466ed869187e053c651cc0e63329980ef808466c3219`
+- exact result.csv SHA-256: `d58c73ff0979067b80ab97d028776b1860c22d663efd078e6f0f1dfa58005bbd`
+
+V15 → V16:
+- Iron: `0.035552 → 0.035393`
+- Time: `0.035587 → 0.035371`
+- score: `96.4431 → 96.4618` (**+0.0187**)
 
 ## Structural discovery
 
-The official feature table satisfies approximately:
+The data satisfy approximately:
 
 `total_press_diff = upper_press_diff + lower_press_diff`
 
-The V15/V10 Time lineage primarily modeled the aggregate total pressure difference. Greedy Dream-RSI exploration found that explicitly restoring the two pressure components and coupling them to `coke_rate` is materially more predictive.
+V15/V10 mainly modeled the aggregate pressure-difference signal. Dream-RSI exploration found value in restoring the pressure components and coupling them with `coke_rate`.
 
-Frozen Time model:
-
+Frozen V16 Time structure:
 - features: `total_press_diff, upper_press_diff, lower_press_diff, furnace_throat_temp, hot_air_temp, coal_rate, all_quality, air_press_ratio, spout_no, coke_rate`
 - P-spline centers = 17
-- main-effect roughness alpha = 10
+- main roughness alpha = 10
 - interaction roughness alpha = 1
 - interactions:
   - `coal_rate × all_quality`
   - `lower_press_diff × coke_rate`
   - `upper_press_diff × coke_rate`
-- final Time = 65% exact V15 Time + 35% new P-spline Time.
+- final Time = 65% V15 Time + 35% pressure P-spline Time.
 
-The improved Time estimate is then propagated through the already validated cross-target Iron/Time latent structure using fixed parameters:
+The improved Time estimate is propagated to Iron through the validated cross-target latent mechanism:
+- exponent `c = 1.5`
+- propagation blend = `0.5`.
 
-- latent exponent c = 1.5
-- propagation blend = 0.5
+## Local evidence before official submission
 
-## Evidence
-
-Across the three historical five-fold partitions, the fixed combined candidate beats the fold-local V15-style anchor on **15/15 folds**:
+Across three historical five-fold partitions, the frozen combined candidate beat the fold-local V15-style anchor on **15/15 folds**:
 
 - confirm: mean total-score gain **+0.01858**, worst **+0.01199**
 - confirm_additive: mean **+0.01560**, worst **+0.00663**
 - screen: mean **+0.01378**, worst **+0.00014**
 
-Time-only pressure-decomposition descendants were also attacked with two additional fresh IID five-fold audits. The aggressive 35% Time blend remained positive on most folds, while lower blend weights traded some mean gain for lower tail risk. These fresh folds were not used to infer any hidden test labels.
+Additional fresh IID audits were used to attack the Time branch before submission. No hidden test labels were used in model selection.
 
-The search leading here was broad: hundreds of P-spline structures, cross-target stack variants, latent coefficients, residual models, ANOVA kernels, polynomial models, quantile-kernel variants and raw-feature residual pairs were evaluated locally. Most families were pruned.
+## Reproducibility resolution
 
-## Exact frozen artifact
+The earlier V15 cold-rebuild discrepancy is resolved. The submitted V15 used IMQ centers over **4%–96% quantiles**; an old note incorrectly said 5%–95%.
 
-Submission ZIP SHA-256:
-`97f28dafef6590a55ba8466ed869187e053c651cc0e63329980ef808466c3219`
+With the corrected contract:
+- reconstructed V10 max difference vs frozen ≈ `5e-11`
+- reconstructed V15 max difference vs exact submission ≈ `5e-11`
+- direct-load V16 max difference vs exact submission ≈ `1.1e-10`
+- fresh cold-start V16 max difference ≈ `1.0e-10`.
 
-result.csv SHA-256:
-`d58c73ff0979067b80ab97d028776b1860c22d663efd078e6f0f1dfa58005bbd`
-
-Parent exact V15 ZIP SHA-256:
-`26242cc01710d56dcab972ad5371d8cce6a482f4e945220381213d2c036587e8`
-
-Test perturbation versus exact V15:
-- mean absolute Iron change ≈ 0.6994 tons
-- max absolute Iron change ≈ 3.5146 tons
-- mean absolute Time change ≈ 0.4472 min
-- max absolute Time change ≈ 2.9232 min
-
-ZIP contract verified:
-- 322 rows
-- unique sample IDs
-- finite positive predictions
-- archive contains only `result.csv`
-- CRC test passed
+Canonical reproduction code:
+`work/v16_pressure_cross_target_20260924/final_repro/`
 
 ## RSI interpretation
 
-Dream-RSI role: history/replay redirected budget away from saturated ordinary model substitutions toward a new structural representation (pressure decomposition).
+Dream-RSI redirected budget from saturated ordinary model substitutions toward a new representation: pressure decomposition. RRSI pruned hundreds of locally attractive alternatives and retained a fixed candidate that remained positive across multiple partitions.
 
-RRSI role: many locally attractive descendants were pruned; only a fixed candidate that remains positive across multiple partitions is frozen for online evaluation.
-
-This is an engineering adaptation of Dream-RSI/RRSI principles, not a claim that the unreleased full Dream-RSI codebase was executed.
+This is an engineering adaptation of Dream-RSI/RRSI principles, not a claim that the unreleased complete Dream-RSI codebase was executed.
