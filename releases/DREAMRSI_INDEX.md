@@ -5,52 +5,40 @@
 | Historical pre-Dream-RSI V2 | official | 96.2534 | `work/round2_v2_20260922_96.2534/` |
 | Dream-RSI-lite V2 | official | 96.3589 | `work/dreamrsi_round2_v2_20260922_96.3589/` |
 | Dream-RSI-lite V3 time-surface | official | 96.3723 | `work/dreamrsi_round2_v3_20260923_candidate/` |
-| Dream-RSI × RRSI-lite V4 | official / rejected branch | 96.3619 | `work/dreamrsi_rrsi_round2_v4_20260923_candidate/` |
-| Dream-RSI × RRSI-v2 V5 clipping | official / rejected branch | 96.3690 | `work/dreamrsi_rrsi_v5_20260923_candidate/` |
+| Dream-RSI × RRSI-lite V4 | official / rejected | 96.3619 | `work/dreamrsi_rrsi_round2_v4_20260923_candidate/` |
+| Dream-RSI × RRSI-v2 V5 clipping | official / rejected | 96.3690 | `work/dreamrsi_rrsi_v5_20260923_candidate/` |
 | Dream-RSI × RRSI-v2 V6 latent-joint | official | 96.3848 | `work/dreamrsi_rrsi_v6_20260923_candidate/` |
-| Dream-RSI × RRSI-v2 V7A SBCO | **official / current best** | **96.3936** | `work/rsi_tournament_20260923/V7A/` |
-| Dream-RSI × MGM V7B latent-family | candidate / not submitted | — | `work/rsi_tournament_20260923/V7B/` |
+| Dream-RSI × RRSI-v2 V7A SBCO | official | 96.3936 | `work/rsi_tournament_20260923/V7A/` |
+| V13 Matern32 joint | official | 96.4345 | `work/greedy_parallel_v13_v15_20260924/` |
+| V14 IMQ joint | official | 96.4411 | `work/greedy_parallel_v13_v15_20260924/` |
+| V15 IMQ + fuel_rate×all_quality | official | 96.4431 | `work/greedy_parallel_v13_v15_20260924/` |
+| **V16 pressure decomposition + cross-target** | **official / current best** | **96.4618** | `work/v16_pressure_cross_target_20260924/` |
 
-## Current external leaderboard reference
-User-provided official leaderboard screenshot on 2026-09-23 shows top score **96.4633**. This is recorded only as an externally demonstrated attainable score / research target; it is not used to infer hidden test labels. See `work/rsi_tournament_20260923/EXTERNAL_LEADERBOARD_20260923.md`.
+## Current best
 
-## Tournament archive
-- Full method report: `work/rsi_tournament_20260923/REPORT.md`
-- Tournament summary: `work/rsi_tournament_20260923/TOURNAMENT_SUMMARY.csv`
-- Rebuild code: `work/rsi_tournament_20260923/train_v7a_v7b.py`
-- Model/data/artifact hashes: `work/rsi_tournament_20260923/MODEL_MANIFEST.json`
-- Repro instructions: `work/rsi_tournament_20260923/REPRODUCE.md`
-- Exact submission restore/verification: `work/rsi_tournament_20260923/restore_artifacts.py`
+V16 is the only current-best pointer. Exact official metrics:
 
-Rules:
+- Iron WMAPE: `0.035393`
+- Time WMAPE: `0.035371`
+- Score: **96.4618**
+- exact ZIP SHA-256: `97f28dafef6590a55ba8466ed869187e053c651cc0e63329980ef808466c3219`
+- exact CSV SHA-256: `d58c73ff0979067b80ab97d028776b1860c22d663efd078e6f0f1dfa58005bbd`
+
+Reproduction entry:
+
+`work/v16_pressure_cross_target_20260924/final_repro/README.md`
+
+Cold-start reconstruction from official data was audited to max absolute prediction difference ≈ `1.0e-10`.
+
+## Reproduction correction learned at V16 freeze
+
+The submitted V15 IMQ basis used center quantiles from **0.04 to 0.96**. Earlier notes used 0.05–0.95 and therefore could not exactly reconstruct V15 Iron. The corrected V15 ancestry is frozen in the V16 reproduction code.
+
+## Rules
+
 1. Never overwrite frozen recipes or submission artifacts.
-2. A leaderboard score belongs only to the exact frozen submission bytes.
-3. Rejected online branches remain as negative examples.
-4. Local evaluation is for screening; small local score differences are not treated as guaranteed online gains.
-5. Successful online branches remain preferred replay parents for Dream-RSI.
-
-## Parallel continuation candidates — 2026-09-23
-
-| Version | Status | Score | Frozen location |
-|---|---|---:|---|
-| V8 additive-dual | candidate / unscored | — | `work/parallel_rsi_v8_20260923/` |
-| V9 additive latent + enhanced Time | candidate / unscored | — | `work/parallel_rsi_v10_20260923/V9/` |
-| **V10 additive-MGM joint** | **preferred candidate / unscored** | — | `work/parallel_rsi_v10_20260923/V10/` |
-
-Exact ZIP bytes for V8/V9/V10 are stored as base64 in their archives and can be hash-verified before submission. V7A remains the official current best until a platform score exceeds 96.3936.
-
-| V13 Matern32 joint | **official / current best** | **96.4345** | `work/greedy_parallel_v13_v15_20260924/` |
-| V14 IMQ joint | candidate / unscored | — | `work/greedy_parallel_v13_v15_20260924/` |
-| V15 IMQ pair | candidate / unscored | — | `work/greedy_parallel_v13_v15_20260924/` |
-
-| V14 IMQ joint | **official / current best** | **96.4411** | `work/greedy_parallel_v13_v15_20260924/` |
-
-| V15 IMQ + fuel_rate×all_quality | **official / current best** | **96.4431** | `work/greedy_parallel_v13_v15_20260924/` |
-
-| V15 IMQ + fuel_rate×all_quality | **official / current best** | **96.4431** | `work/greedy_parallel_v13_v15_20260924/` |
-
-| V15 IMQ + fuel_quality pair | **official / current best** | **96.4431** | `work/greedy_parallel_v13_v15_20260924/` |
-
-| V16A air_speed delta | preferred candidate / unscored | — | `work/v16_air_speed_20260924/` |
-
-| V15 IMQ + fuel_rate×all_quality | **official / current best** | **96.4431** | `work/greedy_parallel_v13_v15_20260924/` |
+2. A leaderboard score belongs only to the exact frozen submission bytes/hash.
+3. Rejected online branches remain negative examples.
+4. Local evaluation is screening evidence, not an official score prediction.
+5. Successful online branches are preferred Dream-RSI replay parents.
+6. A new version replaces V16 as current best only after a higher official score.
