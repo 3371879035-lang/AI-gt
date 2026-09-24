@@ -1,3 +1,29 @@
+# AI-gt — 当前接手入口
+
+> **当前复赛官方最佳：V16 = 96.4618**  
+> Iron WMAPE = `0.035393`；Time WMAPE = `0.035371`。
+
+另一个 AI、代码审计者或组委会复现人员进入仓库后，请**不要从聊天记录或旧 README 猜当前版本**，按下面顺序读取：
+
+1. [CURRENT_BEST.json](CURRENT_BEST.json) — 机器可读当前冠军指针；
+2. [COMPETITION_STATE.md](COMPETITION_STATE.md) — 当前状态与版本纪律；
+3. [V16 AI handoff](work/v16_pressure_cross_target_20260924/final_repro/AI_HANDOFF.md) — 给其他 AI 的接手入口；
+4. [V16 reproduction README](work/v16_pressure_cross_target_20260924/final_repro/README.md) — 从官方 V2 数据冷启动重训；
+5. [V16 audit](work/v16_pressure_cross_target_20260924/final_repro/AUDIT_REPORT.json) — 冷启动精度与数据 hash；
+6. [V16 GitHub Actions audit](work/v16_pressure_cross_target_20260924/final_repro/CI_AUDIT.json) — 独立云端复现结果。
+
+GitHub Actions 的 **V16 reproducibility audit 已通过**：checkout、安装依赖、cold-start train、predict、canonical verification 和模型 artifact 上传全部 success。该流程会从仓库中的官方 V2 数据重新训练，而不是读取聊天里的模型文件。
+
+当前 V16 冻结目录：
+
+`work/v16_pressure_cross_target_20260924/`
+
+**任何新实验都不得覆盖 V16 冻结目录；只有新的官方成绩超过 96.4618 时，才允许更新 `CURRENT_BEST.json`。**
+
+---
+
+## 历史初赛内容
+
 # AI-gt：高炉铁次预测初赛实验
 
 使用初赛数据预测出铁量和出铁时长，包含原版模型、后续优化实验、逐条验证预测、测试及官方资料核查记录。
