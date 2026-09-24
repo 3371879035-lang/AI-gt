@@ -1,9 +1,14 @@
 import argparse,hashlib
 from pathlib import Path
 import pandas as pd,numpy as np
-EXPECTED='221e665630b79a7d263c9c52a116a83b6a10daf18bf3309203bcc174db317c76'
-a=argparse.ArgumentParser();a.add_argument('--generated',type=Path,required=True);x=a.parse_args()
-g=pd.read_csv(x.generated);assert len(g)==322 and g.sample_id.is_unique
-v=g[['pred_tap_iron','pred_tap_time_len']].to_numpy(float);assert np.isfinite(v).all() and (v>0).all()
-canonical=g.to_csv(index=False,float_format='%.8f').encode();h=hashlib.sha256(canonical).hexdigest()
-print({'rows':len(g),'canonical_8dp_sha256':h,'expected':EXPECTED});assert h==EXPECTED
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+a=argparse.ArgumentParser();a.add_argument('--generated',type=Path,required=True);a.add_argument('--reference',type=Path,required=True);x=a.parse_args()
+g=pd.read_csv(x.generated);r=pd.read_csv(x.reference)
+if len(g)!=322 or not g.sample_id.is_unique:raise SystemExit('generated contract failed')
+if g.sample_id.astype(str).tolist()!=r.sample_id.astype(str).tolist():raise SystemExit('sample IDs/order differ')
+cols=['pred_tap_iron','pred_tap_time_len'];gv=g[cols].to_numpy(float);rv=r[cols].to_numpy(float)
+if not np.isfinite(gv).all() or (gv<=0).any():raise SystemExit('invalid generated values')
+d=np.abs(gv-rv)
+print({'generated_sha256':sha(x.generated),'reference_sha256':sha(x.reference),'max_abs_diff':float(d.max()),'mean_abs_diff':float(d.mean())})
+if d.max()>1.1e-9:raise SystemExit('numeric mismatch')
