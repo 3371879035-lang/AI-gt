@@ -24,17 +24,17 @@ jobs:
       - name: Cold-start train
         working-directory: work/v17_bagged_latent_20260925/final_repro
         run: |
-          rm -rf models_ci ci_result.csv
+          rm -rf models_ci ci_result.csv reference_result_v17.csv submission.zip
           python train.py --data-dir ../../round2_v2_20260922_96.2534/data --model-dir models_ci
       - name: Predict
         working-directory: work/v17_bagged_latent_20260925/final_repro
         run: python predict.py --data-dir ../../round2_v2_20260922_96.2534/data --model-dir models_ci --output ci_result.csv
-      - name: Verify canonical prediction
-        working-directory: work/v17_bagged_latent_20260925/final_repro
-        run: python verify.py --generated ci_result.csv
-      - name: Restore and verify exact submitted ZIP
+      - name: Restore exact submitted reference
         working-directory: work/v17_bagged_latent_20260925/final_repro
         run: python restore_submission.py
+      - name: Verify prediction numerically
+        working-directory: work/v17_bagged_latent_20260925/final_repro
+        run: python verify.py --generated ci_result.csv --reference reference_result_v17.csv
       - name: Upload fitted model and reproduced prediction
         uses: actions/upload-artifact@v4
         with:
