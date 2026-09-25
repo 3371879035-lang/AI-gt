@@ -14,18 +14,20 @@
 | V15 IMQ pair | official | 96.4431 | `work/greedy_parallel_v13_v15_20260924/` |
 | V16 pressure cross-target | official | 96.4618 | `work/v16_pressure_cross_target_20260924/` |
 | V17 bagged joint latent | official | 96.4662 | `work/v17_bagged_latent_20260925/` |
-| **V18D cross-lineage combo** | **official / current best** | **96.4723** | `work/v18d_cat_bag_combo_20260925/` |
+| V18D cross-lineage combo | official | 96.4723 | `work/v18d_cat_bag_combo_20260925/` |
+| **V18E direction 1.5x** | **official / current best** | **96.4745** | `work/v18e_direction_1p5x_20260925/` |
+| V18F direction 2.5x | probe / unscored | — | `work/v18f_direction_2p5x_20260925/` |
 
-## Current best
-V18D: Iron `0.035183`, Time `0.035371`, score **96.4723**.
+## Online direction evidence
 
-V18D is a successful cross-lineage composition node: a q06 bootstrap-IMQ latent replacement and an orthogonal CatBoost-MAE latent correction were combined before either child was separately scored online.
+Using alpha in `V17 + alpha*(V18D-V17)`:
+- alpha=0.0: V17 score 96.4662, Iron 0.035305
+- alpha=1.0: V18D score 96.4723, Iron 0.035183
+- alpha=1.5: V18E score 96.4745, Iron 0.035140
 
-## Replay lesson
-Do not equate the strict champion gate with the online-probe gate. When structurally distinct descendants have complementary local evidence and small perturbation radius, Dream-RSI may test a composition directly. RRSI still guards final promotion and reproducibility.
+The direction is still positive, but marginal gain is shrinking. V18F probes alpha=2.5 with the final remaining online evaluation opportunity.
 
 ## Rules
-1. Never overwrite frozen recipes/artifacts.
-2. Official score belongs only to exact bytes/hash.
-3. V18D replaces V17 only because its official score is higher.
-4. New versions replace V18D only after a higher official score.
+1. Do not overwrite frozen versions.
+2. Official promotion only follows a higher official score.
+3. V18F remains a probe until scored.
