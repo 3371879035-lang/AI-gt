@@ -1,8 +1,9 @@
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
+from typing import Iterable
 import random
 from .schema import Policy, DiscoveryTree, ReplayResult
-from .history import History
+from .history import History, edit_budget
 from .replay import replay_pool
 
 
@@ -55,6 +56,7 @@ def _renorm_with_floors(b: dict[str,float], min_aggressive: float, min_novelty: 
 def mutate_policy(policy: Policy, history: History, seed: int, count: int) -> tuple[Policy,...]:
     rng=random.Random(seed)
     stalled=history.is_stalled()
+    max_edit_radius=edit_budget(round_index=len(history.records), stalled=stalled)
     parent_rules=['ucb','uniform','novelty','recent_yield']
     out=[]; seen={policy.policy_id}
     attempts=0
@@ -75,7 +77,7 @@ def mutate_policy(policy: Policy, history: History, seed: int, count: int) -> tu
             'epsilon':min(1.0,max(0.0,policy.epsilon+rng.uniform(-0.15,0.20))),
             'ucb_bonus':max(0.0,policy.ucb_bonus*rng.choice([0.5,1.0,2.0])),
             'novelty_weight':max(0.0,policy.novelty_weight+rng.uniform(-0.1,0.25)),
-            'edit_radius':min(6,max(1,policy.edit_radius+rng.choice([-1,0,1,2] if stalled else [-1,0,1]))),
+            'edit_radius':min(max_edit_radius,max(1,policy.edit_radius+rng.choice([-1,0,1,2] if stalled else [-1,0,1]))),
             'max_nodes':min(128,max(4,policy.max_nodes+rng.choice([-8,-4,0,4,8,16]))),
             'stall_patience':min(12,max(2,policy.stall_patience+rng.choice([-1,0,1]))),
             'portfolio_after':min(64,max(1,policy.portfolio_after+rng.choice([-4,-2,0,2,4]))),
