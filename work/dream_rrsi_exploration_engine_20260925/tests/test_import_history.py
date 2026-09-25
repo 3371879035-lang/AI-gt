@@ -25,3 +25,11 @@ def test_bootstrap_pool_preserves_unknowns(tmp_path):
     trees=build_bootstrap_pool(p)
     assert len(trees)==1
     assert trees[0].nodes[1].status=='unknown'
+
+
+def test_save_pool_creates_parent_directory(tmp_path):
+    from engine.schema import DiscoveryTree
+    from engine.import_history import save_pool
+    out = tmp_path / 'nested' / 'results' / 'pool.json'
+    save_pool((DiscoveryTree.chain([('a', 1.0, 0.01)]),), out)
+    assert out.exists()
