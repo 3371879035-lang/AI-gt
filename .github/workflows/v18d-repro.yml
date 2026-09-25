@@ -1,0 +1,45 @@
+name: V18D reproducibility audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'work/v18d_cat_bag_combo_20260925/final_repro/**'
+      - '.github/workflows/v18d-repro.yml'
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+          cache-dependency-path: work/v18d_cat_bag_combo_20260925/final_repro/requirements.txt
+      - name: Install dependencies
+        run: pip install -r work/v18d_cat_bag_combo_20260925/final_repro/requirements.txt
+      - name: Cold-start train
+        working-directory: work/v18d_cat_bag_combo_20260925/final_repro
+        run: |
+          rm -rf models_ci ci_result.csv result.csv submission.zip
+          python train.py --data-dir ../../round2_v2_20260922_96.2534/data --model-dir models_ci
+      - name: Predict
+        working-directory: work/v18d_cat_bag_combo_20260925/final_repro
+        run: python predict.py --data-dir ../../round2_v2_20260922_96.2534/data --model-dir models_ci --output ci_result.csv
+      - name: Restore exact submitted reference
+        working-directory: work/v18d_cat_bag_combo_20260925/final_repro
+        run: python restore_submission.py
+      - name: Verify exact reproduction
+        working-directory: work/v18d_cat_bag_combo_20260925/final_repro
+        run: python verify.py --generated ci_result.csv --reference result.csv
+      - name: Upload fitted model
+        uses: actions/upload-artifact@v4
+        with:
+          name: V18D-code-model-reproduction
+          path: |
+            work/v18d_cat_bag_combo_20260925/final_repro/models_ci/
+            work/v18d_cat_bag_combo_20260925/final_repro/ci_result.csv
+          retention-days: 90
