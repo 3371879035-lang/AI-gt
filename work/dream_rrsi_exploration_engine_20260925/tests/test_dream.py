@@ -36,3 +36,16 @@ def test_stall_increases_independent_origin_share():
         h.append(EditRecord(i,('time_attack',),f'h{i}',f'f{i}',0.0,1.0,False))
     ms=mutate_policy(p,h,seed=9,count=20)
     assert any(m.island_budget['independent_origin'] > p.island_budget['independent_origin'] for m in ms)
+
+
+def test_mutations_respect_annealed_edit_budget():
+    from engine.history import edit_budget
+    p=Policy.default()
+    h=History(stall_window=3)
+    for i in range(16):
+        h.append(EditRecord(i,('time_attack',),f'h{i}',f'f{i}',0.01,1.0,True))
+    assert h.is_stalled() is False
+    limit=edit_budget(round_index=len(h.records), stalled=False)
+    assert limit == 1
+    ms=mutate_policy(p,h,seed=19,count=30)
+    assert all(m.edit_radius <= limit for m in ms)
