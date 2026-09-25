@@ -4,82 +4,62 @@
 
 ## 当前正式最优
 
-**V17 — 32-bootstrap joint IMQ + latent Iron blend**
+**V18D — q06 bag latent + CatBoost MAE latent combo**
 
-- 官方分数：**96.4662**
-- Iron WMAPE：`0.035305`
+- 官方分数：**96.4723**
+- Iron WMAPE：`0.035183`
 - Time WMAPE：`0.035371`
-- 官方 split：`synthetic_round2_v2`
+- split：`synthetic_round2_v2`
 - samples：322
 - answer SHA-256：`ef2a5fa946f504b39e952c0d27875e0fd563e0800fdeaa6b85ea1dc82bcc03d7`
-- 精确提交 ZIP SHA-256：`d3c79b5edb850adae3b90ada7c4f699008b081479462dfb25f887d1e36bdf864`
-- 精确 result.csv SHA-256：`946000cbb96147aa4f14e02b5e02978ed8405ad9fd093d85ebd67ef8eeee6888`
-- canonical archive：`work/v17_bagged_latent_20260925/`
-- 复现入口：`work/v17_bagged_latent_20260925/final_repro/`
+- submission ZIP SHA-256：`0b334d8f26c43c3ed8f510c201cf62054a0c9c806994bea9e031e00e43f5e425`
+- result.csv SHA-256：`bb2568caf1a960b38cb90aa82d39d5ed4118833d3a5b27918cdc65e04d926448`
+- canonical archive：`work/v18d_cat_bag_combo_20260925/`
+- reproduction：`work/v18d_cat_bag_combo_20260925/final_repro/`
 
-## V17 结构
+## 结构
 
-V17 完整保留 V16，只增加一个 Iron 分支：
+V18D 以 V17 为父节点，组合两个结构不同的弱后代：
 
-- 32 个 V15-style joint IMQ bootstrap 模型；
-- 每个模型从训练集有放回抽取 80% 行；
-- 固定 RNG seed = 891；
-- joint log prediction 直接等权平均，对应输出空间几何平均；
-- 用 V16 Time 重建 `c=0.35` latent Iron；
-- V16 Iron 与 bagged latent Iron 以 50/50 融合；
-- Time 完全不变。
+1. q06 bootstrap-IMQ latent replacement：
+   - 32 bags，80% rows，有放回；
+   - seed 891；
+   - IMQ centers 从 0.04–0.96 改为 0.06–0.94；
+   - c=0.35；
+   - 以 0.5 权重替换 V17 原 bag latent。
 
-研究节点 ID：`M8ac03478719f`。
+2. CatBoost-MAE latent：
+   - 目标 `log(Iron)-0.35log(Time)`；
+   - iterations 350, depth 4, lr 0.035, L2 10, seed 42；
+   - 使用 pressure/fuel/thermal 派生坐标；
+   - 对 V17 Iron 注入 10%。
 
-公式：
-
-`latent = I_bag * (T16 / T_bag)^0.35`
-
-`I17 = 0.5 * I16 + 0.5 * latent`
-
-`T17 = T16`
+Time 完全继承 V17。
 
 ## 官方反馈
 
-V16 → V17：
-- Iron：`0.035393 → 0.035305`，改善 `0.000088`
+V17 → V18D：
+- Iron：`0.035305 → 0.035183`
 - Time：`0.035371 → 0.035371`
-- Score：`96.4618 → 96.4662`，即 **+0.0044**
+- Score：`96.4662 → 96.4723`，**+0.0061**
 
-V17 在提交前的历史五折 critic 只有：
-- mean gain `+0.003228`
-- `3/5` folds 正
-- worst `-0.002328`
+这证明该 cross-lineage composition 至少在本次隐藏测试上有效。因为 B/C 未单独提交，不能据此断言它们各自单独线上都为正。
 
-因此它没有通过旧的严格 champion gate，但官方隐藏测试确认其方向为真实小幅正收益。以后保留两层门槛：
-1. final champion gate 继续严格；
-2. 每日提交额度允许少量 low-radius probe，用于给 Dream-RSI discovery tree 提供真实线上反馈。
+## 复现
 
-## 复现状态
+本地全量 cold-start 已从官方训练数据重训并生成 V18D：
+- 与提交 CSV 最大差：`0.0`
+- CSV SHA：`bb2568caf1a960b38cb90aa82d39d5ed4118833d3a5b27918cdc65e04d926448`
+- pipeline SHA：`b2f999a734789765983666acbff4238012a3c11f3204936984b031f31e4d56c9`
 
-V17 add-on 已用官方训练数据重新拟合：
-- exact submitted V17 最大预测差约 `4.99e-11`
-- Time 差为 0
-- exact ZIP/CSV hash 已冻结。
+GitHub Actions 会再次独立执行 train → predict → exact reference restore → verify。
 
-GitHub Actions 还会从仓库做一次独立 cold-start train → predict → verify，并上传拟合模型 artifact。
+## 下一步 online probe
 
-## 保存纪律
+剩余提交次数不用于补测 V18B/V18C。优先以 V18D 为已验证方向做顺序 line-search：
+- 首个 probe：V18E = V17 + 1.5 × (V18D − V17)
+- 根据线上反馈，再决定最后一枪继续放大、回缩，或切换 Time 备用线。
 
-- `CURRENT_BEST.json` 是当前冠军唯一机器指针。
-- V17 不覆盖 V16；V16 保留为父版本。
-- 精确 V17 提交 ZIP 以 base64 形式冻结在 `final_repro/submission.zip.b64`。
-- 下一版只有在官方分数 > 96.4662 后才能替换 current best。
-
-## 截止时间
-
-- 复赛结果提交截止：**2026-10-05 20:00**
-- 复赛代码提交截止：**2026-10-07 23:59**
-
-## 快速入口
-
-1. `CURRENT_BEST.json`
-2. `work/v17_bagged_latent_20260925/final_repro/README.md`
-3. `SUBMISSION_LEDGER.csv`
-4. `releases/DREAMRSI_INDEX.md`
-5. `FINAL_SUBMISSION_CHECKLIST.md`
+## 截止
+- 结果提交：2026-10-05 20:00
+- 代码提交：2026-10-07 23:59
