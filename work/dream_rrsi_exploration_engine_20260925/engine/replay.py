@@ -57,8 +57,11 @@ def replay(tree: DiscoveryTree, policy: Policy, seed: int = 0) -> ReplayResult:
         else:
             epoch=[n for n in remaining if n.launched_at == min_launch]
         visible=[n for n in nodes if n.node_id in observed]
-        epoch.sort(key=lambda n:_priority(n,policy,visible,rng), reverse=True)
-        node=epoch[0]
+        if len(epoch) > 1 and rng.random() < policy.epsilon:
+            node=rng.choice(epoch)
+        else:
+            epoch.sort(key=lambda n:_priority(n,policy,visible,rng), reverse=True)
+            node=epoch[0]
         remaining.remove(node)
 
         fp=node.fingerprint
