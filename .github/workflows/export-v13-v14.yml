@@ -1,0 +1,85 @@
+name: Export V13 V14 exact predictions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/export-v13-v14.yml'
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Restore exact V13 historical submission
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v13v14 /tmp/oldv13
+          git show e570428b9fc9eaf49db9655121fabce3a804a5a5:work/greedy_parallel_v13_20260924/submission.zip > /tmp/v13.zip
+          unzip -p /tmp/v13.zip result.csv > /tmp/v13v14/v13_result.csv
+          sha256sum /tmp/v13v14/v13_result.csv
+      - name: Restore old V13 source
+        run: |
+          git archive e570428b9fc9eaf49db9655121fabce3a804a5a5 work/greedy_parallel_v13_20260924/code | tar -x -C /tmp/oldv13 --strip-components=3
+          ls -la /tmp/oldv13
+      - name: Reconstruct and identify exact V14
+        run: |
+          pip install -q numpy pandas scipy scikit-learn catboost joblib
+          python - <<'PY'
+          import sys,hashlib
+          from pathlib import Path
+          import numpy as np,pandas as pd
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.linear_model import Ridge
+          sys.path.insert(0,'/tmp/oldv13')
+          from core import read_train,read_test,UC
+          from deploy import fit_bundle,combine_v10
+          data=Path('work/round2_v2_20260922_96.2534/data')
+          D=read_train(data); T=read_test(data); b=fit_bundle(D)
+          base=b['anchor'].predict_all(T)['V7A']
+          traw=b['time'].raw(T,{'V7A':base})
+          z35=b['i35'].main.predict(T[b['i35'].cols].to_numpy(float))
+          z50=b['i50'].main.predict(T[b['i50'].cols].to_numpy(float))
+          v10=combine_v10(base,traw,z35,z50)
+          y=np.c_[np.log(D.tap_iron.to_numpy(float)),np.log(D.tap_time_len.to_numpy(float))]
+          class IMQ:
+            def __init__(self,qlo,qhi): self.qlo=qlo;self.qhi=qhi
+            def k(self,x,c):
+              d=x[:,None]-c[None,:];return 1/np.sqrt(1+.5*d*d)
+            def fit(self,X,y):
+              self.sc=StandardScaler().fit(X); X=self.sc.transform(X); qs=np.linspace(self.qlo,self.qhi,13)
+              self.cs=[np.quantile(X[:,j],qs) for j in range(X.shape[1])]
+              P=np.concatenate([self.k(X[:,j],self.cs[j]) for j in range(X.shape[1])],1)
+              self.m=Ridge(alpha=.3).fit(P,y);return self
+            def predict(self,X):
+              X=self.sc.transform(X);P=np.concatenate([self.k(X[:,j],self.cs[j]) for j in range(X.shape[1])],1);return self.m.predict(P)
+          target='7dcd46f695ffa121a1b615a1be060b73a0ded62767817b25b31663591454a1e6'
+          X=D[UC].to_numpy(float); Xt=T[UC].to_numpy(float)
+          for qlo,qhi in [(.05,.95),(.04,.96)]:
+            q=IMQ(qlo,qhi).fit(X,y).predict(Xt)
+            raw=np.exp(q[:,0]-.35*q[:,1]+.35*np.log(v10[:,1]))
+            p=v10.copy();p[:,0]=.5*v10[:,0]+.5*raw
+            out=pd.DataFrame({'sample_id':T.sample_id.astype(str),'pred_tap_iron':p[:,0],'pred_tap_time_len':p[:,1]})
+            fn=Path(f'/tmp/v13v14/v14_q{int(qlo*100):02d}_{int(qhi*100):02d}.csv')
+            out.to_csv(fn,index=False,float_format='%.10f')
+            h=hashlib.sha256(fn.read_bytes()).hexdigest();print(qlo,qhi,h,'MATCH',h==target)
+            if h==target: fn.rename('/tmp/v13v14/v14_result.csv')
+          if not Path('/tmp/v13v14/v14_result.csv').exists():
+            raise SystemExit('No exact V14 hash match')
+          PY
+      - name: Verify exact hashes
+        run: |
+          test "$(sha256sum /tmp/v13v14/v13_result.csv | cut -d' ' -f1)" = "660db5e4b654d141ede407c6bc62ac8613c4a38c9b1e072e3c2841058b619a2c"
+          test "$(sha256sum /tmp/v13v14/v14_result.csv | cut -d' ' -f1)" = "7dcd46f695ffa121a1b615a1be060b73a0ded62767817b25b31663591454a1e6"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-v13-v14-predictions
+          path: /tmp/v13v14/
+          retention-days: 30
