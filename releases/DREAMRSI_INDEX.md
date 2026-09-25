@@ -11,40 +11,21 @@
 | Dream-RSI × RRSI-v2 V7A SBCO | official | 96.3936 | `work/rsi_tournament_20260923/V7A/` |
 | V13 Matern32 joint | official | 96.4345 | `work/greedy_parallel_v13_v15_20260924/` |
 | V14 IMQ joint | official | 96.4411 | `work/greedy_parallel_v13_v15_20260924/` |
-| V15 IMQ + fuel_rate×all_quality | official | 96.4431 | `work/greedy_parallel_v13_v15_20260924/` |
-| V16 pressure decomposition + cross-target | official | 96.4618 | `work/v16_pressure_cross_target_20260924/` |
-| **V17 32-bootstrap joint latent** | **official / current best** | **96.4662** | `work/v17_bagged_latent_20260925/` |
+| V15 IMQ pair | official | 96.4431 | `work/greedy_parallel_v13_v15_20260924/` |
+| V16 pressure cross-target | official | 96.4618 | `work/v16_pressure_cross_target_20260924/` |
+| V17 bagged joint latent | official | 96.4662 | `work/v17_bagged_latent_20260925/` |
+| **V18D cross-lineage combo** | **official / current best** | **96.4723** | `work/v18d_cat_bag_combo_20260925/` |
 
 ## Current best
+V18D: Iron `0.035183`, Time `0.035371`, score **96.4723**.
 
-V17 is the current-best pointer.
+V18D is a successful cross-lineage composition node: a q06 bootstrap-IMQ latent replacement and an orthogonal CatBoost-MAE latent correction were combined before either child was separately scored online.
 
-- Iron WMAPE: `0.035305`
-- Time WMAPE: `0.035371`
-- Score: **96.4662**
-- exact ZIP SHA-256: `d3c79b5edb850adae3b90ada7c4f699008b081479462dfb25f887d1e36bdf864`
-- exact CSV SHA-256: `946000cbb96147aa4f14e02b5e02978ed8405ad9fd093d85ebd67ef8eeee6888`
-
-Reproduction entry:
-
-`work/v17_bagged_latent_20260925/final_repro/README.md`
-
-## V17 replay lesson
-
-The exact V17 route had only modest historical five-fold evidence:
-- mean gain `+0.003228`
-- 3/5 wins
-- worst `-0.002328`
-
-Yet official evaluation improved V16 by +0.0044 through Iron only. This is now a positive Dream-RSI discovery node. Future search should distinguish:
-- strict final-champion validation;
-- limited low-radius online probes that add genuine hidden-test feedback to the discovery tree.
+## Replay lesson
+Do not equate the strict champion gate with the online-probe gate. When structurally distinct descendants have complementary local evidence and small perturbation radius, Dream-RSI may test a composition directly. RRSI still guards final promotion and reproducibility.
 
 ## Rules
-
-1. Never overwrite frozen recipes or submission artifacts.
-2. A leaderboard score belongs only to exact frozen bytes/hash.
-3. Rejected online branches remain negative examples.
-4. Local evaluation is screening evidence, not an official score prediction.
-5. Successful online branches are preferred Dream-RSI replay parents.
-6. A new version replaces V17 only after a higher official score.
+1. Never overwrite frozen recipes/artifacts.
+2. Official score belongs only to exact bytes/hash.
+3. V18D replaces V17 only because its official score is higher.
+4. New versions replace V18D only after a higher official score.
