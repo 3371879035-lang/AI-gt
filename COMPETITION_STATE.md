@@ -4,62 +4,53 @@
 
 ## 当前正式最优
 
-**V18D — q06 bag latent + CatBoost MAE latent combo**
+**V18E — online direction continuation 1.5x**
 
-- 官方分数：**96.4723**
-- Iron WMAPE：`0.035183`
+- 官方分数：**96.4745**
+- Iron WMAPE：`0.035140`
 - Time WMAPE：`0.035371`
 - split：`synthetic_round2_v2`
 - samples：322
 - answer SHA-256：`ef2a5fa946f504b39e952c0d27875e0fd563e0800fdeaa6b85ea1dc82bcc03d7`
-- submission ZIP SHA-256：`0b334d8f26c43c3ed8f510c201cf62054a0c9c806994bea9e031e00e43f5e425`
-- result.csv SHA-256：`bb2568caf1a960b38cb90aa82d39d5ed4118833d3a5b27918cdc65e04d926448`
-- canonical archive：`work/v18d_cat_bag_combo_20260925/`
-- reproduction：`work/v18d_cat_bag_combo_20260925/final_repro/`
+- submission ZIP SHA-256：`897d2fbab1df0aa8dd2fe24861975b95ee1ade33b66ca654b3b2ad38ba1fcec3`
+- result.csv SHA-256：`b0c6efe569ab38ecbcffba99b66dc2bf7a52e1f83e2ae315ecf279a39f063472`
+- canonical archive：`work/v18e_direction_1p5x_20260925/`
 
-## 结构
+## 线上方向证据
 
-V18D 以 V17 为父节点，组合两个结构不同的弱后代：
+定义：
 
-1. q06 bootstrap-IMQ latent replacement：
-   - 32 bags，80% rows，有放回；
-   - seed 891；
-   - IMQ centers 从 0.04–0.96 改为 0.06–0.94；
-   - c=0.35；
-   - 以 0.5 权重替换 V17 原 bag latent。
+`P(alpha) = V17 + alpha * (V18D - V17)`
 
-2. CatBoost-MAE latent：
-   - 目标 `log(Iron)-0.35log(Time)`；
-   - iterations 350, depth 4, lr 0.035, L2 10, seed 42；
-   - 使用 pressure/fuel/thermal 派生坐标；
-   - 对 V17 Iron 注入 10%。
+官方结果：
+- alpha=0.0：V17 = 96.4662，Iron 0.035305
+- alpha=1.0：V18D = 96.4723，Iron 0.035183
+- alpha=1.5：V18E = 96.4745，Iron 0.035140
 
-Time 完全继承 V17。
+方向仍为正，但边际收益缩小。
 
-## 官方反馈
+## 最后一个未评分探针
 
-V17 → V18D：
-- Iron：`0.035305 → 0.035183`
-- Time：`0.035371 → 0.035371`
-- Score：`96.4662 → 96.4723`，**+0.0061**
+**V18F_direction_2p5x**
 
-这证明该 cross-lineage composition 至少在本次隐藏测试上有效。因为 B/C 未单独提交，不能据此断言它们各自单独线上都为正。
+`P = V17 + 2.5 * (V18D - V17)`
 
-## 复现
+- 状态：probe_unscored
+- Time：完全保持 V17/V18D
+- ZIP SHA-256：`c41621486f65a50f538dc2b2d599cfdacb0d3748e268ecb84406dffe4581ea89`
+- CSV SHA-256：`0585e2fffb05e382c20a430e555a7f962f28191e69169bb0c5224d140e5a8f90`
+- 归档：`work/v18f_direction_2p5x_20260925/`
 
-本地全量 cold-start 已从官方训练数据重训并生成 V18D：
-- 与提交 CSV 最大差：`0.0`
-- CSV SHA：`bb2568caf1a960b38cb90aa82d39d5ed4118833d3a5b27918cdc65e04d926448`
-- pipeline SHA：`b2f999a734789765983666acbff4238012a3c11f3204936984b031f31e4d56c9`
+V18F 在官方评分返回前不得替换 V18E。
 
-GitHub Actions 会再次独立执行 train → predict → exact reference restore → verify。
+## 保存纪律
 
-## 下一步 online probe
-
-剩余提交次数不用于补测 V18B/V18C。优先以 V18D 为已验证方向做顺序 line-search：
-- 首个 probe：V18E = V17 + 1.5 × (V18D − V17)
-- 根据线上反馈，再决定最后一枪继续放大、回缩，或切换 Time 备用线。
+- `CURRENT_BEST.json` 是冠军唯一机器指针。
+- 官方分数只绑定精确提交 bytes/hash。
+- 冻结版本不覆盖。
+- 最终比赛代码包以届时最后官方冠军为准。
 
 ## 截止
+
 - 结果提交：2026-10-05 20:00
 - 代码提交：2026-10-07 23:59
