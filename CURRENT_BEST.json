@@ -1,31 +1,35 @@
 {
-  "updated_at":"2026-09-25",
+  "updated_at":"2026-09-26",
   "competition":"2026AIC AI+钢铁 高炉铁次预测",
   "stage":"复赛",
   "dataset":"synthetic_round2_v2",
   "current_best":{
-    "version":"V18E_direction_1p5x",
-    "method":"V17 + 1.5*(V18D-V17) Iron-only online direction continuation",
-    "score":96.4745,
-    "wmape_iron":0.035140,
+    "version":"V19A_Iron_V18E_Time",
+    "method":"Exact target-wise composition: V19A Iron + V18E Time; aligned by sample_id; no extra cross-target propagation",
+    "score":96.4769,
+    "wmape_iron":0.035092,
     "wmape_time":0.035371,
-    "archive":"work/v18e_direction_1p5x_20260925/",
-    "submission_zip_sha256":"897d2fbab1df0aa8dd2fe24861975b95ee1ade33b66ca654b3b2ad38ba1fcec3",
-    "result_csv_sha256":"b0c6efe569ab38ecbcffba99b66dc2bf7a52e1f83e2ae315ecf279a39f063472",
-    "answer_sha256":"ef2a5fa946f504b39e952c0d27875e0fd563e0800fdeaa6b85ea1dc82bcc03d7"
+    "samples":322,
+    "archive":"work/v19a_iron_v18e_time_20260926/",
+    "submission_zip_sha256":"15c8475b821cbcb88aba3e4921da59f5a49b0e64b5bc044acab18720ae46c145",
+    "result_csv_sha256":"8ca161756182e59cafb505366025fbd1671ff24d7a8d3fe5d7bc374c01137282",
+    "answer_sha256":"ef2a5fa946f504b39e952c0d27875e0fd563e0800fdeaa6b85ea1dc82bcc03d7",
+    "score_source":"user_reported_official_evaluator_feedback; exact submitted bytes verified locally"
+  },
+  "target_champions":{
+    "iron":{"source":"V19A_new_direction_combo_probe","wmape":0.035092},
+    "time":{"source":"V18E_direction_1p5x","wmape":0.035371}
   },
   "current_candidate":{
     "version":"V19B_time_alt_trajectory_probe",
-    "status":"probe_unscored_preferred",
+    "status":"probe_unscored_retained",
     "official_score":null,
     "method":"10% alternative Time ensemble (reverse-SVR c=.35 + spout P-spline) with c=.35 Iron propagation",
     "archive":"work/v19b_time_alt_trajectory_20260925/",
     "submission_zip_sha256":"ad8c5295e68ae55b5b00ae7d908209abb49429249cd635b63a672dc5ad27ad38",
     "result_csv_sha256":"259b4044c9fe93c1552ea3bc6d3c9482533ffefaf015ecb2168e18fc27452c27"
   },
-  "unscored_candidates":[
-    {"version":"V19A_new_direction_combo_probe","status":"probe_unscored_deprioritized","archive":"work/v19a_new_direction_combo_20260925/","submission_zip_sha256":"19f1f56b787da6631019c0ee7f9cac527f47633244f660cf6eddfa466133fdfb"}
-  ],
+  "unscored_candidates":[],
   "withdrawn_candidates":[{
     "version":"V18F_direction_2p5x",
     "status":"withdrawn_unsubmitted",
@@ -35,6 +39,8 @@
     "result_csv_sha256":"0585e2fffb05e382c20a430e555a7f962f28191e69169bb0c5224d140e5a8f90"
   }],
   "other_candidates":[
+    {"version":"V19A_new_direction_combo_probe","status":"official_scored_previous_best","score":96.4751,"wmape_iron":0.035092,"wmape_time":0.035407,"samples":322,"archive":"work/v19a_new_direction_combo_20260925/","submission_zip_sha256":"19f1f56b787da6631019c0ee7f9cac527f47633244f660cf6eddfa466133fdfb","result_csv_sha256":"0c5d4260ccfb1ff43d4a83ce3cbebf0996a5f58b135b8219966904b8256e607c","score_source":"user_reported_official_evaluator_feedback"},
+    {"version":"V18E_direction_1p5x","status":"official_scored_previous_best","score":96.4745,"wmape_iron":0.035140,"wmape_time":0.035371,"archive":"work/v18e_direction_1p5x_20260925/","submission_zip_sha256":"897d2fbab1df0aa8dd2fe24861975b95ee1ade33b66ca654b3b2ad38ba1fcec3","result_csv_sha256":"b0c6efe569ab38ecbcffba99b66dc2bf7a52e1f83e2ae315ecf279a39f063472"},
     {"version":"V18D_cat_bag_combo","status":"official_scored_previous_best","score":96.4723,"archive":"work/v18d_cat_bag_combo_20260925/"},
     {"version":"V17_bagged_joint_latent","status":"official_scored","score":96.4662,"archive":"work/v17_bagged_latent_20260925/"},
     {"version":"V16_pressure_cross_target","status":"official_scored","score":96.4618,"archive":"work/v16_pressure_cross_target_20260924/"}
