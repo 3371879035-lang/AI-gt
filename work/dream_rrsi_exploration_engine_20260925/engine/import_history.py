@@ -55,7 +55,9 @@ def build_bootstrap_pool(source: str | Path) -> tuple[DiscoveryTree,...]:
 
 
 def save_pool(trees: tuple[DiscoveryTree,...], path: str | Path) -> None:
-    Path(path).write_text(json.dumps({'trees':[t.to_dict() for t in trees]},indent=2,sort_keys=True))
+    p=Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({'trees':[t.to_dict() for t in trees]},indent=2,sort_keys=True))
 
 
 def load_pool(path: str | Path) -> tuple[DiscoveryTree,...]:
