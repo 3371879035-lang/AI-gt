@@ -1,0 +1,42 @@
+name: Dream-RSI RRSI Engine CI
+
+on:
+  push:
+    branches:
+      - feature/dream-rrsi-exploration-engine
+    paths:
+      - 'work/dream_rrsi_exploration_engine_20260925/**'
+      - '.github/workflows/dream-rrsi-engine-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        working-directory: work/dream_rrsi_exploration_engine_20260925
+        run: pip install -r requirements.txt
+      - name: Test
+        working-directory: work/dream_rrsi_exploration_engine_20260925
+        run: PYTHONPATH=. pytest -q
+      - name: Import history
+        working-directory: work/dream_rrsi_exploration_engine_20260925
+        run: PYTHONPATH=. python -m engine.cli import-history --source config/history_sources.json --output results/bootstrap_pool.json
+      - name: Dream 256 policies
+        working-directory: work/dream_rrsi_exploration_engine_20260925
+        run: PYTHONPATH=. python -m engine.cli dream --pool results/bootstrap_pool.json --output results/dream_report.json --markdown results/DREAM_REPORT.md --seed 260925 --candidates 256
+      - name: Verify
+        working-directory: work/dream_rrsi_exploration_engine_20260925
+        run: PYTHONPATH=. python -m engine.cli verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dream-rrsi-engine-results
+          path: |
+            work/dream_rrsi_exploration_engine_20260925/results/bootstrap_pool.json
+            work/dream_rrsi_exploration_engine_20260925/results/dream_report.json
+            work/dream_rrsi_exploration_engine_20260925/results/DREAM_REPORT.md
