@@ -1,0 +1,102 @@
+{
+  "recorded_at": "2026-09-26",
+  "status": "research_complete_probe_unscored",
+  "official_champion_unchanged": {
+    "version": "V19A_Iron_V18E_Time",
+    "score": 96.4769,
+    "wmape_iron": 0.035092,
+    "wmape_time": 0.035371,
+    "source": "user-reported official evaluator feedback; submitted champion CSV verified by exact bytes"
+  },
+  "candidate": {
+    "id": "LEAF_LATENT_IRON_10",
+    "official_score": null,
+    "status": "probe_unscored",
+    "formula": "I_corrected=I_leaf*(T_current/T_leaf)^0.5; I_probe=0.9*I_current+0.1*I_corrected; T_probe=T_current",
+    "model": {
+      "family": "standardized_linear_leaf",
+      "training_target_iron": "log(I)-0.35*log(T)",
+      "training_target_time": "log(T)",
+      "stage": 0,
+      "iterations": 200,
+      "learning_rate": 0.025,
+      "num_leaves": 5,
+      "min_child_samples": 100,
+      "linear_lambda": 30.0,
+      "reg_lambda": 20.0,
+      "seed": 260926,
+      "threads": 1,
+      "uses_champion_predictions_during_fit": false
+    },
+    "rows": 322,
+    "time_column_text_identical_to_champion": true,
+    "result_csv_sha256": "c80e2666c7ceb6850e683ec1241ed458b0c8a56e7152a3480e3bb6147e8d734d",
+    "submission_zip_sha256": "c5714fa5992f3800ee08b9be0912bc0367c3e6eedd84ceccb9f352d02a87e519"
+  },
+  "frozen_protocol": {
+    "sha256": "ad6d749ddef3d4ea88c88d0e048a0120fd9f75dd9f4ada14d6c073b865f31eb3",
+    "partition_seeds": [2609261101, 2609261117],
+    "folds_per_partition": 5,
+    "recipes_compared": 10,
+    "phase_a_mean_gain": 0.0017703634067080254,
+    "phase_b_mean_gain": 0.0006528567819680947,
+    "combined_mean_gain": 0.00121161009433806,
+    "positive_folds": 6,
+    "total_folds": 10,
+    "worst_gain": -0.0032538876139354134,
+    "interpretation": "weak local probe evidence; same 2754 historical rows, not independent external validation or a calibrated confidence guarantee; not an official score prediction"
+  },
+  "actual_work": {
+    "development_recipes": 27,
+    "development_model_fold_tasks": 135,
+    "development_fresh_fits": 105,
+    "development_warm_continuations": 30,
+    "scaffold_stage_fold_tasks": 25,
+    "scaffold_fresh_components": 25,
+    "scaffold_warm_continuations": 5,
+    "nested_fusion_flow_fold_tasks": 120,
+    "nested_fusion_single_target_fits": 160,
+    "new_fusion_base_fits": 0,
+    "historical_cold_ancestor_fits": 5,
+    "final_cold_champion_fits": 10,
+    "final_new_recipe_fits": 50,
+    "final_new_components": 70,
+    "transfer_prediction_rescorings": 12150,
+    "full_data_cold_deployment_runs": 2,
+    "combined_peak_fitting_workers": 4,
+    "new_official_submissions": 0
+  },
+  "verification": {
+    "new_project_tests_passed": 32,
+    "new_project_test_warnings": 2,
+    "m1_separate_tests_passed": 111,
+    "independent_score_and_prediction_checks": 3311,
+    "max_check_error": 8.256506589532364e-11,
+    "launch_observation_links_checked": 8868,
+    "final_model_reload_checks": 50,
+    "two_full_cold_prediction_max_difference": 0.0,
+    "full_model_reload_max_difference": 0.0,
+    "code_package_clean_extract_members_verified": 63,
+    "code_package_clean_extract_tests_passed": 32,
+    "code_package_exact_csv_and_zip_reproduction": true,
+    "zip_crc_passed": true,
+    "independent_reviewer": false,
+    "cross_machine_ci": false
+  },
+  "policy_replay": {
+    "last_candidate_count": 256,
+    "pool_record_count": 8112,
+    "new_complete_development_records": 135,
+    "accepted_policy": "p-f6b073c75ff9d6c03589",
+    "continuation_history_events": 512,
+    "post_research_policy_deployed": false,
+    "limits": "Earlier full policy comparison files were overwritten during supplementary-fold runs; actual launch IDs remain. Prior per-depth edit histories reset; final resume entry preserves the last retained history prefix. Only complete development records enter causal replay. Protected-depth tasks override early stopping, so no equal-budget efficiency superiority is established."
+  },
+  "attachments": [
+    {"file": "Leaf_Latent_Iron_Probe_20260926.zip", "bytes": 8300, "sha256": "c5714fa5992f3800ee08b9be0912bc0367c3e6eedd84ceccb9f352d02a87e519"},
+    {"file": "Leaf_Latent_Probe_Code_Model_20260926.zip", "bytes": 5872352, "members": 64, "sha256": "e0ff20dd1be08ceaca144403fe9f7c53363db721f6f193ff7f8130f9c9f90972"},
+    {"file": "Structural_Depth_Research_20260926.zip", "bytes": 178575604, "members": 1206, "sha256": "5ca466fc347cc79ab42813b2a62abb66915fbe74f9225d21a5a66e27c3300aae"},
+    {"file": "Structural_Depth_Audit_20260926.md", "bytes": 13634, "sha256": "473e90e253e38bddfef5a0e108aeea0a5e47a031fbdc1cd89d618f6e145a4642"}
+  ],
+  "github_storage": "Official champion exact CSV and updated receipts/state; this research report/status/recipe and attachment hashes. New probe ZIP, full new models and large-scale evidence remain in conversation attachments. An incomplete encoded mirror was removed; do not use old-commit encodings."
+}
