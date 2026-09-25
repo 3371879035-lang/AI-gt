@@ -44,6 +44,7 @@ def _write_md(report, path: Path):
         f'- incumbent policy: `{report.incumbent_policy_id}` objective `{incumbent.objective:.6f}`',
         f'- winning policy: `{report.winner_policy_id}` objective `{winner.objective:.6f}`','',
         'Replay uses only realized historical nodes. Unknown proposals are not assigned synthetic outcomes.',
+        *([f'- limitation: {x}' for x in report.limitations] if report.limitations else []),
     ]
     path.write_text('\n'.join(lines))
 
