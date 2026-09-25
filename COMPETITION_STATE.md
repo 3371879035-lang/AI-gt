@@ -1,56 +1,44 @@
 # 高炉铁次预测 — 当前唯一事实源
 
-最后更新：2026-09-25
+最后更新：2026-09-26
 
 ## 当前正式最优
 
-**V18E — online direction continuation 1.5x**
+**V19A Iron + V18E Time：96.4769**
 
-- 官方分数：**96.4745**
-- Iron WMAPE：`0.035140`
+- Iron WMAPE：`0.035092`
 - Time WMAPE：`0.035371`
-- split：`synthetic_round2_v2`
-- samples：322
+- split：`synthetic_round2_v2`；samples：322
 - answer SHA-256：`ef2a5fa946f504b39e952c0d27875e0fd563e0800fdeaa6b85ea1dc82bcc03d7`
-- submission ZIP SHA-256：`897d2fbab1df0aa8dd2fe24861975b95ee1ade33b66ca654b3b2ad38ba1fcec3`
-- result.csv SHA-256：`b0c6efe569ab38ecbcffba99b66dc2bf7a52e1f83e2ae315ecf279a39f063472`
-- canonical archive：`work/v18e_direction_1p5x_20260925/`
+- submission ZIP SHA-256：`15c8475b821cbcb88aba3e4921da59f5a49b0e64b5bc044acab18720ae46c145`
+- result.csv SHA-256：`8ca161756182e59cafb505366025fbd1671ff24d7a8d3fe5d7bc374c01137282`
+- canonical archive：`work/v19a_iron_v18e_time_20260926/`
+- 回执来源：用户在对话中提供的官方评测输出；助手未独立查询排行榜。提交文件及逐列来源已在本地重新核验。
 
-## 线上方向证据
+该版本是按 sample_id 对齐后保留 V19A Iron 与 V18E Time 的原始数值文本，不是重新训练或逐样本标签选择。相对 V18E 是 Iron 改善、Time 不变，不是两个目标同时严格改善。
 
-定义：
+## 最近的已评分与未评分记录
 
-`P(alpha) = V17 + alpha * (V18D - V17)`
+- V19A 原始双目标组合：96.4751，Iron 0.035092，Time 0.035407。现为已评分历史版本，不再列为 unknown。
+- V18E：96.4745，Iron 0.035140，Time 0.035371。保留完整历史归档。
+- V19B_time_alt_trajectory_probe：未评分后备，官方得分仍为 null。
+- V18F_direction_2p5x：withdrawn_unsubmitted。它被撤回而非线上失败，不得继续写成最后一个待提交候选。
 
-官方结果：
-- alpha=0.0：V17 = 96.4662，Iron 0.035305
-- alpha=1.0：V18D = 96.4723，Iron 0.035183
-- alpha=1.5：V18E = 96.4745，Iron 0.035140
+## 探索与晋级
 
-方向仍为正，但边际收益缩小。
+用户要求继续并行、深入的结构化探索：目标内融合、历史结构消融、替代算法与表示，以及允许早期弱分支继续深化的保留预算。新实验不覆盖上述官方冠军；本地增益、历史回放目标与线上得分分别记账。
 
-## 最后一个未评分探针
-
-**V18F_direction_2p5x**
-
-`P = V17 + 2.5 * (V18D - V17)`
-
-- 状态：probe_unscored
-- Time：完全保持 V17/V18D
-- ZIP SHA-256：`c41621486f65a50f538dc2b2d599cfdacb0d3748e268ecb84406dffe4581ea89`
-- CSV SHA-256：`0585e2fffb05e382c20a430e555a7f962f28191e69169bb0c5224d140e5a8f90`
-- 归档：`work/v18f_direction_2p5x_20260925/`
-
-V18F 在官方评分返回前不得替换 V18E。
+历史预测相关性不是残差相关性；两个方向端点评分不能证明反向外推有效。未知后代不得伪造结果；新分区仍复用历史训练行，不是外部独立数据。
 
 ## 保存纪律
 
 - `CURRENT_BEST.json` 是冠军唯一机器指针。
-- 官方分数只绑定精确提交 bytes/hash。
-- 冻结版本不覆盖。
+- 官方分数只绑定精确提交 bytes/hash；标明回执来源。
+- 冻结历史不覆盖；缺失字段不猜测补造。
+- 源代码、完整二进制研究包、报告及文件指纹的归档范围分开说明。
 - 最终比赛代码包以届时最后官方冠军为准。
 
-## 截止
+## 截止（沿用此前仓库记录）
 
 - 结果提交：2026-10-05 20:00
 - 代码提交：2026-10-07 23:59
