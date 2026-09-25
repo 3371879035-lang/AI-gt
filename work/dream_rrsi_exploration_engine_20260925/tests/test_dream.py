@@ -1,0 +1,38 @@
+from engine.dream import dream, mutate_policy
+from engine.schema import Policy, DiscoveryTree
+from engine.history import History, EditRecord
+
+
+def sample_pool():
+    return (
+        DiscoveryTree.chain([('a',1.0,0.001),('b',1.0,0.003),('c',2.0,-0.002)]),
+        DiscoveryTree.chain([('d',1.0,0.0),('e',1.5,0.004)]),
+    )
+
+
+def test_incumbent_policy_is_always_candidate():
+    p = Policy.default()
+    report = dream(sample_pool(), p, History(), seed=3, count=8)
+    assert p.policy_id in [x.policy.policy_id for x in report.candidates]
+
+
+def test_mutations_reserve_high_risk_budget():
+    p = Policy.default()
+    ms = mutate_policy(p, History(), seed=4, count=20)
+    assert all(m.island_budget['aggressive'] >= p.min_high_risk_share - 1e-12 for m in ms)
+
+
+def test_fixed_seed_is_deterministic():
+    p = Policy.default()
+    a=dream(sample_pool(),p,History(),11,12).to_dict()
+    b=dream(sample_pool(),p,History(),11,12).to_dict()
+    assert a==b
+
+
+def test_stall_increases_independent_origin_share():
+    p=Policy.default()
+    h=History(stall_window=3)
+    for i in range(3):
+        h.append(EditRecord(i,('time_attack',),f'h{i}',f'f{i}',0.0,1.0,False))
+    ms=mutate_policy(p,h,seed=9,count=20)
+    assert any(m.island_budget['independent_origin'] > p.island_budget['independent_origin'] for m in ms)
