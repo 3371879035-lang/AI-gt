@@ -33,3 +33,18 @@ def test_replay_pool_aggregates_multiple_trees():
     assert set(r.tree_ids)=={"chain","t2"}
     assert r.best_gain==0.03
     assert r.total_cost==3.0
+
+
+def test_epsilon_changes_equal_epoch_selection_but_is_seed_deterministic():
+    tree=DiscoveryTree('eps',(
+        DiscoveryNode.simple('ag',status='completed',score_gain=0.01,launched_at=0,completed_at=1,cost=1,recipe={'id':'ag'},risk_lane='aggressive',family='a'),
+        DiscoveryNode.simple('co',status='completed',score_gain=0.02,launched_at=0,completed_at=1,cost=1,recipe={'id':'co'},risk_lane='conservative',family='c'),
+    ))
+    base=Policy.default(max_nodes=1)
+    greedy=base.evolved(epsilon=0.0,island_budget={**base.island_budget,'aggressive':0.7,'conservative':0.01})
+    exploratory=greedy.evolved(epsilon=1.0)
+    assert replay(tree,greedy,seed=4).observed_node_ids == ('ag',)
+    a=replay(tree,exploratory,seed=0).observed_node_ids
+    b=replay(tree,exploratory,seed=0).observed_node_ids
+    assert a == b
+    assert a != ('ag',)
