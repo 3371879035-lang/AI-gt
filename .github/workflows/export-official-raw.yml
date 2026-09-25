@@ -1,0 +1,31 @@
+name: Export official raw furnace data
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/export-official-raw.yml'
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify official raw package
+        run: |
+          test -f "初赛数据集/train/train_samples.csv"
+          test -f "初赛数据集/train/operation_hourly.csv"
+          test -f "初赛数据集/train/burden_change.csv"
+          test -f "初赛数据集/train/tap_history_train.csv"
+          test -f "初赛数据集/test/test_b_samples.csv"
+          test -f "初赛数据集/test/operation_hourly.csv"
+          test -f "初赛数据集/test/burden_change.csv"
+          test -f "初赛数据集/test/tap_history_train.csv"
+          find "初赛数据集" -maxdepth 2 -type f -printf '%p %s\n'
+      - name: Upload official data artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-furnace-raw-data
+          path: 初赛数据集/
+          retention-days: 7
