@@ -49,3 +49,23 @@ def test_mutations_respect_annealed_edit_budget():
     assert limit == 1
     ms=mutate_policy(p,h,seed=19,count=30)
     assert all(m.edit_radius <= limit for m in ms)
+
+
+def test_exact_replay_tie_keeps_incumbent_policy():
+    from engine.schema import DiscoveryNode
+    pool=(DiscoveryTree('partial',(
+        DiscoveryNode.simple('a',status='completed',score_gain=.01,cost=1,recipe={'id':'a'},history_quality='historical_partial'),
+        DiscoveryNode.simple('b',status='completed',score_gain=.02,cost=1,recipe={'id':'b'},history_quality='historical_partial'),
+    ),history_quality='historical_partial'),)
+    p=Policy.default()
+    report=dream(pool,p,History(),seed=23,count=16)
+    assert report.winner_policy_id == p.policy_id
+
+
+def test_all_partial_history_emits_underidentified_limitation():
+    from engine.schema import DiscoveryNode
+    pool=(DiscoveryTree('partial',(
+        DiscoveryNode.simple('a',status='completed',score_gain=.01,cost=1,recipe={'id':'a'},history_quality='historical_partial'),
+    ),history_quality='historical_partial'),)
+    report=dream(pool,Policy.default(),History(),seed=1,count=4)
+    assert any('underidentified' in x for x in report.limitations)
