@@ -1,0 +1,69 @@
+name: Export leaderboard prediction history
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/export-leaderboard-history.yml'
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Restore V2-V5 and copy V7A
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/lb_history
+          restore() {
+            src="$1"; name="$2"
+            base64 -d "$src" > "/tmp/$name.zip"
+            unzip -p "/tmp/$name.zip" result.csv > "/tmp/lb_history/${name}_result.csv"
+          }
+          restore work/dreamrsi_round2_v2_20260922_96.3589/submission.zip.b64 v2
+          restore work/dreamrsi_round2_v3_20260923_candidate/submission.zip.b64 v3
+          restore work/dreamrsi_rrsi_round2_v4_20260923_candidate/submission.zip.b64 v4
+          restore work/dreamrsi_rrsi_v5_20260923_candidate/submission.zip.b64 v5
+          cp work/rsi_tournament_20260923/V7A/result.csv /tmp/lb_history/v7a_result.csv
+      - name: Reconstruct V6 from frozen recipe
+        run: |
+          pip install -q numpy pandas catboost
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          import importlib.util
+          root=Path('.')
+          data=root/'work/round2_v2_20260922_96.2534/data'
+          spec=importlib.util.spec_from_file_location('v6', root/'work/dreamrsi_rrsi_v6_20260923_candidate/train_predict.py')
+          m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+          v3=pd.read_csv('/tmp/lb_history/v3_result.csv')
+          out=m.build(
+              pd.read_csv(data/'train_samples.csv'),
+              pd.read_csv(data/'train_features.csv'),
+              pd.read_csv(data/'test_samples.csv'),
+              pd.read_csv(data/'test_features.csv'),
+              v3
+          )
+          out.to_csv('/tmp/lb_history/v6_result.csv',index=False,float_format='%.10f')
+          PY
+      - name: Manifest
+        run: |
+          python - <<'PY'
+          import hashlib,glob,json,os,pandas as pd
+          rows=[]
+          for p in sorted(glob.glob('/tmp/lb_history/*_result.csv')):
+              d=pd.read_csv(p)
+              rows.append(dict(file=os.path.basename(p),rows=len(d),sha256=hashlib.sha256(open(p,'rb').read()).hexdigest()))
+          open('/tmp/lb_history/manifest.json','w').write(json.dumps(rows,indent=2))
+          print(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leaderboard-history-v2-v7a
+          path: /tmp/lb_history/
+          retention-days: 30
