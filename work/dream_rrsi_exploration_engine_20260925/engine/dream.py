@@ -24,6 +24,7 @@ class DreamReport:
     candidates: tuple[DreamCandidate,...]
     simulator_tree_count: int
     partial_tree_count: int
+    limitations: tuple[str,...] = ()
 
     def to_dict(self):
         return {
@@ -31,6 +32,7 @@ class DreamReport:
             "winner_policy_id":self.winner_policy_id,
             "simulator_tree_count":self.simulator_tree_count,
             "partial_tree_count":self.partial_tree_count,
+            "limitations":list(self.limitations),
             "candidates":[c.to_dict() for c in self.candidates],
         }
 
@@ -50,7 +52,8 @@ def _renorm_with_floors(b: dict[str,float], min_aggressive: float, min_novelty: 
     ex=sum(excess.values())
     target=max(0.0,1.0-fixed)
     scale=target/ex if ex>0 else 0.0
-    return {k:floors.get(k,0.0)+excess[k]*scale for k in b}
+    out={k:floors.get(k,0.0)+excess[k]*scale for k in b}
+    return out
 
 
 def mutate_policy(policy: Policy, history: History, seed: int, count: int) -> tuple[Policy,...]:
@@ -107,11 +110,18 @@ def dream(pool: tuple[DiscoveryTree,...] | list[DiscoveryTree], incumbent_policy
     for i,p in enumerate(policies):
         rr=replay_pool(tuple(pool),p,seed=seed+i*7919)
         candidates.append(DreamCandidate(p,rr,replay_objective(rr)))
-    candidates.sort(key=lambda c:(c.objective,c.policy.policy_id),reverse=True)
+    candidates.sort(key=lambda c:(c.objective, c.policy.policy_id==incumbent_policy.policy_id, c.policy.policy_id),reverse=True)
+    partial=sum(1 for t in pool if t.history_quality=='historical_partial')
+    limitations=[]
+    if pool and partial==len(pool):
+        limitations.append('policy ranking is underidentified because all simulator trees are historical_partial and missing launch chronology is not fabricated')
+    elif partial:
+        limitations.append('some simulator trees are historical_partial; replay on those trees preserves recorded order rather than fabricating branch chronology')
     return DreamReport(
         incumbent_policy.policy_id,
         candidates[0].policy.policy_id,
         tuple(candidates),
         len(pool),
-        sum(1 for t in pool if t.history_quality=='historical_partial'),
+        partial,
+        tuple(limitations),
     )
