@@ -33,6 +33,7 @@ def cmd_import(args):
 
 
 def _write_md(report, path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
     winner=next(c for c in report.candidates if c.policy.policy_id==report.winner_policy_id)
     incumbent=next(c for c in report.candidates if c.policy.policy_id==report.incumbent_policy_id)
     lines=[
@@ -52,7 +53,7 @@ def cmd_dream(args):
     incumbent=Policy.default()
     h=_history_from_pool(pool)
     report=dream(pool,incumbent,h,args.seed,args.candidates)
-    out=Path(args.output); out.write_text(json.dumps(report.to_dict(),indent=2,sort_keys=True))
+    out=Path(args.output); out.parent.mkdir(parents=True, exist_ok=True); out.write_text(json.dumps(report.to_dict(),indent=2,sort_keys=True))
     if args.markdown:
         _write_md(report,Path(args.markdown))
     print(json.dumps({
