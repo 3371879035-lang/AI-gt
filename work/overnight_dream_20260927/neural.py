@@ -26,7 +26,7 @@ DEFAULTS = {
     "target_scope": "both", "target": "raw", "teacher_kind": "none",
     "residual_penalty": 0., "batch_size": 256, "inner_fraction": .2,
     "early_stop_min_delta": 1e-6, "pair_count": 0, "pair_names": None,
-    "teacher_oof_folds": 3,
+    "teacher_oof_folds": 3, "pair_mode": "product",
 }
 SUPPORTED_FIELDS = tuple(DEFAULTS)
 
@@ -74,9 +74,13 @@ def validate_recipe(recipe):
         raise ValueError("Invalid additive pair count or OOF folds")
     if p["pair_count"] and p["family"] != "additive_neural":
         raise ValueError("pair_count applies only to additive_neural")
+    if p["pair_mode"] not in ("product", "bivariate"):
+        raise ValueError("pair_mode must be product or bivariate")
+    if p["pair_mode"] == "bivariate" and (p["family"] != "additive_neural" or not p["pair_names"]):
+        raise ValueError("pair_mode=bivariate requires additive_neural with explicit pair_names")
     if p["pair_names"] is not None:
-        if p["family"] != "additive_neural" or p["pair_count"]:
-            raise ValueError("pair_names requires additive_neural and pair_count=0")
+        if p["pair_count"]:
+            raise ValueError("pair_names requires pair_count=0")
         pairs = p["pair_names"]
         if not isinstance(pairs, (list, tuple)) or len(pairs) > 16 or any(
             not isinstance(v, (list, tuple)) or len(v) != 2 or
@@ -174,6 +178,8 @@ def _build_net(feature_count, p):
             w = p["width"]
             self.input_weight = nn.Parameter(torch.randn(self.channels, w) * .15)
             self.input_bias = nn.Parameter(torch.zeros(self.channels, w))
+            self.pair_second_weight = (nn.Parameter(torch.randn(len(self.pairs), w) * .15)
+                if p["pair_mode"] == "bivariate" else None)
             self.weights = nn.ParameterList([nn.Parameter(torch.randn(self.channels, w, w) / np.sqrt(w)) for _ in range(p["depth"]-1)])
             self.biases = nn.ParameterList([nn.Parameter(torch.zeros(self.channels, w)) for _ in range(p["depth"]-1)])
             self.head_weight = nn.Parameter(torch.zeros(self.channels, w, 2))
@@ -181,14 +187,36 @@ def _build_net(feature_count, p):
             self.drop = nn.Dropout(p["dropout"])
 
         def forward(self, a):
+            original = a
             if self.pairs:
-                a = torch.cat([a] + [(a[:, i] * a[:, j])[:, None] for i, j in self.pairs], dim=1)
-            h = self.drop(torch.nn.functional.gelu(a[:, :, None] * self.input_weight + self.input_bias))
+                pair_values = ([a[:, i] for i, j in self.pairs] if self.pair_second_weight is not None
+                    else [a[:, i] * a[:, j] for i, j in self.pairs])
+                a = torch.cat([a] + [v[:, None] for v in pair_values], dim=1)
+            h = a[:, :, None] * self.input_weight + self.input_bias
+            if self.pair_second_weight is not None:
+                second = torch.stack([original[:, j] for i, j in self.pairs], dim=1)
+                h = torch.cat([h[:, :feature_count], h[:, feature_count:] + second[:, :, None] * self.pair_second_weight], dim=1)
+            h = self.drop(torch.nn.functional.gelu(h))
             for w, b in zip(self.weights, self.biases):
                 h = self.drop(torch.nn.functional.gelu(torch.einsum("bfh,fhk->bfk", h, w) + b))
             return torch.einsum("bfh,fho->bo", h, self.head_weight) / np.sqrt(self.channels) + self.bias
 
     return Additive() if p["family"] == "additive_neural" else Attention()
+
+
+def _attention_pair_tokens(a, ae, pairs):
+    """Append train-standardized products without moving original/teacher columns."""
+    if not pairs:
+        return a, ae, {"count": 0}
+    products = np.column_stack([a[:, i] * a[:, j] for i, j in pairs])
+    eval_products = np.column_stack([ae[:, i] * ae[:, j] for i, j in pairs])
+    mean, scale = products.mean(axis=0), np.maximum(products.std(axis=0), 1e-6)
+    tokens = np.clip((products - mean) / scale, -12., 12.)
+    eval_tokens = np.clip((eval_products - mean) / scale, -12., 12.)
+    return (np.column_stack([a, tokens]).astype(np.float32),
+        np.column_stack([ae, eval_tokens]).astype(np.float32),
+        {"count": len(pairs), "mean": mean.tolist(), "scale": scale.tolist(),
+         "token_start_column": a.shape[1], "fit_rows": len(a)})
 
 
 def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, fixed_epochs=None):
@@ -207,6 +235,9 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
     be = np.zeros((len(xe), 2)) if teacher_eval is None else encode(teacher_eval)
     if teacher_train is not None:
         a, ae = np.column_stack([a, bt]).astype(np.float32), np.column_stack([ae, be]).astype(np.float32)
+    pair_tokens = {"count": 0}
+    if p["family"] != "additive_neural":
+        a, ae, pair_tokens = _attention_pair_tokens(a, ae, p["_pair_indices"])
     model = _build_net(a.shape[1], p)
     optimizer = torch.optim.AdamW(model.parameters(), lr=p["lr"], weight_decay=p["weight_decay"])
     tx, ty, tb = [torch.tensor(v, dtype=torch.float32) for v in (a, y, bt)]
@@ -266,14 +297,16 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
             "best_inner_stop_normalized_mae": best_loss, "curve": curve,
             "teacher": teacher_meta, "preprocessing_mean": pre.mean.tolist(),
             "preprocessing_scale": pre.scale.tolist(), "target_mean": center.tolist(),
-            "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist()}
+            "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist(),
+            "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1]}
     evaluation, training = predict(ae, be), predict(a, bt)
     meta = {"actual_epochs": epochs, "trainable_parameters": sum(v.numel() for v in model.parameters()),
         "optimization_steps": epochs * int(np.ceil(len(x) / p["batch_size"])),
         "teacher": teacher_meta, "teacher_eval_predictions": teacher_eval,
         "train_predictions": training, "train_prediction_teacher": "OOF teacher + fitted residual" if teacher_train is not None else "fitted direct model",
         "preprocessing_mean": pre.mean.tolist(), "preprocessing_scale": pre.scale.tolist(),
-        "target_mean": center.tolist(), "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist()}
+        "target_mean": center.tolist(), "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist(),
+        "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1]}
     return evaluation, meta
 
 
@@ -317,7 +350,11 @@ the actual number of Transformer/additive layers, not a zero-based index.
     prediction = np.clip(prediction, lower, upper)
     final.update({"recipe": {k: v for k, v in p.items() if not k.startswith("_")},
         "actual_pair_indices": [list(v) for v in p["_pair_indices"]],
-        "pair_definition": "Subnets of fixed standardized feature products; no label-based pair selection",
+        "pair_definition": ("Train-standardized feature-product tokens; original and teacher column indices preserved"
+            if p["family"] != "additive_neural" else
+            "Two-coordinate subnets with independent input weights; no label-based pair selection"
+            if p["pair_mode"] == "bivariate" else
+            "Subnets of fixed standardized feature products; no label-based pair selection"),
         "seed": int(seed), "inner": inner,
         "inner_train_indices": inner_train.tolist(), "inner_stop_indices": inner_stop.tolist(),
         "inner_train_indices_sha256": _digest(inner_train), "inner_stop_indices_sha256": _digest(inner_stop),

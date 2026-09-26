@@ -40,7 +40,8 @@ def test_evaluation_rows_do_not_select_epochs_or_transform():
     assert np.isfinite(pred).all() and (pred > 0).all()
 
 
-def test_inner_teacher_cannot_use_inner_stop_labels(monkeypatch):
+@pytest.mark.parametrize("pairs", [None, [["a", "b"]]])
+def test_inner_teacher_cannot_use_inner_stop_labels(monkeypatch, pairs):
     x, y, xe = data()
     # Unique row identifier lets us inspect teacher training without changing API.
     x[:, 0] = np.arange(len(x))
@@ -50,7 +51,7 @@ def test_inner_teacher_cannot_use_inner_stop_labels(monkeypatch):
         return np.tile(ty.mean(axis=0), (len(ex), 1))
     monkeypatch.setattr(neural, "_teacher_v16", spy_teacher)
     monkeypatch.setattr(neural, "_legacy", lambda: types.SimpleNamespace(_history_components=lambda: (None, None, {})))
-    pred, meta = neural.fit_predict(small("residual_attention", teacher_kind="v16", target_scope="time"), x, y, xe, seed=13)
+    pred, meta = neural.fit_predict(small("residual_attention", teacher_kind="v16", target_scope="time", pair_names=pairs), x, y, xe, seed=13, feature_names=["a", "b", "c", "d", "e"])
     inner_train, inner_stop = set(meta["inner_train_indices"]), set(meta["inner_stop_indices"])
     assert len(calls) == 8  # inner 3 OOF + full, outer 3 OOF + full.
     for fit_ids, query_ids in calls[:3]:
@@ -61,6 +62,10 @@ def test_inner_teacher_cannot_use_inner_stop_labels(monkeypatch):
     np.testing.assert_allclose(pred[:, 0], meta["teacher_eval_predictions"][:, 0], rtol=1e-6)
     assert meta["teacher"]["coverage_exactly_once"]
     assert meta["inner"]["teacher"]["coverage_exactly_once"]
+    if pairs:
+        assert meta["pair_tokens"]["token_start_column"] == 7
+        assert meta["network_input_dimensions"] == 8
+        assert meta["actual_pair_indices"] == [[0, 1]]
 
 
 @pytest.mark.parametrize("family", ["direct_attention", "additive_neural"])
@@ -89,3 +94,67 @@ def test_named_pairs_are_explicit_and_unknown_names_fail():
     assert np.isfinite(p).all()
     with pytest.raises(ValueError, match="Unknown feature"):
         neural.fit_predict(small("additive_neural", pair_names=[["z", "a"]]), x, y, xe, feature_names=names)
+
+
+def test_attention_product_tokens_are_train_only_and_affect_predictions():
+    import torch
+    a = np.array([[1, 2, 9], [2, 3, 8], [-1, 1, 7]], dtype=np.float32)
+    ae = np.array([[1, 3, 6], [2, 2, 5]], dtype=np.float32)
+    augmented, evaluation, meta = neural._attention_pair_tokens(a, ae, [(0, 1)])
+    _, changed, changed_meta = neural._attention_pair_tokens(a, ae * 100, [(0, 1)])
+    assert changed_meta == meta
+    np.testing.assert_array_equal(augmented[:, :3], a)
+    np.testing.assert_array_equal(evaluation[:, :3], ae)
+    np.testing.assert_allclose(evaluation[:, 3], (ae[:, 0]*ae[:, 1] - np.mean(a[:, 0]*a[:, 1])) / np.std(a[:, 0]*a[:, 1]))
+    p = neural.validate_recipe(small(pair_names=[["a", "b"]]))
+    p["_pair_indices"] = [(0, 1)]
+    net = neural._build_net(4, p).eval()
+    with torch.no_grad():
+        net.skip.weight[0, 3] = 1
+        prediction = net(torch.tensor(evaluation)).numpy()
+    np.testing.assert_allclose(prediction[:, 0], evaluation[:, 3])
+    assert prediction[0, 0] != prediction[1, 0]
+
+
+def test_bivariate_subnet_distinguishes_equal_products():
+    import torch
+    # Main-effect heads are zero: any difference must come from the pair subnet.
+    points = torch.tensor([[.5, 2.], [1., 1.]])
+    outputs = {}
+    for mode in ("product", "bivariate"):
+        p = neural.validate_recipe(small("additive_neural", pair_names=[["a", "b"]], pair_mode=mode))
+        p["_pair_indices"] = [(0, 1)]
+        net = neural._build_net(2, p).eval()
+        with torch.no_grad():
+            net.input_weight.zero_()
+            net.input_weight[2, 0] = 1
+            net.head_weight[2, 0, 0] = 1
+            if net.pair_second_weight is not None:
+                net.pair_second_weight.zero_()
+                net.pair_second_weight[0, 0] = .2
+            outputs[mode] = net(points).numpy()[:, 0]
+    np.testing.assert_allclose(outputs["product"][0], outputs["product"][1])
+    assert abs(outputs["bivariate"][0] - outputs["bivariate"][1]) > .01
+
+
+@pytest.mark.parametrize("recipe", [
+    {"pair_mode": "unknown"},
+    {"pair_mode": "bivariate", "pair_names": [["a", "b"]]},
+    {"family": "additive_neural", "pair_mode": "bivariate"},
+    {"family": "additive_neural", "pair_mode": "bivariate", "pair_names": []},
+    {"family": "additive_neural", "pair_names": [["a", "b"]], "pair_count": 1},
+])
+def test_invalid_pair_modes_are_rejected(recipe):
+    with pytest.raises(ValueError):
+        neural.validate_recipe(recipe)
+
+
+def test_bivariate_fit_keeps_evaluation_out_of_early_stopping():
+    x, y, xe = data()
+    recipe = small("additive_neural", pair_names=[["a", "b"]], pair_mode="bivariate")
+    names = ["a", "b", "c", "d", "e"]
+    pred, meta = neural.fit_predict(recipe, x, y, xe, seed=47, feature_names=names)
+    other, other_meta = neural.fit_predict(recipe, x, y, xe[::-1], seed=47, feature_names=names)
+    np.testing.assert_allclose(pred[::-1], other, rtol=1e-6)
+    assert meta["inner"] == other_meta["inner"]
+    assert "Two-coordinate" in meta["pair_definition"]

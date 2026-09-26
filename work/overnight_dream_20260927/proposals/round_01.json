@@ -1,0 +1,719 @@
+{
+  "schema_version": "night_research_proposal_v1",
+  "round": 1,
+  "round_index": 1,
+  "author": "codex_research_agent",
+  "agent": "/root",
+  "created_at": "2026-09-26T17:43:59.104656+00:00",
+  "based_onEvidence": [
+    {
+      "path": "runs/night_01/feedback/development_r00.json",
+      "sha256": "54e818e08e9f033d46e2fc9abd30cfd3135be8545dd0289f1e478edc9f03b6d9"
+    },
+    {
+      "path": "runs/night_01/replay_round00_budget180.json",
+      "sha256": "adbe8d4b435082eacccea1df6a00e64702d717d59141b221702a0154ae9d4aaa"
+    },
+    {
+      "path": "runs/night_01/replay_round00_budget600.json",
+      "sha256": "ed311b83d643cb426753d40a7bffbfd3560aa416442950f531604e64dccb2dbb"
+    },
+    {
+      "path": "ROUND_00_REVIEW.md",
+      "sha256": "f431786221fca5d1f3726e8960ae5fae78345a8be04b9e8cf2f618b11dd4d845"
+    }
+  ],
+  "seeds": [
+    260927,
+    260928
+  ],
+  "mechanism_count": 6,
+  "seed_specific_entries": 12,
+  "rationale": "Actual agent inspected round00 results and inner curves; product interaction representation improved a weak branch by ~1.50 points. Modify representation rather than just grow Attention. Keep signed parent improvement, nested stopping, protected Attention exploration.",
+  "policy": {
+    "attention_mechanisms": 3,
+    "additive_mechanisms": 3,
+    "kernel_spline_budget_this_round": 0,
+    "unknown_candidate_reward": null,
+    "replay_inference": "Scheduling coverage differed at600seconds but best reward tied; no claim controller superiority.",
+    "official_best_unchanged": 96.4825
+  },
+  "candidates": [
+    {
+      "id": "n01_attention_product_tokens_s260927",
+      "seeds": [
+        260927
+      ],
+      "island": "attention",
+      "parent_id": "development_r00_41c7de6b9796",
+      "hypothesis": "显式关系token补充直接Attention的关系表示；保持其余设置不变。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "both",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3
+      },
+      "success_diagnostic": "同seed对比父代开发分、训练验证差距；关系token能否缩小约0.64分缺口。",
+      "expected_failure": "关系token仍被注意力忽略或增加泛化方差。",
+      "edits_from_parent": {
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "n01_residual_attention_product_tokens_s260927",
+      "seeds": [
+        260927
+      ],
+      "island": "attention",
+      "parent_id": "development_r00_afb1c53fe423",
+      "hypothesis": "将显式交互token提供给教师残差Attention，检验弱残差信号是否因表示而未被学到。",
+      "recipe": {
+        "family": "residual_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "lr": 0.0005,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "v16",
+        "residual_penalty": 0.1,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3
+      },
+      "success_diagnostic": "与父代相比非零最佳epoch是否伴随外层误差改善；单独报告teacher-only。",
+      "expected_failure": "内部仍选择epoch0，或OOF教师修正不能迁移到全量教师。",
+      "edits_from_parent": {
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "n01_additive_bivariate_s260927",
+      "seeds": [
+        260927
+      ],
+      "island": "interaction_neural",
+      "parent_id": "development_r00_83cd4b903ae1",
+      "hypothesis": "把三个乘积子网改成两坐标输入的二元子网，允许不同乘积相同而作用不同。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.1,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "both",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "bivariate"
+      },
+      "success_diagnostic": "同seed与乘积父代相比，训练和验证是否同时改善；报告参数量变化。",
+      "expected_failure": "灵活二元函数提高训练分却损害验证。",
+      "edits_from_parent": {
+        "pair_mode": "bivariate"
+      }
+    },
+    {
+      "id": "n01_residual_bivariate_time_s260927",
+      "seeds": [
+        260927
+      ],
+      "island": "interaction_neural",
+      "parent_id": "development_r00_83cd4b903ae1",
+      "hypothesis": "二元子网集中学习OOF教师Time残差，让教师拟合主函数，交互网络只修正。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.1,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "raw",
+        "teacher_kind": "v16",
+        "residual_penalty": 0.1,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "bivariate"
+      },
+      "success_diagnostic": "原始teacher与修正Time误差分别比较，epoch0必须标记；与直接二元路线交叉解释。",
+      "expected_failure": "弱残差信号或教师分布差异使修正失效。",
+      "edits_from_parent": {
+        "pair_mode": "bivariate",
+        "teacher_kind": "v16",
+        "target_scope": "time",
+        "residual_penalty": 0.1
+      }
+    },
+    {
+      "id": "n01_additive_product_no_dropout_s260927",
+      "seeds": [
+        260927
+      ],
+      "island": "interaction_neural",
+      "parent_id": "development_r00_83cd4b903ae1",
+      "hypothesis": "原乘积子网训练/验证都落后但差距较小；控制性去掉dropout检验训练噪声造成的欠拟合。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "both",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3
+      },
+      "success_diagnostic": "结构和epoch选择规则不变，报告训练验证同步变化，不冒称新结构。",
+      "expected_failure": "训练提升而验证退步意味着该正则化仍有必要。",
+      "edits_from_parent": {
+        "dropout": 0.0
+      }
+    },
+    {
+      "id": "n01_attention_product_time_only_s260927",
+      "seeds": [
+        260927
+      ],
+      "island": "attention",
+      "parent_id": "development_r00_41c7de6b9796",
+      "hypothesis": "显式关系Attention仅优化Time，检验两个目标共享注意力是否产生梯度干扰。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3
+      },
+      "success_diagnostic": "与同seed双目标关系Attention比较Time误差；Iron由冻结基线保持。",
+      "expected_failure": "Time无改善，说明共享目标并非主瓶颈。",
+      "edits_from_parent": {
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "target_scope": "time"
+      }
+    },
+    {
+      "id": "n01_attention_product_tokens_s260928",
+      "seeds": [
+        260928
+      ],
+      "island": "attention",
+      "parent_id": "development_r00_3c4e564eb827",
+      "hypothesis": "显式关系token补充直接Attention的关系表示；保持其余设置不变。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "both",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3
+      },
+      "success_diagnostic": "同seed对比父代开发分、训练验证差距；关系token能否缩小约0.64分缺口。",
+      "expected_failure": "关系token仍被注意力忽略或增加泛化方差。",
+      "edits_from_parent": {
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "n01_residual_attention_product_tokens_s260928",
+      "seeds": [
+        260928
+      ],
+      "island": "attention",
+      "parent_id": "development_r00_815882627663",
+      "hypothesis": "将显式交互token提供给教师残差Attention，检验弱残差信号是否因表示而未被学到。",
+      "recipe": {
+        "family": "residual_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "lr": 0.0005,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "v16",
+        "residual_penalty": 0.1,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3
+      },
+      "success_diagnostic": "与父代相比非零最佳epoch是否伴随外层误差改善；单独报告teacher-only。",
+      "expected_failure": "内部仍选择epoch0，或OOF教师修正不能迁移到全量教师。",
+      "edits_from_parent": {
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "n01_additive_bivariate_s260928",
+      "seeds": [
+        260928
+      ],
+      "island": "interaction_neural",
+      "parent_id": "development_r00_baa31fd152f6",
+      "hypothesis": "把三个乘积子网改成两坐标输入的二元子网，允许不同乘积相同而作用不同。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.1,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "both",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "bivariate"
+      },
+      "success_diagnostic": "同seed与乘积父代相比，训练和验证是否同时改善；报告参数量变化。",
+      "expected_failure": "灵活二元函数提高训练分却损害验证。",
+      "edits_from_parent": {
+        "pair_mode": "bivariate"
+      }
+    },
+    {
+      "id": "n01_residual_bivariate_time_s260928",
+      "seeds": [
+        260928
+      ],
+      "island": "interaction_neural",
+      "parent_id": "development_r00_baa31fd152f6",
+      "hypothesis": "二元子网集中学习OOF教师Time残差，让教师拟合主函数，交互网络只修正。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.1,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "raw",
+        "teacher_kind": "v16",
+        "residual_penalty": 0.1,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "bivariate"
+      },
+      "success_diagnostic": "原始teacher与修正Time误差分别比较，epoch0必须标记；与直接二元路线交叉解释。",
+      "expected_failure": "弱残差信号或教师分布差异使修正失效。",
+      "edits_from_parent": {
+        "pair_mode": "bivariate",
+        "teacher_kind": "v16",
+        "target_scope": "time",
+        "residual_penalty": 0.1
+      }
+    },
+    {
+      "id": "n01_additive_product_no_dropout_s260928",
+      "seeds": [
+        260928
+      ],
+      "island": "interaction_neural",
+      "parent_id": "development_r00_baa31fd152f6",
+      "hypothesis": "原乘积子网训练/验证都落后但差距较小；控制性去掉dropout检验训练噪声造成的欠拟合。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "both",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3
+      },
+      "success_diagnostic": "结构和epoch选择规则不变，报告训练验证同步变化，不冒称新结构。",
+      "expected_failure": "训练提升而验证退步意味着该正则化仍有必要。",
+      "edits_from_parent": {
+        "dropout": 0.0
+      }
+    },
+    {
+      "id": "n01_attention_product_time_only_s260928",
+      "seeds": [
+        260928
+      ],
+      "island": "attention",
+      "parent_id": "development_r00_3c4e564eb827",
+      "hypothesis": "显式关系Attention仅优化Time，检验两个目标共享注意力是否产生梯度干扰。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3
+      },
+      "success_diagnostic": "与同seed双目标关系Attention比较Time误差；Iron由冻结基线保持。",
+      "expected_failure": "Time无改善，说明共享目标并非主瓶颈。",
+      "edits_from_parent": {
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "target_scope": "time"
+      }
+    }
+  ],
+  "implementation_evidence": [
+    {
+      "path": "neural.py",
+      "sha256": "6031335a872c2a843aa3700fa2651d348fbd920953246cadf0013bae2972b220"
+    },
+    {
+      "path": "tests/test_neural.py",
+      "sha256": "074da5f5b14534155d84adf12f33ef9f889780f528afbbc94a18917ee927992f"
+    }
+  ]
+}

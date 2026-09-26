@@ -1,0 +1,45 @@
+{
+  "batch": "development_r00",
+  "reviewed_at": "2026-09-26T17:45:41.877312+00:00",
+  "reviewer": "/root",
+  "evidence": [
+    {
+      "path": "runs/night_01/feedback/development_r00.json",
+      "sha256": "54e818e08e9f033d46e2fc9abd30cfd3135be8545dd0289f1e478edc9f03b6d9"
+    },
+    {
+      "path": "runs/night_01/replay_round00_budget180.json",
+      "sha256": "adbe8d4b435082eacccea1df6a00e64702d717d59141b221702a0154ae9d4aaa"
+    },
+    {
+      "path": "runs/night_01/replay_round00_budget600.json",
+      "sha256": "ed311b83d643cb426753d40a7bffbfd3560aa416442950f531604e64dccb2dbb"
+    },
+    {
+      "path": "ROUND_00_REVIEW.md",
+      "sha256": "f431786221fca5d1f3726e8960ae5fae78345a8be04b9e8cf2f618b11dd4d845"
+    }
+  ],
+  "report": "ROUND_00_REVIEW.md",
+  "conclusions": [
+    "No candidate beats frozen baseline.",
+    "Explicit product subnets improve weak additive branch by1.52/1.50points with small train-validation gap.",
+    "Residual Attention selects epoch0 in3/6folds; proximity to teacher is not neural gain.",
+    "Replay600seconds changes coverage, not best score; no demonstrated controller superiority."
+  ],
+  "next_hypotheses": [
+    "显式关系token补充直接Attention的关系表示；保持其余设置不变。",
+    "将显式交互token提供给教师残差Attention，检验弱残差信号是否因表示而未被学到。",
+    "把三个乘积子网改成两坐标输入的二元子网，允许不同乘积相同而作用不同。",
+    "二元子网集中学习OOF教师Time残差，让教师拟合主函数，交互网络只修正。",
+    "原乘积子网训练/验证都落后但差距较小；控制性去掉dropout检验训练噪声造成的欠拟合。",
+    "显式关系Attention仅优化Time，检验两个目标共享注意力是否产生梯度干扰。"
+  ],
+  "next_proposal": "proposals/round_01.json",
+  "next_proposal_sha256": "a99080a62018e3ef53ce4133b89bd51559a8948c70db7fa2dcde878a64caddc7",
+  "next_batch": "development_r01",
+  "next_mechanisms": 6,
+  "next_jobs": 12,
+  "tests_passed": 32,
+  "official_best_unchanged": 96.4825
+}
