@@ -1,0 +1,33 @@
+name: Export pinned MassDream recovery snapshot
+on:
+  push:
+    branches: ['codex/massdream-resume-20260927']
+    paths: ['.github/workflows/massdream-recovery-export.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c9839d1b804055bc677bc3965d67aa3717ee5ddc
+          persist-credentials: false
+      - name: Verify immutable source archive identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=work/massdream_rrsi_v2_20260926/delivery/AI_gt_MassDream_v2_1_CPU_20260926.zip
+          test "$(git hash-object "$file")" = 7085124a560bbb4c6efb90421b3be0ad70f0b15d
+          sha256sum "$file"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: massdream-pinned-recovery
+          path: |
+            work/massdream_rrsi_v2_20260926/delivery/AI_gt_MassDream_v2_1_CPU_20260926.zip
+            docs/superpowers/specs/2026-09-26-massdream-rrsi-v2-design.md
+            docs/superpowers/plans/2026-09-26-massdream-rrsi-v2.md
+            CURRENT_BEST.json
+          if-no-files-found: error
+          retention-days: 7
