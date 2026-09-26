@@ -1,0 +1,1921 @@
+{
+  "batch": "development_r05",
+  "created_at": "2026-09-26T19:09:36.683673+00:00",
+  "complete": true,
+  "records": [
+    {
+      "id": "development_r05_c24cec92c2be",
+      "hypothesis": "全连接Attention在冻结主模型后仍无稳定增益；限制连接到声明交互检验多余连接方差。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.017186305769797627,
+        "delta_iron": 0.0,
+        "delta_time": -0.01718630576980351
+      },
+      "raw_metrics": {
+        "score": 88.96176269808825,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.03763485374645864,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.24969133977315713,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": false,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 56.42952610005159,
+      "error": null,
+      "parent_id": "development_r04_270215a09691",
+      "parent_progress": {
+        "delta_score": 0.03125493171366145,
+        "delta_iron": 0.0,
+        "delta_time": 0.0312549317136538
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 89.00988877045432,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.0338487690046674,
+            "n": 1376
+          },
+          "raw": {
+            "score": 89.17171171347735,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.03894977318765364,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 70,
+          "actual_epochs": 230,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.5101004182986244,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 88.98862514179321,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.03694030402269232,
+            "n": 1377
+          },
+          "raw": {
+            "score": 89.05698858092212,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.036177184817517874,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 23,
+          "actual_epochs": 183,
+          "neural_noop": false,
+          "active_target_generalization_gap": -0.07631192051744465,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.27184841914222,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.03460083913032395,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.65462969814278,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.03775369434570686,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 64,
+          "actual_epochs": 224,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.3152855215382916,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_cd8440784482",
+      "hypothesis": "在Iron验证声明交互图是否比全连接更可泛化。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "iron",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "fuel_rate",
+            "all_quality"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "air_volume",
+          "oxygen",
+          "pig",
+          "total_press_diff",
+          "consumption",
+          "fuel_rate",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "all_quality",
+          "lower_press_diff",
+          "coal_rate",
+          "air_press_ratio"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.06532212851728048,
+        "delta_iron": -0.06532212851727594,
+        "delta_time": 0.0
+      },
+      "raw_metrics": {
+        "score": 89.43628614642661,
+        "wmape_iron": 0.0386943977872462,
+        "wmape_time": 0.1725798792842217,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.30861946895068987,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": true,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 66.25483979994897,
+      "error": null,
+      "parent_id": "development_r04_d1acf32292cf",
+      "parent_progress": {
+        "delta_score": 0.003439807177969101,
+        "delta_iron": 0.003439807177973986,
+        "delta_time": 0.0
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 89.60994379225656,
+            "wmape_iron": 0.0334818958460085,
+            "wmape_time": 0.1743192283088603,
+            "n": 1376
+          },
+          "raw": {
+            "score": 89.55697116310625,
+            "wmape_iron": 0.039570019828687415,
+            "wmape_time": 0.16929055690918765,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 168,
+          "actual_epochs": 328,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.6088123982678918,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 89.45334996691393,
+            "wmape_iron": 0.03683891419843405,
+            "wmape_time": 0.17409408646328733,
+            "n": 1377
+          },
+          "raw": {
+            "score": 89.62305189555704,
+            "wmape_iron": 0.03845513976631839,
+            "wmape_time": 0.16908382232254082,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 1,
+          "actual_epochs": 161,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.16162255678843426,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.72646089054406,
+            "wmape_iron": 0.036495470003463835,
+            "wmape_time": 0.16897531218565498,
+            "n": 1377
+          },
+          "raw": {
+            "score": 89.12728881909038,
+            "wmape_iron": 0.03804970452142127,
+            "wmape_time": 0.17940451909677102,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 44,
+          "actual_epochs": 204,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.15542345179574354,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_72b880b6807e",
+      "hypothesis": "独立TimeAttention采用限制连接，检验无需主模型教师的结构归纳偏置。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": false,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 0,
+        "freeze_main_after_warmup": false,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.22782660649252762,
+        "delta_iron": 0.0,
+        "delta_time": -0.22782660649252223
+      },
+      "raw_metrics": {
+        "score": 88.75112239736552,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.041847659760913015,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.2757122939717936,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": true,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 172.04982660000678,
+      "error": null,
+      "parent_id": "development_r02_b0ccde44389b",
+      "parent_progress": {
+        "delta_score": -0.0370860328535656,
+        "delta_iron": 0.0,
+        "delta_time": -0.03708603285355744
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 88.77037851943263,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.03863897402510133,
+            "n": 1376
+          },
+          "raw": {
+            "score": 89.02641371845642,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.04185573308807205,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 156,
+          "actual_epochs": 156,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.3216759062970719,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 88.8814222490433,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.03908436187769039,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.77892338219375,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.04173848879208525,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 112,
+          "actual_epochs": 112,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.2654126914394858,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.02449840396656,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.039547839433836905,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.44489830164687,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.04194832227562514,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 169,
+          "actual_epochs": 169,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.24004828417882318,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_80a58bdb8dee",
+      "hypothesis": "width32比width16两seed都改善且泛化差距小，单独扩到64检验剩余容量限制。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 64,
+        "depth": 3,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": false,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 0,
+        "freeze_main_after_warmup": false,
+        "attention_graph": "full",
+        "attention_pooling": "post_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.04658479130920057,
+        "delta_iron": 0.0,
+        "delta_time": -0.0465847913092024
+      },
+      "raw_metrics": {
+        "score": 88.93236421254885,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.03822282345724662,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.13829948123824354,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": false,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 29.469405699986964,
+      "error": null,
+      "parent_id": "development_r04_1a6ba0b52333",
+      "parent_progress": {
+        "delta_score": -0.020892713026114507,
+        "delta_iron": 0.0,
+        "delta_time": -0.02089271302612196
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 88.86115935200895,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.036823357373574894,
+            "n": 1376
+          },
+          "raw": {
+            "score": 89.10209829085295,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.040342041640141726,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 62,
+          "actual_epochs": 62,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.3518684266566832,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 88.9721270954096,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.03727026495036427,
+            "n": 1377
+          },
+          "raw": {
+            "score": 89.05655898184554,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.03618577679904967,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 61,
+          "actual_epochs": 61,
+          "neural_noop": false,
+          "active_target_generalization_gap": -0.10844881513146012,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.18247894433296,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.0363882286265091,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.63716356800792,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.03810301694840418,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 96,
+          "actual_epochs": 96,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.1714788321895075,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_c9c5a00d9c07",
+      "hypothesis": "全连接Attention在冻结主模型后仍无稳定增益；限制连接到声明交互检验多余连接方差。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.030556991020148416,
+        "delta_iron": 0.0,
+        "delta_time": -0.030556991020148916
+      },
+      "raw_metrics": {
+        "score": 88.9483920128379,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.03790226745146555,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.254825119647057,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": true,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 52.09999189997325,
+      "error": null,
+      "parent_id": "development_r04_4df89035ade8",
+      "parent_progress": {
+        "delta_score": 0.04245946896398323,
+        "delta_iron": 0.0,
+        "delta_time": 0.04245946896397797
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 88.97827711249853,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.03448100216378333,
+            "n": 1376
+          },
+          "raw": {
+            "score": 89.17023417114878,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.038979324034225125,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 56,
+          "actual_epochs": 216,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.4498321870441795,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 89.04011322369362,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.03591054238468405,
+            "n": 1377
+          },
+          "raw": {
+            "score": 89.03548080750855,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.036607340285789505,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 50,
+          "actual_epochs": 210,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.06967979011054531,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.21935887939838,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.03565062992520059,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.63730122827488,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.038100263743065056,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 29,
+          "actual_epochs": 189,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.24496338178644633,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_ade6931dfd0a",
+      "hypothesis": "在Iron验证声明交互图是否比全连接更可泛化。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "iron",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "fuel_rate",
+            "all_quality"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "air_volume",
+          "oxygen",
+          "pig",
+          "total_press_diff",
+          "consumption",
+          "fuel_rate",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "all_quality",
+          "lower_press_diff",
+          "coal_rate",
+          "air_press_ratio"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.08945763589039757,
+        "delta_iron": -0.08945763589039805,
+        "delta_time": 0.0
+      },
+      "raw_metrics": {
+        "score": 89.41215063905348,
+        "wmape_iron": 0.03917710793470864,
+        "wmape_time": 0.1725798792842217,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.4154325145948083,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": true,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 76.90089089999674,
+      "error": null,
+      "parent_id": "development_r04_8ab2d56a177c",
+      "parent_progress": {
+        "delta_score": 0.01704598282033487,
+        "delta_iron": 0.01704598282033093,
+        "delta_time": 0.0
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 89.59494981243411,
+            "wmape_iron": 0.0337817754424575,
+            "wmape_time": 0.1743192283088603,
+            "n": 1376
+          },
+          "raw": {
+            "score": 89.51575127552292,
+            "wmape_iron": 0.04039441758035411,
+            "wmape_time": 0.16929055690918765,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 133,
+          "actual_epochs": 293,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.6612642137896606,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 89.4692342381656,
+            "wmape_iron": 0.03652122877340058,
+            "wmape_time": 0.17409408646328733,
+            "n": 1377
+          },
+          "raw": {
+            "score": 89.64170792276435,
+            "wmape_iron": 0.03808201922217222,
+            "wmape_time": 0.16908382232254082,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 10,
+          "actual_epochs": 170,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.15607904487716373,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.8133388909321,
+            "wmape_iron": 0.03475790999570304,
+            "wmape_time": 0.16897531218565498,
+            "n": 1377
+          },
+          "raw": {
+            "score": 89.0774014028175,
+            "wmape_iron": 0.03904745284687904,
+            "wmape_time": 0.17940451909677102,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 121,
+          "actual_epochs": 281,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.4289542851176005,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_331bffd18651",
+      "hypothesis": "独立TimeAttention采用限制连接，检验无需主模型教师的结构归纳偏置。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": false,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 0,
+        "freeze_main_after_warmup": false,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.2727248392057504,
+        "delta_iron": 0.0,
+        "delta_time": -0.2727248392057527
+      },
+      "raw_metrics": {
+        "score": 88.7062241646523,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.042745624415177624,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.29414591090722514,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": true,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 157.5438761000405,
+      "error": null,
+      "parent_id": "development_r02_ccf9d3589a52",
+      "parent_progress": {
+        "delta_score": -0.009893235849887105,
+        "delta_iron": 0.0,
+        "delta_time": -0.00989323584988655
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 88.75794014634391,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.03888774148687575,
+            "n": 1376
+          },
+          "raw": {
+            "score": 88.98883720016187,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.042607263453963234,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 110,
+          "actual_epochs": 110,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.3719521967087483,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 88.76641326166327,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.041384541625290906,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.64532421113972,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.04441047221316576,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 113,
+          "actual_epochs": 113,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.3025930587874856,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.04453652532112,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.03914707700674584,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.48101432647812,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.04122600177900026,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 166,
+          "actual_epochs": 166,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.2078924772254416,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_b2a8c99b56aa",
+      "hypothesis": "width32比width16两seed都改善且泛化差距小，单独扩到64检验剩余容量限制。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 64,
+        "depth": 3,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": false,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 0,
+        "freeze_main_after_warmup": false,
+        "attention_graph": "full",
+        "attention_pooling": "post_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.03872992834138245,
+        "delta_iron": 0.0,
+        "delta_time": -0.03872992834138521
+      },
+      "raw_metrics": {
+        "score": 88.94021907551667,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.038065726197890275,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.16035753041274092,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": false,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 27.254379099991638,
+      "error": null,
+      "parent_id": "development_r04_8f165126c688",
+      "parent_progress": {
+        "delta_score": -0.0045226957097099785,
+        "delta_iron": 0.0,
+        "delta_time": -0.004522695709719901
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 88.91862111437763,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.035674122126201246,
+            "n": 1376
+          },
+          "raw": {
+            "score": 89.14709749596074,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.03944205753798579,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 57,
+          "actual_epochs": 57,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.3767935411784544,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 88.9674092429162,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.03736462200023238,
+            "n": 1377
+          },
+          "raw": {
+            "score": 89.04342633374648,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.03644842976103068,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 63,
+          "actual_epochs": 63,
+          "neural_noop": false,
+          "active_target_generalization_gap": -0.09161922392016963,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.1857693933353,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.03632241964646211,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.62824429611506,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.03828140238626149,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 74,
+          "actual_epochs": 74,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.19589827397993795,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_724b5dcb1e4d",
+      "hypothesis": "原LayerNorm位于token均值之后，会全局耦合变量；仅改变读出顺序检验该归纳偏置，不改变全连接图。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "full",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.05650400575204628,
+        "delta_iron": 0.0,
+        "delta_time": -0.05650400575204148
+      },
+      "raw_metrics": {
+        "score": 88.922444998106,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.0384212077461034,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.23181440743737977,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": false,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 38.56697629997507,
+      "error": null,
+      "parent_id": "development_r04_270215a09691",
+      "parent_progress": {
+        "delta_score": -0.008062768268587206,
+        "delta_iron": 0.0,
+        "delta_time": -0.008062768268584167
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 88.95022432735941,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.035042057866565675,
+            "n": 1376
+          },
+          "raw": {
+            "score": 89.12995569856687,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.03978489348586312,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 18,
+          "actual_epochs": 178,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.47428356192974475,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 88.98675229793685,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.036977760899819516,
+            "n": 1377
+          },
+          "raw": {
+            "score": 89.0466786411996,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.03638338361196844,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 14,
+          "actual_epochs": 174,
+          "neural_noop": false,
+          "active_target_generalization_gap": -0.05943772878510764,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.1887372204227,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.036263063104714464,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.58886256560865,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.039069036996389486,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 12,
+          "actual_epochs": 172,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.2805973891675022,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_62816c3ddf94",
+      "hypothesis": "原LayerNorm位于token均值之后，会全局耦合变量；仅改变读出顺序检验该归纳偏置，不改变全连接图。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": false,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 0,
+        "freeze_main_after_warmup": false,
+        "attention_graph": "full",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.2892686923100598,
+        "delta_iron": 0.0,
+        "delta_time": -0.2892686923100591
+      },
+      "raw_metrics": {
+        "score": 88.68968031154799,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.04307650147726375,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.3874713725945109,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": true,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 90.03779800003394,
+      "error": null,
+      "parent_id": "development_r02_b0ccde44389b",
+      "parent_progress": {
+        "delta_score": -0.09852811867109779,
+        "delta_iron": 0.0,
+        "delta_time": -0.09852811867109429
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 88.84791702365732,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.03708820394060758,
+            "n": 1376
+          },
+          "raw": {
+            "score": 88.98451865505936,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.04269363435601332,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 62,
+          "actual_epochs": 62,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.5605430415405739,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 88.63612616042408,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.04399028365007476,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.62804851112679,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.04475598621342439,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 37,
+          "actual_epochs": 37,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.0765702563349624,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.17501797680352,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.03653744797709783,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.45279160661924,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.04179045617617779,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 70,
+          "actual_epochs": 70,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.5253008199079965,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_e39c22ef3dbb",
+      "hypothesis": "原LayerNorm位于token均值之后，会全局耦合变量；仅改变读出顺序检验该归纳偏置，不改变全连接图。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "full",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.1072610968723069,
+        "delta_iron": 0.0,
+        "delta_time": -0.10726109687230999
+      },
+      "raw_metrics": {
+        "score": 88.87168790698574,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.03943634956850877,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.514877563157227,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": true,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 41.88718299998436,
+      "error": null,
+      "parent_id": "development_r04_4df89035ade8",
+      "parent_progress": {
+        "delta_score": -0.03424463688817525,
+        "delta_iron": 0.0,
+        "delta_time": -0.034244636888183105
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 88.8906411470453,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.036233721472847875,
+            "n": 1376
+          },
+          "raw": {
+            "score": 89.14201954065365,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.039543616644127824,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 0,
+          "actual_epochs": 160,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.33098951712799485,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 89.092381031964,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.034865186219276464,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.97823548583865,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.037752246719187255,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 27,
+          "actual_epochs": 187,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.288706049991079,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.41402233923482,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.03175736072847188,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.49197781782823,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.04100673195199795,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 42,
+          "actual_epochs": 202,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.9249371223526072,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    },
+    {
+      "id": "development_r05_7518c9e31073",
+      "hypothesis": "原LayerNorm位于token均值之后，会全局耦合变量；仅改变读出顺序检验该归纳偏置，不改变全连接图。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": false,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 0,
+        "freeze_main_after_warmup": false,
+        "attention_graph": "full",
+        "attention_pooling": "token_norm"
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.34247013630722734,
+        "delta_iron": 0.0,
+        "delta_time": -0.3424701363072248
+      },
+      "raw_metrics": {
+        "score": 88.63647886755082,
+        "wmape_iron": 0.18312989229177648,
+        "wmape_time": 0.04414053035720707,
+        "n": 2065
+      },
+      "baseline_metrics": {
+        "score": 96.26604585760184,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03729112763106257,
+        "n": 2065
+      },
+      "mean_generalization_gap": 0.3875610171090755,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": true,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 84.64578020002227,
+      "error": null,
+      "parent_id": "development_r02_ccf9d3589a52",
+      "parent_progress": {
+        "delta_score": -0.07963853295136403,
+        "delta_iron": 0.0,
+        "delta_time": -0.07963853295135864
+      },
+      "training_diagnostics": [
+        {
+          "fold": "dev0",
+          "training": {
+            "score": 88.69751625439372,
+            "wmape_iron": 0.18595345558624612,
+            "wmape_time": 0.040096219325879465,
+            "n": 1376
+          },
+          "raw": {
+            "score": 88.87523615695208,
+            "wmape_iron": 0.17761599254279933,
+            "wmape_time": 0.044879284318159025,
+            "n": 689
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 40,
+          "actual_epochs": 40,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.4783064992279561,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev1",
+          "training": {
+            "score": 88.7710320538563,
+            "wmape_iron": 0.18328719314144362,
+            "wmape_time": 0.04129216578143032,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.69738160291584,
+            "wmape_iron": 0.1826830435640396,
+            "wmape_time": 0.043369324377643695,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 45,
+          "actual_epochs": 45,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.2077158596213373,
+          "train_prediction_semantics": "fitted direct model"
+        },
+        {
+          "fold": "dev2",
+          "training": {
+            "score": 89.03223636462296,
+            "wmape_iron": 0.1799621924868318,
+            "wmape_time": 0.03939308022070888,
+            "n": 1377
+          },
+          "raw": {
+            "score": 88.33433005815372,
+            "wmape_iron": 0.18915371169143738,
+            "wmape_time": 0.04415968714548821,
+            "n": 688
+          },
+          "teacher_only": null,
+          "inner_best_epoch": 68,
+          "actual_epochs": 68,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.4766606924779329,
+          "train_prediction_semantics": "fitted direct model"
+        }
+      ]
+    }
+  ],
+  "best_candidate_delta": -0.017186305769797627,
+  "incumbent_gain": 0.0,
+  "untried_proposal_reward": null,
+  "requires_actual_llm_next_proposal": true,
+  "next_research_questions": [
+    "Which changed representation or relation helped?",
+    "Was loss caused by teacher mismatch, fitting failure, or train-validation divergence?",
+    "Does a negative branch improve vs its own parent?",
+    "Keep Attention exploration, but change a specific causal hypothesis, not only train longer."
+  ]
+}
