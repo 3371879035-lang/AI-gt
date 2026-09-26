@@ -36,6 +36,8 @@ def restore_reference(old,payload):
 
 def assemble(repo):
     repo=Path(repo).resolve();origin={}
+    for name,expected in json.loads((ROOT/'CODE_SHA256.json').read_text()).items():
+        if sha((ROOT/name).read_bytes())!=expected:raise ValueError(f'Code hash mismatch: {name}')
     def get(path):return subprocess.check_output(['git','show',f'{PIN}:{path}'],cwd=repo)
     for name,expected in HASHES.items():
         src=('work/parallel_rsi_v8_20260923/code/' if name.endswith('.py') else 'work/round2_v2_20260922_96.2534/data/')+name
