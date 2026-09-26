@@ -1,0 +1,164 @@
+{
+  "fold": "dev0",
+  "train_rows": 1376,
+  "evaluation_rows": 689,
+  "seconds": 51.75887550000334,
+  "max_abs_difference": [
+    2.5011104298755527e-10,
+    7.500489118683618e-11
+  ],
+  "mean_abs_difference": [
+    4.9352297768556396e-12,
+    6.5685499291007e-13
+  ],
+  "exact_equal": false,
+  "allclose_1e8": true,
+  "seed": 260926,
+  "source_sha256": "dcb69d0f0543029d220f7693f8ed6c0af3b450211453442343b8864e82f03941",
+  "baseline_metadata": {
+    "version": "MDV2_TimeResidual_322",
+    "recipe": {
+      "family": "residual_mlp",
+      "target": "raw",
+      "representation": "standard",
+      "depth": 2,
+      "width": 128,
+      "epochs": 360,
+      "ridge": 10.0,
+      "mix": 0.25,
+      "target_scope": "time",
+      "teacher_kind": "v16_components"
+    },
+    "seed": 260926,
+    "fit_kind": "complete_V20Y_plus_historical_OOF_teacher_residual_MLP_cold_refit",
+    "legacy": {
+      "family": "residual_mlp",
+      "target": "raw",
+      "effective_target": "raw",
+      "representation": "standard",
+      "seed": 260926,
+      "train_rows": 1376,
+      "fit_count": 9,
+      "teacher_fit_count": 4,
+      "actual_epochs": 360,
+      "trainable_parameters": 202034,
+      "inactive_parameters": [],
+      "parameter_effects": {
+        "depth": "residual/attention blocks; RFF bandwidth; spline knots; local neighborhood size",
+        "width": "neural hidden width; RFF features=4*width; local neighborhood size; spline interaction count=width//8",
+        "epochs": "exact neural optimization epochs (no evaluation-driven stopping); inactive for non-neural families",
+        "ridge": "ridge alpha or neural weight decay=0.0001*ridge",
+        "target": "train-normalized raw/log/latent(log Iron-.35 log Time)/log rate coordinates",
+        "representation": "train-standardized raw, pressure interactions, or sin/cos expansion",
+        "lr": "neural AdamW learning rate; inactive for non-neural families",
+        "batch_size": "neural optimization batch size; inactive for non-neural families",
+        "teacher_kind": "residual_mlp only: generic spline or retrained historical V16 IMQ/pressure-Time components"
+      },
+      "teacher_oof": true,
+      "input_dimensions": 22,
+      "represented_dimensions": 22,
+      "preprocessing_mean": [
+        4137.739797527618,
+        392.9602661962208,
+        381.7760888909881,
+        10438.160200443313,
+        1188.4185272361922,
+        41.54314489607559,
+        16.25247870494187,
+        48.238277824854706,
+        218.53912081976767,
+        51.824272425872124,
+        111.44570799927324,
+        163.26998043459315,
+        25.384369760901198,
+        161.52001942151156,
+        287.15044898473843,
+        208.08391817877876,
+        33.271517300145405,
+        57.38624214389531,
+        1.659143924418606,
+        508.108896554506,
+        321.7807023212207,
+        1.4992732558139534
+      ],
+      "preprocessing_scale": [
+        142.70657945139286,
+        9.67301521181277,
+        9.47502808964526,
+        2708.1345759620526,
+        9.777543623003512,
+        2.840202294842376,
+        6.939481121154602,
+        0.848654781192749,
+        4.091800939443873,
+        3.4978397603449705,
+        7.013552475807294,
+        6.558897347664426,
+        0.6681592304825824,
+        22.95863936327989,
+        5.522990405675486,
+        24.93163295676806,
+        1.2394274309686772,
+        0.31796249817554423,
+        0.009278367189599861,
+        9.94995858241574,
+        10.209225497966518,
+        0.4999994718426147
+      ],
+      "pressure_interaction_fallback": false,
+      "teacher_kind": "v16_components",
+      "teacher_component_fit_count": 8,
+      "teacher_oof_trace": [
+        {
+          "train_rows": 917,
+          "validation_rows": 459,
+          "overlap": 0,
+          "train_indices_sha256": "933f1df084ea141b5fde40fcad408b9d78d54a35ebc26292de3329e48d036768",
+          "validation_indices_sha256": "8f60d300e1881b1aa8c90cd46eefed929d84e1299f6c9f1101d5fdb4a231c8ee"
+        },
+        {
+          "train_rows": 917,
+          "validation_rows": 459,
+          "overlap": 0,
+          "train_indices_sha256": "5469b080cecece94df26016b0234feaba68f80dfbb22f4a0d0a99d6bde7b4168",
+          "validation_indices_sha256": "34385fb73b524fc64abeb9c172a79c650e8a65b8abdb29453924b61eb7091190"
+        },
+        {
+          "train_rows": 918,
+          "validation_rows": 458,
+          "overlap": 0,
+          "train_indices_sha256": "c28dfdfeed9e0d72b025deb363f3c9a8841d553445c86f77d992e0ad275cf5b4",
+          "validation_indices_sha256": "db85129acd2b3b4c8388f3cced93001ea5a3092a7af7c0afde786ac9c413c626"
+        }
+      ],
+      "teacher_oof_coverage_exactly_once": true,
+      "teacher_seconds": 0.49375720001989976,
+      "teacher_family": "V16_joint_IMQ_and_pressure_Time_components_retrained",
+      "teacher_source_sha256": {
+        "v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68"
+      },
+      "teacher_limit": "Retrains two historical components only; not the complete V16 or V20Y champion and no full-data saved weights.",
+      "optimization_steps": 2160,
+      "loss": "raw_target_normalized_MAE",
+      "early_stopping": false,
+      "clipped_prediction_values": 0,
+      "prediction_bounds": [
+        [
+          58.788605399999994,
+          12.403843000000002
+        ],
+        [
+          4639.5884399999995,
+          1116.25422
+        ]
+      ],
+      "runtime_seconds": 16.29774880001787
+    }
+  },
+  "validation_labels_used": false,
+  "baseline_function_sha256": "d6a8117e2ffa004af73892220299cbf5c511374bc7f3b88bb3f64a9fc52edc91",
+  "source_hash_capture_note": "Full source SHA was captured at verification end; unrelated metadata/shape-validation edits were made while verification ran. _fit_baseline implementation was unchanged. This record verifies the baseline function and not the later wrapper edits.",
+  "floating_point_note": "All targets match at absolute 1e-8. This standalone baseline audit was not wrapped in threadpool_limits; full fit_predict uses one BLAS thread as the historical runner does. No byte-identical claim."
+}

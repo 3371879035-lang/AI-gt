@@ -24,7 +24,7 @@ OLD = HERE.parent / 'massdream_rrsi_v2_20260926'
 DATA = HERE.parent / 'v20y_final_20260926' / 'data'
 RUN = HERE / 'runs' / 'night_01'
 BASE_NODE = 'r02_1_6520a7e7ad0e'
-FAMILIES = {'direct_attention', 'residual_attention', 'additive_neural', 'shape_additive', 'kernel_residual'}
+FAMILIES = {'direct_attention', 'residual_attention', 'additive_neural', 'shape_additive', 'kernel_residual', 'crossfit_complementarity'}
 
 
 def now():
@@ -162,12 +162,15 @@ def enqueue(proposal_path, phase='development'):
         if recipe['family'] in ('direct_attention', 'residual_attention', 'additive_neural'):
             from neural import validate_recipe
             recipe = validate_recipe(recipe)
+        elif recipe['family'] == 'crossfit_complementarity':
+            from complementarity import validate_recipe
+            recipe = validate_recipe(recipe)
         else:
             from structural import _validate_recipe
             _validate_recipe(recipe)
         seed = int(c.get('seed', protocol['seed']))
         identity = fingerprint({'recipe': recipe, 'seed': seed, 'phase': phase,
-                                'model_source': {k: v for k, v in hashes.items() if k.endswith(('neural.py', 'structural.py'))}})
+                                'model_source': {k: v for k, v in hashes.items() if k.endswith(('neural.py', 'structural.py', 'complementarity.py'))}})
         if identity in seen:
             raise ValueError('Duplicate actual experiment: ' + c['id'])
         seen.add(identity)
@@ -203,7 +206,8 @@ def worker(job_path):
             assert sha(DATA / path) == digest
         assert sha(REPO / 'CURRENT_BEST.json') == protocol['champion_pointer_sha256']
         data = read_train(DATA)
-        module = importlib.import_module('structural' if job['recipe']['family'] in ('shape_additive', 'kernel_residual') else 'neural')
+        module = importlib.import_module('complementarity' if job['recipe']['family'] == 'crossfit_complementarity' else
+            'structural' if job['recipe']['family'] in ('shape_additive', 'kernel_residual') else 'neural')
         ys, bs, ps, raws = [], [], [], []
         for fold in protocol['fold_tasks']:
             if (job['phase'] == 'development') != fold['fold'].startswith('dev'):

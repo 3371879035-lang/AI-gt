@@ -5,6 +5,7 @@ import sys
 import types
 
 import numpy as np
+import pytest
 
 spec = importlib.util.spec_from_file_location('night_runner_contract_module', Path(__file__).parents[1] / 'runner.py')
 runner = importlib.util.module_from_spec(spec)
@@ -44,7 +45,8 @@ def test_negative_branch_feedback_retains_progress(monkeypatch, tmp_path):
     assert feedback['untried_proposal_reward'] is None
 
 
-def test_worker_fit_sees_only_training_labels_and_isolated_eval_features(monkeypatch, tmp_path):
+@pytest.mark.parametrize('family,module_name', [('shape_additive', 'structural'), ('crossfit_complementarity', 'complementarity')])
+def test_worker_fit_sees_only_training_labels_and_isolated_eval_features(monkeypatch, tmp_path, family, module_name):
     monkeypatch.setattr(runner, 'RUN', tmp_path)
     sys.path.insert(0, str(runner.DATA.parent))
     from core import ALL_FEATURES, read_train
@@ -59,7 +61,7 @@ def test_worker_fit_sees_only_training_labels_and_isolated_eval_features(monkeyp
         'data_hashes': {p.name: runner.sha(p) for p in runner.DATA.glob('train_*.csv')},
         'champion_pointer_sha256': runner.sha(runner.REPO / 'CURRENT_BEST.json'),
         'fold_tasks': [{'fold': 'dev0', 'path': str(basepath), 'sha256': runner.sha(basepath)}]})
-    job = {'id': 'contract', 'recipe': {'family': 'shape_additive', 'target_scope': 'time'},
+    job = {'id': 'contract', 'recipe': {'family': family, 'target_scope': 'time'},
            'phase': 'development', 'seed': 27, 'source_hashes': {}}
     path = tmp_path / 'queue' / 'contract.json'
     runner.write(path, job)
@@ -79,7 +81,7 @@ def test_worker_fit_sees_only_training_labels_and_isolated_eval_features(monkeyp
     original_import = runner.importlib.import_module
     monkeypatch.setattr(runner.importlib, 'import_module',
                         lambda name, *a, **kw: types.SimpleNamespace(fit_predict=fake_fit)
-                        if name == 'structural' else original_import(name, *a, **kw))
+                        if name == module_name else original_import(name, *a, **kw))
     outcome = runner.worker(path)
     result = runner.read(tmp_path / 'jobs' / 'contract' / 'result.json')
     assert outcome['status'] == 'completed', result.get('error')
