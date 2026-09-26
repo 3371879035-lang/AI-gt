@@ -1,0 +1,331 @@
+"""Nested-stop neural research learners. Evaluation labels are not an input.
+
+Every run selects epochs on an inner split of its training rows, then starts a
+fresh model and refits on all training rows for that many epochs. Teacher OOF
+predictions are constructed independently in each stage, including the inner
+stage, so inner stopping labels cannot leak through a full-outer teacher.
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+from pathlib import Path
+import time
+import warnings
+
+import numpy as np
+from sklearn.model_selection import KFold, train_test_split
+from threadpoolctl import threadpool_limits
+
+
+FAMILIES = ("direct_attention", "residual_attention", "additive_neural")
+DEFAULTS = {
+    "family": "direct_attention", "width": 32, "depth": 2,
+    "max_epochs": 160, "patience": 20, "min_epochs": 20,
+    "dropout": .15, "weight_decay": .01, "lr": .001,
+    "target_scope": "both", "target": "raw", "teacher_kind": "none",
+    "residual_penalty": 0., "batch_size": 256, "inner_fraction": .2,
+    "early_stop_min_delta": 1e-6, "pair_count": 0, "pair_names": None,
+    "teacher_oof_folds": 3,
+}
+SUPPORTED_FIELDS = tuple(DEFAULTS)
+
+
+def _digest(a):
+    return hashlib.sha256(np.asarray(a, dtype="<i8").tobytes()).hexdigest()
+
+
+def validate_recipe(recipe):
+    unknown = set(recipe) - set(DEFAULTS)
+    if unknown:
+        raise ValueError("Unsupported recipe fields: " + ", ".join(sorted(unknown)))
+    p = dict(DEFAULTS, **recipe)
+    for name in ("width", "depth", "max_epochs", "patience", "min_epochs",
+                 "batch_size", "pair_count", "teacher_oof_folds"):
+        if isinstance(p[name], bool) or int(p[name]) != p[name]:
+            raise ValueError(f"{name} must be an integer")
+        p[name] = int(p[name])
+    for name in ("dropout", "weight_decay", "lr", "residual_penalty",
+                 "inner_fraction", "early_stop_min_delta"):
+        p[name] = float(p[name])
+        if not np.isfinite(p[name]):
+            raise ValueError(f"{name} must be finite")
+    if p["family"] not in FAMILIES or p["target"] not in ("raw", "log"):
+        raise ValueError("Unknown neural family or target")
+    if p["target_scope"] not in ("iron", "time", "both") or p["teacher_kind"] not in ("none", "v16"):
+        raise ValueError("Unknown target_scope or teacher_kind")
+    if p["family"] == "residual_attention" and p["teacher_kind"] != "v16":
+        raise ValueError("residual_attention requires teacher_kind=v16")
+    if p["family"] == "direct_attention" and p["teacher_kind"] != "none":
+        raise ValueError("Use residual_attention for teacher-based attention")
+    if not (4 <= p["width"] <= 128 and p["width"] % 4 == 0 and 1 <= p["depth"] <= 4):
+        raise ValueError("width must be a multiple of 4 in [4,128]; depth counts 1..4 actual layers")
+    if not (1 <= p["max_epochs"] <= 800 and 1 <= p["patience"] <= 100 and 0 <= p["min_epochs"] <= p["max_epochs"]):
+        raise ValueError("Invalid epoch or patience bounds")
+    if not (0 <= p["dropout"] < .7 and 0 <= p["weight_decay"] <= 1 and 0 < p["lr"] <= .03):
+        raise ValueError("Invalid optimizer or dropout parameters")
+    if not (0 <= p["residual_penalty"] <= 10 and 0 <= p["early_stop_min_delta"] <= .01):
+        raise ValueError("Invalid residual penalty or stopping delta")
+    if p["residual_penalty"] and p["teacher_kind"] == "none":
+        raise ValueError("residual_penalty requires a teacher")
+    if not (16 <= p["batch_size"] <= 2048 and .1 <= p["inner_fraction"] <= .4):
+        raise ValueError("Invalid batch size or inner fraction")
+    if not (0 <= p["pair_count"] <= 16 and 2 <= p["teacher_oof_folds"] <= 5):
+        raise ValueError("Invalid additive pair count or OOF folds")
+    if p["pair_count"] and p["family"] != "additive_neural":
+        raise ValueError("pair_count applies only to additive_neural")
+    if p["pair_names"] is not None:
+        if p["family"] != "additive_neural" or p["pair_count"]:
+            raise ValueError("pair_names requires additive_neural and pair_count=0")
+        pairs = p["pair_names"]
+        if not isinstance(pairs, (list, tuple)) or len(pairs) > 16 or any(
+            not isinstance(v, (list, tuple)) or len(v) != 2 or
+            any(not isinstance(n, str) for n in v) or v[0] == v[1] for v in pairs
+        ):
+            raise ValueError("pair_names must contain at most 16 distinct-feature string pairs")
+        if len({tuple(sorted(v)) for v in pairs}) != len(pairs):
+            raise ValueError("Duplicate pair_names")
+        p["pair_names"] = [list(v) for v in pairs]
+    return p
+
+
+class Preprocess:
+    def fit(self, x):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            self.median = np.nanmedian(np.where(np.isfinite(x), x, np.nan), axis=0)
+        self.median = np.nan_to_num(self.median)
+        a = np.where(np.isfinite(x), x, self.median)
+        self.mean = a.mean(axis=0)
+        self.scale = np.maximum(a.std(axis=0), 1e-6)
+        return self
+
+    def transform(self, x):
+        a = np.where(np.isfinite(x), x, self.median)
+        return np.clip((a - self.mean) / self.scale, -12., 12.).astype(np.float32)
+
+
+def _legacy():
+    source = Path(__file__).resolve().parents[1] / "massdream_rrsi_v2_20260926" / "learners.py"
+    spec = importlib.util.spec_from_file_location("_overnight_legacy_learners", source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _teacher_v16(x, y, xe, feature_names):
+    return _legacy()._teacher_v16(x, y, xe, feature_names)
+
+
+def _teachers(x, y, xe, p, seed, feature_names, original_indices):
+    if p["teacher_kind"] == "none":
+        return None, None, {"kind": "none", "fit_count": 0}
+    oof = np.empty_like(y)
+    coverage = np.zeros(len(x), dtype=int)
+    trace = []
+    for tr, va in KFold(p["teacher_oof_folds"], shuffle=True, random_state=seed).split(x):
+        oof[va] = _teacher_v16(x[tr], y[tr], x[va], feature_names)
+        coverage[va] += 1
+        trace.append({"train_indices": original_indices[tr].tolist(),
+                      "prediction_indices": original_indices[va].tolist(),
+                      "overlap": 0})
+    if not np.all(coverage == 1):
+        raise RuntimeError("Invalid OOF coverage")
+    evaluation = _teacher_v16(x, y, xe, feature_names)
+    if not np.isfinite(oof).all() or not np.isfinite(evaluation).all() or np.any(oof <= 0) or np.any(evaluation <= 0):
+        raise FloatingPointError("Invalid teacher predictions")
+    return oof, evaluation, {"kind": "v16", "fit_count": p["teacher_oof_folds"] + 1,
+        "component_fit_count": 2 * (p["teacher_oof_folds"] + 1),
+        "oof": True, "oof_trace": trace, "coverage_exactly_once": True,
+        "evaluation_teacher_train_indices": original_indices.tolist(),
+        "source_sha256": _legacy()._history_components()[2],
+        "description": "Retrained V16 IMQ joint + pressure-Time components, not complete V20Y"}
+
+
+def _build_net(feature_count, p):
+    import torch
+    from torch import nn
+
+    class Attention(nn.Module):
+        def __init__(self):
+            super().__init__()
+            w = p["width"]
+            self.feature_weight = nn.Parameter(torch.randn(feature_count, w) * .05)
+            self.feature_bias = nn.Parameter(torch.randn(feature_count, w) * .05)
+            block = nn.TransformerEncoderLayer(w, nhead=4, dim_feedforward=2*w,
+                dropout=p["dropout"], activation="gelu", batch_first=True, norm_first=True)
+            self.blocks = nn.TransformerEncoder(block, p["depth"], enable_nested_tensor=False)
+            self.norm = nn.LayerNorm(w)
+            self.head = nn.Linear(w, 2)
+            nn.init.zeros_(self.head.weight)
+            nn.init.zeros_(self.head.bias)
+            self.skip = nn.Linear(feature_count, 2, bias=False)
+            nn.init.zeros_(self.skip.weight)
+
+        def forward(self, a):
+            h = a[:, :, None] * self.feature_weight + self.feature_bias
+            return self.head(self.norm(self.blocks(h).mean(dim=1))) + self.skip(a)
+
+    class Additive(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.pairs = p["_pair_indices"]
+            self.channels = feature_count + len(self.pairs)
+            w = p["width"]
+            self.input_weight = nn.Parameter(torch.randn(self.channels, w) * .15)
+            self.input_bias = nn.Parameter(torch.zeros(self.channels, w))
+            self.weights = nn.ParameterList([nn.Parameter(torch.randn(self.channels, w, w) / np.sqrt(w)) for _ in range(p["depth"]-1)])
+            self.biases = nn.ParameterList([nn.Parameter(torch.zeros(self.channels, w)) for _ in range(p["depth"]-1)])
+            self.head_weight = nn.Parameter(torch.zeros(self.channels, w, 2))
+            self.bias = nn.Parameter(torch.zeros(2))
+            self.drop = nn.Dropout(p["dropout"])
+
+        def forward(self, a):
+            if self.pairs:
+                a = torch.cat([a] + [(a[:, i] * a[:, j])[:, None] for i, j in self.pairs], dim=1)
+            h = self.drop(torch.nn.functional.gelu(a[:, :, None] * self.input_weight + self.input_bias))
+            for w, b in zip(self.weights, self.biases):
+                h = self.drop(torch.nn.functional.gelu(torch.einsum("bfh,fhk->bfk", h, w) + b))
+            return torch.einsum("bfh,fho->bo", h, self.head_weight) / np.sqrt(self.channels) + self.bias
+
+    return Additive() if p["family"] == "additive_neural" else Attention()
+
+
+def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, fixed_epochs=None):
+    import torch
+    torch.manual_seed(seed)
+    pre = Preprocess().fit(x)
+    a, ae = pre.transform(x), pre.transform(xe)
+    coordinates = np.log(y) if p["target"] == "log" else y
+    center = coordinates.mean(axis=0)
+    scale = np.maximum(coordinates.std(axis=0), 1e-6)
+    loss_scale = np.maximum(y.mean(axis=0), 1e-6)
+    teacher_train, teacher_eval, teacher_meta = _teachers(x, y, xe, p, seed, feature_names, original_indices)
+    def encode(t):
+        return ((np.log(t) if p["target"] == "log" else t) - center) / scale
+    bt = np.zeros_like(y) if teacher_train is None else encode(teacher_train)
+    be = np.zeros((len(xe), 2)) if teacher_eval is None else encode(teacher_eval)
+    if teacher_train is not None:
+        a, ae = np.column_stack([a, bt]).astype(np.float32), np.column_stack([ae, be]).astype(np.float32)
+    model = _build_net(a.shape[1], p)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=p["lr"], weight_decay=p["weight_decay"])
+    tx, ty, tb = [torch.tensor(v, dtype=torch.float32) for v in (a, y, bt)]
+    tc, ts, tls = [torch.tensor(v, dtype=torch.float32) for v in (center, scale, loss_scale)]
+    scope = [0, 1] if p["target_scope"] == "both" else [0] if p["target_scope"] == "iron" else [1]
+    mask = torch.zeros(2)
+    mask[scope] = 1.
+    def decode(z):
+        raw = z * ts + tc
+        return torch.exp(raw.clamp(-20, 20)) if p["target"] == "log" else raw
+    def predict(features, base):
+        model.eval()
+        outputs = []
+        with torch.no_grad():
+            for k in range(0, len(features), p["batch_size"]):
+                f = torch.tensor(features[k:k+p["batch_size"]], dtype=torch.float32)
+                b = torch.tensor(base[k:k+p["batch_size"]], dtype=torch.float32)
+                outputs.append(decode(b + model(f) * mask).numpy())
+        return np.concatenate(outputs).astype(np.float64)
+    rng = np.random.default_rng(seed)
+    curve, best_epoch, best_loss, stale = [], 0, float("inf"), 0
+    if stop_y is not None:
+        best_loss = float(np.mean(np.abs(predict(ae, be)[:, scope] - stop_y[:, scope]) / loss_scale[scope]))
+        curve.append({"epoch": 0, "inner_stop_normalized_mae": best_loss})
+    epochs = p["max_epochs"] if fixed_epochs is None else int(fixed_epochs)
+    for epoch in range(1, epochs + 1):
+        model.train()
+        order = rng.permutation(len(x))
+        total = 0.
+        for k in range(0, len(x), p["batch_size"]):
+            ix = order[k:k+p["batch_size"]]
+            correction = model(tx[ix]) * mask
+            prediction = decode(tb[ix] + correction)
+            data_loss = torch.mean(torch.abs(prediction[:, scope] - ty[ix][:, scope]) / tls[scope])
+            loss = data_loss
+            if p["residual_penalty"]:
+                delta = (prediction[:, scope] - decode(tb[ix])[:, scope]) / tls[scope]
+                loss = loss + p["residual_penalty"] * torch.mean(delta.square())
+            if not torch.isfinite(loss):
+                raise FloatingPointError("Nonfinite neural loss")
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 5.)
+            optimizer.step()
+            total += float(data_loss.detach()) * len(ix)
+        if stop_y is not None:
+            value = float(np.mean(np.abs(predict(ae, be)[:, scope] - stop_y[:, scope]) / loss_scale[scope]))
+            curve.append({"epoch": epoch, "inner_fit_normalized_mae": total / len(x), "inner_stop_normalized_mae": value})
+            if value < best_loss - p["early_stop_min_delta"]:
+                best_loss, best_epoch, stale = value, epoch, 0
+            else:
+                stale += 1
+            if epoch >= p["min_epochs"] and stale >= p["patience"]:
+                break
+    if stop_y is not None:
+        return None, {"best_epochs": best_epoch, "epochs_executed": epoch,
+            "best_inner_stop_normalized_mae": best_loss, "curve": curve,
+            "teacher": teacher_meta, "preprocessing_mean": pre.mean.tolist(),
+            "preprocessing_scale": pre.scale.tolist(), "target_mean": center.tolist(),
+            "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist()}
+    evaluation, training = predict(ae, be), predict(a, bt)
+    meta = {"actual_epochs": epochs, "trainable_parameters": sum(v.numel() for v in model.parameters()),
+        "optimization_steps": epochs * int(np.ceil(len(x) / p["batch_size"])),
+        "teacher": teacher_meta, "teacher_eval_predictions": teacher_eval,
+        "train_predictions": training, "train_prediction_teacher": "OOF teacher + fitted residual" if teacher_train is not None else "fitted direct model",
+        "preprocessing_mean": pre.mean.tolist(), "preprocessing_scale": pre.scale.tolist(),
+        "target_mean": center.tolist(), "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist()}
+    return evaluation, meta
+
+
+def fit_predict(recipe, X_train, y_train, X_eval, seed=260927, feature_names=None):
+    """Positive Nx2 predictions, metadata; ndarray diagnostics must be stripped for JSON.
+
+The outer evaluation matrix is used only for final inference. It cannot affect
+preprocessing, teacher fitting, gradient steps, or selected epochs. `depth` is
+the actual number of Transformer/additive layers, not a zero-based index.
+"""
+    import torch
+    started = time.perf_counter()
+    p = validate_recipe(recipe)
+    x, y, xe = [np.asarray(v, dtype=np.float64) for v in (X_train, y_train, X_eval)]
+    if x.ndim != 2 or xe.ndim != 2 or x.shape[1] != xe.shape[1] or y.shape != (len(x), 2) or len(x) < 30 or len(xe) < 1:
+        raise ValueError("Expected >=30 training rows, matching feature matrices, Nx2 targets")
+    if not np.isfinite(y).all() or np.any(y <= 0):
+        raise ValueError("Training targets must be finite and positive")
+    if feature_names is not None and len(feature_names) != x.shape[1]:
+        raise ValueError("feature_names do not match input width")
+    if p["pair_count"] > x.shape[1] * (x.shape[1] - 1) // 2:
+        raise ValueError("pair_count exceeds available input pairs")
+    if p["pair_names"] is not None:
+        if feature_names is None or len(set(feature_names)) != len(feature_names):
+            raise ValueError("pair_names requires unique feature_names")
+        if any(name not in feature_names for pair in p["pair_names"] for name in pair):
+            raise ValueError("Unknown feature in pair_names")
+        p["_pair_indices"] = [(list(feature_names).index(a), list(feature_names).index(b)) for a, b in p["pair_names"]]
+    else:
+        p["_pair_indices"] = [(i, j) for i in range(x.shape[1]) for j in range(i)][:p["pair_count"]]
+    indices = np.arange(len(x))
+    inner_train, inner_stop = train_test_split(indices, test_size=p["inner_fraction"], random_state=int(seed), shuffle=True)
+    torch.set_num_threads(1)
+    with threadpool_limits(limits=1):
+        _, inner = _stage(x[inner_train], y[inner_train], x[inner_stop], p, int(seed), feature_names, inner_train, stop_y=y[inner_stop])
+        prediction, final = _stage(x, y, xe, p, int(seed), feature_names, indices, fixed_epochs=inner["best_epochs"])
+    lower, upper = y.min(axis=0) * .2, y.max(axis=0) * 5.
+    if not np.isfinite(prediction).all():
+        raise FloatingPointError("Nonfinite final predictions")
+    clipped = int(np.sum((prediction < lower) | (prediction > upper)))
+    prediction = np.clip(prediction, lower, upper)
+    final.update({"recipe": {k: v for k, v in p.items() if not k.startswith("_")},
+        "actual_pair_indices": [list(v) for v in p["_pair_indices"]],
+        "pair_definition": "Subnets of fixed standardized feature products; no label-based pair selection",
+        "seed": int(seed), "inner": inner,
+        "inner_train_indices": inner_train.tolist(), "inner_stop_indices": inner_stop.tolist(),
+        "inner_train_indices_sha256": _digest(inner_train), "inner_stop_indices_sha256": _digest(inner_stop),
+        "train_rows": len(x), "evaluation_rows": len(xe), "input_dimensions": x.shape[1],
+        "fit_count": 2 + inner["teacher"].get("component_fit_count", 0) + final["teacher"].get("component_fit_count", 0),
+        "evaluation_labels_used": False, "early_stopping": "inner training split only, followed by fresh full-training refit",
+        "loss": "raw_target_normalized_MAE", "target_scope": p["target_scope"],
+        "prediction_bounds": [lower.tolist(), upper.tolist()], "clipped_prediction_values": clipped,
+        "runtime_seconds": time.perf_counter() - started,
+        "scope_limit": "Inactive targets retain teacher prediction or training-coordinate mean; caller may preserve its frozen reference column."})
+    return prediction, final

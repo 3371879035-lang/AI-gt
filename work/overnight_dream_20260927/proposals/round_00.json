@@ -1,0 +1,339 @@
+{
+  "schema_version": "night_research_proposal_v1",
+  "round": 0,
+  "round_index": 0,
+  "author": "codex_research_agent",
+  "agent": "/root/night_history_policy",
+  "created_at": "2026-09-27T01:11:45.441152+08:00",
+  "based_onEvidence": [
+    {
+      "path": "SUBMISSION_LEDGER.csv",
+      "sha256": "91b966ff2aa3592380a38b94fdee7247b0b868fddb0d914e6b37645566438f27"
+    },
+    {
+      "path": "CURRENT_BEST.json",
+      "sha256": "0207f0a8fc140c7f7ae97eac1b53e3024ea6614599de24b4f9d70b89bb4ef5ef"
+    },
+    {
+      "path": "COMPETITION_STATE.md",
+      "sha256": "a3ec326491d333676dfe2fdedd3b768607f0ea9fbb0f9c70068bf50cecd87d25"
+    },
+    {
+      "path": "work/round2_v2_20260922_96.2534/OFFICIAL_SCORE.json",
+      "sha256": "e30d4696df35802ea9c14caa61c04120884c6503164166b91d1196cbda382988"
+    },
+    {
+      "path": "work/dreamrsi_round2_v2_20260922_96.3589/README.md",
+      "sha256": "02bed5f031471b433e42dcd978c0fd422e1fe72787faf595ff9f0a64ff8ea60a"
+    },
+    {
+      "path": "work/dreamrsi_round2_v3_20260923_candidate/README.md",
+      "sha256": "76c61faae18276720fd5ea424fa7514efc21d12b4da85734b85ff28cb9be2067"
+    },
+    {
+      "path": "work/greedy_parallel_v13_v15_20260924/REPORT.md",
+      "sha256": "4e218b5c5381b85be229be40a556219dd62759790f739f4dc11525fb33ce4c0c"
+    },
+    {
+      "path": "work/v16_pressure_cross_target_20260924/REPORT.md",
+      "sha256": "c25e8dc23b2ffa44d7fa3ce5882970adfba5f8b2d104f69d83ffdb9048cb82fa"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/HISTORY_DIAGNOSIS.md",
+      "sha256": "8285f6bc083800fb4807e363ee6fba687b32211fab935c521a0e43b7c9808783"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/FAILURE_ANALYSIS_20260927.md",
+      "sha256": "8e186d5b39b0eb32a63ffaa173ded1582c90f01895b8b24a69c249ecb84519da"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/GENERALIZATION.json",
+      "sha256": "bf939641ad6c004777c0d394b4fe3a29446d1689aa1012160d8f3dd56ecfd185"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/AGENT_RESEARCH_LOG.md",
+      "sha256": "83108653d057bb5aaeda7e0051315f7075495e3ea5d47d9fddf6b11b3e6ab089"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/engine.py",
+      "sha256": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/run.py",
+      "sha256": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/runs/cpu_v2_01/round_02/REPLAY.json",
+      "sha256": "c21bf60e547ba693bfd66546d991147b1684eedfbb853c2c9205f63f4335b341"
+    },
+    {
+      "path": "work/overnight_dream_20260927/neural.py",
+      "sha256": "4c2a38d94f9d33473c89700f096b5e647c72325a6e9d225dd511720229ce0759"
+    },
+    {
+      "path": "work/overnight_dream_20260927/structural.py",
+      "sha256": "9139bae31ee6523c4050ce5d23e2ff1dbf22ec3559cc3069ed2f1b764ebf545b"
+    },
+    {
+      "path": "work/overnight_dream_20260927/HISTORY_AND_POLICY.md",
+      "sha256": "cb0dfcb811471bb3a8a5ec0c464a5c2055085efc4f05b79b4d23d4af9d8edaf3"
+    }
+  ],
+  "official_context": {
+    "split": "synthetic_round2_v2",
+    "rows": 322,
+    "current_best_score": 96.4825,
+    "score_source": "user-reported official feedback archived in repository; no independent leaderboard query",
+    "training_use": "Official aggregates are historical metadata only; no hidden-target reconstruction or sample labels inferred."
+  },
+  "known_previous_feedback": {
+    "time_residual_official_score": 96.4825,
+    "attention_extrapolated_official_score": 94.0391,
+    "attention_train_deep": 99.0575,
+    "attention_valid_deep": 94.8956,
+    "all_previous_replay_gain_components_zero": true,
+    "source_of_last_fact": "Historical round_02 REPLAY plus engine max(0) implementation; other ranking fields still differed."
+  },
+  "policy": {
+    "candidate_count": 7,
+    "minimum_attention_candidates": 2,
+    "max_candidates_per_exact_family": 2,
+    "first_batch_train_every_candidate": true,
+    "automatic_official_submission": false,
+    "outer_validation_labels_used_for_training": false,
+    "new_proposal_requires_completed_batch_feedback": true,
+    "untrained_outcome": null,
+    "search_gain_clipped_at_zero": false,
+    "negative_root_protection": "A single negative root is not a family veto; give substantive mechanism-changing descendants. After 2-3 unproductive edits, change hypothesis rather than sweep parameters.",
+    "extrapolation": "None in this batch; learners output directly, or structured teacher plus learned residual. No external mix coefficient in recipes.",
+    "confirmation": "Model seeds and frozen confirmation are later stages, not fabricated in this proposal."
+  },
+  "candidates": [
+    {
+      "id": "n00_direct_attention_nested_stop",
+      "island": "attention_independent",
+      "parent_id": null,
+      "hypothesis": "旧Attention的较差泛化部分来自没有内层早停和弱约束；独立字段注意力仍值得保留。这是新训练配方的首发，不是仅改变单项的因果消融。",
+      "recipe": {
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "both",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": null,
+        "teacher_oof_folds": 3,
+        "family": "direct_attention"
+      },
+      "expected_failure": "内层选择很早停止且外层仍差，可能表示通用全字段交互需要更多结构先验；若训练和外层都差，应与欠拟合区分。",
+      "success_diagnostic": "保存逐epoch内层学习/停止曲线及最终训练分；比较旧浅层raw Attention与同折基线的原始双目标差。正收益不是首轮继续研究的硬门槛，但不得只看训练分。"
+    },
+    {
+      "id": "n00_time_residual_attention_oof_teacher",
+      "island": "attention_structured_residual",
+      "parent_id": null,
+      "hypothesis": "先用折内V16结构组件解释主关系，再让Attention学习Time剩余交互，比让其重学全部信号容易泛化；每层教师均OOF，独立评价纠偏是否优于teacher-only。",
+      "recipe": {
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "lr": 0.0005,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "v16",
+        "residual_penalty": 0.1,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": null,
+        "teacher_oof_folds": 3,
+        "family": "residual_attention"
+      },
+      "expected_failure": "教师OOF误差与全训练教师误差分布不匹配，或Attention只适应OOF噪声；可能最优内层epoch为0，此时属于没有学到有效残差，不是结构成功。",
+      "success_diagnostic": "Time完整预测、teacher-only、同折V20Y三者分别记分；保存OOF覆盖/无重叠、内层epoch及残差幅度。不要将保留Iron零差当作Iron专家。"
+    },
+    {
+      "id": "n00_additive_neural_main_effects",
+      "island": "independent_additive",
+      "parent_id": null,
+      "hypothesis": "历史低维主函数成功提示小样本需要归纳约束；独立加性神经网络仅学习各字段主效应，是区别于任意字段Attention的独立起点。",
+      "recipe": {
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.1,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "both",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": null,
+        "teacher_oof_folds": 3,
+        "family": "additive_neural"
+      },
+      "expected_failure": "必要交互被删掉导致系统性欠拟合，训练和外层都不够好；单独加大宽度不解决缺交互。",
+      "success_diagnostic": "与本批同配置的named-product加性神经网络做同折/同种子配对，检查新增交互是否降低两目标误差且没有扩大泛化差。此案是结构对照，不能因首轮低分提前不执行。"
+    },
+    {
+      "id": "n00_additive_neural_named_products",
+      "island": "structured_interactions",
+      "parent_id": null,
+      "hypothesis": "在加性主效应外加入已记录有效的煤率×质量、下压差×焦比、上压差×焦比乘积子网，可用较少自由度捕获缺失关系；乘积上的一维子网不是任意二维曲面。",
+      "recipe": {
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.1,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "both",
+        "target": "raw",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "family": "additive_neural"
+      },
+      "expected_failure": "标准化乘积压缩丢失二维方向性，或同一交互对Iron无益而对Time有益；需保留目标级诊断，不全盘否定交互。",
+      "success_diagnostic": "除明确named-product通道外与main_effects配方相同；检查实际特征对metadata，比较配对目标误差、训练-验证差。若只有Time受益，后代可改目标专属结构。"
+    },
+    {
+      "id": "n00_shape_pressure_mae",
+      "island": "structured_time_iron",
+      "parent_id": null,
+      "hypothesis": "V3/V16有效的主函数及压力交互可在原尺度平滑MAE目标下重新学习；平滑惩罚约束复杂性，内部选正则，独立输出检验结构而非冠军混合。",
+      "recipe": {
+        "family": "shape_additive",
+        "target_scope": "both",
+        "target": "raw",
+        "knots": 5,
+        "pair_knots": 4,
+        "ridge": 10.0,
+        "pair_penalty": 20.0,
+        "roughness": 1.0,
+        "loss": "mae",
+        "irls_steps": 6,
+        "ridge_grid": [
+          1.0,
+          10.0,
+          50.0
+        ]
+      },
+      "expected_failure": "平滑强度不足或原尺度MAE优化不充分；也可能现有固定交互已经被旧模型充分解释，新的表达没有剩余增益。",
+      "success_diagnostic": "分别记录Iron/Time实际columns与pairs、内层正则候选分数、最终ridge、训练和外层误差；形状平滑不冒称物理单调性或守恒约束。"
+    },
+    {
+      "id": "n00_time_pls_nystrom_residual",
+      "island": "target_directed_kernel",
+      "parent_id": null,
+      "hypothesis": "Time结构教师后的残差可能集中在少数与目标相关的方向；训练内PLS低维投影与Nyström核表达局部非线性，比全字段神经网络更节省样本。",
+      "recipe": {
+        "family": "kernel_residual",
+        "target_scope": "time",
+        "target": "raw",
+        "kernel": "nystrom",
+        "projection": "pls",
+        "components": 4,
+        "rank": 96,
+        "gamma": 0.3,
+        "ridge": 10.0,
+        "oof_folds": 3,
+        "loss": "mae",
+        "irls_steps": 6
+      },
+      "expected_failure": "监督低维投影对残差噪声过拟合，或教师OOF误差并不代表全训练教师的剩余误差；不能从训练残差下降就推断有效。",
+      "success_diagnostic": "teacher-only与teacher+residual配对Time误差；保留投影/核/OOF元数据、训练分和外层分。与PCA路线比较时注明target scope与核也不同，不声称单因素因果。"
+    },
+    {
+      "id": "n00_dual_pca_fourier_residual",
+      "island": "orthogonal_kernel_origin",
+      "parent_id": null,
+      "hypothesis": "不用标签选择表示的PCA后随机傅里叶基，可检验监督投影之外的平滑残差假设，并同时寻找Iron和Time可复用关系。",
+      "recipe": {
+        "family": "kernel_residual",
+        "target_scope": "both",
+        "target": "raw",
+        "kernel": "rff",
+        "projection": "pca",
+        "components": 6,
+        "rank": 128,
+        "gamma": 0.15,
+        "ridge": 5.0,
+        "oof_folds": 3,
+        "loss": "mae",
+        "irls_steps": 6
+      },
+      "expected_failure": "最大特征方差方向与残差信号不重合，导致两目标都未进步；或固定随机基表现有较大seed方差。",
+      "success_diagnostic": "保存teacher-only与完整模型逐目标收益；后续仅对实际有信号配方追加独立模型种子，避免将单seed偶然峰值当结构突破。"
+    }
+  ],
+  "not_claimed": [
+    "No new training result exists when this proposal was written.",
+    "These are 7 actual LLM proposals, not thousands of LLM calls.",
+    "The bounded adapter set is not unrestricted self-modifying research code.",
+    "No prior claim guarantees absence of overfitting; nested training diagnostics and external-fold evaluation test for it."
+  ],
+  "seeds": [
+    260927,
+    260928
+  ],
+  "seed_rationale": "Each of the seven frozen recipes is repeated with two training random seeds to expose seed sensitivity before deeper branching. This is seven structures and fourteen tasks (42 outer-fold fits under three-fold evaluation), not fourteen new structures. Later confirmation seeds remain a separate stage; repeating the same historical rows does not create independent data.",
+  "revisions": [
+    {
+      "revised_at": "2026-09-27T01:14:26.510488+08:00",
+      "author": "codex_research_agent",
+      "agent": "/root/night_history_policy",
+      "change": "Added two first-batch training seeds; candidate recipes, hypotheses and original evidence hashes unchanged.",
+      "based_on": "Root supervisor requested repeated training seeds to reduce reliance on a one-seed peak. No new candidate result was available or inspected for this amendment.",
+      "previous_proposal_sha256": "deed0e9ff466917231ce41f0526e6c66698cc87efdd3a94a914078cfbaa71c49",
+      "seeds": [
+        260927,
+        260928
+      ],
+      "recipe_count": 7,
+      "task_count": 14,
+      "outer_fold_fit_count_if_three_folds": 42
+    }
+  ]
+}
