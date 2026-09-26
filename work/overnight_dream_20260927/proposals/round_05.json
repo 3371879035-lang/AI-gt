@@ -1,0 +1,875 @@
+{
+  "schema_version": "night_research_proposal_v1",
+  "round": 5,
+  "round_index": 5,
+  "author": "codex_research_agent",
+  "agent": "/root",
+  "created_at": "2026-09-26T19:03:41.619994+00:00",
+  "based_onEvidence": [
+    {
+      "path": "runs/night_01/feedback/development_r04.json",
+      "sha256": "967e0488aaea36bd76c9e2c87b97944aec32ae2043d76f3f3224c29223dc3f08"
+    },
+    {
+      "path": "runs/night_01/reviews/round04_main_decomposition.json",
+      "sha256": "e05deb74511709862d1fbaac8b07ff75d07090eae2089056149dec596abfa380"
+    },
+    {
+      "path": "runs/night_01/replay_round04_budget1800.json",
+      "sha256": "08bf1ffcfafb2fc17949f5b79d59b0bc0f648135f50179928cbfdfcff0f3ad1f"
+    },
+    {
+      "path": "ROUND_04_REVIEW.md",
+      "sha256": "cac910c103072e2d9582b82676fd955242e01a71ce77b9e4d6045b067d0b4e89"
+    }
+  ],
+  "seeds": [
+    260927,
+    260928
+  ],
+  "recipe_count": 6,
+  "mechanism_count": 6,
+  "seed_specific_entries": 12,
+  "rationale": "Warmup fixes much of generalization gap but no stable residualAttention gain. Restrict token connectivity structurally; extend Time additive capacity only where bothseeds supported it. Code review found post-pooling LayerNorm globally couples disconnected token components. Add explicit token_norm readout and matched full-graph readout controls; graph-only claim withdrawn beforetraining.",
+  "policy": {
+    "protected_attention_recipes": 5,
+    "unknown_reward": null,
+    "abandoned_this_round": [
+      "teacher tweaks",
+      "warmup length sweeps",
+      "Iron additive width sweeps"
+    ],
+    "next_if_stall": "Switch independent prediction mechanism or residual/noise diagnostics instead of another token tweak."
+  },
+  "candidates": [
+    {
+      "id": "n05_time_sparse_frozen_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r04_270215a09691",
+      "island": "declared_graph_attention",
+      "hypothesis": "全连接Attention在冻结主模型后仍无稳定增益；限制连接到声明交互检验多余连接方差。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "success_diagnostic": "连接图与读出联合改变；比较主模型单独预测与最终Time，和同seed全连接父代。；归一化在每token内进行，避免汇总后的全局耦合。",
+      "expected_failure": "声明图遗漏有效关系或模型仍拟合噪声；扩容可能过拟合。失败保留不伪造收益。"
+    },
+    {
+      "id": "n05_iron_sparse_frozen_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r04_d1acf32292cf",
+      "island": "declared_graph_attention",
+      "hypothesis": "在Iron验证声明交互图是否比全连接更可泛化。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "iron",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "fuel_rate",
+            "all_quality"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "air_volume",
+          "oxygen",
+          "pig",
+          "total_press_diff",
+          "consumption",
+          "fuel_rate",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "all_quality",
+          "lower_press_diff",
+          "coal_rate",
+          "air_press_ratio"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "success_diagnostic": "同seed图结构对照；保留冻结主模型独立预测及后续轮数。；归一化在每token内进行，避免汇总后的全局耦合。",
+      "expected_failure": "声明图遗漏有效关系或模型仍拟合噪声；扩容可能过拟合。失败保留不伪造收益。"
+    },
+    {
+      "id": "n05_time_sparse_independent_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r02_b0ccde44389b",
+      "island": "declared_graph_attention",
+      "hypothesis": "独立TimeAttention采用限制连接，检验无需主模型教师的结构归纳偏置。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "success_diagnostic": "与紧凑log全连接父代图与读出不同；显式乘积token只连接源变量。；归一化在每token内进行，避免汇总后的全局耦合。",
+      "expected_failure": "声明图遗漏有效关系或模型仍拟合噪声；扩容可能过拟合。失败保留不伪造收益。"
+    },
+    {
+      "id": "n05_time_width64_additive_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r04_1a6ba0b52333",
+      "island": "additive_capacity_control",
+      "hypothesis": "width32比width16两seed都改善且泛化差距小，单独扩到64检验剩余容量限制。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 64,
+        "depth": 3,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": false,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 0,
+        "freeze_main_after_warmup": false
+      },
+      "edits_from_parent": {
+        "width": 64
+      },
+      "success_diagnostic": "保持depth3和训练规则，训练/验证及两seed均报告；无进步不继续无限加宽。",
+      "expected_failure": "声明图遗漏有效关系或模型仍拟合噪声；扩容可能过拟合。失败保留不伪造收益。"
+    },
+    {
+      "id": "n05_time_sparse_frozen_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r04_4df89035ade8",
+      "island": "declared_graph_attention",
+      "hypothesis": "全连接Attention在冻结主模型后仍无稳定增益；限制连接到声明交互检验多余连接方差。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "success_diagnostic": "连接图与读出联合改变；比较主模型单独预测与最终Time，和同seed全连接父代。；归一化在每token内进行，避免汇总后的全局耦合。",
+      "expected_failure": "声明图遗漏有效关系或模型仍拟合噪声；扩容可能过拟合。失败保留不伪造收益。"
+    },
+    {
+      "id": "n05_iron_sparse_frozen_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r04_8ab2d56a177c",
+      "island": "declared_graph_attention",
+      "hypothesis": "在Iron验证声明交互图是否比全连接更可泛化。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "iron",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "fuel_rate",
+            "all_quality"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "air_volume",
+          "oxygen",
+          "pig",
+          "total_press_diff",
+          "consumption",
+          "fuel_rate",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "all_quality",
+          "lower_press_diff",
+          "coal_rate",
+          "air_press_ratio"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "success_diagnostic": "同seed图结构对照；保留冻结主模型独立预测及后续轮数。；归一化在每token内进行，避免汇总后的全局耦合。",
+      "expected_failure": "声明图遗漏有效关系或模型仍拟合噪声；扩容可能过拟合。失败保留不伪造收益。"
+    },
+    {
+      "id": "n05_time_sparse_independent_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r02_ccf9d3589a52",
+      "island": "declared_graph_attention",
+      "hypothesis": "独立TimeAttention采用限制连接，检验无需主模型教师的结构归纳偏置。",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm"
+      },
+      "success_diagnostic": "与紧凑log全连接父代图与读出不同；显式乘积token只连接源变量。；归一化在每token内进行，避免汇总后的全局耦合。",
+      "expected_failure": "声明图遗漏有效关系或模型仍拟合噪声；扩容可能过拟合。失败保留不伪造收益。"
+    },
+    {
+      "id": "n05_time_width64_additive_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r04_8f165126c688",
+      "island": "additive_capacity_control",
+      "hypothesis": "width32比width16两seed都改善且泛化差距小，单独扩到64检验剩余容量限制。",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 64,
+        "depth": 3,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": false,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 0,
+        "freeze_main_after_warmup": false
+      },
+      "edits_from_parent": {
+        "width": 64
+      },
+      "success_diagnostic": "保持depth3和训练规则，训练/验证及两seed均报告；无进步不继续无限加宽。",
+      "expected_failure": "声明图遗漏有效关系或模型仍拟合噪声；扩容可能过拟合。失败保留不伪造收益。"
+    },
+    {
+      "id": "n05_time_token_pool_frozen_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r04_270215a09691",
+      "island": "attention_readout_control",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_pooling": "token_norm"
+      },
+      "hypothesis": "原LayerNorm位于token均值之后，会全局耦合变量；仅改变读出顺序检验该归纳偏置，不改变全连接图。",
+      "success_diagnostic": "与原父代比较读出影响；与本轮对应稀疏图版本比较图影响。",
+      "expected_failure": "逐token归一化可能损失幅值信息，验证表现下降；保存负结果。"
+    },
+    {
+      "id": "n05_time_token_pool_independent_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r02_b0ccde44389b",
+      "island": "attention_readout_control",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_pooling": "token_norm"
+      },
+      "hypothesis": "原LayerNorm位于token均值之后，会全局耦合变量；仅改变读出顺序检验该归纳偏置，不改变全连接图。",
+      "success_diagnostic": "与原父代比较读出影响；与本轮对应稀疏图版本比较图影响。",
+      "expected_failure": "逐token归一化可能损失幅值信息，验证表现下降；保存负结果。"
+    },
+    {
+      "id": "n05_time_token_pool_frozen_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r04_4df89035ade8",
+      "island": "attention_readout_control",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_pooling": "token_norm"
+      },
+      "hypothesis": "原LayerNorm位于token均值之后，会全局耦合变量；仅改变读出顺序检验该归纳偏置，不改变全连接图。",
+      "success_diagnostic": "与原父代比较读出影响；与本轮对应稀疏图版本比较图影响。",
+      "expected_failure": "逐token归一化可能损失幅值信息，验证表现下降；保存负结果。"
+    },
+    {
+      "id": "n05_time_token_pool_independent_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r02_ccf9d3589a52",
+      "island": "attention_readout_control",
+      "recipe": {
+        "family": "direct_attention",
+        "width": 32,
+        "depth": 2,
+        "max_epochs": 180,
+        "patience": 24,
+        "min_epochs": 30,
+        "dropout": 0.15,
+        "weight_decay": 0.01,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "attention_pooling": "token_norm"
+      },
+      "edits_from_parent": {
+        "attention_pooling": "token_norm"
+      },
+      "hypothesis": "原LayerNorm位于token均值之后，会全局耦合变量；仅改变读出顺序检验该归纳偏置，不改变全连接图。",
+      "success_diagnostic": "与原父代比较读出影响；与本轮对应稀疏图版本比较图影响。",
+      "expected_failure": "逐token归一化可能损失幅值信息，验证表现下降；保存负结果。"
+    }
+  ],
+  "implementation_evidence": [
+    {
+      "path": "neural.py",
+      "sha256": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313"
+    },
+    {
+      "path": "tests/test_neural_graph.py",
+      "sha256": "459546c82ca514ed9c2888bdd4a7a95b1db1844fd5321d0a1ca93449bb766c12"
+    }
+  ],
+  "validation_tests_passed": 84
+}

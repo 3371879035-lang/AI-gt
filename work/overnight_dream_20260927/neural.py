@@ -31,6 +31,8 @@ DEFAULTS = {
     "additive_attention": False, "attention_scale": .1,
     "attention_width": 32, "attention_depth": 1, "teacher_eval_mode": "full",
     "main_warmup_epochs": 0, "freeze_main_after_warmup": False,
+    "attention_graph": "full",
+    "attention_pooling": "post_norm",
 }
 SUPPORTED_FIELDS = tuple(DEFAULTS)
 
@@ -60,6 +62,19 @@ def validate_recipe(recipe):
         raise ValueError("additive_attention must be boolean")
     if p["additive_attention"] and p["family"] != "additive_neural":
         raise ValueError("additive_attention requires additive_neural")
+    if p["attention_graph"] not in ("full", "declared_pairs"):
+        raise ValueError("attention_graph must be full or declared_pairs")
+    if p["attention_pooling"] not in ("post_norm", "token_norm"):
+        raise ValueError("attention_pooling must be post_norm or token_norm")
+    if p["attention_pooling"] != "post_norm" and p["family"] == "additive_neural" and not p["additive_attention"]:
+        raise ValueError("attention_pooling requires an attention branch")
+    if p["attention_graph"] != "full":
+        if p["family"] == "additive_neural" and not p["additive_attention"]:
+            raise ValueError("attention_graph requires an attention branch")
+        if not p["pair_names"]:
+            raise ValueError("declared_pairs requires nonempty explicit pair_names")
+        if p["attention_pooling"] != "token_norm":
+            raise ValueError("declared_pairs requires token_norm pooling to preserve disconnected-component isolation")
     if not (0 < p["attention_scale"] <= 1 and 4 <= p["attention_width"] <= 128
             and p["attention_width"] % 4 == 0 and 1 <= p["attention_depth"] <= 4):
         raise ValueError("Invalid attention branch scale, width or depth")
@@ -193,6 +208,38 @@ def _teachers(x, y, xe, p, seed, feature_names, original_indices):
             if crossfit_mean else "One teacher refitted on all stage-training rows")}
 
 
+def _attention_graph(feature_count, p):
+    """Boolean forbidden-edge mask; no links through unpaired/teacher tokens.
+
+    These are layer-local edges. Multiple layers can propagate information along
+    paths in the declared graph; disconnected components remain isolated.
+    """
+    if p.get("attention_graph", "full") == "full":
+        return None, {"attention_graph": "full", "attention_token_count": feature_count,
+            "attention_allowed_directed_edges": feature_count * feature_count,
+            "attention_allowed_off_diagonal_edges": feature_count * (feature_count - 1)}
+    pairs = p["_pair_indices"]
+    appended = p["family"] != "additive_neural"
+    base_count = feature_count - len(pairs) if appended else feature_count
+    original_count = len(p["_input_indices"]) if "_input_indices" in p else base_count - (2 if p["teacher_kind"] != "none" else 0)
+    allowed = np.eye(feature_count, dtype=bool)
+    product_links = []
+    for offset, (i, j) in enumerate(pairs):
+        if not (0 <= i < original_count and 0 <= j < original_count):
+            raise ValueError("Declared attention endpoints must be original network features")
+        allowed[i, j] = allowed[j, i] = True
+        if appended:
+            k = base_count + offset
+            allowed[k, i] = allowed[i, k] = True
+            allowed[k, j] = allowed[j, k] = True
+            product_links.append({"token": k, "sources": [i, j]})
+    return ~allowed, {"attention_graph": "declared_pairs", "attention_token_count": feature_count,
+        "attention_allowed_directed_edges": int(allowed.sum()),
+        "attention_allowed_off_diagonal_edges": int(allowed.sum()) - feature_count,
+        "attention_product_links": product_links,
+        "attention_graph_semantics": "Layer-local undirected declared edges plus self; depth permits multi-hop paths within connected components"}
+
+
 def _build_net(feature_count, p):
     import torch
     from torch import nn
@@ -212,10 +259,18 @@ def _build_net(feature_count, p):
             nn.init.zeros_(self.head.bias)
             self.skip = nn.Linear(feature_count, 2, bias=False)
             nn.init.zeros_(self.skip.weight)
+            forbidden, self.graph_metadata = _attention_graph(feature_count, p)
+            self.register_buffer("attention_mask", None if forbidden is None else torch.tensor(forbidden, dtype=torch.bool))
+
+        def encode_tokens(self, a):
+            h = a[:, :, None] * self.feature_weight + self.feature_bias
+            # Keep the unrestricted path exactly as before, including call shape.
+            return self.blocks(h) if self.attention_mask is None else self.blocks(h, mask=self.attention_mask)
 
         def forward(self, a):
-            h = a[:, :, None] * self.feature_weight + self.feature_bias
-            return self.head(self.norm(self.blocks(h).mean(dim=1))) + self.skip(a)
+            h = self.encode_tokens(a)
+            pooled = self.norm(h).mean(dim=1) if p.get("attention_pooling", "post_norm") == "token_norm" else self.norm(h.mean(dim=1))
+            return self.head(pooled) + self.skip(a)
 
     class Additive(nn.Module):
         def __init__(self):
@@ -315,6 +370,8 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
         architecture_meta.update(main_parameters=sum(v.numel() for v in model.main.parameters()),
             attention_parameters=sum(v.numel() for v in model.attention.parameters()),
             attention_scale=p["attention_scale"], attention_input_dimensions=a.shape[1])
+    if p["additive_attention"] or p["family"] != "additive_neural":
+        architecture_meta.update(_attention_graph(a.shape[1], p)[1], attention_pooling=p["attention_pooling"])
     tx, ty, tb = [torch.tensor(v, dtype=torch.float32) for v in (a, y, bt)]
     tc, ts, tls = [torch.tensor(v, dtype=torch.float32) for v in (center, scale, loss_scale)]
     scope = [0, 1] if p["target_scope"] == "both" else [0] if p["target_scope"] == "iron" else [1]
