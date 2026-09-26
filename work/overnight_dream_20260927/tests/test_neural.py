@@ -248,3 +248,119 @@ def test_nonunit_residual_gain_is_applied_to_inference(monkeypatch, target):
     delta = np.array([.3, .4]) * meta["correction_gain"] * np.array(meta["target_scale"])
     expected = np.exp(np.log(teacher_eval) + delta) if target == "log" else teacher_eval + delta
     np.testing.assert_allclose(pred, expected, rtol=1e-6, atol=1e-5)
+
+
+def test_joint_attention_gets_gradients_from_zero_head_and_original_inputs():
+    import torch
+    torch.set_num_threads(1)
+    torch.manual_seed(123)
+    p = neural.validate_recipe(small("additive_neural", additive_attention=True,
+        attention_width=8, attention_scale=.1, pair_names=[["a", "b"]], pair_mode="bivariate"))
+    p["_pair_indices"] = [(0, 1)]
+    net = neural._build_net(5, p).eval()
+    x = torch.randn(16, 5)
+    target = torch.stack([x[:, 0] * x[:, 1], x[:, 2] + 1], dim=1)
+    assert net.main.channels == 6
+    assert net.attention.feature_weight.shape == (5, 8)
+    torch.testing.assert_close(net(x), torch.zeros((16, 2)))
+    opt = torch.optim.AdamW(net.parameters(), lr=.01, weight_decay=0)
+    for step in range(2):
+        opt.zero_grad()
+        (net(x) - target).square().mean().backward()
+        assert net.main.head_weight.grad.abs().sum() > 0
+        assert net.attention.head.weight.grad.abs().sum() > 0
+        if step == 1:
+            assert net.attention.feature_weight.grad.abs().sum() > 0
+        opt.step()
+    assert net.attention(x).abs().sum() > 0
+    torch.testing.assert_close(net(x), net.main(x) + .1 * net.attention(x))
+
+
+@pytest.mark.parametrize("recipe", [
+    {"additive_attention": 1}, {"additive_attention": True},
+    {"attention_scale": .5}, {"attention_width": 8}, {"attention_depth": 2},
+    {"family": "additive_neural", "additive_attention": True, "attention_scale": 0},
+    {"family": "additive_neural", "additive_attention": True, "attention_width": 7},
+    {"family": "additive_neural", "additive_attention": True, "attention_depth": 0},
+    {"teacher_eval_mode": "unknown"}, {"teacher_eval_mode": "crossfit_mean"},
+])
+def test_invalid_joint_attention_and_teacher_settings_fail(recipe):
+    with pytest.raises(ValueError):
+        neural.validate_recipe(recipe)
+
+
+def test_full_teacher_default_and_disabled_joint_branch_preserve_predictions():
+    x, y, xe = data()
+    old, old_meta = neural.fit_predict(small("additive_neural", pair_count=2), x, y, xe, seed=35)
+    explicit, meta = neural.fit_predict(small("additive_neural", pair_count=2,
+        additive_attention=False, attention_scale=.1, attention_width=32, attention_depth=1,
+        teacher_eval_mode="full"), x, y, xe, seed=35)
+    np.testing.assert_array_equal(old, explicit)
+    np.testing.assert_array_equal(old_meta["train_predictions"], meta["train_predictions"])
+    assert old_meta["inner"] == meta["inner"]
+
+
+def test_crossfit_mean_uses_only_fold_fits_and_same_oof_training(monkeypatch):
+    x, y, xe = data()
+    x[:, 0] = np.arange(len(x))
+    xe[:, 0] = 1000 + np.arange(len(xe))
+    calls = []
+    def teacher(tx, ty, ex, feature_names):
+        calls.append((set(tx[:, 0].astype(int)), ex[:, 0].astype(int).tolist()))
+        # Row-count dependence distinguishes averaging fold fits from a full fit.
+        return np.tile(ty.mean(axis=0) + len(tx) * .1, (len(ex), 1))
+    monkeypatch.setattr(neural, "_teacher_v16", teacher)
+    monkeypatch.setattr(neural, "_legacy", lambda: types.SimpleNamespace(_history_components=lambda: (None, None, {})))
+    recipe = neural.validate_recipe(small("residual_attention", teacher_kind="v16", teacher_eval_mode="crossfit_mean"))
+    oof, pred, meta = neural._teachers(x, y, xe, recipe, 41, None, np.arange(len(x)))
+    assert len(calls) == 3 == meta["fit_count"]
+    assert meta["component_fit_count"] == 6
+    means = []
+    for (fit_ids, query_ids), trace in zip(calls, meta["oof_trace"]):
+        assert len(fit_ids) == 48
+        assert query_ids[-len(xe):] == xe[:, 0].astype(int).tolist()
+        assert fit_ids.isdisjoint(query_ids)
+        assert sorted(fit_ids) == sorted(trace["train_indices"])
+        means.append(y[list(fit_ids)].mean(axis=0) + len(fit_ids) * .1)
+    np.testing.assert_allclose(pred, np.tile(np.mean(means, axis=0), (len(xe), 1)))
+    assert meta["evaluation_teacher_train_indices"] is None
+    assert len(meta["evaluation_teacher_fold_train_indices"]) == 3
+    calls.clear()
+    full_oof, full_pred, full_meta = neural._teachers(x, y, xe, dict(recipe, teacher_eval_mode="full"), 41, None, np.arange(len(x)))
+    assert len(calls) == 4 == full_meta["fit_count"]
+    np.testing.assert_array_equal(oof, full_oof)
+    assert not np.allclose(pred, full_pred)
+
+
+def test_hybrid_crossfit_nested_stopping_and_outer_independence(monkeypatch):
+    x, y, xe = data()
+    x[:, 0] = np.arange(len(x))
+    xe[:, 0] = 1000 + np.arange(len(xe))
+    calls = []
+    def teacher(tx, ty, ex, feature_names):
+        calls.append((set(tx[:, 0].astype(int)), set(ex[:, 0].astype(int))))
+        return np.tile(ty.mean(axis=0), (len(ex), 1))
+    monkeypatch.setattr(neural, "_teacher_v16", teacher)
+    monkeypatch.setattr(neural, "_legacy", lambda: types.SimpleNamespace(_history_components=lambda: (None, None, {})))
+    recipe = small("additive_neural", teacher_kind="v16", teacher_eval_mode="crossfit_mean",
+        additive_attention=True, attention_width=8, attention_scale=.5, target="log",
+        pair_names=[["b", "c"]], pair_mode="bivariate")
+    names = ["a", "b", "c", "d", "e"]
+    pred, meta = neural.fit_predict(recipe, x, y, xe, seed=14, feature_names=names)
+    assert len(calls) == 6
+    assert meta["fit_count"] == 14  # Two networks + 6 fits of two teacher components.
+    inner_train, inner_stop = set(meta["inner_train_indices"]), set(meta["inner_stop_indices"])
+    for train_ids, query_ids in calls[:3]:
+        assert train_ids < inner_train
+        assert train_ids.isdisjoint(inner_stop)
+        assert inner_stop <= query_ids
+        assert train_ids.isdisjoint(query_ids)
+    assert meta["main_parameters"] + meta["attention_parameters"] == meta["trainable_parameters"]
+    assert meta["attention_input_dimensions"] == 7  # Five originals plus two teacher columns.
+    assert meta["pair_tokens"]["count"] == 0
+    reverse, reverse_meta = neural.fit_predict(recipe, x, y, xe[::-1], seed=14, feature_names=names)
+    np.testing.assert_allclose(reverse, pred[::-1], rtol=1e-6)
+    assert meta["inner"] == reverse_meta["inner"]
+    _, changed = neural.fit_predict(recipe, x, y, xe * 100, seed=14, feature_names=names)
+    assert meta["inner"] == changed["inner"]
+    np.testing.assert_array_equal(meta["train_predictions"], changed["train_predictions"])

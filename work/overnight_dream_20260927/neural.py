@@ -28,6 +28,8 @@ DEFAULTS = {
     "early_stop_min_delta": 1e-6, "pair_count": 0, "pair_names": None,
     "teacher_oof_folds": 3, "pair_mode": "product",
     "input_features": None, "residual_scale": "target",
+    "additive_attention": False, "attention_scale": .1,
+    "attention_width": 32, "attention_depth": 1, "teacher_eval_mode": "full",
 }
 SUPPORTED_FIELDS = tuple(DEFAULTS)
 
@@ -42,17 +44,31 @@ def validate_recipe(recipe):
         raise ValueError("Unsupported recipe fields: " + ", ".join(sorted(unknown)))
     p = dict(DEFAULTS, **recipe)
     for name in ("width", "depth", "max_epochs", "patience", "min_epochs",
-                 "batch_size", "pair_count", "teacher_oof_folds"):
+                 "batch_size", "pair_count", "teacher_oof_folds", "attention_width", "attention_depth"):
         if isinstance(p[name], bool) or int(p[name]) != p[name]:
             raise ValueError(f"{name} must be an integer")
         p[name] = int(p[name])
     for name in ("dropout", "weight_decay", "lr", "residual_penalty",
-                 "inner_fraction", "early_stop_min_delta"):
+                 "inner_fraction", "early_stop_min_delta", "attention_scale"):
         p[name] = float(p[name])
         if not np.isfinite(p[name]):
             raise ValueError(f"{name} must be finite")
     if p["family"] not in FAMILIES or p["target"] not in ("raw", "log"):
         raise ValueError("Unknown neural family or target")
+    if not isinstance(p["additive_attention"], bool):
+        raise ValueError("additive_attention must be boolean")
+    if p["additive_attention"] and p["family"] != "additive_neural":
+        raise ValueError("additive_attention requires additive_neural")
+    if not (0 < p["attention_scale"] <= 1 and 4 <= p["attention_width"] <= 128
+            and p["attention_width"] % 4 == 0 and 1 <= p["attention_depth"] <= 4):
+        raise ValueError("Invalid attention branch scale, width or depth")
+    if not p["additive_attention"] and any(p[k] != DEFAULTS[k] for k in
+            ("attention_scale", "attention_width", "attention_depth")):
+        raise ValueError("Customized attention branch settings require additive_attention")
+    if p["teacher_eval_mode"] not in ("full", "crossfit_mean"):
+        raise ValueError("teacher_eval_mode must be full or crossfit_mean")
+    if p["teacher_eval_mode"] != "full" and p["teacher_kind"] != "v16":
+        raise ValueError("teacher_eval_mode=crossfit_mean requires teacher_kind=v16")
     if p["target_scope"] not in ("iron", "time", "both") or p["teacher_kind"] not in ("none", "v16"):
         raise ValueError("Unknown target_scope or teacher_kind")
     if p["family"] == "residual_attention" and p["teacher_kind"] != "v16":
@@ -138,23 +154,34 @@ def _teachers(x, y, xe, p, seed, feature_names, original_indices):
     oof = np.empty_like(y)
     coverage = np.zeros(len(x), dtype=int)
     trace = []
+    evaluation_folds = []
+    crossfit_mean = p["teacher_eval_mode"] == "crossfit_mean"
     for tr, va in KFold(p["teacher_oof_folds"], shuffle=True, random_state=seed).split(x):
-        oof[va] = _teacher_v16(x[tr], y[tr], x[va], feature_names)
+        queries = np.vstack([x[va], xe]) if crossfit_mean else x[va]
+        fold_predictions = _teacher_v16(x[tr], y[tr], queries, feature_names)
+        oof[va] = fold_predictions[:len(va)]
+        if crossfit_mean:
+            evaluation_folds.append(fold_predictions[len(va):])
         coverage[va] += 1
         trace.append({"train_indices": original_indices[tr].tolist(),
                       "prediction_indices": original_indices[va].tolist(),
                       "overlap": 0})
     if not np.all(coverage == 1):
         raise RuntimeError("Invalid OOF coverage")
-    evaluation = _teacher_v16(x, y, xe, feature_names)
+    evaluation = (np.mean(evaluation_folds, axis=0) if crossfit_mean else
+        _teacher_v16(x, y, xe, feature_names))
     if not np.isfinite(oof).all() or not np.isfinite(evaluation).all() or np.any(oof <= 0) or np.any(evaluation <= 0):
         raise FloatingPointError("Invalid teacher predictions")
-    return oof, evaluation, {"kind": "v16", "fit_count": p["teacher_oof_folds"] + 1,
-        "component_fit_count": 2 * (p["teacher_oof_folds"] + 1),
+    fit_count = p["teacher_oof_folds"] + (0 if crossfit_mean else 1)
+    return oof, evaluation, {"kind": "v16", "fit_count": fit_count,
+        "component_fit_count": 2 * fit_count, "evaluation_mode": p["teacher_eval_mode"],
         "oof": True, "oof_trace": trace, "coverage_exactly_once": True,
-        "evaluation_teacher_train_indices": original_indices.tolist(),
+        "evaluation_teacher_train_indices": None if crossfit_mean else original_indices.tolist(),
+        "evaluation_teacher_fold_train_indices": [f["train_indices"] for f in trace] if crossfit_mean else None,
         "source_sha256": _legacy()._history_components()[2],
-        "description": "Retrained V16 IMQ joint + pressure-Time components, not complete V20Y"}
+        "description": "Retrained V16 IMQ joint + pressure-Time components, not complete V20Y",
+        "evaluation_aggregation": ("Mean of K fold-trained teachers; OOF train rows each see one teacher. Equal fit sizes do not imply matched prediction variance."
+            if crossfit_mean else "One teacher refitted on all stage-training rows")}
 
 
 def _build_net(feature_count, p):
@@ -162,14 +189,14 @@ def _build_net(feature_count, p):
     from torch import nn
 
     class Attention(nn.Module):
-        def __init__(self):
+        def __init__(self, width=None, depth=None):
             super().__init__()
-            w = p["width"]
+            w = p["width"] if width is None else width
             self.feature_weight = nn.Parameter(torch.randn(feature_count, w) * .05)
             self.feature_bias = nn.Parameter(torch.randn(feature_count, w) * .05)
             block = nn.TransformerEncoderLayer(w, nhead=4, dim_feedforward=2*w,
                 dropout=p["dropout"], activation="gelu", batch_first=True, norm_first=True)
-            self.blocks = nn.TransformerEncoder(block, p["depth"], enable_nested_tensor=False)
+            self.blocks = nn.TransformerEncoder(block, p["depth"] if depth is None else depth, enable_nested_tensor=False)
             self.norm = nn.LayerNorm(w)
             self.head = nn.Linear(w, 2)
             nn.init.zeros_(self.head.weight)
@@ -212,7 +239,18 @@ def _build_net(feature_count, p):
                 h = self.drop(torch.nn.functional.gelu(torch.einsum("bfh,fhk->bfk", h, w) + b))
             return torch.einsum("bfh,fho->bo", h, self.head_weight) / np.sqrt(self.channels) + self.bias
 
-    return Additive() if p["family"] == "additive_neural" else Attention()
+    class AdditiveAttention(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.main = Additive()
+            self.attention = Attention(p["attention_width"], p["attention_depth"])
+            # A fixed nonzero scale permits head gradients at zero initialization.
+            self.attention_scale = p["attention_scale"]
+
+        def forward(self, a):
+            return self.main(a) + self.attention_scale * self.attention(a)
+
+    return (AdditiveAttention() if p["additive_attention"] else Additive()) if p["family"] == "additive_neural" else Attention()
 
 
 def _attention_pair_tokens(a, ae, pairs):
@@ -260,6 +298,11 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
     if p["family"] != "additive_neural":
         a, ae, pair_tokens = _attention_pair_tokens(a, ae, p["_pair_indices"])
     model = _build_net(a.shape[1], p)
+    architecture_meta = {"architecture": "additive + scaled jointly-trained attention" if p["additive_attention"] else p["family"]}
+    if p["additive_attention"]:
+        architecture_meta.update(main_parameters=sum(v.numel() for v in model.main.parameters()),
+            attention_parameters=sum(v.numel() for v in model.attention.parameters()),
+            attention_scale=p["attention_scale"], attention_input_dimensions=a.shape[1])
     optimizer = torch.optim.AdamW(model.parameters(), lr=p["lr"], weight_decay=p["weight_decay"])
     tx, ty, tb = [torch.tensor(v, dtype=torch.float32) for v in (a, y, bt)]
     tc, ts, tls = [torch.tensor(v, dtype=torch.float32) for v in (center, scale, loss_scale)]
@@ -320,7 +363,7 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
             "teacher": teacher_meta, "preprocessing_mean": pre.mean.tolist(),
             "preprocessing_scale": pre.scale.tolist(), "target_mean": center.tolist(),
             "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist(),
-            "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1], **representation_meta}
+            "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1], **representation_meta, **architecture_meta}
     evaluation, training = predict(ae, be), predict(a, bt)
     meta = {"actual_epochs": epochs, "trainable_parameters": sum(v.numel() for v in model.parameters()),
         "optimization_steps": epochs * int(np.ceil(len(x) / p["batch_size"])),
@@ -328,7 +371,7 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
         "train_predictions": training, "train_prediction_teacher": "OOF teacher + fitted residual" if teacher_train is not None else "fitted direct model",
         "preprocessing_mean": pre.mean.tolist(), "preprocessing_scale": pre.scale.tolist(),
         "target_mean": center.tolist(), "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist(),
-        "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1], **representation_meta}
+        "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1], **representation_meta, **architecture_meta}
     return evaluation, meta
 
 
