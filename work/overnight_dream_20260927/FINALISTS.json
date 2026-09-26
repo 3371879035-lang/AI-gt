@@ -1,0 +1,297 @@
+{
+  "frozen_at": "2026-09-26T20:44:01.191054+00:00",
+  "author": "/root",
+  "status": "frozen_before_night_confirmation",
+  "development_search_closed": true,
+  "finalists": [
+    {
+      "id": "sparse_half",
+      "priority": 1,
+      "parent_id": "development_r07_6e0be142fe4b",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "fixed_half",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "recipe_fingerprint": "a1c7a6571797c38d5730fd2bf9d83d9455dc9ceac3b6f68a81a34c0f4e6f9182",
+      "description": "Sparse additive-attention expert with fixed .5 blending",
+      "development_records": [
+        {
+          "id": "development_r07_6e0be142fe4b",
+          "delta": 0.022318505241017306
+        },
+        {
+          "id": "development_r07_0aa552a53811",
+          "delta": 0.016354752973711584
+        }
+      ]
+    },
+    {
+      "id": "sparse_calibrated_5fold",
+      "priority": 2,
+      "parent_id": "development_r08_11592b0b31da",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 5,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "recipe_fingerprint": "5dde148e24b90f946ffb9ca1c47b9e92925e12873f8cb6203fd765436f11ae97",
+      "description": "Same sparse expert with five-fold train-internal global MAE calibration",
+      "development_records": [
+        {
+          "id": "development_r08_11592b0b31da",
+          "delta": 0.020723066346292285
+        },
+        {
+          "id": "development_r08_6149ea97ec3b",
+          "delta": 0.015317712927284788
+        }
+      ]
+    },
+    {
+      "id": "additive_calibrated_3fold",
+      "priority": 3,
+      "parent_id": "development_r07_6203d0635289",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 32,
+          "depth": 3,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": false,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 0,
+          "freeze_main_after_warmup": false,
+          "attention_graph": "full",
+          "attention_pooling": "post_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "recipe_fingerprint": "d715f2c2acf2c246fdcabbb01a7fb16aa72a5c49ebe489283eb16ce3ec5d2e61",
+      "description": "Pure additive expert with three-fold train-internal global MAE calibration",
+      "development_records": [
+        {
+          "id": "development_r07_6203d0635289",
+          "delta": 0.017275602995255213
+        },
+        {
+          "id": "development_r07_26ca17ec8a01",
+          "delta": 0.015391609416937513
+        }
+      ]
+    }
+  ],
+  "expert_structure_families": 2,
+  "shared_ancestry_note": "First two pipelines share sparse additive-attention architecture but differ in calibration. They are not independent architecture evidence.",
+  "confirmation_seeds": [
+    260929,
+    260930
+  ],
+  "deployment_seeds": [
+    260929,
+    260930
+  ],
+  "deployment_aggregation": "arithmetic mean of the two complete pipeline predictions, separately calibrated using only their training data",
+  "historical_confirmation_reuse": true,
+  "confirmation_samples": 689,
+  "confirmation_limit": "This set was used historically; not a pristine heldout set. This night candidates frozen before its labels were evaluated.",
+  "post_confirmation_rule": "No further development search, seed choice, alpha change, cross-candidate weight fitting, or recipe edits from confirmation feedback.",
+  "export_rule": "Whole frozen candidates whose mean confirmation score delta is positive and all integrity checks pass may be exported in predeclared priority order; report both seed deltas and do not require each individual seed positive. If none qualifies, no recommended replacement.",
+  "official_best": 96.4825,
+  "official_pointer_sha256": "0207f0a8fc140c7f7ae97eac1b53e3024ea6614599de24b4f9d70b89bb4ef5ef",
+  "evidence": [
+    {
+      "path": "runs/night_01/feedback/development_r08.json",
+      "sha256": "bbcf33d41cf0df86d9b42ffb8225f6d0763548256f86f90f46e06f2b125888ef"
+    },
+    {
+      "path": "runs/night_01/reviews/round08_diagnostics.json",
+      "sha256": "e24145a64aff2660185fab8823aa036438fc5bc9c28fd441e441ccb9fc3fb9e1"
+    },
+    {
+      "path": "runs/night_01/replay_round08_budget3600.json",
+      "sha256": "593dd7da50f5257cb50a0f775e64dc14214536d68ecd54eea323e299e952012b"
+    },
+    {
+      "path": "ROUND_08_REVIEW.md",
+      "sha256": "f39354294fb7e26fe1d3211e18f0a7b06c3a1119328e6cefbe0bb46bc9cc20ad"
+    }
+  ],
+  "source_version": "377f28de2a6631b8"
+}
