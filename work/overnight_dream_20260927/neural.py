@@ -27,6 +27,7 @@ DEFAULTS = {
     "residual_penalty": 0., "batch_size": 256, "inner_fraction": .2,
     "early_stop_min_delta": 1e-6, "pair_count": 0, "pair_names": None,
     "teacher_oof_folds": 3, "pair_mode": "product",
+    "input_features": None, "residual_scale": "target",
 }
 SUPPORTED_FIELDS = tuple(DEFAULTS)
 
@@ -58,6 +59,16 @@ def validate_recipe(recipe):
         raise ValueError("residual_attention requires teacher_kind=v16")
     if p["family"] == "direct_attention" and p["teacher_kind"] != "none":
         raise ValueError("Use residual_attention for teacher-based attention")
+    if p["residual_scale"] not in ("target", "oof_residual"):
+        raise ValueError("residual_scale must be target or oof_residual")
+    if p["residual_scale"] == "oof_residual" and p["teacher_kind"] != "v16":
+        raise ValueError("residual_scale=oof_residual requires teacher_kind=v16")
+    if p["input_features"] is not None:
+        subset = p["input_features"]
+        if (not isinstance(subset, (list, tuple)) or not subset or
+            any(not isinstance(n, str) or not n for n in subset) or len(set(subset)) != len(subset)):
+            raise ValueError("input_features must be a nonempty list of unique feature names")
+        p["input_features"] = list(subset)
     if not (4 <= p["width"] <= 128 and p["width"] % 4 == 0 and 1 <= p["depth"] <= 4):
         raise ValueError("width must be a multiple of 4 in [4,128]; depth counts 1..4 actual layers")
     if not (1 <= p["max_epochs"] <= 800 and 1 <= p["patience"] <= 100 and 0 <= p["min_epochs"] <= p["max_epochs"]):
@@ -222,8 +233,9 @@ def _attention_pair_tokens(a, ae, pairs):
 def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, fixed_epochs=None):
     import torch
     torch.manual_seed(seed)
-    pre = Preprocess().fit(x)
-    a, ae = pre.transform(x), pre.transform(xe)
+    network_indices = p["_input_indices"]
+    pre = Preprocess().fit(x[:, network_indices])
+    a, ae = pre.transform(x[:, network_indices]), pre.transform(xe[:, network_indices])
     coordinates = np.log(y) if p["target"] == "log" else y
     center = coordinates.mean(axis=0)
     scale = np.maximum(coordinates.std(axis=0), 1e-6)
@@ -233,6 +245,15 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
         return ((np.log(t) if p["target"] == "log" else t) - center) / scale
     bt = np.zeros_like(y) if teacher_train is None else encode(teacher_train)
     be = np.zeros((len(xe), 2)) if teacher_eval is None else encode(teacher_eval)
+    correction_gain = (np.maximum((encode(y) - bt).std(axis=0), 1e-6)
+        if p["residual_scale"] == "oof_residual" else np.ones(2))
+    representation_meta = {"network_feature_names": p["_network_names"],
+        "network_feature_indices": network_indices, "teacher_input_dimensions": x.shape[1] if teacher_train is not None else 0,
+        "teacher_feature_names": list(feature_names) if teacher_train is not None and feature_names is not None else None,
+        "residual_scale": p["residual_scale"], "correction_gain": correction_gain.tolist(),
+        "correction_gain_fit_rows": len(y),
+        "correction_gain_coordinate": "log_target_standardized" if p["target"] == "log" else "raw_target_standardized",
+        "correction_gain_definition": "std(encoded_training_target - encoded_OOF_teacher), floor 1e-6" if p["residual_scale"] == "oof_residual" else "identity"}
     if teacher_train is not None:
         a, ae = np.column_stack([a, bt]).astype(np.float32), np.column_stack([ae, be]).astype(np.float32)
     pair_tokens = {"count": 0}
@@ -245,6 +266,7 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
     scope = [0, 1] if p["target_scope"] == "both" else [0] if p["target_scope"] == "iron" else [1]
     mask = torch.zeros(2)
     mask[scope] = 1.
+    gain = torch.tensor(correction_gain, dtype=torch.float32)
     def decode(z):
         raw = z * ts + tc
         return torch.exp(raw.clamp(-20, 20)) if p["target"] == "log" else raw
@@ -255,7 +277,7 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
             for k in range(0, len(features), p["batch_size"]):
                 f = torch.tensor(features[k:k+p["batch_size"]], dtype=torch.float32)
                 b = torch.tensor(base[k:k+p["batch_size"]], dtype=torch.float32)
-                outputs.append(decode(b + model(f) * mask).numpy())
+                outputs.append(decode(b + model(f) * mask * gain).numpy())
         return np.concatenate(outputs).astype(np.float64)
     rng = np.random.default_rng(seed)
     curve, best_epoch, best_loss, stale = [], 0, float("inf"), 0
@@ -269,7 +291,7 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
         total = 0.
         for k in range(0, len(x), p["batch_size"]):
             ix = order[k:k+p["batch_size"]]
-            correction = model(tx[ix]) * mask
+            correction = model(tx[ix]) * mask * gain
             prediction = decode(tb[ix] + correction)
             data_loss = torch.mean(torch.abs(prediction[:, scope] - ty[ix][:, scope]) / tls[scope])
             loss = data_loss
@@ -298,7 +320,7 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
             "teacher": teacher_meta, "preprocessing_mean": pre.mean.tolist(),
             "preprocessing_scale": pre.scale.tolist(), "target_mean": center.tolist(),
             "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist(),
-            "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1]}
+            "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1], **representation_meta}
     evaluation, training = predict(ae, be), predict(a, bt)
     meta = {"actual_epochs": epochs, "trainable_parameters": sum(v.numel() for v in model.parameters()),
         "optimization_steps": epochs * int(np.ceil(len(x) / p["batch_size"])),
@@ -306,7 +328,7 @@ def _stage(x, y, xe, p, seed, feature_names, original_indices, *, stop_y=None, f
         "train_predictions": training, "train_prediction_teacher": "OOF teacher + fitted residual" if teacher_train is not None else "fitted direct model",
         "preprocessing_mean": pre.mean.tolist(), "preprocessing_scale": pre.scale.tolist(),
         "target_mean": center.tolist(), "target_scale": scale.tolist(), "loss_scale": loss_scale.tolist(),
-        "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1]}
+        "pair_tokens": pair_tokens, "network_input_dimensions": a.shape[1], **representation_meta}
     return evaluation, meta
 
 
@@ -327,16 +349,28 @@ the actual number of Transformer/additive layers, not a zero-based index.
         raise ValueError("Training targets must be finite and positive")
     if feature_names is not None and len(feature_names) != x.shape[1]:
         raise ValueError("feature_names do not match input width")
-    if p["pair_count"] > x.shape[1] * (x.shape[1] - 1) // 2:
+    if p["input_features"] is not None:
+        if feature_names is None or len(set(feature_names)) != len(feature_names):
+            raise ValueError("input_features requires unique feature_names")
+        if any(name not in feature_names for name in p["input_features"]):
+            raise ValueError("Unknown feature in input_features")
+        p["_input_indices"] = [list(feature_names).index(n) for n in p["input_features"]]
+        p["_network_names"] = p["input_features"]
+    else:
+        p["_input_indices"] = list(range(x.shape[1]))
+        p["_network_names"] = list(feature_names) if feature_names is not None else None
+    network_names = p["_network_names"]
+    network_count = len(p["_input_indices"])
+    if p["pair_count"] > network_count * (network_count - 1) // 2:
         raise ValueError("pair_count exceeds available input pairs")
     if p["pair_names"] is not None:
         if feature_names is None or len(set(feature_names)) != len(feature_names):
             raise ValueError("pair_names requires unique feature_names")
-        if any(name not in feature_names for pair in p["pair_names"] for name in pair):
-            raise ValueError("Unknown feature in pair_names")
-        p["_pair_indices"] = [(list(feature_names).index(a), list(feature_names).index(b)) for a, b in p["pair_names"]]
+        if any(name not in network_names for pair in p["pair_names"] for name in pair):
+            raise ValueError("Unknown feature in pair_names or feature excluded by input_features")
+        p["_pair_indices"] = [(network_names.index(a), network_names.index(b)) for a, b in p["pair_names"]]
     else:
-        p["_pair_indices"] = [(i, j) for i in range(x.shape[1]) for j in range(i)][:p["pair_count"]]
+        p["_pair_indices"] = [(i, j) for i in range(network_count) for j in range(i)][:p["pair_count"]]
     indices = np.arange(len(x))
     inner_train, inner_stop = train_test_split(indices, test_size=p["inner_fraction"], random_state=int(seed), shuffle=True)
     torch.set_num_threads(1)

@@ -158,3 +158,93 @@ def test_bivariate_fit_keeps_evaluation_out_of_early_stopping():
     np.testing.assert_allclose(pred[::-1], other, rtol=1e-6)
     assert meta["inner"] == other_meta["inner"]
     assert "Two-coordinate" in meta["pair_definition"]
+
+
+@pytest.mark.parametrize("target", ["raw", "log"])
+def test_subset_preserves_full_teacher_and_oof_gain_is_training_only(monkeypatch, target):
+    x, y, xe = data()
+    names = ["a", "b", "c", "d", "e"]
+    calls = []
+    def teacher(tx, ty, ex, feature_names):
+        assert tx.shape[1] == ex.shape[1] == 5
+        assert feature_names == names
+        calls.append((tx.copy(), ty.copy(), ex.copy()))
+        return np.tile(ty.mean(axis=0), (len(ex), 1))
+    monkeypatch.setattr(neural, "_teacher_v16", teacher)
+    monkeypatch.setattr(neural, "_legacy", lambda: types.SimpleNamespace(_history_components=lambda: (None, None, {})))
+    recipe = small("residual_attention", teacher_kind="v16", input_features=["d", "b"],
+        pair_names=[["b", "d"]], residual_scale="oof_residual", target=target)
+    pred, meta = neural.fit_predict(recipe, x, y, xe, seed=71, feature_names=names)
+    assert len(calls) == 8
+    np.testing.assert_array_equal(calls[-1][0], x)
+    assert meta["network_feature_indices"] == [3, 1]
+    assert meta["actual_pair_indices"] == [[1, 0]]
+    assert meta["teacher_input_dimensions"] == 5
+    assert meta["network_input_dimensions"] == 5  # 2 selected + 2 teacher + 1 product.
+    np.testing.assert_allclose(meta["preprocessing_mean"], x[:, [3, 1]].mean(axis=0))
+    for stage, stage_y in [(meta, y), (meta["inner"], y[meta["inner_train_indices"]])]:
+        oof = np.empty_like(stage_y)
+        original = np.arange(len(y)) if stage is meta else np.array(meta["inner_train_indices"])
+        for fold in stage["teacher"]["oof_trace"]:
+            mask = np.isin(original, fold["prediction_indices"])
+            oof[mask] = y[fold["train_indices"]].mean(axis=0)
+        actual = np.log(stage_y) if target == "log" else stage_y
+        teacher_coords = np.log(oof) if target == "log" else oof
+        expected = np.maximum(((actual - teacher_coords) / np.std(actual, axis=0)).std(axis=0), 1e-6)
+        np.testing.assert_allclose(stage["correction_gain"], expected)
+    _, changed = neural.fit_predict(recipe, x, y, xe * 100, seed=71, feature_names=names)
+    assert changed["inner"] == meta["inner"]
+    assert changed["correction_gain"] == meta["correction_gain"]
+    np.testing.assert_array_equal(changed["train_predictions"], meta["train_predictions"])
+
+
+def test_default_representation_equals_explicit_identity():
+    x, y, xe = data()
+    names = ["a", "b", "c", "d", "e"]
+    a, ma = neural.fit_predict(small(), x, y, xe, seed=51, feature_names=names)
+    b, mb = neural.fit_predict(small(input_features=names, residual_scale="target"), x, y, xe, seed=51, feature_names=names)
+    np.testing.assert_array_equal(a, b)
+    np.testing.assert_array_equal(ma["train_predictions"], mb["train_predictions"])
+    assert ma["inner"] == mb["inner"]
+    assert ma["correction_gain"] == [1., 1.]
+
+
+@pytest.mark.parametrize("recipe", [
+    {"input_features": []}, {"input_features": ["a", "a"]},
+    {"input_features": "a"}, {"input_features": [7]},
+    {"residual_scale": "invalid"}, {"residual_scale": "oof_residual"},
+])
+def test_invalid_input_or_residual_representation(recipe):
+    with pytest.raises(ValueError):
+        neural.validate_recipe(recipe)
+
+
+def test_pairs_must_belong_to_selected_features():
+    x, y, xe = data()
+    with pytest.raises(ValueError, match="excluded"):
+        neural.fit_predict(small(input_features=["a", "b"], pair_names=[["a", "c"]]),
+            x, y, xe, feature_names=["a", "b", "c", "d", "e"])
+    with pytest.raises(ValueError, match="unique feature_names"):
+        neural.fit_predict(small(input_features=["a"]), x, y, xe)
+
+
+@pytest.mark.parametrize("target", ["raw", "log"])
+def test_nonunit_residual_gain_is_applied_to_inference(monkeypatch, target):
+    import torch
+    x, y, xe = data()
+    class ConstantCorrection(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.output = torch.nn.Parameter(torch.tensor([.3, .4]))
+        def forward(self, features):
+            return self.output.expand(len(features), 2)
+    teacher_train = y * np.array([.95, 1.05])
+    teacher_eval = np.tile(y.mean(axis=0), (len(xe), 1))
+    monkeypatch.setattr(neural, "_teachers", lambda *args: (teacher_train, teacher_eval, {}))
+    monkeypatch.setattr(neural, "_build_net", lambda *args: ConstantCorrection())
+    recipe = neural.validate_recipe(small("residual_attention", teacher_kind="v16", target=target, residual_scale="oof_residual"))
+    recipe.update(_input_indices=list(range(5)), _network_names=None, _pair_indices=[])
+    pred, meta = neural._stage(x, y, xe, recipe, 91, None, np.arange(len(x)), fixed_epochs=0)
+    delta = np.array([.3, .4]) * meta["correction_gain"] * np.array(meta["target_scale"])
+    expected = np.exp(np.log(teacher_eval) + delta) if target == "log" else teacher_eval + delta
+    np.testing.assert_allclose(pred, expected, rtol=1e-6, atol=1e-5)
