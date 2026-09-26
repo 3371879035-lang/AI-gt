@@ -1,0 +1,1460 @@
+[
+  {
+    "program_id": "p-2-52e7ab1c7fa3ef49",
+    "island": "exploitation",
+    "recipe": {
+      "family": "resmlp",
+      "target": "raw",
+      "representation": "fourier",
+      "depth": 0,
+      "width": 128,
+      "epochs": 360,
+      "ridge": 0.1,
+      "mix": 0.25,
+      "target_scope": "iron",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "52e7ab1c7fa3ef499d3ab4af122d7c98fc490c4ae278ef7d7db4a1e586949f6d",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r02-iron_log_rff_revisit",
+        "rationale": "raw Fourier RFF根-2.111，R1五条局部Ridge也差。不是继续局部微调：回到全局低频随机基，移除sin/cos再扩展并改log目标，保留Iron原25%部署以便直比。",
+        "based_on_node_ids": [
+          "r00_3_a7a1a8d0db6a",
+          "r01_0_ebc73934b52a"
+        ],
+        "desired_parent_id": "r00_3_a7a1a8d0db6a",
+        "source_operations": [
+          {
+            "op": "RATIONALE_EVIDENCE",
+            "metadata_only": true,
+            "node_ids": [
+              "r00_3_a7a1a8d0db6a",
+              "r01_0_ebc73934b52a"
+            ],
+            "desired_parent_id": "r00_3_a7a1a8d0db6a"
+          },
+          {
+            "op": "REVIVE_GLOBAL_BASIS"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "CHANGE_REPRESENTATION"
+          }
+        ]
+      },
+      {
+        "op": "HYBRIDIZE",
+        "parameter": "representation",
+        "before": "standard",
+        "after": "fourier",
+        "program_id": "p-2-68147d6dca7205f2"
+      },
+      {
+        "op": "HYBRIDIZE",
+        "parameter": "family",
+        "before": "rff_ridge",
+        "after": "residual_mlp",
+        "program_id": "p-2-68147d6dca7205f2"
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "epochs",
+        "before": 120,
+        "after": 360
+      },
+      {
+        "op": "ROTATE_TARGET",
+        "parameter": "target",
+        "before": "log",
+        "after": "raw"
+      },
+      {
+        "op": "STALL_REDIRECT",
+        "parameter": "family",
+        "before": "residual_mlp",
+        "after": "resmlp",
+        "reason": "two completed descendants without any target gain"
+      }
+    ],
+    "parent_id": "r00_3_a7a1a8d0db6a",
+    "lineage_id": "lineage-p-0-a7a1a8d0db6ab9a4",
+    "depth": 1,
+    "policy_parent_id": "p-2-68147d6dca7205f2",
+    "protected_depth": 2,
+    "objective": "delta_iron",
+    "round_index": 2,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 3,
+    "faithful_agent_founder": false,
+    "substantive_edit": true,
+    "proposal_id": "agent-r02-iron_log_rff_revisit",
+    "based_on_node_ids": [
+      "r00_3_a7a1a8d0db6a",
+      "r01_0_ebc73934b52a"
+    ],
+    "desired_parent_id": "r00_3_a7a1a8d0db6a",
+    "agent_estimated_cost_seconds": null,
+    "family": "resmlp",
+    "target": "raw",
+    "representation": "fourier",
+    "width": 128,
+    "epochs": 360,
+    "ridge": 0.1,
+    "mix": 0.25,
+    "target_scope": "iron",
+    "teacher_kind": "spline",
+    "lineage_depth": 1,
+    "id": "r02_0_52e7ab1c7fa3",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-2-52e7ab1c7fa3ef49",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436302.2829013,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436302.2829013,
+          "revealed_at": 1790436302.6328795,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436302.6328795,
+          "revealed_at": 1790436302.9301105,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436302.9301105,
+          "revealed_at": 1790436315.2849376,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r01_0_ebc73934b52a",
+          "launched_at": 1790436482.073077,
+          "revealed_at": 1790436484.966926,
+          "outcome": {
+            "delta_score": -0.06733450868797453,
+            "delta_iron": -0.06733450868797453,
+            "delta_time": 0.0
+          },
+          "cost": 2.8938554000342265
+        },
+        {
+          "node_id": "r01_2_dae534ad3531",
+          "launched_at": 1790436484.966926,
+          "revealed_at": 1790436487.9594212,
+          "outcome": {
+            "delta_score": -1.7868148537995907,
+            "delta_iron": -0.6052975375583164,
+            "delta_time": -1.1815173162412742
+          },
+          "cost": 2.9924957000184804
+        },
+        {
+          "node_id": "r01_1_c8e75289b96b",
+          "launched_at": 1790436487.9594212,
+          "revealed_at": 1790436490.707899,
+          "outcome": {
+            "delta_score": -0.6165223031971024,
+            "delta_iron": 0.0,
+            "delta_time": -0.6165223031971024
+          },
+          "cost": 2.748487400007434
+        },
+        {
+          "node_id": "r01_5_8bb216fdfc73",
+          "launched_at": 1790436490.707899,
+          "revealed_at": 1790436494.598395,
+          "outcome": {
+            "delta_score": -2.8794955750304316,
+            "delta_iron": -1.1569431849176814,
+            "delta_time": -1.7225523901127502
+          },
+          "cost": 3.890496800013352
+        },
+        {
+          "node_id": "r01_3_7a8ae8b6078d",
+          "launched_at": 1790436494.598395,
+          "revealed_at": 1790436498.0676115,
+          "outcome": {
+            "delta_score": -2.467915356230531,
+            "delta_iron": -0.8308237766815486,
+            "delta_time": -1.6370915795489822
+          },
+          "cost": 3.4692154999938793
+        }
+      ],
+      "executed_count": 10,
+      "consumed_cost": 89.26982579997275,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 2
+    },
+    "agent_founder_budget_reserved": false,
+    "capacity": {
+      "eligible": true,
+      "deferred": false,
+      "reasons": [],
+      "estimated_cost_seconds": null,
+      "estimate_method": "unmeasured",
+      "cost_budget_seconds": 300,
+      "followup": null
+    },
+    "capacity_deferred_program_count": 967,
+    "selection_reason": "reserved_island; family_cap2; two_exact_agent_trials; protected_depth; stall_redirect; agent_proposal; retrospective_policy_replay_vector_and_cost; novelty; observed_specialist"
+  },
+  {
+    "program_id": "p-2-6520a7e7ad0e777e",
+    "island": "time_reboot",
+    "recipe": {
+      "family": "residual_mlp",
+      "target": "raw",
+      "representation": "standard",
+      "depth": 2,
+      "width": 128,
+      "epochs": 360,
+      "ridge": 10.0,
+      "mix": 0.25,
+      "target_scope": "time",
+      "teacher_kind": "v16_components"
+    },
+    "fingerprint": "6520a7e7ad0e777ea761598506317e66b48ebed1a488f7b5d2519aa1f223226b",
+    "operations": [
+      {
+        "op": "OBSERVED_PARENT",
+        "node_id": "r01_0_ebc73934b52a"
+      },
+      {
+        "op": "HYBRIDIZE",
+        "parameter": "representation",
+        "before": "standard",
+        "after": "pressure",
+        "program_id": "p-2-49db9813d7ee3ca6"
+      },
+      {
+        "op": "HYBRIDIZE",
+        "parameter": "target",
+        "before": "log",
+        "after": "raw",
+        "program_id": "p-2-49db9813d7ee3ca6"
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "teacher_kind",
+        "before": "spline",
+        "after": "v16_components"
+      },
+      {
+        "op": "CHANGE_REPRESENTATION",
+        "parameter": "representation",
+        "before": "pressure",
+        "after": "standard"
+      },
+      {
+        "op": "STALL_REDIRECT",
+        "parameter": "family",
+        "before": "local_ridge",
+        "after": "residual_mlp",
+        "reason": "two completed descendants without any target gain"
+      }
+    ],
+    "parent_id": "r01_0_ebc73934b52a",
+    "lineage_id": "lineage-p-0-222c2a0df0eaf1ac",
+    "depth": 2,
+    "policy_parent_id": "p-2-49db9813d7ee3ca6",
+    "protected_depth": 2,
+    "objective": "delta_time",
+    "round_index": 2,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 3,
+    "faithful_agent_founder": false,
+    "substantive_edit": true,
+    "proposal_id": null,
+    "based_on_node_ids": [],
+    "desired_parent_id": null,
+    "agent_estimated_cost_seconds": null,
+    "family": "residual_mlp",
+    "target": "raw",
+    "representation": "standard",
+    "width": 128,
+    "epochs": 360,
+    "ridge": 10.0,
+    "mix": 0.25,
+    "target_scope": "time",
+    "teacher_kind": "v16_components",
+    "lineage_depth": 2,
+    "id": "r02_1_6520a7e7ad0e",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-2-6520a7e7ad0e777e",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436285.0216596,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436285.0216596,
+          "revealed_at": 1790436314.6377282,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436314.6377282,
+          "revealed_at": 1790436314.9877064,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436314.9877064,
+          "revealed_at": 1790436315.2849374,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        },
+        {
+          "node_id": "r01_0_ebc73934b52a",
+          "launched_at": 1790436482.073077,
+          "revealed_at": 1790436484.966926,
+          "outcome": {
+            "delta_score": -0.06733450868797453,
+            "delta_iron": -0.06733450868797453,
+            "delta_time": 0.0
+          },
+          "cost": 2.8938554000342265
+        },
+        {
+          "node_id": "r01_1_c8e75289b96b",
+          "launched_at": 1790436484.966926,
+          "revealed_at": 1790436487.715404,
+          "outcome": {
+            "delta_score": -0.6165223031971024,
+            "delta_iron": 0.0,
+            "delta_time": -0.6165223031971024
+          },
+          "cost": 2.748487400007434
+        },
+        {
+          "node_id": "r01_3_7a8ae8b6078d",
+          "launched_at": 1790436487.715404,
+          "revealed_at": 1790436491.1846201,
+          "outcome": {
+            "delta_score": -2.467915356230531,
+            "delta_iron": -0.8308237766815486,
+            "delta_time": -1.6370915795489822
+          },
+          "cost": 3.4692154999938793
+        },
+        {
+          "node_id": "r01_5_8bb216fdfc73",
+          "launched_at": 1790436491.1846201,
+          "revealed_at": 1790436495.075116,
+          "outcome": {
+            "delta_score": -2.8794955750304316,
+            "delta_iron": -1.1569431849176814,
+            "delta_time": -1.7225523901127502
+          },
+          "cost": 3.890496800013352
+        },
+        {
+          "node_id": "r01_2_dae534ad3531",
+          "launched_at": 1790436495.075116,
+          "revealed_at": 1790436498.0676107,
+          "outcome": {
+            "delta_score": -1.7868148537995907,
+            "delta_iron": -0.6052975375583164,
+            "delta_time": -1.1815173162412742
+          },
+          "cost": 2.9924957000184804
+        }
+      ],
+      "executed_count": 10,
+      "consumed_cost": 89.26982579997275,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 2
+    },
+    "agent_founder_budget_reserved": false,
+    "capacity": {
+      "eligible": true,
+      "deferred": false,
+      "reasons": [],
+      "estimated_cost_seconds": null,
+      "estimate_method": "unmeasured",
+      "cost_budget_seconds": 300,
+      "followup": null
+    },
+    "capacity_deferred_program_count": 967,
+    "selection_reason": "reserved_island; family_cap2; two_exact_agent_trials; protected_depth; stall_redirect; agent_proposal; retrospective_policy_replay_vector_and_cost; novelty; observed_specialist"
+  },
+  {
+    "program_id": "p-2-85e622718815445f",
+    "island": "fresh_origin",
+    "recipe": {
+      "family": "resmlp",
+      "target": "rate",
+      "representation": "standard",
+      "depth": 1,
+      "width": 128,
+      "epochs": 360,
+      "ridge": 1.0,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "85e622718815445f221d0bca7c304f5ad73dd83dacbc6ad692a72391fa88bd34",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r02-independent_rate_mlp_longer",
+        "rationale": "R1fresh被改成localRidge，前两轮实际未训练rate-MLP。第三轮坚持标准字段速率-时长共享网络与360轮，独立起点不加载冠军训练预测。",
+        "based_on_node_ids": [
+          "r00_0_3aba0426bb63",
+          "r00_1_222c2a0df0ea",
+          "r01_2_dae534ad3531"
+        ],
+        "desired_parent_id": null,
+        "source_operations": [
+          {
+            "op": "RATIONALE_EVIDENCE",
+            "metadata_only": true,
+            "node_ids": [
+              "r00_0_3aba0426bb63",
+              "r00_1_222c2a0df0ea",
+              "r01_2_dae534ad3531"
+            ],
+            "desired_parent_id": null
+          },
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "CHANGE_REPRESENTATION"
+          },
+          {
+            "op": "DEEPEN_OPTIMIZATION"
+          }
+        ]
+      }
+    ],
+    "parent_id": null,
+    "lineage_id": "lineage-p-2-85e622718815445f",
+    "depth": 0,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 2,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 3,
+    "faithful_agent_founder": true,
+    "substantive_edit": true,
+    "proposal_id": "agent-r02-independent_rate_mlp_longer",
+    "based_on_node_ids": [
+      "r00_0_3aba0426bb63",
+      "r00_1_222c2a0df0ea",
+      "r01_2_dae534ad3531"
+    ],
+    "desired_parent_id": null,
+    "agent_estimated_cost_seconds": null,
+    "family": "resmlp",
+    "target": "rate",
+    "representation": "standard",
+    "width": 128,
+    "epochs": 360,
+    "ridge": 1.0,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "spline",
+    "lineage_depth": 0,
+    "id": "r02_2_85e622718815",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-2-85e622718815445f",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436302.2829013,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436302.2829013,
+          "revealed_at": 1790436314.6377285,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436314.6377285,
+          "revealed_at": 1790436314.9877064,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436314.9877064,
+          "revealed_at": 1790436315.2849374,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        },
+        {
+          "node_id": "r01_0_ebc73934b52a",
+          "launched_at": 1790436482.073077,
+          "revealed_at": 1790436484.966926,
+          "outcome": {
+            "delta_score": -0.06733450868797453,
+            "delta_iron": -0.06733450868797453,
+            "delta_time": 0.0
+          },
+          "cost": 2.8938554000342265
+        },
+        {
+          "node_id": "r01_1_c8e75289b96b",
+          "launched_at": 1790436484.966926,
+          "revealed_at": 1790436487.715404,
+          "outcome": {
+            "delta_score": -0.6165223031971024,
+            "delta_iron": 0.0,
+            "delta_time": -0.6165223031971024
+          },
+          "cost": 2.748487400007434
+        },
+        {
+          "node_id": "r01_3_7a8ae8b6078d",
+          "launched_at": 1790436487.715404,
+          "revealed_at": 1790436491.1846201,
+          "outcome": {
+            "delta_score": -2.467915356230531,
+            "delta_iron": -0.8308237766815486,
+            "delta_time": -1.6370915795489822
+          },
+          "cost": 3.4692154999938793
+        },
+        {
+          "node_id": "r01_2_dae534ad3531",
+          "launched_at": 1790436491.1846201,
+          "revealed_at": 1790436494.1771154,
+          "outcome": {
+            "delta_score": -1.7868148537995907,
+            "delta_iron": -0.6052975375583164,
+            "delta_time": -1.1815173162412742
+          },
+          "cost": 2.9924957000184804
+        },
+        {
+          "node_id": "r01_5_8bb216fdfc73",
+          "launched_at": 1790436494.1771154,
+          "revealed_at": 1790436498.0676115,
+          "outcome": {
+            "delta_score": -2.8794955750304316,
+            "delta_iron": -1.1569431849176814,
+            "delta_time": -1.7225523901127502
+          },
+          "cost": 3.890496800013352
+        }
+      ],
+      "executed_count": 10,
+      "consumed_cost": 89.26982579997275,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 2
+    },
+    "agent_founder_budget_reserved": true,
+    "capacity": {
+      "eligible": true,
+      "deferred": false,
+      "reasons": [],
+      "estimated_cost_seconds": null,
+      "estimate_method": "unmeasured",
+      "cost_budget_seconds": 300,
+      "followup": null
+    },
+    "capacity_deferred_program_count": 967,
+    "selection_reason": "reserved_island; family_cap2; two_exact_agent_trials; protected_depth; stall_redirect; agent_proposal; retrospective_policy_replay_vector_and_cost; novelty; observed_specialist"
+  },
+  {
+    "program_id": "p-2-11b6c96a3084a594",
+    "island": "representation",
+    "recipe": {
+      "family": "spline_interactions",
+      "target": "log",
+      "representation": "standard",
+      "depth": 1,
+      "width": 128,
+      "epochs": 120,
+      "ridge": 0.1,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "11b6c96a3084a59447e86dac9267de43cf9bf9af4655dd46547b00b9d4f9e3ef",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r02-standard_log_spline_retry_execution",
+        "rationale": "LLM第二轮提出标准log样条却被调度改成localRidge，因此该假设仍未知。明确给原尺度压力样条根一次目标与表示的实质改变，完整部署，不再让家族新颖性排序挤掉。",
+        "based_on_node_ids": [
+          "r00_5_b77d09671241",
+          "r01_3_7a8ae8b6078d"
+        ],
+        "desired_parent_id": "r00_5_b77d09671241",
+        "source_operations": [
+          {
+            "op": "RATIONALE_EVIDENCE",
+            "metadata_only": true,
+            "node_ids": [
+              "r00_5_b77d09671241",
+              "r01_3_7a8ae8b6078d"
+            ],
+            "desired_parent_id": "r00_5_b77d09671241"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "CHANGE_REPRESENTATION"
+          },
+          {
+            "op": "RETRY_UNEXECUTED_PROGRAM"
+          }
+        ]
+      }
+    ],
+    "parent_id": "r00_5_b77d09671241",
+    "lineage_id": "lineage-p-0-b77d09671241b3e0",
+    "depth": 1,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 2,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 3,
+    "faithful_agent_founder": true,
+    "substantive_edit": true,
+    "proposal_id": "agent-r02-standard_log_spline_retry_execution",
+    "based_on_node_ids": [
+      "r00_5_b77d09671241",
+      "r01_3_7a8ae8b6078d"
+    ],
+    "desired_parent_id": "r00_5_b77d09671241",
+    "agent_estimated_cost_seconds": null,
+    "family": "spline_interactions",
+    "target": "log",
+    "representation": "standard",
+    "width": 128,
+    "epochs": 120,
+    "ridge": 0.1,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "spline",
+    "lineage_depth": 1,
+    "id": "r02_3_11b6c96a3084",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-2-11b6c96a3084a594",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436285.0216596,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436285.0216596,
+          "revealed_at": 1790436285.3188906,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436285.3188906,
+          "revealed_at": 1790436314.9349594,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436314.9349594,
+          "revealed_at": 1790436315.2849371,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r01_0_ebc73934b52a",
+          "launched_at": 1790436482.073077,
+          "revealed_at": 1790436484.966926,
+          "outcome": {
+            "delta_score": -0.06733450868797453,
+            "delta_iron": -0.06733450868797453,
+            "delta_time": 0.0
+          },
+          "cost": 2.8938554000342265
+        },
+        {
+          "node_id": "r01_2_dae534ad3531",
+          "launched_at": 1790436484.966926,
+          "revealed_at": 1790436487.9594212,
+          "outcome": {
+            "delta_score": -1.7868148537995907,
+            "delta_iron": -0.6052975375583164,
+            "delta_time": -1.1815173162412742
+          },
+          "cost": 2.9924957000184804
+        },
+        {
+          "node_id": "r01_1_c8e75289b96b",
+          "launched_at": 1790436487.9594212,
+          "revealed_at": 1790436490.707899,
+          "outcome": {
+            "delta_score": -0.6165223031971024,
+            "delta_iron": 0.0,
+            "delta_time": -0.6165223031971024
+          },
+          "cost": 2.748487400007434
+        },
+        {
+          "node_id": "r01_3_7a8ae8b6078d",
+          "launched_at": 1790436490.707899,
+          "revealed_at": 1790436494.1771152,
+          "outcome": {
+            "delta_score": -2.467915356230531,
+            "delta_iron": -0.8308237766815486,
+            "delta_time": -1.6370915795489822
+          },
+          "cost": 3.4692154999938793
+        },
+        {
+          "node_id": "r01_5_8bb216fdfc73",
+          "launched_at": 1790436494.1771152,
+          "revealed_at": 1790436498.0676115,
+          "outcome": {
+            "delta_score": -2.8794955750304316,
+            "delta_iron": -1.1569431849176814,
+            "delta_time": -1.7225523901127502
+          },
+          "cost": 3.890496800013352
+        }
+      ],
+      "executed_count": 10,
+      "consumed_cost": 89.26982579997275,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 2
+    },
+    "agent_founder_budget_reserved": true,
+    "capacity": {
+      "eligible": true,
+      "deferred": false,
+      "reasons": [],
+      "estimated_cost_seconds": null,
+      "estimate_method": "unmeasured",
+      "cost_budget_seconds": 300,
+      "followup": null
+    },
+    "capacity_deferred_program_count": 967,
+    "selection_reason": "reserved_island; family_cap2; two_exact_agent_trials; protected_depth; stall_redirect; agent_proposal; retrospective_policy_replay_vector_and_cost; novelty; observed_specialist"
+  },
+  {
+    "program_id": "p-2-7b83e2cf163ef564",
+    "island": "history_teacher",
+    "recipe": {
+      "family": "residual_mlp",
+      "target": "log",
+      "representation": "fourier",
+      "depth": 2,
+      "width": 64,
+      "epochs": 360,
+      "ridge": 0.1,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "v16_components"
+    },
+    "fingerprint": "7b83e2cf163ef5646859a274660cb6aea9074fa25798f281b7befe7e7bfa3ffb",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r02-v16_teacher_short_residual_exact",
+        "rationale": "R1历史教师实际360轮+ridge=.1后-2.10040，比R0的240轮/10更差；不能断定教师本体差，因为没teacher-only。现在执行原先被变异掉的120轮/ridge10 log短残差，对长期神经纠偏是否伤害结构教师做有限诊断。",
+        "based_on_node_ids": [
+          "r00_4_87a093643251",
+          "r01_4_11a816a5d480"
+        ],
+        "desired_parent_id": "r01_4_11a816a5d480",
+        "source_operations": [
+          {
+            "op": "RATIONALE_EVIDENCE",
+            "metadata_only": true,
+            "node_ids": [
+              "r00_4_87a093643251",
+              "r01_4_11a816a5d480"
+            ],
+            "desired_parent_id": "r01_4_11a816a5d480"
+          },
+          {
+            "op": "DISTILL_HISTORY_COMPONENTS"
+          },
+          {
+            "op": "SHORTEN_RESIDUAL_FIT"
+          },
+          {
+            "op": "RESTORE_REGULARIZATION"
+          },
+          {
+            "op": "DIAGNOSE_NOT_PROMISE_GAIN"
+          }
+        ]
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "ridge",
+        "before": 10.0,
+        "after": 0.1
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "epochs",
+        "before": 120,
+        "after": 360
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "depth",
+        "before": 0,
+        "after": 2
+      },
+      {
+        "op": "STALL_REDIRECT",
+        "parameter": "representation",
+        "before": "standard",
+        "after": "fourier",
+        "reason": "two completed descendants without any target gain"
+      },
+      {
+        "op": "DISTILL_HISTORY",
+        "teacher_contract": "outer_training_only_oof",
+        "teacher_kind": "v16_components"
+      }
+    ],
+    "parent_id": "r01_4_11a816a5d480",
+    "lineage_id": "lineage-p-0-3aba0426bb634039",
+    "depth": 2,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 2,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 3,
+    "faithful_agent_founder": false,
+    "substantive_edit": true,
+    "proposal_id": "agent-r02-v16_teacher_short_residual_exact",
+    "based_on_node_ids": [
+      "r00_4_87a093643251",
+      "r01_4_11a816a5d480"
+    ],
+    "desired_parent_id": "r01_4_11a816a5d480",
+    "agent_estimated_cost_seconds": null,
+    "family": "residual_mlp",
+    "target": "log",
+    "representation": "fourier",
+    "width": 64,
+    "epochs": 360,
+    "ridge": 0.1,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "v16_components",
+    "lineage_depth": 2,
+    "id": "r02_4_7b83e2cf163e",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-2-7b83e2cf163ef564",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436273.0168102,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436273.0168102,
+          "revealed_at": 1790436285.371637,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436285.371637,
+          "revealed_at": 1790436314.9877057,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436314.9877057,
+          "revealed_at": 1790436315.284937,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        },
+        {
+          "node_id": "r01_0_ebc73934b52a",
+          "launched_at": 1790436482.073077,
+          "revealed_at": 1790436484.966926,
+          "outcome": {
+            "delta_score": -0.06733450868797453,
+            "delta_iron": -0.06733450868797453,
+            "delta_time": 0.0
+          },
+          "cost": 2.8938554000342265
+        },
+        {
+          "node_id": "r01_2_dae534ad3531",
+          "launched_at": 1790436484.966926,
+          "revealed_at": 1790436487.9594212,
+          "outcome": {
+            "delta_score": -1.7868148537995907,
+            "delta_iron": -0.6052975375583164,
+            "delta_time": -1.1815173162412742
+          },
+          "cost": 2.9924957000184804
+        },
+        {
+          "node_id": "r01_1_c8e75289b96b",
+          "launched_at": 1790436487.9594212,
+          "revealed_at": 1790436490.707899,
+          "outcome": {
+            "delta_score": -0.6165223031971024,
+            "delta_iron": 0.0,
+            "delta_time": -0.6165223031971024
+          },
+          "cost": 2.748487400007434
+        },
+        {
+          "node_id": "r01_3_7a8ae8b6078d",
+          "launched_at": 1790436490.707899,
+          "revealed_at": 1790436494.1771152,
+          "outcome": {
+            "delta_score": -2.467915356230531,
+            "delta_iron": -0.8308237766815486,
+            "delta_time": -1.6370915795489822
+          },
+          "cost": 3.4692154999938793
+        },
+        {
+          "node_id": "r01_5_8bb216fdfc73",
+          "launched_at": 1790436494.1771152,
+          "revealed_at": 1790436498.0676115,
+          "outcome": {
+            "delta_score": -2.8794955750304316,
+            "delta_iron": -1.1569431849176814,
+            "delta_time": -1.7225523901127502
+          },
+          "cost": 3.890496800013352
+        }
+      ],
+      "executed_count": 10,
+      "consumed_cost": 89.26982579997275,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 2
+    },
+    "agent_founder_budget_reserved": false,
+    "capacity": {
+      "eligible": true,
+      "deferred": false,
+      "reasons": [],
+      "estimated_cost_seconds": null,
+      "estimate_method": "unmeasured",
+      "cost_budget_seconds": 300,
+      "followup": null
+    },
+    "capacity_deferred_program_count": 967,
+    "selection_reason": "reserved_island; family_cap2; two_exact_agent_trials; protected_depth; stall_redirect; agent_proposal; retrospective_policy_replay_vector_and_cost; novelty; observed_specialist"
+  },
+  {
+    "program_id": "p-2-0d1ab90afe3bec36",
+    "island": "revival",
+    "recipe": {
+      "family": "feature_attention",
+      "target": "raw",
+      "representation": "standard",
+      "depth": 1,
+      "width": 64,
+      "epochs": 240,
+      "ridge": 0.1,
+      "mix": 1.5,
+      "target_scope": "both",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "0d1ab90afe3bec36d1b6c79603074a0d56736f3027da2b34a7ce7e8cfcd46816",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r02-attention_log_protected_longer",
+        "rationale": "独立attention是R0最有信号新族，R1却没执行任何attention后代。保留同一64宽单层，改log坐标与240轮，这是对已观察潜力的第二个实质子方向，不是追逐尚未试过的local标签。",
+        "based_on_node_ids": [
+          "r00_2_173cc10cb907",
+          "r01_5_8bb216fdfc73"
+        ],
+        "desired_parent_id": "r00_2_173cc10cb907",
+        "source_operations": [
+          {
+            "op": "RATIONALE_EVIDENCE",
+            "metadata_only": true,
+            "node_ids": [
+              "r00_2_173cc10cb907",
+              "r01_5_8bb216fdfc73"
+            ],
+            "desired_parent_id": "r00_2_173cc10cb907"
+          },
+          {
+            "op": "REVIVE_OBSERVED_FAMILY"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "DEEPEN_OPTIMIZATION"
+          },
+          {
+            "op": "PROTECT_UNEXPANDED_LINEAGE"
+          }
+        ]
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "ridge",
+        "before": 1.0,
+        "after": 0.1
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "mix",
+        "before": 1.0,
+        "after": 1.5
+      },
+      {
+        "op": "REVIVE",
+        "node_id": "r00_2_173cc10cb907",
+        "protected_until_depth": 2
+      }
+    ],
+    "parent_id": "r00_2_173cc10cb907",
+    "lineage_id": "lineage-p-0-173cc10cb907ece5",
+    "depth": 1,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 2,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 3,
+    "faithful_agent_founder": false,
+    "substantive_edit": true,
+    "proposal_id": "agent-r02-attention_log_protected_longer",
+    "based_on_node_ids": [
+      "r00_2_173cc10cb907",
+      "r01_5_8bb216fdfc73"
+    ],
+    "desired_parent_id": "r00_2_173cc10cb907",
+    "agent_estimated_cost_seconds": null,
+    "family": "feature_attention",
+    "target": "raw",
+    "representation": "standard",
+    "width": 64,
+    "epochs": 240,
+    "ridge": 0.1,
+    "mix": 1.5,
+    "target_scope": "both",
+    "teacher_kind": "spline",
+    "lineage_depth": 1,
+    "id": "r02_5_0d1ab90afe3b",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-2-0d1ab90afe3bec36",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436302.2829013,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436302.2829013,
+          "revealed_at": 1790436302.6328795,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436302.6328795,
+          "revealed_at": 1790436314.987707,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436314.987707,
+          "revealed_at": 1790436315.2849379,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        },
+        {
+          "node_id": "r01_0_ebc73934b52a",
+          "launched_at": 1790436482.073077,
+          "revealed_at": 1790436484.966926,
+          "outcome": {
+            "delta_score": -0.06733450868797453,
+            "delta_iron": -0.06733450868797453,
+            "delta_time": 0.0
+          },
+          "cost": 2.8938554000342265
+        },
+        {
+          "node_id": "r01_1_c8e75289b96b",
+          "launched_at": 1790436484.966926,
+          "revealed_at": 1790436487.715404,
+          "outcome": {
+            "delta_score": -0.6165223031971024,
+            "delta_iron": 0.0,
+            "delta_time": -0.6165223031971024
+          },
+          "cost": 2.748487400007434
+        },
+        {
+          "node_id": "r01_3_7a8ae8b6078d",
+          "launched_at": 1790436487.715404,
+          "revealed_at": 1790436491.1846201,
+          "outcome": {
+            "delta_score": -2.467915356230531,
+            "delta_iron": -0.8308237766815486,
+            "delta_time": -1.6370915795489822
+          },
+          "cost": 3.4692154999938793
+        },
+        {
+          "node_id": "r01_5_8bb216fdfc73",
+          "launched_at": 1790436491.1846201,
+          "revealed_at": 1790436495.075116,
+          "outcome": {
+            "delta_score": -2.8794955750304316,
+            "delta_iron": -1.1569431849176814,
+            "delta_time": -1.7225523901127502
+          },
+          "cost": 3.890496800013352
+        },
+        {
+          "node_id": "r01_2_dae534ad3531",
+          "launched_at": 1790436495.075116,
+          "revealed_at": 1790436498.0676107,
+          "outcome": {
+            "delta_score": -1.7868148537995907,
+            "delta_iron": -0.6052975375583164,
+            "delta_time": -1.1815173162412742
+          },
+          "cost": 2.9924957000184804
+        }
+      ],
+      "executed_count": 10,
+      "consumed_cost": 89.26982579997275,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 2
+    },
+    "agent_founder_budget_reserved": false,
+    "capacity": {
+      "eligible": true,
+      "deferred": false,
+      "reasons": [],
+      "estimated_cost_seconds": null,
+      "estimate_method": "unmeasured",
+      "cost_budget_seconds": 300,
+      "followup": null
+    },
+    "capacity_deferred_program_count": 967,
+    "selection_reason": "reserved_island; family_cap2; two_exact_agent_trials; protected_depth; stall_redirect; agent_proposal; retrospective_policy_replay_vector_and_cost; novelty; observed_specialist"
+  }
+]

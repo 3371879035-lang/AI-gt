@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "round_index": 0,
+  "generated_at": "2026-09-26T15:19:42.489356+00:00",
+  "proposer": "Codex LLM subagent /root/history_audit_v2",
+  "generation_mode": "one_agent_authored_batch_not_4096_LLM_calls",
+  "input_summary": {
+    "current_best": 96.4786,
+    "time_plateau_wmape": 0.035371,
+    "v20x_same_iron_different_time": true,
+    "non_tree_best_cv_gain": 0.0004992674525908569,
+    "historical_partial_records": 53,
+    "causal_replay_eligible_historical_summaries": 0,
+    "training_rows": 2754,
+    "features": "21 numeric fields plus spout_no",
+    "test_rows": 322,
+    "no_trustworthy_time_axis": true,
+    "target_evaluation": "official receipts are metadata only; new candidate effects unknown",
+    "execution": "CPU bounded initial batch; exact proposals then observed-feedback revisions",
+    "teacher_scope": "fold-local retrained V16 IMQJointBasis and PSplineTime components; not full V16/V20Y distillation"
+  },
+  "observed_sources": [
+    {
+      "path": "SUBMISSION_LEDGER.csv",
+      "sha256": "be111c677908a0f82d550f50f404eb396c344008322a203b15f6a5877cfd0321"
+    },
+    {
+      "path": "CURRENT_BEST.json",
+      "sha256": "e9d20c29392d06b174fc33b92ce23cc413e9860e7c958657b02b00927ca9fb84"
+    },
+    {
+      "path": "work/non_tree_cpu_20260926/STATUS.json",
+      "sha256": "029de946a2b357584f708bdb93e5f034ffe289f063b083ae5e7c5409835c4d45"
+    },
+    {
+      "path": "work/non_tree_cpu_20260926/REPORT.md",
+      "sha256": "199f27bec525633c30eacdaaa63df1d00269c6da36e3b3aad984522cb1cb5987"
+    },
+    {
+      "path": "work/structural_depth_20260926/STATUS.json",
+      "sha256": "3a31b5f54f97e717d5da13c5375c3d3a39280fc9f0eb0881bc5c7f74699a9a5a"
+    },
+    {
+      "path": "work/structural_depth_20260926/REPORT.md",
+      "sha256": "b52ac871e4b15899cc3b2560060cfb0f970b94380176efaabb4df3c720f1f36a"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/history.py",
+      "sha256": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/HISTORY_DIAGNOSIS.md",
+      "sha256": "8285f6bc083800fb4807e363ee6fba687b32211fab935c521a0e43b7c9808783"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/learners.py",
+      "sha256": "ed9d8dcc9da94a0cc8b74054a9f8d965cffb98689ed5833efb382f215ccb74fb"
+    },
+    {
+      "path": "work/massdream_rrsi_v2_20260926/engine.py",
+      "sha256": "2940226cf6fb18c946deb75b7062e58cf27ebb267da4dbf99019dd61df6e9c7f"
+    },
+    {
+      "path": "C:\\Users\\huani\\.codex\\attachments\\7ea3749e-8076-4d9a-add4-0ce288aaba54\\已粘贴的文本.txt",
+      "sha256": "a3fb7906da6429a01ad48ca9f1bf0f60fa3e9076e8863361c96acd237a54d0c8",
+      "role": "user_supplied_analysis_not_execution_evidence"
+    }
+  ],
+  "actual_previous_round_results": null,
+  "proposals": [
+    {
+      "id": "agent-r00-iron_pressure_latent",
+      "kind": "agent_proposal",
+      "island": "exploitation",
+      "parent_id": null,
+      "recipe": {
+        "family": "resmlp",
+        "target": "latent",
+        "representation": "pressure",
+        "depth": 1,
+        "width": 128,
+        "epochs": 240,
+        "ridge": 1.0,
+        "mix": 0.25,
+        "target_scope": "iron"
+      },
+      "rationale": "近期线上收益集中于Iron，跨目标重构曾有用，但增加树和袋装的增益已很小。让独立残差MLP学习压力交互下的潜坐标，以原尺度归一化MAE训练；预测时由其预测Time还原Iron，只部署Iron列。",
+      "operations": [
+        {
+          "op": "NEW_ORIGIN"
+        },
+        {
+          "op": "CHANGE_REPRESENTATION"
+        },
+        {
+          "op": "ROTATE_TARGET"
+        },
+        {
+          "op": "TARGET_SPECIALIZE"
+        }
+      ],
+      "interpretation_limit": "该专家不读取冠军输出作为训练目标；25%是预先冻结的部署混合，不是从当前验证标签拟合。",
+      "predicted_score": null,
+      "requires_actual_fit": true
+    },
+    {
+      "id": "agent-r00-time_raw_pressure_reboot",
+      "kind": "agent_proposal",
+      "island": "time_reboot",
+      "parent_id": null,
+      "recipe": {
+        "family": "resmlp",
+        "target": "raw",
+        "representation": "pressure",
+        "depth": 1,
+        "width": 128,
+        "epochs": 240,
+        "ridge": 10.0,
+        "mix": 1.0,
+        "target_scope": "time"
+      },
+      "rationale": "Time从V16起停滞，V20X延长旧方向反而恶化。取消部署端旧Time的残留权重，直接学习原尺度Time相关压力非线性，验证是否被旧平滑结构束缚；共享网络仍联合训练两个目标。",
+      "operations": [
+        {
+          "op": "NEW_ORIGIN"
+        },
+        {
+          "op": "ROTATE_TARGET"
+        },
+        {
+          "op": "CHANGE_REPRESENTATION"
+        },
+        {
+          "op": "TARGET_SPECIALIZE"
+        }
+      ],
+      "interpretation_limit": "mix=1仅替换Time列；这不是只训练Time的损失，当前learner的MAE对两个目标联合优化。",
+      "predicted_score": null,
+      "requires_actual_fit": true
+    },
+    {
+      "id": "agent-r00-attention_raw_independent",
+      "kind": "agent_proposal",
+      "island": "fresh_origin",
+      "parent_id": null,
+      "recipe": {
+        "family": "feature_attention",
+        "target": "raw",
+        "representation": "standard",
+        "depth": 0,
+        "width": 64,
+        "epochs": 120,
+        "ridge": 1.0,
+        "mix": 1.0,
+        "target_scope": "both"
+      },
+      "rationale": "建立不依赖冠军的字段交互起点。以标准化原字段作为token，通过单层特征注意力检验跨字段非线性交互，而非叠加旧冠军附近残差。",
+      "operations": [
+        {
+          "op": "NEW_ORIGIN"
+        },
+        {
+          "op": "SWITCH_INDUCTIVE_BIAS"
+        },
+        {
+          "op": "ROTATE_TARGET"
+        }
+      ],
+      "interpretation_limit": "这是自写的小型feature attention而非FT-Transformer或TabM复现。初始width64/depth0/120epochs用于测量CPU吞吐，不以首轮输分取消后续预算。",
+      "predicted_score": null,
+      "requires_actual_fit": true
+    },
+    {
+      "id": "agent-r00-spectral_raw_basis",
+      "kind": "agent_proposal",
+      "island": "representation",
+      "parent_id": null,
+      "recipe": {
+        "family": "rff_ridge",
+        "target": "raw",
+        "representation": "fourier",
+        "depth": 1,
+        "width": 128,
+        "epochs": 120,
+        "ridge": 0.1,
+        "mix": 1.0,
+        "target_scope": "both"
+      },
+      "rationale": "旧低维平滑历史有效，但新固定门控不佳。采用sin/cos输入加随机傅里叶基形成不同函数先验，直接原尺度拟合，避免把线性共享回归器的log/latent坐标重命名误算新模型。",
+      "operations": [
+        {
+          "op": "NEW_ORIGIN"
+        },
+        {
+          "op": "CHANGE_REPRESENTATION"
+        },
+        {
+          "op": "ROTATE_TARGET"
+        }
+      ],
+      "interpretation_limit": "ridge是平方误差估计而非MAE；epochs不参与此family训练；depth实际改变频率带宽，width改变随机基数量。",
+      "predicted_score": null,
+      "requires_actual_fit": true
+    },
+    {
+      "id": "agent-r00-oof_v16_neural_residual",
+      "kind": "agent_proposal",
+      "island": "history_teacher",
+      "parent_id": null,
+      "recipe": {
+        "family": "residual_mlp",
+        "target": "latent",
+        "representation": "standard",
+        "depth": 0,
+        "width": 64,
+        "epochs": 240,
+        "ridge": 10.0,
+        "mix": 1.0,
+        "target_scope": "both",
+        "teacher_kind": "v16_components"
+      },
+      "rationale": "折内重训历史V16的IMQJointBasis与pressure PSplineTime组件，经过3折OOF构造教师训练信号，让神经网络学习残差；检验历史结构是否提供较通用样条更有效的优化起点。教师源于冻结代码，训练只读外层训练行。",
+      "operations": [
+        {
+          "op": "NEW_ORIGIN"
+        },
+        {
+          "op": "DISTILL_HISTORY_COMPONENTS"
+        },
+        {
+          "op": "RESIDUAL_ATTACK"
+        }
+      ],
+      "interpretation_limit": "teacher为历史V16的IMQ联合与压力Time两个组件，不是完整V16/V20Y冠军，不读取已对全量数据训练的模型。3个inner教师+1个全outertrain教师，共8个componentfits；必须以真实训练元数据确认执行。",
+      "predicted_score": null,
+      "requires_actual_fit": true
+    },
+    {
+      "id": "agent-r00-raw_pressure_spline_revival",
+      "kind": "agent_proposal",
+      "island": "revival",
+      "parent_id": null,
+      "recipe": {
+        "family": "spline_interactions",
+        "target": "raw",
+        "representation": "pressure",
+        "depth": 2,
+        "width": 128,
+        "epochs": 120,
+        "ridge": 10.0,
+        "mix": 0.5,
+        "target_scope": "both"
+      },
+      "rationale": "历史非树并非全无信号，但纯组合差于冠军；给样条一个明确不同的原尺度+压力交互子空间，而不是重复全局乘积门控。保留50%部署混合测互补性。",
+      "operations": [
+        {
+          "op": "NEW_ORIGIN"
+        },
+        {
+          "op": "REVIVE_FAMILY"
+        },
+        {
+          "op": "ROTATE_TARGET"
+        },
+        {
+          "op": "CHANGE_REPRESENTATION"
+        }
+      ],
+      "interpretation_limit": "历史缺少可重放父节点，parent_id必须为空；这是重新开根复查家族，不冒充旧检查点续训。epochs无效，depth增加样条结点，width增加实际固定交互数。",
+      "predicted_score": null,
+      "requires_actual_fit": true
+    },
+    {
+      "id": "agent-r00-rate_resmlp_independent",
+      "kind": "agent_proposal",
+      "island": "fresh_origin",
+      "parent_id": null,
+      "recipe": {
+        "family": "resmlp",
+        "target": "rate",
+        "representation": "standard",
+        "depth": 1,
+        "width": 128,
+        "epochs": 240,
+        "ridge": 0.1,
+        "mix": 1.0,
+        "target_scope": "both"
+      },
+      "rationale": "独立测试速率-时长的可学习耦合，而非默认沿用0.35潜变量。对于非线性网络，换坐标改变优化路径与共享表征；使用预测Time重构，绝不读取评估真Time。",
+      "operations": [
+        {
+          "op": "NEW_ORIGIN"
+        },
+        {
+          "op": "ROTATE_TARGET"
+        },
+        {
+          "op": "SWITCH_INDUCTIVE_BIAS"
+        }
+      ],
+      "interpretation_limit": "区别于log/latent在线性多输出Ridge的等价变换，此神经配方才将rate作为独立候选；收益未知。",
+      "predicted_score": null,
+      "requires_actual_fit": true
+    },
+    {
+      "id": "agent-r00-local_time_pressure_regime",
+      "kind": "agent_proposal",
+      "island": "time_reboot",
+      "parent_id": null,
+      "recipe": {
+        "family": "local_ridge",
+        "target": "raw",
+        "representation": "pressure",
+        "depth": 0,
+        "width": 64,
+        "epochs": 120,
+        "ridge": 10.0,
+        "mix": 1.0,
+        "target_scope": "time"
+      },
+      "rationale": "全局Time平滑可能掩盖局部工况；采用每个查询的128邻居加权线性模型，检验压力表示的局部关系。由训练行特征距离确定邻域，没有测试目标或编号参与。",
+      "operations": [
+        {
+          "op": "NEW_ORIGIN"
+        },
+        {
+          "op": "CHANGE_REPRESENTATION"
+        },
+        {
+          "op": "SWITCH_INDUCTIVE_BIAS"
+        },
+        {
+          "op": "TARGET_SPECIALIZE"
+        }
+      ],
+      "interpretation_limit": "每个查询重新拟合，成本记为真实查询拟合数量；epochs无效；原始邻域可能高方差，首轮用于检验而非断言存在真实冶金工况。",
+      "predicted_score": null,
+      "requires_actual_fit": true
+    }
+  ],
+  "unimplemented_operators": [
+    "arbitrary learner code rewrite",
+    "full historical V20Y teacher distillation",
+    "learned sample-level gating"
+  ],
+  "followup_rule": "Read actual completed records and costs; author next programs from feedback, keep negative novel roots for substantive descendants, and pivot stalled hypotheses after 2-3 edits.",
+  "revisions": [
+    {
+      "revised_at": "2026-09-26T15:22:49.064165+00:00",
+      "reason": "Actual learner implementation now supports fold-local historical V16 components; not yet executed in research round.",
+      "previous_proposal": {
+        "id": "agent-r00-oof_spline_neural_residual",
+        "kind": "agent_proposal",
+        "island": "history_teacher",
+        "parent_id": null,
+        "recipe": {
+          "family": "residual_mlp",
+          "target": "latent",
+          "representation": "standard",
+          "depth": 0,
+          "width": 64,
+          "epochs": 240,
+          "ridge": 10.0,
+          "mix": 1.0,
+          "target_scope": "both"
+        },
+        "rationale": "利用训练折内部OOF样条的结构起点，让神经网络学习其残差，观察比独立原始神经回归更易优化还是继承错误偏差。预处理及教师均限定外层训练行。",
+        "operations": [
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "FOLD_LOCAL_TEACHER"
+          },
+          {
+            "op": "RESIDUAL_ATTACK"
+          }
+        ],
+        "interpretation_limit": "teacher实际为fold_local_latent_spline_ridge，不是V13/V16/V20Y历史教师蒸馏；本案只验证fold-local teacher接口，不能宣称完成history-as-training-data。",
+        "predicted_score": null,
+        "requires_actual_fit": true
+      },
+      "read_source_sha256": {
+        "work\\massdream_rrsi_v2_20260926\\learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work\\massdream_rrsi_v2_20260926\\engine.py": "d3f70da6a5e35a0024870814b301eea4caa870a17f5000a2c8212bccfe698cd5",
+        "work\\v20y_final_20260926\\v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f"
+      }
+    }
+  ]
+}

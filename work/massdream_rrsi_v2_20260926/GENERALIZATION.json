@@ -1,0 +1,323 @@
+{
+  "purpose": "training-versus-development-validation generalization diagnostic",
+  "selection": "two frozen attention recipes requested before inspecting this diagnostic",
+  "diagnostic_source_sha256": "50f3c69318f345de73d37d0dad17bce2cdf18fe61d2ebcbb58552da7d9e091d4",
+  "learner_source_sha256": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+  "data_hashes": {
+    "train_features.csv": "9d8e243379b2be13da9884750d26c0825da9bb57df4aa1e57f3537d0ec9284c6",
+    "train_samples.csv": "1af35e31acb9aa6069903925f7d5e5f472668e080da962e5608f3f9a69f1f9ba"
+  },
+  "seed": 260926,
+  "fold": "dev0",
+  "train_rows": 1376,
+  "valid_rows": 689,
+  "additional_learner_fits": 2,
+  "additional_champion_fits": 0,
+  "confirmation_evaluated": false,
+  "baseline": {
+    "train": {
+      "wmape_iron": 0.03380805096301601,
+      "wmape_time": 0.03196628651361452,
+      "score": 96.71128312616847,
+      "n": 1376
+    },
+    "valid": {
+      "wmape_iron": 0.03770011018077063,
+      "wmape_time": 0.03718566220004128,
+      "score": 96.25571138095941,
+      "n": 689
+    },
+    "model_sha256": "6e038612ea7c87140aabaf6af2bdf1fb6e2e0d053cfe8186341a096e99224bc1"
+  },
+  "train_indices_sha256": "11450ddbcc46c25ebdf8495e706dd3c6b1f14cc9a923779ecf9ae1a70cf703c7",
+  "valid_indices_sha256": "eec9c70d6f14181c437bdcf0b6114534c899e79b5415a9b50c1f8806bf1cb5cf",
+  "records": [
+    {
+      "node_id": "r00_2_173cc10cb907",
+      "recipe": {
+        "family": "feature_attention",
+        "target": "raw",
+        "representation": "standard",
+        "depth": 0,
+        "width": 64,
+        "epochs": 120,
+        "ridge": 1.0,
+        "mix": 1.0,
+        "target_scope": "both",
+        "teacher_kind": "spline"
+      },
+      "learner": {
+        "family": "feature_attention",
+        "target": "raw",
+        "effective_target": "raw",
+        "representation": "standard",
+        "seed": 260926,
+        "train_rows": 1376,
+        "fit_count": 1,
+        "teacher_fit_count": 0,
+        "actual_epochs": 120,
+        "trainable_parameters": 36462,
+        "inactive_parameters": [
+          "teacher_kind"
+        ],
+        "parameter_effects": {
+          "depth": "residual/attention blocks; RFF bandwidth; spline knots; local neighborhood size",
+          "width": "neural hidden width; RFF features=4*width; local neighborhood size; spline interaction count=width//8",
+          "epochs": "exact neural optimization epochs (no evaluation-driven stopping); inactive for non-neural families",
+          "ridge": "ridge alpha or neural weight decay=0.0001*ridge",
+          "target": "train-normalized raw/log/latent(log Iron-.35 log Time)/log rate coordinates",
+          "representation": "train-standardized raw, pressure interactions, or sin/cos expansion",
+          "lr": "neural AdamW learning rate; inactive for non-neural families",
+          "batch_size": "neural optimization batch size; inactive for non-neural families",
+          "teacher_kind": "residual_mlp only: generic spline or retrained historical V16 IMQ/pressure-Time components"
+        },
+        "teacher_oof": false,
+        "input_dimensions": 22,
+        "represented_dimensions": 22,
+        "preprocessing_mean": [
+          4137.739797527616,
+          392.9602661962209,
+          381.7760888909884,
+          10438.160200443313,
+          1188.4185272361917,
+          41.54314489607558,
+          16.25247870494186,
+          48.23827782485465,
+          218.53912081976742,
+          51.82427242587209,
+          111.44570799927325,
+          163.269980434593,
+          25.384369760901162,
+          161.52001942151165,
+          287.15044898473843,
+          208.08391817877904,
+          33.27151730014535,
+          57.38624214389535,
+          1.6591439244186046,
+          508.10889655450586,
+          321.78070232122093,
+          1.4992732558139534
+        ],
+        "preprocessing_scale": [
+          142.70657945139286,
+          9.673015211812773,
+          9.475028089645257,
+          2708.134575962054,
+          9.777543623003513,
+          2.8402022948423795,
+          6.939481121154606,
+          0.8486547811927492,
+          4.091800939443873,
+          3.497839760344973,
+          7.013552475807294,
+          6.558897347664429,
+          0.6681592304825829,
+          22.95863936327986,
+          5.5229904056754835,
+          24.931632956768055,
+          1.239427430968678,
+          0.31796249817554434,
+          0.009278367189599866,
+          9.949958582415737,
+          10.209225497966516,
+          0.4999994718426091
+        ],
+        "pressure_interaction_fallback": false,
+        "optimization_steps": 720,
+        "loss": "raw_target_normalized_MAE",
+        "early_stopping": false,
+        "clipped_prediction_values": 0,
+        "prediction_bounds": [
+          [
+            58.788605399999994,
+            12.403843000000002
+          ],
+          [
+            4639.5884399999995,
+            1116.25422
+          ]
+        ],
+        "runtime_seconds": 38.832422699953895
+      },
+      "train": {
+        "wmape_iron": 0.02662638115332755,
+        "wmape_time": 0.02621784681186633,
+        "score": 97.35778860174031,
+        "n": 1376
+      },
+      "valid_raw": {
+        "wmape_iron": 0.04432767030533331,
+        "wmape_time": 0.048349330841451155,
+        "score": 95.36614994266078,
+        "n": 689
+      },
+      "valid_mapped": {
+        "wmape_iron": 0.04432767030533331,
+        "wmape_time": 0.048349330841451155,
+        "score": 95.36614994266078,
+        "n": 689
+      },
+      "original_prediction_comparison": {
+        "available": true,
+        "max_absolute_difference": 1.4337967854771705e-05,
+        "max_relative_difference": 3.4504132875109785e-08,
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "allclose": true,
+        "prediction_sha256": "18fe49b2c74a72641a523b6c14712efef36680a3a270cc2014823a9acc112ab8"
+      },
+      "elapsed_seconds": 38.83528619998833,
+      "note": "X_eval concatenates train then valid; no extra labels are passed to learner. Refits from scratch.",
+      "train_minus_valid_score": 1.991638659079527
+    },
+    {
+      "node_id": "r02_5_0d1ab90afe3b",
+      "recipe": {
+        "family": "feature_attention",
+        "target": "raw",
+        "representation": "standard",
+        "depth": 1,
+        "width": 64,
+        "epochs": 240,
+        "ridge": 0.1,
+        "mix": 1.5,
+        "target_scope": "both",
+        "teacher_kind": "spline"
+      },
+      "learner": {
+        "family": "feature_attention",
+        "target": "raw",
+        "effective_target": "raw",
+        "representation": "standard",
+        "seed": 260926,
+        "train_rows": 1376,
+        "fit_count": 1,
+        "teacher_fit_count": 0,
+        "actual_epochs": 240,
+        "trainable_parameters": 69934,
+        "inactive_parameters": [
+          "teacher_kind"
+        ],
+        "parameter_effects": {
+          "depth": "residual/attention blocks; RFF bandwidth; spline knots; local neighborhood size",
+          "width": "neural hidden width; RFF features=4*width; local neighborhood size; spline interaction count=width//8",
+          "epochs": "exact neural optimization epochs (no evaluation-driven stopping); inactive for non-neural families",
+          "ridge": "ridge alpha or neural weight decay=0.0001*ridge",
+          "target": "train-normalized raw/log/latent(log Iron-.35 log Time)/log rate coordinates",
+          "representation": "train-standardized raw, pressure interactions, or sin/cos expansion",
+          "lr": "neural AdamW learning rate; inactive for non-neural families",
+          "batch_size": "neural optimization batch size; inactive for non-neural families",
+          "teacher_kind": "residual_mlp only: generic spline or retrained historical V16 IMQ/pressure-Time components"
+        },
+        "teacher_oof": false,
+        "input_dimensions": 22,
+        "represented_dimensions": 22,
+        "preprocessing_mean": [
+          4137.739797527616,
+          392.9602661962209,
+          381.7760888909884,
+          10438.160200443313,
+          1188.4185272361917,
+          41.54314489607558,
+          16.25247870494186,
+          48.23827782485465,
+          218.53912081976742,
+          51.82427242587209,
+          111.44570799927325,
+          163.269980434593,
+          25.384369760901162,
+          161.52001942151165,
+          287.15044898473843,
+          208.08391817877904,
+          33.27151730014535,
+          57.38624214389535,
+          1.6591439244186046,
+          508.10889655450586,
+          321.78070232122093,
+          1.4992732558139534
+        ],
+        "preprocessing_scale": [
+          142.70657945139286,
+          9.673015211812773,
+          9.475028089645257,
+          2708.134575962054,
+          9.777543623003513,
+          2.8402022948423795,
+          6.939481121154606,
+          0.8486547811927492,
+          4.091800939443873,
+          3.497839760344973,
+          7.013552475807294,
+          6.558897347664429,
+          0.6681592304825829,
+          22.95863936327986,
+          5.5229904056754835,
+          24.931632956768055,
+          1.239427430968678,
+          0.31796249817554434,
+          0.009278367189599866,
+          9.949958582415737,
+          10.209225497966516,
+          0.4999994718426091
+        ],
+        "pressure_interaction_fallback": false,
+        "optimization_steps": 1440,
+        "loss": "raw_target_normalized_MAE",
+        "early_stopping": false,
+        "clipped_prediction_values": 0,
+        "prediction_bounds": [
+          [
+            58.788605399999994,
+            12.403843000000002
+          ],
+          [
+            4639.5884399999995,
+            1116.25422
+          ]
+        ],
+        "runtime_seconds": 133.2656413000077
+      },
+      "train": {
+        "wmape_iron": 0.010874205219704749,
+        "wmape_time": 0.007975497082969686,
+        "score": 99.05751488486628,
+        "n": 1376
+      },
+      "valid_raw": {
+        "wmape_iron": 0.05152025962007432,
+        "wmape_time": 0.050566853248821694,
+        "score": 94.8956443565552,
+        "n": 689
+      },
+      "valid_mapped": {
+        "wmape_iron": 0.06494789993405566,
+        "wmape_time": 0.06397700669983084,
+        "score": 93.55375466830567,
+        "n": 689
+      },
+      "original_prediction_comparison": {
+        "available": true,
+        "max_absolute_difference": 1.4337967797928286e-05,
+        "max_relative_difference": 6.841891791532899e-08,
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "allclose": true,
+        "prediction_sha256": "347f41ecdf70086a6ff2c7c94417ef1093bc14d2b53ecffc14663be02a449432"
+      },
+      "elapsed_seconds": 133.28638849995332,
+      "note": "X_eval concatenates train then valid; no extra labels are passed to learner. Refits from scratch.",
+      "train_minus_valid_score": 4.161870528311084
+    }
+  ],
+  "limits": [
+    "Single development fold, same seed, no claim of statistical significance.",
+    "A deeper recipe changes epochs, depth and weight decay jointly, so this is not a one-factor causal ablation.",
+    "Training fit is in-sample and cannot be interpreted as generalization.",
+    "This diagnostic cannot determine the Bayes error ceiling or rule out larger/better neural architectures."
+  ],
+  "observed_deeper_minus_root": {
+    "training_score": 1.699726283125969,
+    "validation_raw_score": -0.47050558610558824,
+    "gap_score": 2.170231869231557
+  }
+}
