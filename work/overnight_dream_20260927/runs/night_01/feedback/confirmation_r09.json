@@ -1,0 +1,785 @@
+{
+  "batch": "confirmation_r09",
+  "created_at": "2026-09-26T20:51:28.854332+00:00",
+  "complete": true,
+  "records": [
+    {
+      "id": "confirmation_r09_53b211df5180",
+      "hypothesis": "Does the frozen Sparse additive-attention expert with fixed .5 blending transfer beyond repeatedly used development folds?",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "fixed_half",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": 0.029487211468094188,
+        "delta_iron": 0.0,
+        "delta_time": 0.029487211468083585
+      },
+      "raw_metrics": {
+        "score": 96.50960321312618,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03563440596218206,
+        "n": 689
+      },
+      "baseline_metrics": {
+        "score": 96.48011600165809,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03622415019154373,
+        "n": 689
+      },
+      "mean_generalization_gap": 0.5982312481512653,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": false,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 89.2854344000225,
+      "error": null,
+      "parent_id": "development_r07_6e0be142fe4b",
+      "parent_progress": null,
+      "training_diagnostics": [
+        {
+          "fold": "confirmation",
+          "training": {
+            "score": 96.78721833349559,
+            "wmape_iron": 0.03460353984941875,
+            "wmape_time": 0.029652093480669404,
+            "n": 2065
+          },
+          "raw": {
+            "score": 96.50960321312618,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03563440596218206,
+            "n": 689
+          },
+          "teacher_only": {
+            "score": 96.48011600154376,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03622415019383025,
+            "n": 689
+          },
+          "inner_best_epoch": 34,
+          "actual_epochs": 194,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.5982312481512653,
+          "train_prediction_semantics": "full_training_fitted_predictions_with_prespecified_fixed_half; NOT out-of-fold generalization"
+        }
+      ]
+    },
+    {
+      "id": "confirmation_r09_72874e7b41a3",
+      "hypothesis": "Does the frozen Sparse additive-attention expert with fixed .5 blending transfer beyond repeatedly used development folds?",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "fixed_half",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": 0.038326009954772644,
+        "delta_iron": 0.0,
+        "delta_time": 0.03832600995476963
+      },
+      "raw_metrics": {
+        "score": 96.51844201161286,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.035457629992448336,
+        "n": 689
+      },
+      "baseline_metrics": {
+        "score": 96.48011600165809,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03622415019154373,
+        "n": 689
+      },
+      "mean_generalization_gap": 0.5613545206969859,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": false,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 89.60014840000076,
+      "error": null,
+      "parent_id": "development_r07_6e0be142fe4b",
+      "parent_progress": null,
+      "training_diagnostics": [
+        {
+          "fold": "confirmation",
+          "training": {
+            "score": 96.77761876825514,
+            "wmape_iron": 0.03460353984941875,
+            "wmape_time": 0.029844084785478477,
+            "n": 2065
+          },
+          "raw": {
+            "score": 96.51844201161286,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.035457629992448336,
+            "n": 689
+          },
+          "teacher_only": {
+            "score": 96.48011600154376,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03622415019383025,
+            "n": 689
+          },
+          "inner_best_epoch": 38,
+          "actual_epochs": 198,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.5613545206969859,
+          "train_prediction_semantics": "full_training_fitted_predictions_with_prespecified_fixed_half; NOT out-of-fold generalization"
+        }
+      ]
+    },
+    {
+      "id": "confirmation_r09_7d4b23cabd7b",
+      "hypothesis": "Does the frozen Same sparse expert with five-fold train-internal global MAE calibration transfer beyond repeatedly used development folds?",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 5,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": 0.027315600934556983,
+        "delta_iron": 0.0,
+        "delta_time": 0.027315600934550363
+      },
+      "raw_metrics": {
+        "score": 96.50743160259265,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03567783817285272,
+        "n": 689
+      },
+      "baseline_metrics": {
+        "score": 96.48011600165809,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03622415019154373,
+        "n": 689
+      },
+      "mean_generalization_gap": 0.7179809317231074,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": false,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 412.8787212999887,
+      "error": null,
+      "parent_id": "development_r08_11592b0b31da",
+      "parent_progress": null,
+      "training_diagnostics": [
+        {
+          "fold": "confirmation",
+          "training": {
+            "score": 96.84492156474798,
+            "wmape_iron": 0.03460353984941875,
+            "wmape_time": 0.028498028855621648,
+            "n": 2065
+          },
+          "raw": {
+            "score": 96.50743160259265,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03567783817285272,
+            "n": 689
+          },
+          "teacher_only": {
+            "score": 96.48011600154376,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03622415019383025,
+            "n": 689
+          },
+          "inner_best_epoch": 34,
+          "actual_epochs": 194,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.7179809317231074,
+          "train_prediction_semantics": "full_training_fitted_predictions_with_training_crossfit_calibration; NOT out-of-fold generalization"
+        }
+      ]
+    },
+    {
+      "id": "confirmation_r09_eca7a0bad84b",
+      "hypothesis": "Does the frozen Same sparse expert with five-fold train-internal global MAE calibration transfer beyond repeatedly used development folds?",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 5,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": 0.03237944415553784,
+        "delta_iron": 0.0,
+        "delta_time": 0.03237944415553293
+      },
+      "raw_metrics": {
+        "score": 96.51249544581363,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03557656130843307,
+        "n": 689
+      },
+      "baseline_metrics": {
+        "score": 96.48011600165809,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03622415019154373,
+        "n": 689
+      },
+      "mean_generalization_gap": 0.761171166733295,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": false,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 426.02001780003775,
+      "error": null,
+      "parent_id": "development_r08_11592b0b31da",
+      "parent_progress": null,
+      "training_diagnostics": [
+        {
+          "fold": "confirmation",
+          "training": {
+            "score": 96.87158052547406,
+            "wmape_iron": 0.03460353984941875,
+            "wmape_time": 0.02796484964110012,
+            "n": 2065
+          },
+          "raw": {
+            "score": 96.51249544581363,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03557656130843307,
+            "n": 689
+          },
+          "teacher_only": {
+            "score": 96.48011600154376,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03622415019383025,
+            "n": 689
+          },
+          "inner_best_epoch": 38,
+          "actual_epochs": 198,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.761171166733295,
+          "train_prediction_semantics": "full_training_fitted_predictions_with_training_crossfit_calibration; NOT out-of-fold generalization"
+        }
+      ]
+    },
+    {
+      "id": "confirmation_r09_6c32c80e96be",
+      "hypothesis": "Does the frozen Pure additive expert with three-fold train-internal global MAE calibration transfer beyond repeatedly used development folds?",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 32,
+          "depth": 3,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": false,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 0,
+          "freeze_main_after_warmup": false,
+          "attention_graph": "full",
+          "attention_pooling": "post_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": -0.010053666056350608,
+        "delta_iron": 0.0,
+        "delta_time": -0.010053666056349109
+      },
+      "raw_metrics": {
+        "score": 96.47006233560174,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03642522351267071,
+        "n": 689
+      },
+      "baseline_metrics": {
+        "score": 96.48011600165809,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03622415019154373,
+        "n": 689
+      },
+      "mean_generalization_gap": 0.7469095332123376,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": true,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 258.05985439999495,
+      "error": null,
+      "parent_id": "development_r07_6203d0635289",
+      "parent_progress": null,
+      "training_diagnostics": [
+        {
+          "fold": "confirmation",
+          "training": {
+            "score": 96.82201659850169,
+            "wmape_iron": 0.03460353984941875,
+            "wmape_time": 0.028956128180547335,
+            "n": 2065
+          },
+          "raw": {
+            "score": 96.47006233560174,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03642522351267071,
+            "n": 689
+          },
+          "teacher_only": {
+            "score": 96.48011600154376,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03622415019383025,
+            "n": 689
+          },
+          "inner_best_epoch": 102,
+          "actual_epochs": 102,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.7469095332123376,
+          "train_prediction_semantics": "full_training_fitted_predictions_with_training_crossfit_calibration; NOT out-of-fold generalization"
+        }
+      ]
+    },
+    {
+      "id": "confirmation_r09_7af7205db4d6",
+      "hypothesis": "Does the frozen Pure additive expert with three-fold train-internal global MAE calibration transfer beyond repeatedly used development folds?",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 32,
+          "depth": 3,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": false,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 0,
+          "freeze_main_after_warmup": false,
+          "attention_graph": "full",
+          "attention_pooling": "post_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "status": "completed",
+      "outcome": {
+        "delta_score": 0.024476107342835007,
+        "delta_iron": 0.0,
+        "delta_time": 0.024476107342822143
+      },
+      "raw_metrics": {
+        "score": 96.50459210900092,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.035734628044687286,
+        "n": 689
+      },
+      "baseline_metrics": {
+        "score": 96.48011600165809,
+        "wmape_iron": 0.034173529775294365,
+        "wmape_time": 0.03622415019154373,
+        "n": 689
+      },
+      "mean_generalization_gap": 0.7720758654338612,
+      "critic": {
+        "large_generalization_gap": false,
+        "all_folds_lose": false,
+        "outer_labels_used_for_training_or_stopping": false,
+        "requires_diagnosis_not_automatic_family_veto": true
+      },
+      "seconds": 261.8294379999861,
+      "error": null,
+      "parent_id": "development_r07_6203d0635289",
+      "parent_progress": null,
+      "training_diagnostics": [
+        {
+          "fold": "confirmation",
+          "training": {
+            "score": 96.86912953801163,
+            "wmape_iron": 0.03460353984941875,
+            "wmape_time": 0.028013869390348674,
+            "n": 2065
+          },
+          "raw": {
+            "score": 96.50459210900092,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.035734628044687286,
+            "n": 689
+          },
+          "teacher_only": {
+            "score": 96.48011600154376,
+            "wmape_iron": 0.034173529775294365,
+            "wmape_time": 0.03622415019383025,
+            "n": 689
+          },
+          "inner_best_epoch": 72,
+          "actual_epochs": 72,
+          "neural_noop": false,
+          "active_target_generalization_gap": 0.7720758654338612,
+          "train_prediction_semantics": "full_training_fitted_predictions_with_training_crossfit_calibration; NOT out-of-fold generalization"
+        }
+      ]
+    }
+  ],
+  "best_candidate_delta": 0.038326009954772644,
+  "incumbent_gain": 0.038326009954772644,
+  "untried_proposal_reward": null,
+  "requires_actual_llm_next_proposal": true,
+  "next_research_questions": [
+    "Which changed representation or relation helped?",
+    "Was loss caused by teacher mismatch, fitting failure, or train-validation divergence?",
+    "Does a negative branch improve vs its own parent?",
+    "Keep Attention exploration, but change a specific causal hypothesis, not only train longer."
+  ]
+}

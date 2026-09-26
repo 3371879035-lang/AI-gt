@@ -48,6 +48,8 @@
 
 ## 末轮确认与早晨交付
 
+2026-09-27 05:05更新：开发已结束，FINALISTS.json已在确认前冻结，confirmation_r09全部完成。不得根据确认结果重开开发或改配方/种子/权重。先做runner.py snapshot短检查，再读取`delivery/EXPORT_STATE.json`（若存在）监督全量训练导出；独立控制器身份在`delivery/EXPORT_DAEMON.json`，脚本为`delivery/supervise_exports.py`。导出正常且没有新完成包时安静结束。控制器异常先核对PID+创建时间及`delivery/export_controller.err.log`；已记录worker可能继续运行，不能重复启动。控制器会恢复同身份worker，另有操作系统锁防重复，遵守07:15停新训练和08:00截止。完成包需核对ZIP、ID、正数、哈希及预注册两种子平均，再保存最终报告与完整研究ZIP。官方指针仍不改变。delivery/默认被忽略，源码及精简证据需显式git add -f指定文件；不得批量强制上传庞大重复文件。
+
 06:30或研究已无必要继续时，从开发结果冻结最多三个结构不同的候选，写`FINALISTS.json`；官方成绩只作旧版本信息，不能参与隐藏标签训练。确认proposal指定额外种子260929/260930，并用`runner.py enqueue --proposal ... --phase confirmation`。该689行历史上已经用过，报告必须说明不是从未见过的独立留出集。确认结果不得再回流挑权重做新提交。
 
 不要用固定“必须本地每折涨分”阻断激进探索；但明确标记泛化大退步，不能为了凑提交选明显过拟合版本。可用局部单目标专家。若发现值得提交的候选，另写导出脚本按冻结recipe从官方训练集全量训练推断322条，验证ZIP根目录仅result.csv；这不等于官方已涨分。若没有可靠候选，也要交付真实负结果与结构诊断。
