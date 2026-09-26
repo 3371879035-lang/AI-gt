@@ -1,5 +1,15 @@
 # 高炉铁次预测 — 当前事实源
 
+更新：2026-09-27。当前冠军 **MDV2_TimeResidual_322：96.4825**，Iron WMAPE 0.035057，Time WMAPE 0.035293，322行。
+
+[当前机器指针](CURRENT_BEST.json) · [精确提交ZIP](work/massdream_rrsi_v2_20260926/submissions/MDV2_TimeResidual_20260926/submission.zip) · [官方回执](work/massdream_rrsi_v2_20260926/submissions/MDV2_TimeResidual_20260926/OFFICIAL_SCORE.json) · [复盘](work/massdream_rrsi_v2_20260926/OFFICIAL_FEEDBACK_20260927.md)。回执由用户提供；未独立查询排行榜。
+
+Attention双目标外推94.0391，未晋级。新增神经权重尚未单独保存；新冠军独立冷复跑/CI尚未完成。以下为旧V20Y历史状态，不能作为新冠军复现证明。
+
+---
+
+# 高炉铁次预测 — 当前事实源
+
 更新：2026-09-26。唯一机器冠军指针：[CURRENT_BEST.json](CURRENT_BEST.json)。
 
 ## 当前已评分最优

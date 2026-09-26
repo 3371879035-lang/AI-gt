@@ -1,11 +1,18 @@
 # AI-gt — 当前接手入口
 
-> **当前复赛已评分最佳：V20Y＝96.4786**  
-> Iron WMAPE `0.035057`；Time WMAPE `0.035371`；`synthetic_round2_v2`，322行。
+> **当前复赛已评分最佳：MDV2_TimeResidual＝96.4825**
+> Iron WMAPE `0.035057`；Time WMAPE `0.035293`；`synthetic_round2_v2`，322行。
 
 分数来自用户提供的官方评测回执，助手未独立查询排行榜。冠军唯一机器指针为 [CURRENT_BEST.json](CURRENT_BEST.json)，不以本地CV成绩替换。
 
 ## 直接使用当前冠军
+
+- [精确提交ZIP](work/massdream_rrsi_v2_20260926/submissions/MDV2_TimeResidual_20260926/submission.zip)；[预测CSV](work/massdream_rrsi_v2_20260926/submissions/MDV2_TimeResidual_20260926/result.csv)；[官方回执](work/massdream_rrsi_v2_20260926/submissions/MDV2_TimeResidual_20260926/OFFICIAL_SCORE.json)。
+- [两版官方结果与选择复盘](work/massdream_rrsi_v2_20260926/OFFICIAL_FEEDBACK_20260927.md)：TimeResidual 96.4825；Attention外推94.0391。
+- 新模型以25%权重更新Time，Iron沿用V20Y。新增神经网络尚未保存权重或完成独立冷复跑；下列CI及模型二进制说明仅属于V20Y基线。
+
+## 历史 V20Y 基线与复现
+
 
 - [独立代码＋实际训练模型ZIP](work/v20y_final_20260926/V20Y_96_4786_Code_Model.zip)
 - [完整训练／加载／验证说明](work/v20y_final_20260926/README.md)
@@ -57,7 +64,7 @@ V2官方输入为四个样本／特征CSV；样本匿名编号不代表时间，
 
 [MassDream/RRSI v2.1 运行报告](work/massdream_rrsi_v2_20260926/REPORT.md)已经归档：真实研究代理反馈提案、三轮共12,288个程序变体、18个配方/54个候选折、18个轮转对照候选折和2个冻结后的确认评估。第二轮发现搜索过度集中到同一模型族，第三轮修正并实际运行。
 
-本轮未得到超过V20Y的新候选，官方冠军仍为96.4786。加深Attention的训练分提高但验证分下降，单折泛化诊断与完整失败结果均保留，不把程序数量或工程完成当作官方涨分。
+提交前本地验证未超过V20Y；2026-09-27用户回执确认TimeResidual以96.4825刷新最好成绩。加深Attention的训练分提高但验证分下降，单折泛化诊断与完整失败结果均保留，不把程序数量或工程完成当作官方涨分。
 
 - [完整实现与复跑说明](work/massdream_rrsi_v2_20260926/README.md)
 - [模型提案与反馈日志](work/massdream_rrsi_v2_20260926/AGENT_RESEARCH_LOG.md)

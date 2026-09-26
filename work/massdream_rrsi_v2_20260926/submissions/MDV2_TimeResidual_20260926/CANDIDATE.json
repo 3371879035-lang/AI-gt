@@ -1,0 +1,171 @@
+{
+  "official_score": null,
+  "status": "research_candidate_unscored",
+  "source_node": "r02_1_6520a7e7ad0e",
+  "recipe": {
+    "family": "residual_mlp",
+    "target": "raw",
+    "representation": "standard",
+    "depth": 2,
+    "width": 128,
+    "epochs": 360,
+    "ridge": 10.0,
+    "mix": 0.25,
+    "target_scope": "time",
+    "teacher_kind": "v16_components"
+  },
+  "seed": 260926,
+  "development_outcome": {
+    "delta_iron": 0.0,
+    "delta_time": -0.03615090022923949,
+    "delta_score": -0.03615090022923949
+  },
+  "learner": {
+    "family": "residual_mlp",
+    "target": "raw",
+    "effective_target": "raw",
+    "representation": "standard",
+    "seed": 260926,
+    "train_rows": 2754,
+    "fit_count": 9,
+    "teacher_fit_count": 4,
+    "actual_epochs": 360,
+    "trainable_parameters": 202034,
+    "inactive_parameters": [],
+    "parameter_effects": {
+      "depth": "residual/attention blocks; RFF bandwidth; spline knots; local neighborhood size",
+      "width": "neural hidden width; RFF features=4*width; local neighborhood size; spline interaction count=width//8",
+      "epochs": "exact neural optimization epochs (no evaluation-driven stopping); inactive for non-neural families",
+      "ridge": "ridge alpha or neural weight decay=0.0001*ridge",
+      "target": "train-normalized raw/log/latent(log Iron-.35 log Time)/log rate coordinates",
+      "representation": "train-standardized raw, pressure interactions, or sin/cos expansion",
+      "lr": "neural AdamW learning rate; inactive for non-neural families",
+      "batch_size": "neural optimization batch size; inactive for non-neural families",
+      "teacher_kind": "residual_mlp only: generic spline or retrained historical V16 IMQ/pressure-Time components"
+    },
+    "teacher_oof": true,
+    "input_dimensions": 22,
+    "represented_dimensions": 22,
+    "preprocessing_mean": [
+      4140.394212456064,
+      393.3096354477124,
+      382.0273862095134,
+      10466.569051915034,
+      1188.428812805374,
+      41.5947551372549,
+      16.07083786056645,
+      48.265523818809,
+      218.3519391002179,
+      51.9055742962963,
+      111.68506076071169,
+      163.5906350617284,
+      25.362650728031955,
+      161.34678751525058,
+      287.1521187697894,
+      207.87024091866377,
+      33.29475459114016,
+      57.37857935584605,
+      1.6593847719680466,
+      508.05256742701533,
+      321.6108710842411,
+      1.4967320261437909
+    ],
+    "preprocessing_scale": [
+      138.54949706858005,
+      9.531892802419152,
+      9.155394841795967,
+      2668.8082650586607,
+      9.579199093554804,
+      2.849133801014247,
+      7.01416919243344,
+      0.8387901618149313,
+      4.595363835345238,
+      3.5463621679088635,
+      7.0221302226951465,
+      6.585746615172576,
+      0.6777850852863636,
+      22.797576355568793,
+      5.46141124055144,
+      24.763306865356284,
+      1.2362583044982562,
+      0.34020159358070984,
+      0.009857127473083784,
+      9.868651088936677,
+      10.090070283474894,
+      0.4999893202328178
+    ],
+    "pressure_interaction_fallback": false,
+    "teacher_kind": "v16_components",
+    "teacher_component_fit_count": 8,
+    "teacher_oof_trace": [
+      {
+        "train_rows": 1836,
+        "validation_rows": 918,
+        "overlap": 0,
+        "train_indices_sha256": "643ceb5b7d672704bcc64192d4dfeac88eefa3689132c4590469edab5ebab9c7",
+        "validation_indices_sha256": "0cd0b43d9b377bed74b314c19d804e03982fd19b40f5e0e94ffa5fb023766624"
+      },
+      {
+        "train_rows": 1836,
+        "validation_rows": 918,
+        "overlap": 0,
+        "train_indices_sha256": "c35ebc9c4b75f7398728520919ecfe47c434dbca6914d1c21f5a627f1a8be488",
+        "validation_indices_sha256": "35ba38618c38231d5960f38606a4687226b649b64103191ba5d59149e615efff"
+      },
+      {
+        "train_rows": 1836,
+        "validation_rows": 918,
+        "overlap": 0,
+        "train_indices_sha256": "b425b59635b476e8c9e89508ee470188a7bfb7dadfa613ed897c73056956dba1",
+        "validation_indices_sha256": "f0c0b8fcfdc0effe7ffb53c7c9a49f8bed5faf24f208641fc4b520b9dba59ae7"
+      }
+    ],
+    "teacher_oof_coverage_exactly_once": true,
+    "teacher_seconds": 0.7366005000076257,
+    "teacher_family": "V16_joint_IMQ_and_pressure_Time_components_retrained",
+    "teacher_source_sha256": {
+      "v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+      "core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+      "additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68"
+    },
+    "teacher_limit": "Retrains two historical components only; not the complete V16 or V20Y champion and no full-data saved weights.",
+    "optimization_steps": 3960,
+    "loss": "raw_target_normalized_MAE",
+    "early_stopping": false,
+    "clipped_prediction_values": 0,
+    "prediction_bounds": [
+      [
+        58.788605399999994,
+        12.403843000000002
+      ],
+      [
+        4639.5884399999995,
+        1117.46418
+      ]
+    ],
+    "runtime_seconds": 42.09730839997064
+  },
+  "source_hashes": {
+    "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+    "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+    "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+    "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+    "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+    "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+    "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+    "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+    "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+    "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+    "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+    "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+    "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+    "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+    "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8"
+  },
+  "artifacts": {
+    "rows": 322,
+    "csv_sha256": "ff562dff39beeca55ad013871b2a1de678395d164610d046d05b7666dbe8f6b1",
+    "zip_sha256": "770f4cb01e077343cd602a984f97cfd7fc70a314ad54b71cabe029db8152614d"
+  },
+  "prediction_from_features": true
+}
