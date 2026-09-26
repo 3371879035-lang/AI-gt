@@ -1,0 +1,696 @@
+{
+  "schema_version": "night_research_proposal_v1",
+  "round": 8,
+  "author": "codex_research_agent",
+  "agent": "/root; implementation by /root/night_residual_audit",
+  "created_at": "2026-09-26T20:06:46.712676+00:00",
+  "based_onEvidence": [
+    {
+      "path": "runs/night_01/feedback/development_r07.json",
+      "sha256": "74b4381aa4e3c80298e192485d24a7dcf41faa6e3036f9c4d174064cd4e4f9a5"
+    },
+    {
+      "path": "runs/night_01/reviews/round07_calibration_diagnostics.json",
+      "sha256": "a8bbce43971ebe0190f352aa9357e1ee0544d8568f6ce87f337005f0070ccb69"
+    },
+    {
+      "path": "runs/night_01/replay_round07_budget1800.json",
+      "sha256": "74db2a327ac7f0cf3c712e4008f7b1986800525b43a8ac627bff274f0ba90c36"
+    },
+    {
+      "path": "runs/night_01/replay_round07_budget3600.json",
+      "sha256": "b72a07f84a9c2b91825ec3a326d080641a13ee63df3de749ffd14eefedab7304"
+    },
+    {
+      "path": "ROUND_07_REVIEW.md",
+      "sha256": "87f3687a118fb9c826bc35db181323dedfc277ed02af0cade275e988a04a8d5e"
+    },
+    {
+      "path": "analysis/ROUND08_IMPLEMENTATION_CHECKS.json",
+      "sha256": "ea0492fadb2eac4b5d28334eee8a8ca21d5ac1965fa8a81fb625514ea68f2598"
+    }
+  ],
+  "seeds": [
+    260927,
+    260928
+  ],
+  "recipe_count": 4,
+  "seed_specific_entries": 8,
+  "code_changed": true,
+  "rationale": "Attention expert varies 1.503 minutes RMS across development seeds; OOF disagreement exceeds full-refit evaluation disagreement and learned alpha is small/unstable. Separately intervene on seed variance and OOF training fraction, retaining fixed-half control. No outer-label weight fitting.",
+  "policy": {
+    "protected_attention_recipes": 4,
+    "untried_reward": null,
+    "stopped_branch": "No further disagreement-bin complexity or blind capacity growth",
+    "next_decision": "If neither mechanism helps, freeze candidates for extra-seed historical confirmation rather than tune more weights",
+    "resources": "dynamic CPU/memory concurrency; baseline fit once per calibration fold, not once per expert seed"
+  },
+  "implementation_evidence": [
+    {
+      "path": "complementarity.py",
+      "sha256": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995"
+    },
+    {
+      "path": "test_complementarity.py",
+      "sha256": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "n08_seed_ensemble_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r07_cf931acd49a4",
+      "island": "attention_training_distribution",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0,
+          100,
+          200
+        ]
+      },
+      "hypothesis": "Reduce expert optimization variance with three independently stopped experts; OOF and full refit use identical averaging.",
+      "success_diagnostic": "Signed parent progress in both seeds; calibration alpha; OOF/full disagreement; all member inner curves; seed disagreement; compare whole candidates not merely training score.",
+      "expected_failure": "Shared expert bias may dominate random variance; five-fold OOF can still mismatch full refit; repeated development choice may not transfer to historical confirmation."
+    },
+    {
+      "id": "n08_higher_train_fraction_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r07_cf931acd49a4",
+      "island": "attention_training_distribution",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 5,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "hypothesis": "Increase OOF expert train fraction from two thirds to four fifths to reduce calibration-to-full-refit mismatch.",
+      "success_diagnostic": "Signed parent progress in both seeds; calibration alpha; OOF/full disagreement; all member inner curves; seed disagreement; compare whole candidates not merely training score.",
+      "expected_failure": "Shared expert bias may dominate random variance; five-fold OOF can still mismatch full refit; repeated development choice may not transfer to historical confirmation."
+    },
+    {
+      "id": "n08_fraction_and_ensemble_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r07_cf931acd49a4",
+      "island": "attention_training_distribution",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 5,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0,
+          100,
+          200
+        ]
+      },
+      "hypothesis": "Combine independently controlled OOF training fraction and seed variance changes; compare to each single change.",
+      "success_diagnostic": "Signed parent progress in both seeds; calibration alpha; OOF/full disagreement; all member inner curves; seed disagreement; compare whole candidates not merely training score.",
+      "expected_failure": "Shared expert bias may dominate random variance; five-fold OOF can still mismatch full refit; repeated development choice may not transfer to historical confirmation."
+    },
+    {
+      "id": "n08_ensemble_half_control_s260927",
+      "seeds": [
+        260927
+      ],
+      "parent_id": "development_r07_6e0be142fe4b",
+      "island": "attention_training_distribution",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "fixed_half",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0,
+          100,
+          200
+        ]
+      },
+      "hypothesis": "Fixed half expert ensemble control separates variance reduction from learned calibration changes.",
+      "success_diagnostic": "Signed parent progress in both seeds; calibration alpha; OOF/full disagreement; all member inner curves; seed disagreement; compare whole candidates not merely training score.",
+      "expected_failure": "Shared expert bias may dominate random variance; five-fold OOF can still mismatch full refit; repeated development choice may not transfer to historical confirmation."
+    },
+    {
+      "id": "n08_seed_ensemble_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r07_00b4db7f8036",
+      "island": "attention_training_distribution",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0,
+          100,
+          200
+        ]
+      },
+      "hypothesis": "Reduce expert optimization variance with three independently stopped experts; OOF and full refit use identical averaging.",
+      "success_diagnostic": "Signed parent progress in both seeds; calibration alpha; OOF/full disagreement; all member inner curves; seed disagreement; compare whole candidates not merely training score.",
+      "expected_failure": "Shared expert bias may dominate random variance; five-fold OOF can still mismatch full refit; repeated development choice may not transfer to historical confirmation."
+    },
+    {
+      "id": "n08_higher_train_fraction_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r07_00b4db7f8036",
+      "island": "attention_training_distribution",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 5,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "hypothesis": "Increase OOF expert train fraction from two thirds to four fifths to reduce calibration-to-full-refit mismatch.",
+      "success_diagnostic": "Signed parent progress in both seeds; calibration alpha; OOF/full disagreement; all member inner curves; seed disagreement; compare whole candidates not merely training score.",
+      "expected_failure": "Shared expert bias may dominate random variance; five-fold OOF can still mismatch full refit; repeated development choice may not transfer to historical confirmation."
+    },
+    {
+      "id": "n08_fraction_and_ensemble_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r07_00b4db7f8036",
+      "island": "attention_training_distribution",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "global",
+        "folds": 5,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0,
+          100,
+          200
+        ]
+      },
+      "hypothesis": "Combine independently controlled OOF training fraction and seed variance changes; compare to each single change.",
+      "success_diagnostic": "Signed parent progress in both seeds; calibration alpha; OOF/full disagreement; all member inner curves; seed disagreement; compare whole candidates not merely training score.",
+      "expected_failure": "Shared expert bias may dominate random variance; five-fold OOF can still mismatch full refit; repeated development choice may not transfer to historical confirmation."
+    },
+    {
+      "id": "n08_ensemble_half_control_s260928",
+      "seeds": [
+        260928
+      ],
+      "parent_id": "development_r07_0aa552a53811",
+      "island": "attention_training_distribution",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "fixed_half",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0,
+          100,
+          200
+        ]
+      },
+      "hypothesis": "Fixed half expert ensemble control separates variance reduction from learned calibration changes.",
+      "success_diagnostic": "Signed parent progress in both seeds; calibration alpha; OOF/full disagreement; all member inner curves; seed disagreement; compare whole candidates not merely training score.",
+      "expected_failure": "Shared expert bias may dominate random variance; five-fold OOF can still mismatch full refit; repeated development choice may not transfer to historical confirmation."
+    }
+  ]
+}

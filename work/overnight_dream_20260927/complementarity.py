@@ -16,7 +16,7 @@ HERE=Path(__file__).resolve().parent
 BASE_RECIPE=dict(family='residual_mlp',target='raw',representation='standard',depth=2,
                  width=128,epochs=360,ridge=10.,mix=.25,target_scope='time',teacher_kind='v16_components')
 DEFAULTS=dict(family='crossfit_complementarity',calibration_mode='global',folds=3,target_scope='time',
-              baseline_seed=260926,neural_recipe=None)
+              baseline_seed=260926,neural_recipe=None,expert_seed_offsets=[0])
 
 def _load(name,path):
     if name not in sys.modules:
@@ -34,8 +34,13 @@ def validate_recipe(recipe):
     for k in ('folds','baseline_seed'):
         if isinstance(p[k],bool) or not isinstance(p[k],(int,np.integer)): raise ValueError(k+' must be integer')
         p[k]=int(p[k])
-    if p['folds']!=3: raise ValueError('This prespecified mechanism uses exactly three folds')
+    if p['folds'] not in (3,5): raise ValueError('Crossfit folds must be three or five')
     if not 0<=p['baseline_seed']<2**31: raise ValueError('Invalid baseline seed')
+    offsets=p['expert_seed_offsets']
+    if not isinstance(offsets,list) or len(offsets) not in (1,3): raise ValueError('expert_seed_offsets requires a list of one or three offsets')
+    if any(isinstance(v,bool) or not isinstance(v,(int,np.integer)) or not 0<=v<=10000 for v in offsets): raise ValueError('Expert seed offsets must be nonnegative integers <=10000')
+    p['expert_seed_offsets']=[int(v) for v in offsets]
+    if len(set(p['expert_seed_offsets']))!=len(offsets):raise ValueError('Duplicate expert seed offsets')
     if not isinstance(p['neural_recipe'],dict): raise ValueError('nested neural_recipe is required')
     neural=_load('_night_complementarity_neural',HERE/'neural.py')
     p['neural_recipe']=neural.validate_recipe(p['neural_recipe'])
@@ -116,10 +121,40 @@ def _disagreement_summary(base,expert):
     return dict(rms_minutes=float(np.sqrt(np.mean(d*d))),mean_abs_relative=float(np.mean(np.abs(d)/base[:,1])),
                 relative_quantiles=np.quantile(np.abs(d)/base[:,1],[.1,.5,.9]).tolist())
 
+def _seed_disagreement(members):
+    """RMS across members and rows about their mean; pairwise RMS is separate."""
+    a=np.asarray(members,float)
+    mean=a.mean(axis=0)
+    centered=a-mean[None]
+    pairwise=[float(np.sqrt(np.mean((a[i,:,1]-a[j,:,1])**2))) for i in range(len(a)) for j in range(i)]
+    return dict(members=len(a),rows=a.shape[1],rms_time_about_ensemble_minutes=float(np.sqrt(np.mean(centered[:,:,1]**2))),
+                rms_iron_about_ensemble=float(np.sqrt(np.mean(centered[:,:,0]**2))),
+                pairwise_time_rms_minutes=pairwise,
+                mean_pairwise_time_rms_minutes=float(np.mean(pairwise)) if pairwise else 0.)
+
+def _fit_expert(recipe,x,y,xe,seed,feature_names,offsets):
+    predictions=[];members=[]
+    for offset in offsets:
+        actual_seed=int(seed)+offset
+        pred,meta=_fit_neural(recipe,x,y,xe,actual_seed,feature_names)
+        pred=np.asarray(pred,float)
+        if pred.shape!=(len(xe),2) or not np.isfinite(pred).all() or (pred<=0).any():raise ValueError('Invalid expert member predictions')
+        predictions.append(pred);members.append(dict(actual_seed=actual_seed,offset=offset,learner=_json_meta(meta)))
+    stack=np.stack(predictions)
+    # Single-member returns preserve the prior prediction path exactly.
+    out=predictions[0] if len(predictions)==1 else stack.mean(axis=0)
+    summary=dict(members[0]['learner'])
+    summary.update(expert_members=members,expert_actual_seeds=[v['actual_seed'] for v in members],
+                   expert_aggregation='single_member' if len(members)==1 else 'arithmetic_mean_raw_predictions',
+                   seed_disagreement=_seed_disagreement(stack),
+                   actual_epochs_scope='first expert member only; all member epochs and inner curves are retained in expert_members')
+    return out,summary,stack
+
 def fit_predict(recipe,X_train,y_train,X_eval,seed=260927,feature_names=None):
     p=validate_recipe(recipe);start=time.perf_counter()
+    if isinstance(seed,bool) or not isinstance(seed,(int,np.integer)) or not 0<=int(seed)+max(p['expert_seed_offsets'])<2**31 or seed<0:raise ValueError('Invalid effective expert seed')
     x,y,xe=[np.asarray(a,float) for a in (X_train,y_train,X_eval)]
-    if x.ndim!=2 or xe.ndim!=2 or x.shape[1]!=xe.shape[1] or y.shape!=(len(x),2) or len(x)<45 or not len(xe):raise ValueError('Invalid training/evaluation shapes; require >=45 training rows for nested three-fold neural fits')
+    if x.ndim!=2 or xe.ndim!=2 or x.shape[1]!=xe.shape[1] or y.shape!=(len(x),2) or len(x)<45 or not len(xe):raise ValueError('Invalid training/evaluation shapes; require >=45 training rows for nested neural fits')
     if not all(np.isfinite(a).all() for a in (x,y,xe)) or (y<=0).any():raise ValueError('Finite inputs and positive targets required')
     if feature_names is None or len(feature_names)!=x.shape[1]:raise ValueError('Feature names required')
     trace=[];oofbase=oofexpert=None
@@ -128,7 +163,7 @@ def fit_predict(recipe,X_train,y_train,X_eval,seed=260927,feature_names=None):
             oofbase=np.full_like(y,np.nan);oofexpert=np.full_like(y,np.nan);coverage=np.zeros(len(y),int)
             for i,(tr,va) in enumerate(KFold(p['folds'],shuffle=True,random_state=seed).split(x)):
                 bp,bm=_fit_baseline(x[tr],y[tr],x[va],p['baseline_seed'],feature_names)
-                ep,em=_fit_neural(p['neural_recipe'],x[tr],y[tr],x[va],seed,feature_names)
+                ep,em,_=_fit_expert(p['neural_recipe'],x[tr],y[tr],x[va],seed,feature_names,p['expert_seed_offsets'])
                 oofbase[va]=bp;oofexpert[va]=ep;coverage[va]+=1
                 trace.append(dict(fold=i,train_indices=tr.tolist(),valid_indices=va.tolist(),overlap=0,
                                   baseline=_json_meta(bm),neural=_json_meta(em)))
@@ -137,7 +172,7 @@ def fit_predict(recipe,X_train,y_train,X_eval,seed=260927,feature_names=None):
         else: cal=dict(mode='fixed_half',alphas=[.5],boundary=None,counts=[],oof_calibration_skipped=True)
         # Evaluate train and eval in one fit; train diagnostics are explicitly fitted, not held out.
         combined=np.concatenate([x,xe]);bp,bm=_fit_baseline(x,y,combined,p['baseline_seed'],feature_names)
-        ep,em=_fit_neural(p['neural_recipe'],x,y,combined,seed,feature_names)
+        ep,em,full_members=_fit_expert(p['neural_recipe'],x,y,combined,seed,feature_names,p['expert_seed_offsets'])
     combined_pred=bp.copy();combined_pred[:,1],alpha=apply_calibration(bp[:,1],ep[:,1],cal)
     train_pred,pred=combined_pred[:len(x)],combined_pred[len(x):]
     if not np.isfinite(pred).all() or (pred<=0).any():raise FloatingPointError('Nonpositive/nonfinite prediction')
@@ -145,14 +180,17 @@ def fit_predict(recipe,X_train,y_train,X_eval,seed=260927,feature_names=None):
     sources+=list((HERE.parent/'v20y_final_20260926').glob('*.py'))
     meta=dict(family=p['family'],recipe=p,seed=int(seed),calibration=cal,calibration_trace=trace,
         evaluation_labels_used=False,calibration_outer_labels_used=False,fit_pairs=len(trace)+1,
-        baseline_cold_refits=len(trace)+1,neural_cold_refits=len(trace)+1,
+        baseline_cold_refits=len(trace)+1,neural_cold_refits=(len(trace)+1)*len(p['expert_seed_offsets']),
+        expert_ensemble_fits=len(trace)+1,expert_actual_seeds=[int(seed)+v for v in p['expert_seed_offsets']],
         baseline_source='historical r02_1_6520a7e7ad0e recipe; Time=.75*complete V20Y+.25*old residual_mlp; fixed baseline seed',
         train_predictions_kind=('full_training_fitted_predictions_with_prespecified_fixed_half' if oofbase is None else 'full_training_fitted_predictions_with_training_crossfit_calibration') + '; NOT out-of-fold generalization',
         train_prediction_teacher=('full_training_fitted_predictions_with_prespecified_fixed_half' if oofbase is None else 'full_training_fitted_predictions_with_training_crossfit_calibration') + '; NOT out-of-fold generalization',
         calibration_oof_predictions_kind='not generated: prespecified fixed half' if oofbase is None else 'base/expert OOF; calibration itself fitted on these labels, so calibrated OOF is not independent',
         actual_epochs=em.get('actual_epochs'),inner=_json_meta(em.get('inner')),
-        inner_curve_scope='final full-training neural expert inner early-stopping curve; calibration crossfit experts have separate curves in calibration_trace',
+        inner_curve_scope='ONLY FIRST MEMBER of final full-training neural expert; all actual seeds/member inner curves are in full_neural.expert_members; crossfit member curves are in calibration_trace',
         full_baseline=_json_meta(bm),full_neural=_json_meta(em),
+        seed_disagreement_full_train=_seed_disagreement(full_members[:,:len(x)]),
+        seed_disagreement_eval=_seed_disagreement(full_members[:,len(x):]),
         disagreement_full_train=_disagreement_summary(bp[:len(x)],ep[:len(x)]),
         disagreement_eval=_disagreement_summary(bp[len(x):],ep[len(x):]),
         disagreement_oof=None if oofbase is None else _disagreement_summary(oofbase,oofexpert),
