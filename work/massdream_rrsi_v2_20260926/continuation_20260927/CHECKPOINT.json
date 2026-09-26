@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-09-26T17:30:08.862830+00:00",
+  "stage": "teacher_diagnosis_and_windowed_replay_continuation_complete",
+  "new_official_score": null,
+  "numeric_reference": "frozen V20Y at matched original folds, not a new score prediction",
+  "remote_branch_receipt_observed": {
+    "branch": "codex/massdream-v2",
+    "commit": "f830eab810ae8088965571e3d289894eb53182c2",
+    "version": "MDV2_TimeResidual_322",
+    "score": 96.4825,
+    "source": "repository-recorded user feedback, not independently queried leaderboard"
+  },
+  "champion_pointer_modified": false,
+  "new_submission_generated": false,
+  "large_breakthrough_verified": false,
+  "counts": {
+    "diagnostic_recipe_fold_evaluations": 57,
+    "first_search_unique_recipes": 16,
+    "first_search_recipe_folds": 48,
+    "windowed_followup_recipes": 6,
+    "windowed_followup_recipe_folds": 18,
+    "frozen_confirmation_evaluations": 3,
+    "total_fold_evaluations": 126,
+    "llm_proposal_batches": 2,
+    "typed_population_batches": 2,
+    "programs_per_population": 4096,
+    "windowed_additional_replay_of_existing_population": 24576,
+    "external_llm_calls": 0,
+    "training_peak_processes": 2
+  },
+  "controller_comparison": {
+    "massdream": {"requested":6,"completed":6,"best":-0.008209236050045823,"positive":0,"measured_cost":120.31536568099978},
+    "fixed": {"requested":6,"completed":6,"best":0.0004621558944307297,"positive":1,"measured_cost":21.450124412000605},
+    "round_robin": {"requested":6,"completed":6,"best":-0.11248242983576337,"positive":0,"measured_cost":61.270174387}
+  },
+  "windowed_replay": {
+    "window_module_sha256": "5cb647c249f2cbd47498b5f3a882267a68a51dca1602d35cfe473ee88cddddc7",
+    "driver_sha256": "b07782f925c88a5eadb6aaae2e21c7cc156d9c201f095fd42cec2187b8e0dfbe",
+    "population_sha256": "413e6f28dca596a0e35e4d7c9d9fac63115915198c636320fe88b008d8882643",
+    "same_population_as_previous_redream": true,
+    "windows": 6,
+    "policies": 4096,
+    "policy_window_evaluations": 24576,
+    "budget_per_window": 12,
+    "window_budget_unit": "recipe count, not CPU seconds",
+    "equal_weight_windows": true,
+    "unique_history_records_visited": 52,
+    "new_records_visited_before": [],
+    "new_records_visited_after": 16,
+    "distinct_replay_behaviors": 163,
+    "replay_seconds": 7.994313023999894,
+    "actual_candidate_requests": 6,
+    "candidate_fold_evaluations": 18,
+    "confirmation_information_used": false,
+    "independent_external_worlds": false,
+    "code_change": "Replace globally budget-starved replay by every recorded stage window with past-only context; numerical learner code unchanged.",
+    "champion_sha256": "e9d20c29392d06b174fc33b92ce23cc413e9860e7c958657b02b00927ca9fb84"
+  },
+  "confirmation": [
+    {"id":"confirm_search_00debacbe946f0_iron","outcome":{"delta_iron":-0.010715844789465148,"delta_time":0.0,"delta_score":-0.010715844789465148}},
+    {"id":"confirm_search_6b02742324e338_iron","outcome":{"delta_iron":0.00010893293641810187,"delta_time":0.0,"delta_score":0.00010893293641810187}},
+    {"id":"confirm_search_91c80afaa55168_time","outcome":{"delta_iron":0.0,"delta_time":0.00013111722185973895,"delta_score":0.00013111722185973895}}
+  ],
+  "resume_history": "continuation_runs/NEXT_DEVELOPMENT_HISTORY.json",
+  "resume_history_records": 58,
+  "completed_job_retraining_needed": false,
+  "next_step": "New development proposal batch using NEXT_DEVELOPMENT_HISTORY; exclude confirmation outcomes. Keep fixed benchmark, include fixed/round-robin request controls for any new efficiency claim.",
+  "validation_limits": [
+    "Same historical dataset and reused outer confirmation, not independent external validation.",
+    "Six recipe requests per controller, not equal CPU time or equal primitive model fits.",
+    "Windowed follow-up lacks its own matched baseline; no search-superiority claim.",
+    "Current LLM supplied proposal batches. Typed variants are not separate LLM calls.",
+    "Neural weight states not saved by historical adapter; predictions, source, recipe and seeds are saved."
+  ],
+  "active_jobs_after_delivery": false,
+  "tests": {"passed":92,"failed":0,"seconds":40.23},
+  "independent_scalar_verification_passed": true
+}
