@@ -1,0 +1,167 @@
+{
+  "status": "completed",
+  "finalist": "sparse_half",
+  "contract": {
+    "finalist": {
+      "id": "sparse_half",
+      "priority": 1,
+      "parent_id": "development_r07_6e0be142fe4b",
+      "recipe": {
+        "family": "crossfit_complementarity",
+        "calibration_mode": "fixed_half",
+        "folds": 3,
+        "target_scope": "time",
+        "baseline_seed": 260926,
+        "neural_recipe": {
+          "family": "additive_neural",
+          "width": 16,
+          "depth": 2,
+          "max_epochs": 240,
+          "patience": 30,
+          "min_epochs": 30,
+          "dropout": 0.0,
+          "weight_decay": 0.003,
+          "lr": 0.001,
+          "target_scope": "time",
+          "target": "log",
+          "teacher_kind": "none",
+          "residual_penalty": 0.0,
+          "batch_size": 256,
+          "inner_fraction": 0.2,
+          "early_stop_min_delta": 1e-06,
+          "pair_count": 0,
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "teacher_oof_folds": 3,
+          "pair_mode": "product",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "residual_scale": "target",
+          "additive_attention": true,
+          "attention_scale": 0.1,
+          "attention_width": 32,
+          "attention_depth": 1,
+          "teacher_eval_mode": "full",
+          "main_warmup_epochs": 160,
+          "freeze_main_after_warmup": true,
+          "attention_graph": "declared_pairs",
+          "attention_pooling": "token_norm"
+        },
+        "expert_seed_offsets": [
+          0
+        ]
+      },
+      "recipe_fingerprint": "a1c7a6571797c38d5730fd2bf9d83d9455dc9ceac3b6f68a81a34c0f4e6f9182",
+      "description": "Sparse additive-attention expert with fixed .5 blending",
+      "development_records": [
+        {
+          "id": "development_r07_6e0be142fe4b",
+          "delta": 0.022318505241017306
+        },
+        {
+          "id": "development_r07_0aa552a53811",
+          "delta": 0.016354752973711584
+        }
+      ]
+    },
+    "seeds": [
+      260929,
+      260930
+    ],
+    "watched_hashes": {
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\massdream_rrsi_v2_20260926\\engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\massdream_rrsi_v2_20260926\\export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\massdream_rrsi_v2_20260926\\history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\massdream_rrsi_v2_20260926\\learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\massdream_rrsi_v2_20260926\\profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\massdream_rrsi_v2_20260926\\run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\massdream_rrsi_v2_20260926\\verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\FINALISTS.json": "aa01962303ce11c8a9cc4cf6231f1a553a4a60d0a612125f0b6b9b4171b61b75",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\CURRENT_BEST.json": "0207f0a8fc140c7f7ae97eac1b53e3024ea6614599de24b4f9d70b89bb4ef5ef",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\runs\\night_01\\PROTOCOL.json": "4f571a3bcdb16c77ab296c799818e556203b51bb1a5e801dd9817a1554f12269",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\runs\\night_01\\source_versions\\377f28de2a6631b8\\HASHES.json": "6cac071863db28a53a37f44a5c7d2da646a054ca3b2f5f5d90235f17a8c116e4",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\delivery\\export_finalists.py": "472827682d1d253b68fa880bd55a62435422fe26c7b9d8e7aba2163af252c25f",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\data\\train_samples.csv": "1af35e31acb9aa6069903925f7d5e5f472668e080da962e5608f3f9a69f1f9ba",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\data\\train_features.csv": "9d8e243379b2be13da9884750d26c0825da9bb57df4aa1e57f3537d0ec9284c6",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\data\\test_samples.csv": "0f90e5f017d49c50b9e5e5cb333b4c000cfe4173136562f112d159de834540e8",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\v20y_final_20260926\\data\\test_features.csv": "45042c24cfe8b94841c0a4b8be8c49f45dedbb1d49dbda53d1dc6492defa6843",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\runs\\night_01\\jobs\\confirmation_r09_53b211df5180\\result.json": "bfeb5462fee194777ddb0859ad8b74839cf1ec242fb20ab28208babef0e62577",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\runs\\night_01\\jobs\\confirmation_r09_72874e7b41a3\\result.json": "b3d062f74c0eba9ebb3108a1adc472a5f1b31b596957a530aea3e2baf0f83556",
+      "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\runs\\night_01\\reviews\\confirmation_aggregate.json": "6f494ecad90872e274e4095eb4361415402cc424e27dd9371409a3d5a504602f"
+    },
+    "finalists_sha256": "aa01962303ce11c8a9cc4cf6231f1a553a4a60d0a612125f0b6b9b4171b61b75",
+    "source_version": "377f28de2a6631b8",
+    "confirmation_seed_deltas": {
+      "260929": 0.029487211468094188,
+      "260930": 0.038326009954772644
+    },
+    "confirmation_mean_prediction_delta": 0.035467535650695936,
+    "eligibility": "predeclared arithmetic-mean prediction confirmation delta positive; historically reused set, not pristine",
+    "official_score": null,
+    "model_weights_saved": false
+  },
+  "members": [
+    {
+      "seed": 260929,
+      "prediction_sha256": "b48d64f7ff16db9295591764c7bfc70caed3ee268c2047320466f757d8d53116",
+      "metadata_sha256": "834463e1116b096c78e187e187703278cfe2d8158f170fb7ffb5715a4d654a4b"
+    },
+    {
+      "seed": 260930,
+      "prediction_sha256": "d07f6a31044b04f61dd68a55e1c6697d143023a7db98197a4c36482e6852dd43",
+      "metadata_sha256": "33f54e6600697b5a77f44a49dada8c31dd725accf97b36918218e9f2c7065117"
+    }
+  ],
+  "aggregation": "arithmetic mean of both preregistered complete pipeline predictions",
+  "zip_name": "求放过_Night_sparse_half_322_submission.zip",
+  "rows": 322,
+  "csv_sha256": "97c567aec90f95407abc47ac773a4626d7d8c0d38e189073724b3772ab828dbd",
+  "zip_sha256": "16bce648d7a97770b5c2af734fd8064adc9d7ed96cc61cbf5b62e79ba967f7bb",
+  "zip_members": [
+    "result.csv"
+  ],
+  "exported_at": "2026-09-26T21:12:19.498281+00:00",
+  "official_score": null,
+  "model_weights_saved": false,
+  "test_labels_used": false,
+  "confirmation_feedback_used_for_fit_or_tuning": false,
+  "full_official_training_includes_previous_confirmation_rows": true,
+  "automatic_competition_upload": false,
+  "reproducibility": "Exact submitted bytes preserved; source/recipe retraining supported, weights not saved, independent cold-retrain equality not yet tested."
+}
