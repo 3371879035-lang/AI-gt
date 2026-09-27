@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "round_id": "r12_dev0",
+  "cutoff": "2026-09-27T09:13:49.806375+00:00",
+  "proposal_budget": 3,
+  "context": {
+    "baseline": "ProductAugmented_322",
+    "split": "dev0",
+    "seed": 260927,
+    "metric": "joint_wmape_score_v1",
+    "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+  },
+  "policy": {
+    "id": "policy0",
+    "gain_weight": 1.0,
+    "novelty_weight": 0.002,
+    "gap_weight": 0.0,
+    "cost_weight": 0.0,
+    "stall_patience": 3,
+    "edit_budget": 2,
+    "protected_novel_slots": 1
+  },
+  "history": [],
+  "proposals": [
+    {
+      "id": "memory_attention",
+      "family": "memory",
+      "component": "memory_attention",
+      "parent_id": null,
+      "based_on": [],
+      "created_at": "2026-09-27T09:13:49.276244+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "hypothesis": "Query-conditioned neighbor weights exploit residual structure beyond fixed distances",
+      "falsifier": "No paired mechanism gain; investigate curves and train-size mismatch before at most two justified children",
+      "operations": [
+        "replace representation mechanism"
+      ],
+      "new_component": true,
+      "consecutive_mechanism_failures": 0,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "batch_path": "work/structural_dream_20260927_r12_roots/runs/dev0/BATCH.json",
+      "candidate_job_ids": [
+        "memory_attention"
+      ]
+    },
+    {
+      "id": "masked_pretrain_time",
+      "family": "masked",
+      "component": "masked_pretrain_time",
+      "parent_id": null,
+      "based_on": [],
+      "created_at": "2026-09-27T09:13:49.276244+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "hypothesis": "Masked covariate reconstruction helps an independent Time encoder generalize",
+      "falsifier": "No paired mechanism gain; investigate curves and train-size mismatch before at most two justified children",
+      "operations": [
+        "replace representation mechanism"
+      ],
+      "new_component": true,
+      "consecutive_mechanism_failures": 0,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "batch_path": "work/structural_dream_20260927_r12_roots/runs/dev0/BATCH.json",
+      "candidate_job_ids": [
+        "masked_pretrain_time"
+      ]
+    },
+    {
+      "id": "masked_pretrain_iron",
+      "family": "masked",
+      "component": "masked_pretrain_iron",
+      "parent_id": null,
+      "based_on": [],
+      "created_at": "2026-09-27T09:13:49.276244+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "hypothesis": "Iron may benefit from unsupervised covariate structure differently from Time",
+      "falsifier": "No paired mechanism gain; investigate curves and train-size mismatch before at most two justified children",
+      "operations": [
+        "replace representation mechanism"
+      ],
+      "new_component": true,
+      "consecutive_mechanism_failures": 0,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "batch_path": "work/structural_dream_20260927_r12_roots/runs/dev0/BATCH.json",
+      "candidate_job_ids": [
+        "masked_pretrain_iron"
+      ]
+    }
+  ],
+  "resource_policy": {
+    "reserve_gib": 2.5,
+    "reserve_threads": 2,
+    "target_cpu_percent": 85,
+    "ramp_interval": 4.0,
+    "warmup_seconds": 8.0,
+    "timeout_seconds": 2700
+  }
+}

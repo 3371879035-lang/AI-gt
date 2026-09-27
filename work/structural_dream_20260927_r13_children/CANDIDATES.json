@@ -1,0 +1,171 @@
+[
+  {
+    "id": "memory_six_distance",
+    "module": "memory",
+    "recipe": {
+      "role_count": 6,
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention": false
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "parent_id": "memory_attention",
+    "mechanism_control": "memory_six_distance",
+    "hypothesis": "Larger disjoint teachers reduce residual-transfer mismatch; role bank size also changes, so improvement is not solely attributed to teacher size"
+  },
+  {
+    "id": "memory_six_attention",
+    "module": "memory",
+    "recipe": {
+      "role_count": 6,
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention": true
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "parent_id": "memory_attention",
+    "mechanism_control": "memory_six_distance",
+    "hypothesis": "Larger disjoint teachers reduce residual-transfer mismatch; role bank size also changes, so improvement is not solely attributed to teacher size"
+  },
+  {
+    "id": "skip_random_iron",
+    "module": "masked",
+    "recipe": {
+      "target_scope": "iron",
+      "linear_skip": true,
+      "pretrain": false,
+      "shuffle_pretrain": false
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "parent_id": "masked_pretrain_iron",
+    "mechanism_control": "skip_random_iron",
+    "hypothesis": "Direct simple effects relieve the shared encoder; shuffled-column control tests whether relational pretraining is useful"
+  },
+  {
+    "id": "skip_pretrain_iron",
+    "module": "masked",
+    "recipe": {
+      "target_scope": "iron",
+      "linear_skip": true,
+      "pretrain": true,
+      "shuffle_pretrain": false
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "parent_id": "masked_pretrain_iron",
+    "mechanism_control": "skip_random_iron",
+    "hypothesis": "Direct simple effects relieve the shared encoder; shuffled-column control tests whether relational pretraining is useful"
+  },
+  {
+    "id": "skip_shuffled_iron",
+    "module": "masked",
+    "recipe": {
+      "target_scope": "iron",
+      "linear_skip": true,
+      "pretrain": true,
+      "shuffle_pretrain": true
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "parent_id": "masked_pretrain_iron",
+    "mechanism_control": "skip_random_iron",
+    "hypothesis": "Direct simple effects relieve the shared encoder; shuffled-column control tests whether relational pretraining is useful"
+  }
+]

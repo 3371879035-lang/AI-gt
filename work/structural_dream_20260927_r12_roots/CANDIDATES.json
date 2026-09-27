@@ -1,0 +1,176 @@
+[
+  {
+    "id": "memory_distance",
+    "module": "memory",
+    "recipe": {
+      "attention": false,
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      }
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "hypothesis": "Query-conditioned neighbor weights exploit residual structure beyond fixed distances",
+    "mechanism_control": "memory_distance",
+    "parent_id": null
+  },
+  {
+    "id": "memory_attention",
+    "module": "memory",
+    "recipe": {
+      "attention": true,
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      }
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "hypothesis": "Query-conditioned neighbor weights exploit residual structure beyond fixed distances",
+    "mechanism_control": "memory_distance",
+    "parent_id": null
+  },
+  {
+    "id": "masked_random_time",
+    "module": "masked",
+    "recipe": {
+      "pretrain": false,
+      "target_scope": "time"
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "hypothesis": "Masked covariate reconstruction helps an independent Time encoder generalize",
+    "mechanism_control": "masked_random_time",
+    "parent_id": null
+  },
+  {
+    "id": "masked_pretrain_time",
+    "module": "masked",
+    "recipe": {
+      "pretrain": true,
+      "target_scope": "time"
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "hypothesis": "Masked covariate reconstruction helps an independent Time encoder generalize",
+    "mechanism_control": "masked_random_time",
+    "parent_id": null
+  },
+  {
+    "id": "masked_random_iron",
+    "module": "masked",
+    "recipe": {
+      "pretrain": false,
+      "target_scope": "iron"
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "hypothesis": "Iron may benefit from unsupervised covariate structure differently from Time",
+    "mechanism_control": "masked_random_iron",
+    "parent_id": null
+  },
+  {
+    "id": "masked_pretrain_iron",
+    "module": "masked",
+    "recipe": {
+      "pretrain": true,
+      "target_scope": "iron"
+    },
+    "seed": 260927,
+    "kind": "candidate",
+    "hypothesis": "Iron may benefit from unsupervised covariate structure differently from Time",
+    "mechanism_control": "masked_random_iron",
+    "parent_id": null
+  }
+]
