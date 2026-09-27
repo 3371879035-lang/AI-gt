@@ -1,0 +1,340 @@
+[
+  {
+    "id": "product_control",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "product_control",
+    "hypothesis": "Exact same-seed Product control for recorded mechanism ancestry.",
+    "recipe": {
+      "family": "relations",
+      "base_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      }
+    }
+  },
+  {
+    "id": "expanded_inputs",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "product_control",
+    "hypothesis": "Add four omitted inputs while keeping the original three pair channels.",
+    "recipe": {
+      "family": "relations",
+      "base_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      }
+    }
+  },
+  {
+    "id": "relation_sum",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "expanded_inputs",
+    "hypothesis": "Preserve identities and disparity of three omitted relations without cross-pair Attention.",
+    "recipe": {
+      "family": "relations",
+      "base_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_sum",
+        "relation_pair_count": 3
+      }
+    }
+  },
+  {
+    "id": "relation_attention",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "relation_sum",
+    "hypothesis": "Cross-pair Attention can combine conditional relations beyond their additive sum.",
+    "recipe": {
+      "family": "relations",
+      "base_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3
+      }
+    }
+  },
+  {
+    "id": "affine_control",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "affine_control",
+    "hypothesis": "Training-median initialized affine-log independent control.",
+    "recipe": {
+      "family": "max_affine",
+      "base_recipe": {
+        "pieces": 1
+      }
+    }
+  },
+  {
+    "id": "max_affine",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "affine_control",
+    "hypothesis": "Independent competitive affine regions can fit regimes without tree or Product anchors.",
+    "recipe": {
+      "family": "max_affine",
+      "base_recipe": {
+        "pieces": 8
+      }
+    }
+  },
+  {
+    "id": "support_control",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "support_control",
+    "hypothesis": "Unchanged learned sparse graph control.",
+    "recipe": {
+      "family": "support_projection",
+      "base_recipe": {
+        "graph_mode": "learned",
+        "support_projection": false
+      }
+    }
+  },
+  {
+    "id": "support_projected",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "support_control",
+    "hypothesis": "Remove low-order additive correction on training anchors to reduce duplication of the Product parent.",
+    "recipe": {
+      "family": "support_projection",
+      "base_recipe": {
+        "graph_mode": "learned",
+        "support_projection": true
+      }
+    }
+  }
+]

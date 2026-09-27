@@ -1,0 +1,192 @@
+[
+  {
+    "id": "sample_attention",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "sample_attention",
+    "hypothesis": "Exact R23 sample-conditioned routing parent.",
+    "parent_id": null,
+    "recipe": {
+      "family": "relations",
+      "base_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3
+      }
+    }
+  },
+  {
+    "id": "global_attention",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "sample_attention",
+    "hypothesis": "Share learned relation mixing weights across samples to remove high-variance dynamic routing.",
+    "parent_id": "work/structural_dream_20260927_r23_relations/runs/dev0/BATCH.json::relation_attention",
+    "recipe": {
+      "family": "relations",
+      "base_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "global_attention",
+        "relation_pair_count": 3
+      }
+    }
+  },
+  {
+    "id": "support_control",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "support_control",
+    "hypothesis": "Exact original R14 learned graph control.",
+    "parent_id": null,
+    "recipe": {
+      "family": "support_projection",
+      "base_recipe": {
+        "graph_mode": "learned",
+        "support_projection": false
+      }
+    }
+  },
+  {
+    "id": "support_projected",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "support_control",
+    "hypothesis": "Remove low-order additive correction on training anchors after R23 showed capacity-driven train/validation divergence.",
+    "parent_id": "work/structural_dream_20260927_r14_graph/runs/dev0/BATCH.json::learned_260927",
+    "recipe": {
+      "family": "support_projection",
+      "base_recipe": {
+        "graph_mode": "learned",
+        "support_projection": true
+      }
+    }
+  }
+]
