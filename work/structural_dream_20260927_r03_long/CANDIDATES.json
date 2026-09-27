@@ -1,0 +1,116 @@
+[
+  {
+    "id": "E_product_s260927",
+    "module": "distribution",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": null,
+    "mechanism_control": "E_product_s260927",
+    "hypothesis": "Replace fixed product with learned local two-variable interaction or within-pair attention while preserving named features, pairs, main effects, target, loss and nested stopping.",
+    "recipe": {
+      "mode": "median_mae",
+      "backbone": "additive",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "target_scope": "time",
+      "width": 16,
+      "depth": 2,
+      "epochs": 600,
+      "min_epochs": 80,
+      "patience": 40,
+      "eval_every": 5,
+      "inner_fraction": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.003,
+      "batch_size": 256,
+      "aux_weight": 0.2,
+      "quantiles": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "interaction_kind": "product"
+    }
+  },
+  {
+    "id": "E_bivariate_s260927",
+    "module": "distribution",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": "E_product_s260927",
+    "mechanism_control": "E_product_s260927",
+    "hypothesis": "Replace fixed product with learned local two-variable interaction or within-pair attention while preserving named features, pairs, main effects, target, loss and nested stopping.",
+    "recipe": {
+      "mode": "median_mae",
+      "backbone": "additive",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "target_scope": "time",
+      "width": 16,
+      "depth": 2,
+      "epochs": 600,
+      "min_epochs": 80,
+      "patience": 40,
+      "eval_every": 5,
+      "inner_fraction": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.003,
+      "batch_size": 256,
+      "aux_weight": 0.2,
+      "quantiles": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "interaction_kind": "bivariate"
+    }
+  }
+]

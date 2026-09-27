@@ -1,0 +1,27 @@
+{
+  "author": "Codex research model",
+  "feedback_sha256": "7c0882cb9ff43f1be68dfdceb7e19db894472dea9f76495d36137363a47a9942",
+  "mechanisms": [
+    "learnable bivariate subnets",
+    "within-pair softmax attention"
+  ],
+  "scope": "Time expert only; Iron untouched",
+  "seeds": [
+    260927,
+    260928
+  ],
+  "folds": [
+    "dev0",
+    "dev1",
+    "dev2"
+  ],
+  "selection": "All three declared pairs fixed before results. Epochs selected using inner training splits only.",
+  "no_rl": true,
+  "limitations": [
+    "Reuse historical development data; not fresh confirmation.",
+    "Extra pair parameters differ; not an equal-parameter comparison.",
+    "Learned bivariate functions can also represent main effects; not an identifiable ANOVA decomposition.",
+    "Pair attention is local two-token weighting, not a full Transformer."
+  ],
+  "dispatch": "Freeze all 24 jobs before observing results; one resource controller"
+}

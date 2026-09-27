@@ -1,0 +1,147 @@
+{
+  "created_at": "2026-09-27T04:30:24.329263+00:00",
+  "status": "completed",
+  "evidence_group": "540bc4b5c3a4523c6450b0a3895da9088e1eeecd1348ca928ba253e6415a82f0",
+  "baseline_metrics": {
+    "score": 96.29174556411203,
+    "wmape_iron": 0.03703476833794555,
+    "wmape_time": 0.03713032037981364,
+    "n": 688
+  },
+  "rows": [
+    {
+      "id": "E_product_s260927",
+      "status": "completed",
+      "metrics": {
+        "score": 96.27933827988096,
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03737846606443516,
+        "n": 688
+      },
+      "signed_delta_score": -0.012407284231073845,
+      "raw_metrics": {
+        "score": 88.60792660764781,
+        "wmape_iron": 0.18924246062590944,
+        "wmape_time": 0.03859900722113427,
+        "n": 688
+      },
+      "fitted_training_metrics": {
+        "score": 89.17217396237068,
+        "wmape_iron": 0.17985840862814198,
+        "wmape_time": 0.0366981121244445,
+        "n": 1377
+      },
+      "active_target_diagnostics": {
+        "target": "time",
+        "evaluation_mae": 4.92194820737546,
+        "evaluation_wmape": 0.03859900722113427,
+        "training_wmape": 0.0366981121244445,
+        "inactive_columns": "May be placeholders; do not use raw joint score for generalization assessment"
+      },
+      "seconds": 11.313144900021143,
+      "parent_id": null,
+      "mechanism_control": "E_product_s260927",
+      "target_scope": "time",
+      "signed_control_improvement": 0.0
+    },
+    {
+      "id": "E_bivariate_s260927",
+      "status": "completed",
+      "metrics": {
+        "score": 96.26590189937171,
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.037647193674620195,
+        "n": 688
+      },
+      "signed_delta_score": -0.025843664740321515,
+      "raw_metrics": {
+        "score": 88.57416583354161,
+        "wmape_iron": 0.18924246062590944,
+        "wmape_time": 0.03927422270325832,
+        "n": 688
+      },
+      "fitted_training_metrics": {
+        "score": 89.16456510483516,
+        "wmape_iron": 0.17985840862814198,
+        "wmape_time": 0.036850289275154706,
+        "n": 1377
+      },
+      "active_target_diagnostics": {
+        "target": "time",
+        "evaluation_mae": 5.0080482361350835,
+        "evaluation_wmape": 0.03927422270325832,
+        "training_wmape": 0.036850289275154706,
+        "inactive_columns": "May be placeholders; do not use raw joint score for generalization assessment"
+      },
+      "seconds": 15.204104699951131,
+      "parent_id": "E_product_s260927",
+      "mechanism_control": "E_product_s260927",
+      "target_scope": "time",
+      "signed_control_improvement": -0.01343638050924767
+    }
+  ],
+  "best_retained_delta": 0.0,
+  "important": "Single reused dev fold, one candidate seed versus two-seed deployed reference. Mechanism screening only; no official promotion or confirmation claim.",
+  "official_best": 96.5011,
+  "needs_research_agent_review": true,
+  "trajectory_review": {
+    "evidence_context": {
+      "evidence_group": "540bc4b5c3a4523c6450b0a3895da9088e1eeecd1348ca928ba253e6415a82f0"
+    },
+    "included_records": 2,
+    "excluded_records": {},
+    "duplicate_seed_records": 0,
+    "conflicting_seed_records": 0,
+    "recipes": [
+      {
+        "recipe_key": "cdb32adbea33d4e7d7793a1473b3d60c6376f13d30cc21ea6cc9b5a65495c88c",
+        "branch_id": "distribution",
+        "ids": [
+          "E_product_s260927"
+        ],
+        "seed_scores": {
+          "260927": -0.012407284231073845
+        },
+        "signed_score": -0.012407284231073845,
+        "scored_seed_count": 1,
+        "parent_deltas": []
+      },
+      {
+        "recipe_key": "d772cfa9e8a3ed1df1fcc90ccef6589db9103156104b704cc1e5b7de57821851",
+        "branch_id": "distribution",
+        "ids": [
+          "E_bivariate_s260927"
+        ],
+        "seed_scores": {
+          "260927": -0.025843664740321515
+        },
+        "signed_score": -0.025843664740321515,
+        "scored_seed_count": 1,
+        "parent_deltas": [
+          {
+            "parent_id": "E_product_s260927",
+            "signed_delta": -0.01343638050924767
+          }
+        ]
+      }
+    ],
+    "branches": [
+      {
+        "branch_id": "distribution",
+        "best_signed_score": -0.012407284231073845,
+        "best_recipe_key": "cdb32adbea33d4e7d7793a1473b3d60c6376f13d30cc21ea6cc9b5a65495c88c",
+        "stalled_recipe_count": 1,
+        "unique_scored_recipes": 2,
+        "recent_scored_recipe_keys": [
+          "cdb32adbea33d4e7d7793a1473b3d60c6376f13d30cc21ea6cc9b5a65495c88c",
+          "d772cfa9e8a3ed1df1fcc90ccef6589db9103156104b704cc1e5b7de57821851"
+        ],
+        "recommendation": "review_or_continue",
+        "automatic_family_stop": false
+      }
+    ],
+    "rule": "Signed seed means; unique recipes in first-occurrence order; unknowns do not count as stalled trials",
+    "decision_owner": "research_agent",
+    "rl_enabled": false
+  }
+}
