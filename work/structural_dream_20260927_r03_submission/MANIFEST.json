@@ -1,0 +1,81 @@
+{
+  "recipe": {
+    "family": "distribution_neural",
+    "mode": "median_mae",
+    "target_scope": "time",
+    "width": 16,
+    "depth": 2,
+    "epochs": 300,
+    "min_epochs": 80,
+    "patience": 40,
+    "eval_every": 5,
+    "inner_fraction": 0.2,
+    "learning_rate": 0.001,
+    "weight_decay": 0.003,
+    "batch_size": 256,
+    "aux_weight": 0.2,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "backbone": "additive",
+    "input_features": [
+      "total_press_diff",
+      "upper_press_diff",
+      "lower_press_diff",
+      "furnace_throat_temp",
+      "hot_air_temp",
+      "coal_rate",
+      "all_quality",
+      "air_press_ratio",
+      "spout_no",
+      "coke_rate"
+    ],
+    "pair_names": [
+      [
+        "coal_rate",
+        "all_quality"
+      ],
+      [
+        "lower_press_diff",
+        "coke_rate"
+      ],
+      [
+        "upper_press_diff",
+        "coke_rate"
+      ]
+    ],
+    "interaction_kind": "product_augmented"
+  },
+  "seeds": [
+    260927,
+    260928
+  ],
+  "hashes": {
+    "work\\structural_dream_20260927_r03_confirm\\distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+    "work\\structural_dream_20260927_r03_submission\\export.py": "32971ef949d270d9f648245a905957b6ffc2078eff1955901ada21d5f0d67142",
+    "work\\structural_dream_20260927_r03_submission\\CANDIDATES.json": "8348f7784d45f8b87e8645dff10c22e9d2dc317ffd76481489ea7febc5c5fe36",
+    "CURRENT_BEST.json": "29508d419adff93e53fa9234ebe0134fdc0d137d75ec6ab89b33d936498ef6ed",
+    "work\\overnight_dream_20260927\\delivery\\runs\\sparse_half\\260929\\prediction.npz": "b48d64f7ff16db9295591764c7bfc70caed3ee268c2047320466f757d8d53116",
+    "work\\overnight_dream_20260927\\delivery\\runs\\sparse_half\\260929\\metadata.json": "834463e1116b096c78e187e187703278cfe2d8158f170fb7ffb5715a4d654a4b",
+    "work\\overnight_dream_20260927\\delivery\\runs\\sparse_half\\260929\\DONE.json": "894ec0d529cfabbb4075eab40aa8da43406c8e836b00d6c3fb9eb756f87cd4b6",
+    "work\\overnight_dream_20260927\\delivery\\export_finalists.py": "472827682d1d253b68fa880bd55a62435422fe26c7b9d8e7aba2163af252c25f",
+    "work\\v20y_final_20260926\\core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+    "work\\v20y_final_20260926\\data\\train_samples.csv": "1af35e31acb9aa6069903925f7d5e5f472668e080da962e5608f3f9a69f1f9ba",
+    "work\\v20y_final_20260926\\data\\train_features.csv": "9d8e243379b2be13da9884750d26c0825da9bb57df4aa1e57f3537d0ec9284c6",
+    "work\\v20y_final_20260926\\data\\test_samples.csv": "0f90e5f017d49c50b9e5e5cb333b4c000cfe4173136562f112d159de834540e8",
+    "work\\v20y_final_20260926\\data\\test_features.csv": "45042c24cfe8b94841c0a4b8be8c49f45dedbb1d49dbda53d1dc6492defa6843",
+    "work\\overnight_dream_20260927\\delivery\\submissions\\sparse_half\\result.csv": "97c567aec90f95407abc47ac773a4626d7d8c0d38e189073724b3772ab828dbd"
+  },
+  "champion_csv": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\overnight_dream_20260927\\delivery\\submissions\\sparse_half\\result.csv",
+  "deployment": "Iron=unchanged MDV2; Time=0.5 MDV2+0.5 mean(new experts)",
+  "baseline": "Verified saved full-training MDV2 predictions; no baseline refit",
+  "official_score": null,
+  "official_best": 96.5011,
+  "export_authorization": "User requested an official trial despite lower local confirmation; no requirement to pass prior candidate eligibility gate",
+  "development_score": 96.29203288840985,
+  "historical_confirmation_score": 96.49988703589548,
+  "historical_reference_score": 96.51558353736596,
+  "model_weights_saved": false
+}
