@@ -1,0 +1,343 @@
+{
+  "id": "r27a",
+  "output_dir": "work\\agent_dream_20260927_v8\\runs\\r27a",
+  "proposal_path": "work\\agent_dream_20260927_v8\\R27A_PROPOSAL.json",
+  "selection_path": "work\\agent_dream_20260927_v8\\R27A_SELECTION.json",
+  "jobs": [
+    {
+      "id": "r27a_dev0_parent",
+      "fold": "dev0",
+      "seed": 260928,
+      "module_path": "work\\agent_dream_20260927_v8\\attention_routing_consistency.py",
+      "source_paths": [
+        "work\\agent_dream_20260927_v8\\attention_routing_consistency.py"
+      ],
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3,
+        "routing_consistency_weight": 0.0
+      },
+      "deployment": "time",
+      "comparison_name": "parent",
+      "hypothesis": "Fixed paired seed replication, not a new architecture or validation dataset",
+      "mechanism_control": null,
+      "estimate_gib": 1.1,
+      "repeat_group": "1d5c24702a7628a7445c1d50edc2d7495c58100b5512eeb1632cf1fc8aff059f"
+    },
+    {
+      "id": "r27a_dev0_routing",
+      "fold": "dev0",
+      "seed": 260928,
+      "module_path": "work\\agent_dream_20260927_v8\\attention_routing_consistency.py",
+      "source_paths": [
+        "work\\agent_dream_20260927_v8\\attention_routing_consistency.py"
+      ],
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3,
+        "routing_consistency_weight": 1.0
+      },
+      "deployment": "time",
+      "comparison_name": "routing",
+      "hypothesis": "Fixed paired seed replication, not a new architecture or validation dataset",
+      "mechanism_control": "r27a_dev0_parent",
+      "estimate_gib": 1.1,
+      "repeat_group": "1d5c24702a7628a7445c1d50edc2d7495c58100b5512eeb1632cf1fc8aff059f"
+    },
+    {
+      "id": "r27a_dev1_parent",
+      "fold": "dev1",
+      "seed": 260928,
+      "module_path": "work\\agent_dream_20260927_v8\\attention_routing_consistency.py",
+      "source_paths": [
+        "work\\agent_dream_20260927_v8\\attention_routing_consistency.py"
+      ],
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3,
+        "routing_consistency_weight": 0.0
+      },
+      "deployment": "time",
+      "comparison_name": "parent",
+      "hypothesis": "Fixed paired seed replication, not a new architecture or validation dataset",
+      "mechanism_control": null,
+      "estimate_gib": 1.1,
+      "repeat_group": "1d5c24702a7628a7445c1d50edc2d7495c58100b5512eeb1632cf1fc8aff059f"
+    },
+    {
+      "id": "r27a_dev1_routing",
+      "fold": "dev1",
+      "seed": 260928,
+      "module_path": "work\\agent_dream_20260927_v8\\attention_routing_consistency.py",
+      "source_paths": [
+        "work\\agent_dream_20260927_v8\\attention_routing_consistency.py"
+      ],
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3,
+        "routing_consistency_weight": 1.0
+      },
+      "deployment": "time",
+      "comparison_name": "routing",
+      "hypothesis": "Fixed paired seed replication, not a new architecture or validation dataset",
+      "mechanism_control": "r27a_dev1_parent",
+      "estimate_gib": 1.1,
+      "repeat_group": "1d5c24702a7628a7445c1d50edc2d7495c58100b5512eeb1632cf1fc8aff059f"
+    }
+  ],
+  "prior_fit_jobs": 16,
+  "max_fits": 42,
+  "deadline": "2026-09-28T01:06:00+08:00"
+}

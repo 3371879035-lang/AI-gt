@@ -1,0 +1,351 @@
+{
+  "id": "r26",
+  "output_dir": "work\\agent_dream_20260927_v8\\runs\\r26",
+  "proposal_path": "work\\agent_dream_20260927_v8\\R26_PROPOSAL.json",
+  "selection_path": "work\\agent_dream_20260927_v8\\R26_SELECTION.json",
+  "jobs": [
+    {
+      "id": "dev0_teacher_curvature",
+      "fold": "dev0",
+      "seed": 260927,
+      "module_path": "work\\agent_dream_20260927_v8\\attention_teacher_curvature.py",
+      "source_paths": [
+        "work\\agent_dream_20260927_v8\\attention_teacher_curvature.py"
+      ],
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3,
+        "consistency_weight": 1.0
+      },
+      "deployment": "time",
+      "comparison_name": "teacher_curvature",
+      "hypothesis": "teacher_curvature after R25 output constraint worsened fit and held-out error",
+      "historical_parent": {
+        "run_dir": "work\\structural_dream_20260927_r24_relation_control\\runs\\dev0",
+        "id": "sample_attention"
+      },
+      "estimate_gib": 1.1
+    },
+    {
+      "id": "dev0_routing_consistency",
+      "fold": "dev0",
+      "seed": 260927,
+      "module_path": "work\\agent_dream_20260927_v8\\attention_routing_consistency.py",
+      "source_paths": [
+        "work\\agent_dream_20260927_v8\\attention_routing_consistency.py"
+      ],
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3,
+        "routing_consistency_weight": 1.0
+      },
+      "deployment": "time",
+      "comparison_name": "routing_consistency",
+      "hypothesis": "routing_consistency after R25 output constraint worsened fit and held-out error",
+      "historical_parent": {
+        "run_dir": "work\\structural_dream_20260927_r24_relation_control\\runs\\dev0",
+        "id": "sample_attention"
+      },
+      "estimate_gib": 1.1
+    },
+    {
+      "id": "dev1_teacher_curvature",
+      "fold": "dev1",
+      "seed": 260927,
+      "module_path": "work\\agent_dream_20260927_v8\\attention_teacher_curvature.py",
+      "source_paths": [
+        "work\\agent_dream_20260927_v8\\attention_teacher_curvature.py"
+      ],
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3,
+        "consistency_weight": 1.0
+      },
+      "deployment": "time",
+      "comparison_name": "teacher_curvature",
+      "hypothesis": "teacher_curvature after R25 output constraint worsened fit and held-out error",
+      "historical_parent": {
+        "run_dir": "work\\structural_dream_20260927_r24_relation_control\\runs\\dev1",
+        "id": "sample_attention"
+      },
+      "estimate_gib": 1.1
+    },
+    {
+      "id": "dev1_routing_consistency",
+      "fold": "dev1",
+      "seed": 260927,
+      "module_path": "work\\agent_dream_20260927_v8\\attention_routing_consistency.py",
+      "source_paths": [
+        "work\\agent_dream_20260927_v8\\attention_routing_consistency.py"
+      ],
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate",
+          "furnace_top_temp_avg",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "furnace_top_temp_avg",
+            "furnace_throat_temp"
+          ],
+          [
+            "pig",
+            "consumption"
+          ],
+          [
+            "hot_air_temp",
+            "fuel_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented",
+        "relation_mode": "vector_attention",
+        "relation_pair_count": 3,
+        "routing_consistency_weight": 1.0
+      },
+      "deployment": "time",
+      "comparison_name": "routing_consistency",
+      "hypothesis": "routing_consistency after R25 output constraint worsened fit and held-out error",
+      "historical_parent": {
+        "run_dir": "work\\structural_dream_20260927_r24_relation_control\\runs\\dev1",
+        "id": "sample_attention"
+      },
+      "estimate_gib": 1.1
+    }
+  ],
+  "prior_fit_jobs": 12,
+  "max_fits": 42,
+  "deadline": "2026-09-28T01:06:00+08:00"
+}
