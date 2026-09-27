@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "round_id": "r14_dev0_s260928",
+  "cutoff": "2026-09-27T09:51:16.271639+00:00",
+  "proposal_budget": 1,
+  "context": {
+    "baseline": "ProductAugmented_322",
+    "split": "dev0",
+    "seed": 260928,
+    "metric": "joint_wmape_score_v1",
+    "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+  },
+  "policy": {
+    "id": "v2_lineage_causal",
+    "stall_patience": 2,
+    "edit_budget": 2,
+    "protected_novel_slots": 1
+  },
+  "history": [],
+  "proposals": [
+    {
+      "id": "learned_sparse_topology_260928",
+      "family": "learned_topology",
+      "component": "supervised_edge_selector",
+      "parent_id": null,
+      "based_on": [],
+      "created_at": "2026-09-27T09:51:16.174884+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260928,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "hypothesis": "Memory and masked-feature repair did not transfer. Fixed sparse graph history had positive but small signals; test training-supervised topology instead of wider attention.",
+      "falsifier": "Learned graph fails paired declared/random controls across frozen seeds, or topology changes do not transfer beyond internal fit loss.",
+      "operations": [
+        "learn symmetric sparse topology from training cross-fitted Time error",
+        "reset and fit same-capacity fixed graph correction"
+      ],
+      "batch_path": "work/structural_dream_20260927_r14_graph/runs/dev0/BATCH.json",
+      "candidate_job_ids": [
+        "learned_260928"
+      ]
+    }
+  ],
+  "resource_policy": {}
+}

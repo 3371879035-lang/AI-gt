@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "round_id": "r15_dev0_s260927",
+  "cutoff": "2026-09-27T10:00:23.401001+00:00",
+  "proposal_budget": 1,
+  "context": {
+    "baseline": "ProductAugmented_322",
+    "split": "dev0",
+    "seed": 260927,
+    "metric": "joint_wmape_score_v1",
+    "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+  },
+  "policy": {
+    "id": "v2_lineage_causal",
+    "stall_patience": 2,
+    "edit_budget": 2,
+    "protected_novel_slots": 1
+  },
+  "history": [
+    {
+      "id": "declared_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "family": "learned_topology",
+      "component": "declared_260927",
+      "parent_id": null,
+      "mechanism_control": "declared_260927",
+      "created_at": "2026-09-27T09:51:16.261489+00:00",
+      "completed_at": "2026-09-27T09:53:37.212519+00:00",
+      "delta": -0.0056996402013993475,
+      "gap": 0.20327964101626678,
+      "seconds": 61.94732949999161,
+      "result_path": "work/structural_dream_20260927_r14_graph/runs/dev0/jobs/declared_260927/result.json",
+      "result_sha256": "5ec075825d91b2076df91ee86e8d5e7bd15286a00e8e320f65f7b1938ed12a10"
+    },
+    {
+      "id": "random_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "family": "learned_topology",
+      "component": "random_260927",
+      "parent_id": null,
+      "mechanism_control": "declared_260927",
+      "created_at": "2026-09-27T09:51:16.262832+00:00",
+      "completed_at": "2026-09-27T09:53:45.899297+00:00",
+      "delta": -0.010074288450951485,
+      "gap": 0.21140385554255897,
+      "seconds": 65.95675819995813,
+      "result_path": "work/structural_dream_20260927_r14_graph/runs/dev0/jobs/random_260927/result.json",
+      "result_sha256": "c115781f7138e384b52dcc8341ed400a6caab93473573a3937e0f7db3afd8f2a"
+    },
+    {
+      "id": "learned_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "family": "learned_topology",
+      "component": "learned_260927",
+      "parent_id": null,
+      "mechanism_control": "declared_260927",
+      "created_at": "2026-09-27T09:51:16.263916+00:00",
+      "completed_at": "2026-09-27T09:53:53.370792+00:00",
+      "delta": -0.0015849627282591428,
+      "gap": 0.20103240103501974,
+      "seconds": 68.72112040000502,
+      "result_path": "work/structural_dream_20260927_r14_graph/runs/dev0/jobs/learned_260927/result.json",
+      "result_sha256": "aedd1cb7a453eba28486df32675be43862ff1d276ea335edb8113dea4955eb10"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "fixed_topology_transfer_260927",
+      "family": "learned_topology",
+      "component": "topology_stopping_consistency",
+      "parent_id": "learned_260927",
+      "based_on": [
+        "learned_260927"
+      ],
+      "created_at": "2026-09-27T10:00:23.298514+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "hypothesis": "Both seeds changed two of three edges between inner stopping and final fit; worse seed chose 50 epochs on a different graph.",
+      "falsifier": "Keeping the inner graph cannot recover paired transfer across both seeds; stop this selector mechanism rather than enlarging it.",
+      "operations": [
+        "retain inner learned topology for final correction refit"
+      ],
+      "batch_path": "work/structural_dream_20260927_r15_topology_transfer/runs/dev0/BATCH.json",
+      "candidate_job_ids": [
+        "freeze_inner_260927"
+      ]
+    }
+  ],
+  "resource_policy": {}
+}
