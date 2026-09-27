@@ -1,0 +1,33 @@
+{
+  "id": "honest_paired_attention",
+  "family": "attention_honest",
+  "component": "main_residual_pairing",
+  "parent_id": null,
+  "created_at": "2026-09-27T06:51:47.167202+00:00",
+  "based_on": [
+    "structural_dream_20260927_r07_crossfit/dev0/R07_crossfit_attention_s260927",
+    "structural_dream_20260927_r07_crossfit/dev0/R07_crossfit_affine_s260927",
+    "structural_dream_20260927_r07_crossfit/dev0/R07_crossfit_attention_s260928",
+    "structural_dream_20260927_r07_crossfit/dev0/R07_crossfit_affine_s260928",
+    "structural_dream_20260927_r07_crossfit/dev1/R07_crossfit_attention_s260927",
+    "structural_dream_20260927_r07_crossfit/dev1/R07_crossfit_affine_s260927",
+    "structural_dream_20260927_r07_crossfit/dev1/R07_crossfit_attention_s260928",
+    "structural_dream_20260927_r07_crossfit/dev1/R07_crossfit_affine_s260928",
+    "structural_dream_20260927_r07_crossfit/dev2/R07_crossfit_attention_s260927",
+    "structural_dream_20260927_r07_crossfit/dev2/R07_crossfit_affine_s260927",
+    "structural_dream_20260927_r07_crossfit/dev2/R07_crossfit_attention_s260928",
+    "structural_dream_20260927_r07_crossfit/dev2/R07_crossfit_affine_s260928"
+  ],
+  "split_role": "development",
+  "uses_confirmation": false,
+  "hypothesis": "R07 OOF residuals transfer between smaller trained mains and a full fitted main. Keep each residual paired with the exact main that generated its unseen-row supervision, then equally average three pairs.",
+  "falsifier": "Paired residuals fail to improve their matched three-main average or still improve fit while worsening multiple outer folds.",
+  "operations": [
+    "replace full-data deployment main by same three crossfit mains",
+    "train a separate residual on each mains excluded third"
+  ],
+  "consecutive_mechanism_failures": 3,
+  "new_component": true,
+  "risk": "Each residual has one third as many labeled examples; three-main averaging itself may change score. A matched zero-residual average is mandatory.",
+  "author": "Active conversation model after reading all 24 R07 results and six training curves"
+}

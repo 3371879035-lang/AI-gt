@@ -1,0 +1,27 @@
+[
+  {
+    "id": "fixed_honest_correction_transfer",
+    "family": "correction_transfer",
+    "component": "deployment",
+    "parent_id": null,
+    "created_at": "2026-09-27T06:58:05.126856+00:00",
+    "based_on": [
+      "structural_dream_20260927_r08_honest/dev0/R08_paired_attention_s260927",
+      "structural_dream_20260927_r08_honest/dev0/R08_paired_attention_s260928",
+      "structural_dream_20260927_r08_honest/dev1/R08_paired_attention_s260927",
+      "structural_dream_20260927_r08_honest/dev1/R08_paired_attention_s260928",
+      "structural_dream_20260927_r08_honest/dev2/R08_paired_attention_s260927",
+      "structural_dream_20260927_r08_honest/dev2/R08_paired_attention_s260928"
+    ],
+    "split_role": "development",
+    "uses_confirmation": false,
+    "hypothesis": "R08 paired residual improves its matched average on all three folds, while averaged smaller mains weaken dev1. Test one fixed transfer of the learned correction onto the original current expert.",
+    "falsifier": "The fixed correction loses development score or transfers inconsistently; do not scan transfer weights.",
+    "operations": [
+      "current_expert_time + paired_expert_time - paired_main_time"
+    ],
+    "consecutive_mechanism_failures": 0,
+    "new_component": true,
+    "risk": "Correction still trained for different main predictors; this is a diagnostic, not guaranteed independent signal."
+  }
+]

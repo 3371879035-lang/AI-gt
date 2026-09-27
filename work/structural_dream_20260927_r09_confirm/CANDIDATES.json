@@ -1,0 +1,618 @@
+[
+  {
+    "id": "R09_control_s260927",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": null,
+    "mechanism_control": "R09_control_s260927",
+    "hypothesis": "Verify frozen honest-correction transfer on two new seeds; no seed or weight selection.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06,
+      "anchor_mode": "crossfit",
+      "residual_arch": "attention",
+      "crossfit_folds": 3,
+      "expert_mode": "paired_attention",
+      "verification_mode": "control"
+    }
+  },
+  {
+    "id": "R09_fixed_transfer_s260927",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": null,
+    "mechanism_control": "R09_control_s260927",
+    "hypothesis": "Verify frozen honest-correction transfer on two new seeds; no seed or weight selection.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06,
+      "anchor_mode": "crossfit",
+      "residual_arch": "attention",
+      "crossfit_folds": 3,
+      "expert_mode": "paired_attention",
+      "verification_mode": "fixed_transfer"
+    }
+  },
+  {
+    "id": "R09_control_s260928",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260928,
+    "parent_id": null,
+    "mechanism_control": "R09_control_s260928",
+    "hypothesis": "Verify frozen honest-correction transfer on two new seeds; no seed or weight selection.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06,
+      "anchor_mode": "crossfit",
+      "residual_arch": "attention",
+      "crossfit_folds": 3,
+      "expert_mode": "paired_attention",
+      "verification_mode": "control"
+    }
+  },
+  {
+    "id": "R09_fixed_transfer_s260928",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260928,
+    "parent_id": null,
+    "mechanism_control": "R09_control_s260928",
+    "hypothesis": "Verify frozen honest-correction transfer on two new seeds; no seed or weight selection.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06,
+      "anchor_mode": "crossfit",
+      "residual_arch": "attention",
+      "crossfit_folds": 3,
+      "expert_mode": "paired_attention",
+      "verification_mode": "fixed_transfer"
+    }
+  },
+  {
+    "id": "R09_control_s260929",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260929,
+    "parent_id": null,
+    "mechanism_control": "R09_control_s260929",
+    "hypothesis": "Verify frozen honest-correction transfer on two new seeds; no seed or weight selection.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06,
+      "anchor_mode": "crossfit",
+      "residual_arch": "attention",
+      "crossfit_folds": 3,
+      "expert_mode": "paired_attention",
+      "verification_mode": "control"
+    }
+  },
+  {
+    "id": "R09_fixed_transfer_s260929",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260929,
+    "parent_id": null,
+    "mechanism_control": "R09_control_s260929",
+    "hypothesis": "Verify frozen honest-correction transfer on two new seeds; no seed or weight selection.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06,
+      "anchor_mode": "crossfit",
+      "residual_arch": "attention",
+      "crossfit_folds": 3,
+      "expert_mode": "paired_attention",
+      "verification_mode": "fixed_transfer"
+    }
+  },
+  {
+    "id": "R09_control_s260930",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260930,
+    "parent_id": null,
+    "mechanism_control": "R09_control_s260930",
+    "hypothesis": "Verify frozen honest-correction transfer on two new seeds; no seed or weight selection.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06,
+      "anchor_mode": "crossfit",
+      "residual_arch": "attention",
+      "crossfit_folds": 3,
+      "expert_mode": "paired_attention",
+      "verification_mode": "control"
+    }
+  },
+  {
+    "id": "R09_fixed_transfer_s260930",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260930,
+    "parent_id": null,
+    "mechanism_control": "R09_control_s260930",
+    "hypothesis": "Verify frozen honest-correction transfer on two new seeds; no seed or weight selection.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06,
+      "anchor_mode": "crossfit",
+      "residual_arch": "attention",
+      "crossfit_folds": 3,
+      "expert_mode": "paired_attention",
+      "verification_mode": "fixed_transfer"
+    }
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "crossfit_attention",
+    "family": "crossfit_attention",
+    "component": "residual_supervision",
+    "parent_id": null,
+    "created_at": "2026-09-27T06:40:51.427670+00:00",
+    "based_on": [
+      "structural_dream_20260927_r06_exact/dev0/E_exact_sparse_residual_s260927",
+      "structural_dream_20260927_r06_exact/dev0/E_exact_sparse_residual_s260928",
+      "structural_dream_20260927_r06_exact/dev1/E_exact_sparse_residual_s260927",
+      "structural_dream_20260927_r06_exact/dev1/E_exact_sparse_residual_s260928",
+      "structural_dream_20260927_r06_exact/dev2/E_exact_sparse_residual_s260927",
+      "structural_dream_20260927_r06_exact/dev2/E_exact_sparse_residual_s260928"
+    ],
+    "split_role": "development",
+    "uses_confirmation": false,
+    "hypothesis": "Train the residual on out-of-fold main predictions so it learns generalization errors instead of fitted main errors.",
+    "falsifier": "Across fixed development folds and seeds, out-of-fold supervision increases held-out loss or yields only training gains.",
+    "operations": [
+      "replace in-sample anchor with nested 3-fold out-of-fold anchor"
+    ],
+    "consecutive_mechanism_failures": 3,
+    "new_component": true,
+    "architecture": "attention",
+    "risk": "OOF mains use fewer rows; residual transfer to a full-data main may be biased.",
+    "author": "Active conversation model from observed R05/R06 feedback; no extra API",
+    "confirmation_excluded": true
+  },
+  {
+    "id": "crossfit_affine",
+    "family": "crossfit_affine",
+    "component": "residual_supervision",
+    "parent_id": null,
+    "created_at": "2026-09-27T06:40:51.427670+00:00",
+    "based_on": [
+      "structural_dream_20260927_r06_exact/dev0/E_exact_sparse_residual_s260927",
+      "structural_dream_20260927_r06_exact/dev0/E_exact_sparse_residual_s260928",
+      "structural_dream_20260927_r06_exact/dev1/E_exact_sparse_residual_s260927",
+      "structural_dream_20260927_r06_exact/dev1/E_exact_sparse_residual_s260928",
+      "structural_dream_20260927_r06_exact/dev2/E_exact_sparse_residual_s260927",
+      "structural_dream_20260927_r06_exact/dev2/E_exact_sparse_residual_s260928"
+    ],
+    "split_role": "development",
+    "uses_confirmation": false,
+    "hypothesis": "Train the residual on out-of-fold main predictions so it learns generalization errors instead of fitted main errors.",
+    "falsifier": "Across fixed development folds and seeds, out-of-fold supervision increases held-out loss or yields only training gains.",
+    "operations": [
+      "replace in-sample anchor with nested 3-fold out-of-fold anchor",
+      "replace residual Attention with affine correction"
+    ],
+    "consecutive_mechanism_failures": 3,
+    "new_component": true,
+    "architecture": "affine",
+    "risk": "OOF mains use fewer rows; residual transfer to a full-data main may be biased.",
+    "author": "Active conversation model from observed R05/R06 feedback; no extra API",
+    "confirmation_excluded": true
+  }
+]

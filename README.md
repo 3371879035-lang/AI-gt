@@ -7,6 +7,8 @@
 
 2026-09-27 新的**未评分候选**：[AugmentedSparseJoint 提交 ZIP](work/structural_dream_20260927_r04_submission/submission/求放过_AugmentedSparseJoint_322_submission.zip) · [交付说明](work/structural_dream_20260927_r04_submission/README.md) · [结构研究报告](work/structural_dream_20260927_r04/README.md)。本地历史确认 96.519128 不是官方成绩，不替换上面的 96.5067。
 
+2026-09-27 后续反馈闭环：[两代机制、固定组合与新种子验证报告](work/feedback_dream_20260927/REPORT.md)。70 个训练/评估任务全部结束。新机制在同四种子的历史确认本地对照上从 96.498443 提升至 96.503394；原待提交候选同集本地分 96.519128，仍优先。比较未使用官方分数作本地基准，未改冠军指针或候选 ZIP。
+
 ## 直接使用当前冠军
 
 2026-09-27 午后继续研究完成：[第五轮三线对照](work/structural_dream_20260927_r05/README.md)、[第六轮精确保留主干](work/structural_dream_20260927_r06_exact/README.md)。共 84 个训练/评估任务，检验 5 项新机制；未找到更有依据替换上面未评分 ZIP 的结果，官方最佳与候选字节均保持不变。全套失败记录、曲线和隔离复核一并保存。
