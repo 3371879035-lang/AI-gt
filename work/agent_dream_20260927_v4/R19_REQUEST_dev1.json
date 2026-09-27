@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "round_id": "r19_dev1",
+  "cutoff": "2026-09-27T11:31:17.468511+00:00",
+  "proposal_budget": 1,
+  "context": {
+    "baseline": "ProductAugmented_322",
+    "split": "dev1",
+    "seed": 260927,
+    "metric": "joint_wmape_score_v1",
+    "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+  },
+  "policy": {
+    "id": "v2_lineage_causal",
+    "stall_patience": 2,
+    "edit_budget": 2,
+    "protected_novel_slots": 1
+  },
+  "history": [
+    {
+      "id": "tree_separate_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev1",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+      },
+      "family": "dual_target_soft_partition",
+      "component": "tree_separate_260927",
+      "parent_id": null,
+      "mechanism_control": "tree_separate_260927",
+      "created_at": "2026-09-27T11:17:10.902844+00:00",
+      "completed_at": "2026-09-27T11:18:39.262275+00:00",
+      "delta": -1.1128612951531807,
+      "gap": 0.44118201731235573,
+      "seconds": 26.84613099996932,
+      "result_path": "work/structural_dream_20260927_r17_roots/runs/dev1/jobs/tree_separate_260927/result.json",
+      "result_sha256": "6ff90fde57275757d63982338024f65e78d6c880c2f256dc3a88b5e20a8e5247"
+    },
+    {
+      "id": "tree_shared_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev1",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+      },
+      "family": "dual_target_soft_partition",
+      "component": "tree_shared_260927",
+      "parent_id": null,
+      "mechanism_control": "tree_separate_260927",
+      "created_at": "2026-09-27T11:17:10.903946+00:00",
+      "completed_at": "2026-09-27T11:18:35.668778+00:00",
+      "delta": -1.2590934794175723,
+      "gap": 0.35145351366101113,
+      "seconds": 18.99396719998913,
+      "result_path": "work/structural_dream_20260927_r17_roots/runs/dev1/jobs/tree_shared_260927/result.json",
+      "result_sha256": "d4305d9226d610ccac9ad26b66b22125d638acc05390229a8da44348833f2a27"
+    },
+    {
+      "id": "inverse_linear_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev1",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+      },
+      "family": "inverse_joint_decoder",
+      "component": "inverse_linear_260927",
+      "parent_id": null,
+      "mechanism_control": "inverse_linear_260927",
+      "created_at": "2026-09-27T11:17:10.907324+00:00",
+      "completed_at": "2026-09-27T11:18:05.648830+00:00",
+      "delta": -4.642217445224588,
+      "gap": -0.08860321326940451,
+      "seconds": 2.748007200018037,
+      "result_path": "work/structural_dream_20260927_r17_roots/runs/dev1/jobs/inverse_linear_260927/result.json",
+      "result_sha256": "507add35badd4efbc658671c108d1753163cfa7a734337fdeb73256bee1e90a0"
+    },
+    {
+      "id": "inverse_quadratic_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev1",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+      },
+      "family": "inverse_joint_decoder",
+      "component": "inverse_quadratic_260927",
+      "parent_id": null,
+      "mechanism_control": "inverse_linear_260927",
+      "created_at": "2026-09-27T11:17:10.908623+00:00",
+      "completed_at": "2026-09-27T11:18:11.515513+00:00",
+      "delta": -4.39744201717933,
+      "gap": -0.055221157918960984,
+      "seconds": 3.630367900012061,
+      "result_path": "work/structural_dream_20260927_r17_roots/runs/dev1/jobs/inverse_quadratic_260927/result.json",
+      "result_sha256": "532fe47a5208fa41b58dda20a555172216acfa65915c1bff9296c1c767b84534"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "honest_iron_complement",
+      "family": "dual_target_soft_partition",
+      "component": "training_only_oof_complement",
+      "parent_id": "tree_separate_260927",
+      "based_on": [
+        "tree_separate_260927"
+      ],
+      "created_at": "2026-09-27T11:31:15.807694+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev1",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+      },
+      "hypothesis": "Iron has a consistent local complement direction; test transfer of a training-OOF-only coefficient.",
+      "falsifier": "OOF selected weight fails outer pooled Iron baseline; no rescue by fitting an outer weight.",
+      "operations": [
+        "learn convex Iron coefficient from fresh inner OOF predictions"
+      ],
+      "batch_path": "work/structural_dream_20260927_r19_oof_mix/runs/dev1/BATCH.json",
+      "candidate_job_ids": [
+        "iron_oof_mix"
+      ]
+    }
+  ],
+  "resource_policy": {}
+}

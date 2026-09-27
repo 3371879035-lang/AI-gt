@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "round_id": "r17_dev0_260927",
+  "cutoff": "2026-09-27T11:17:10.833359+00:00",
+  "proposal_budget": 2,
+  "context": {
+    "baseline": "ProductAugmented_322",
+    "split": "dev0",
+    "seed": 260927,
+    "metric": "joint_wmape_score_v1",
+    "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+  },
+  "policy": {
+    "id": "v2_lineage_causal",
+    "stall_patience": 2,
+    "edit_budget": 2,
+    "protected_novel_slots": 1
+  },
+  "history": [
+    {
+      "id": "control_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "family": "conditional_Product",
+      "component": "control_260927",
+      "parent_id": null,
+      "mechanism_control": "control_260927",
+      "created_at": "2026-09-27T10:25:53.689163+00:00",
+      "completed_at": "2026-09-27T10:26:20.859403+00:00",
+      "delta": -2.0657471438312314e-05,
+      "gap": 0.2006508433105753,
+      "seconds": 12.07901030004723,
+      "result_path": "work/structural_dream_20260927_r16_conditional/runs/dev0/jobs/control_260927/result.json",
+      "result_sha256": "155853a23ddfc21390aa860aa369ca6b1e9bc671ee57a400deff0b442bf14378"
+    },
+    {
+      "id": "softplus_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "family": "conditional_Product",
+      "component": "softplus_260927",
+      "parent_id": null,
+      "mechanism_control": "control_260927",
+      "created_at": "2026-09-27T10:25:53.690464+00:00",
+      "completed_at": "2026-09-27T10:26:37.224689+00:00",
+      "delta": -0.005442765347240197,
+      "gap": 0.19956069639760732,
+      "seconds": 14.742405799974222,
+      "result_path": "work/structural_dream_20260927_r16_conditional/runs/dev0/jobs/softplus_260927/result.json",
+      "result_sha256": "76741f37f900ac8cc92131568dd461c25bd6adfddf80be01344d8323260402b8"
+    },
+    {
+      "id": "spout_offset_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "family": "conditional_Product",
+      "component": "spout_offset_260927",
+      "parent_id": null,
+      "mechanism_control": "control_260927",
+      "created_at": "2026-09-27T10:25:53.691446+00:00",
+      "completed_at": "2026-09-27T10:26:27.356291+00:00",
+      "delta": -0.00043132023171210676,
+      "gap": 0.1988668282912106,
+      "seconds": 14.01573240000289,
+      "result_path": "work/structural_dream_20260927_r16_conditional/runs/dev0/jobs/spout_offset_260927/result.json",
+      "result_sha256": "8f86313645ec7d70df12c4ecf778b771c3d1c31d7e35f576052e743b3c8b3ed1"
+    },
+    {
+      "id": "spout_channels_260927",
+      "status": "completed",
+      "split_role": "development",
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "family": "conditional_Product",
+      "component": "spout_channels_260927",
+      "parent_id": null,
+      "mechanism_control": "spout_offset_260927",
+      "created_at": "2026-09-27T10:25:53.692421+00:00",
+      "completed_at": "2026-09-27T10:26:38.351103+00:00",
+      "delta": -0.003077543251492898,
+      "gap": 0.2545350873722936,
+      "seconds": 20.501097599975765,
+      "result_path": "work/structural_dream_20260927_r16_conditional/runs/dev0/jobs/spout_channels_260927/result.json",
+      "result_sha256": "dd02806243fb6d9446b3c404ad1278eea39975bf7ae2cbca377ba67bbc7f5e8c"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "soft_partitions_260927",
+      "family": "dual_target_soft_partition",
+      "component": "soft_partitions",
+      "parent_id": null,
+      "based_on": [
+        "control_260927",
+        "softplus_260927",
+        "spout_offset_260927",
+        "spout_channels_260927"
+      ],
+      "created_at": "2026-09-27T11:17:10.749678+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "hypothesis": "Time-only champion descendants did not transfer; learn all-input shared partitions and both outputs directly.",
+      "falsifier": "Does not improve same-local strong reference in joint or target-isolated contribution after two frozen folds.",
+      "operations": [
+        "learn differentiable oblique leaf routing",
+        "share versus separate target partitions"
+      ],
+      "batch_path": "work/structural_dream_20260927_r17_roots/runs/dev0/BATCH.json",
+      "candidate_job_ids": [
+        "tree_shared_260927"
+      ]
+    },
+    {
+      "id": "inverse_decoder_260927",
+      "family": "inverse_joint_decoder",
+      "component": "inverse_decoder",
+      "parent_id": null,
+      "based_on": [
+        "control_260927",
+        "softplus_260927",
+        "spout_offset_260927",
+        "spout_channels_260927"
+      ],
+      "created_at": "2026-09-27T11:17:10.749678+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev0",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "70af9659a9a11eaf56c016a4e04cbb043c0da8be1042311d46fa94ab97ab2ff9"
+      },
+      "hypothesis": "Test an inverse target-feature statistical relation rather than direct champion corrections.",
+      "falsifier": "Does not improve same-local strong reference in joint or target-isolated contribution after two frozen folds.",
+      "operations": [
+        "fit target-to-feature quadratic decoder with training covariance",
+        "infer two unknown targets by regularized reconstruction"
+      ],
+      "batch_path": "work/structural_dream_20260927_r17_roots/runs/dev0/BATCH.json",
+      "candidate_job_ids": [
+        "inverse_quadratic_260927"
+      ]
+    }
+  ],
+  "resource_policy": {}
+}
