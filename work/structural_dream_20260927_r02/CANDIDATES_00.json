@@ -1,0 +1,260 @@
+[
+  {
+    "id": "C2_median_mae",
+    "module": "distribution",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": null,
+    "mechanism_control": "C2_median_mae",
+    "hypothesis": "On matched channel-wise additive univariate/product backbone, test whether quantile tail supervision improves the deployed median and error complementarity.",
+    "recipe": {
+      "family": "distribution_neural",
+      "mode": "median_mae",
+      "backbone": "additive",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "target_scope": "time",
+      "width": 16,
+      "depth": 2,
+      "epochs": 300,
+      "min_epochs": 80,
+      "patience": 40,
+      "eval_every": 5,
+      "inner_fraction": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.003,
+      "batch_size": 256,
+      "aux_weight": 0.2,
+      "quantiles": [
+        0.1,
+        0.5,
+        0.9
+      ]
+    }
+  },
+  {
+    "id": "C2_auxiliary_quantiles",
+    "module": "distribution",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": "C2_median_mae",
+    "mechanism_control": "C2_median_mae",
+    "hypothesis": "On matched channel-wise additive univariate/product backbone, test whether quantile tail supervision improves the deployed median and error complementarity.",
+    "recipe": {
+      "family": "distribution_neural",
+      "mode": "auxiliary_quantiles",
+      "backbone": "additive",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "target_scope": "time",
+      "width": 16,
+      "depth": 2,
+      "epochs": 300,
+      "min_epochs": 80,
+      "patience": 40,
+      "eval_every": 5,
+      "inner_fraction": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.003,
+      "batch_size": 256,
+      "aux_weight": 0.2,
+      "quantiles": [
+        0.1,
+        0.5,
+        0.9
+      ]
+    }
+  },
+  {
+    "id": "D_time_teacher_bag",
+    "module": "paired",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": null,
+    "mechanism_control": "D_time_teacher_bag",
+    "hypothesis": "Teacher trained on A; correction and nested stopping use disjoint B. Compare fixed teacher identity with inference-only full-teacher shift and teacher-only bag; no outer labels for fitting.",
+    "recipe": {
+      "family": "paired_correction",
+      "mode": "teacher_bag",
+      "target_scope": "time",
+      "folds": 3,
+      "width": 32,
+      "epochs": 200,
+      "min_epochs": 30,
+      "patience": 25,
+      "inner_fraction": 0.2,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "correction_scale": 0.05
+    }
+  },
+  {
+    "id": "D_time_matched",
+    "module": "paired",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": "D_time_teacher_bag",
+    "mechanism_control": "D_time_teacher_bag",
+    "hypothesis": "Teacher trained on A; correction and nested stopping use disjoint B. Compare fixed teacher identity with inference-only full-teacher shift and teacher-only bag; no outer labels for fitting.",
+    "recipe": {
+      "family": "paired_correction",
+      "mode": "matched",
+      "target_scope": "time",
+      "folds": 3,
+      "width": 32,
+      "epochs": 200,
+      "min_epochs": 30,
+      "patience": 25,
+      "inner_fraction": 0.2,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "correction_scale": 0.05
+    }
+  },
+  {
+    "id": "D_time_full_refit_shift",
+    "module": "paired",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": "D_time_teacher_bag",
+    "mechanism_control": "D_time_teacher_bag",
+    "hypothesis": "Teacher trained on A; correction and nested stopping use disjoint B. Compare fixed teacher identity with inference-only full-teacher shift and teacher-only bag; no outer labels for fitting.",
+    "recipe": {
+      "family": "paired_correction",
+      "mode": "full_refit_shift",
+      "target_scope": "time",
+      "folds": 3,
+      "width": 32,
+      "epochs": 200,
+      "min_epochs": 30,
+      "patience": 25,
+      "inner_fraction": 0.2,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "correction_scale": 0.05
+    }
+  },
+  {
+    "id": "D_iron_teacher_bag",
+    "module": "paired",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": null,
+    "mechanism_control": "D_iron_teacher_bag",
+    "hypothesis": "Teacher trained on A; correction and nested stopping use disjoint B. Compare fixed teacher identity with inference-only full-teacher shift and teacher-only bag; no outer labels for fitting.",
+    "recipe": {
+      "family": "paired_correction",
+      "mode": "teacher_bag",
+      "target_scope": "iron",
+      "folds": 3,
+      "width": 32,
+      "epochs": 200,
+      "min_epochs": 30,
+      "patience": 25,
+      "inner_fraction": 0.2,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "correction_scale": 0.05
+    }
+  },
+  {
+    "id": "D_iron_matched",
+    "module": "paired",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": "D_iron_teacher_bag",
+    "mechanism_control": "D_iron_teacher_bag",
+    "hypothesis": "Teacher trained on A; correction and nested stopping use disjoint B. Compare fixed teacher identity with inference-only full-teacher shift and teacher-only bag; no outer labels for fitting.",
+    "recipe": {
+      "family": "paired_correction",
+      "mode": "matched",
+      "target_scope": "iron",
+      "folds": 3,
+      "width": 32,
+      "epochs": 200,
+      "min_epochs": 30,
+      "patience": 25,
+      "inner_fraction": 0.2,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "correction_scale": 0.05
+    }
+  },
+  {
+    "id": "D_iron_full_refit_shift",
+    "module": "paired",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": "D_iron_teacher_bag",
+    "mechanism_control": "D_iron_teacher_bag",
+    "hypothesis": "Teacher trained on A; correction and nested stopping use disjoint B. Compare fixed teacher identity with inference-only full-teacher shift and teacher-only bag; no outer labels for fitting.",
+    "recipe": {
+      "family": "paired_correction",
+      "mode": "full_refit_shift",
+      "target_scope": "iron",
+      "folds": 3,
+      "width": 32,
+      "epochs": 200,
+      "min_epochs": 30,
+      "patience": 25,
+      "inner_fraction": 0.2,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "correction_scale": 0.05
+    }
+  }
+]
