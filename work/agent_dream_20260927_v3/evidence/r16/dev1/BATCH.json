@@ -1,0 +1,1139 @@
+{
+  "frozen_at": "2026-09-27T10:25:53.892981+00:00",
+  "agent": "Codex research agent in active user conversation",
+  "jobs": [
+    {
+      "id": "champion_expert_260927",
+      "module": "champion_expert",
+      "seed": 260927,
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "kind": "reference",
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.879208+00:00"
+    },
+    {
+      "id": "champion_expert_260928",
+      "module": "champion_expert",
+      "seed": 260928,
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "kind": "reference",
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.880403+00:00"
+    },
+    {
+      "id": "control_260927",
+      "module": "neural",
+      "kind": "candidate",
+      "seed": 260927,
+      "mechanism_control": "control_260927",
+      "hypothesis": "Isolate output link and shared neural pressure response conditional on port.",
+      "recipe": {
+        "family": "conditional_product",
+        "mechanism": "control",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "target_scope": "time"
+      },
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.881486+00:00"
+    },
+    {
+      "id": "softplus_260927",
+      "module": "neural",
+      "kind": "candidate",
+      "seed": 260927,
+      "mechanism_control": "control_260927",
+      "hypothesis": "Isolate output link and shared neural pressure response conditional on port.",
+      "recipe": {
+        "family": "conditional_product",
+        "mechanism": "softplus",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "target_scope": "time"
+      },
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.882769+00:00"
+    },
+    {
+      "id": "spout_offset_260927",
+      "module": "neural",
+      "kind": "candidate",
+      "seed": 260927,
+      "mechanism_control": "control_260927",
+      "hypothesis": "Isolate output link and shared neural pressure response conditional on port.",
+      "recipe": {
+        "family": "conditional_product",
+        "mechanism": "spout_offset",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "target_scope": "time"
+      },
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.884028+00:00"
+    },
+    {
+      "id": "spout_channels_260927",
+      "module": "neural",
+      "kind": "candidate",
+      "seed": 260927,
+      "mechanism_control": "spout_offset_260927",
+      "hypothesis": "Isolate output link and shared neural pressure response conditional on port.",
+      "recipe": {
+        "family": "conditional_product",
+        "mechanism": "spout_channels",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "target_scope": "time"
+      },
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.886115+00:00"
+    },
+    {
+      "id": "control_260928",
+      "module": "neural",
+      "kind": "candidate",
+      "seed": 260928,
+      "mechanism_control": "control_260928",
+      "hypothesis": "Isolate output link and shared neural pressure response conditional on port.",
+      "recipe": {
+        "family": "conditional_product",
+        "mechanism": "control",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "target_scope": "time"
+      },
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.887337+00:00"
+    },
+    {
+      "id": "softplus_260928",
+      "module": "neural",
+      "kind": "candidate",
+      "seed": 260928,
+      "mechanism_control": "control_260928",
+      "hypothesis": "Isolate output link and shared neural pressure response conditional on port.",
+      "recipe": {
+        "family": "conditional_product",
+        "mechanism": "softplus",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "target_scope": "time"
+      },
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.889458+00:00"
+    },
+    {
+      "id": "spout_offset_260928",
+      "module": "neural",
+      "kind": "candidate",
+      "seed": 260928,
+      "mechanism_control": "control_260928",
+      "hypothesis": "Isolate output link and shared neural pressure response conditional on port.",
+      "recipe": {
+        "family": "conditional_product",
+        "mechanism": "spout_offset",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "target_scope": "time"
+      },
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.890546+00:00"
+    },
+    {
+      "id": "spout_channels_260928",
+      "module": "neural",
+      "kind": "candidate",
+      "seed": 260928,
+      "mechanism_control": "spout_offset_260928",
+      "hypothesis": "Isolate output link and shared neural pressure response conditional on port.",
+      "recipe": {
+        "family": "conditional_product",
+        "mechanism": "spout_channels",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "target_scope": "time"
+      },
+      "source_hashes": {
+        "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+        "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+        "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+        "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+        "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+        "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+        "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+        "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+        "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+        "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+        "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+        "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+        "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+        "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+        "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+        "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+        "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+        "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+        "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+        "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+        "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+        "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+        "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+        "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+        "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+        "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+        "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+        "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+        "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+      },
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+      "frozen_at": "2026-09-27T10:25:53.891872+00:00"
+    }
+  ],
+  "scheduler_jobs": [
+    {
+      "id": "champion_expert_260927",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\champion_expert_260927.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "champion_expert"
+    },
+    {
+      "id": "champion_expert_260928",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\champion_expert_260928.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "champion_expert"
+    },
+    {
+      "id": "control_260927",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\control_260927.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "neural"
+    },
+    {
+      "id": "softplus_260927",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\softplus_260927.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "neural"
+    },
+    {
+      "id": "spout_offset_260927",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\spout_offset_260927.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "neural"
+    },
+    {
+      "id": "spout_channels_260927",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\spout_channels_260927.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "neural"
+    },
+    {
+      "id": "control_260928",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\control_260928.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "neural"
+    },
+    {
+      "id": "softplus_260928",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\softplus_260928.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "neural"
+    },
+    {
+      "id": "spout_offset_260928",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\spout_offset_260928.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "neural"
+    },
+    {
+      "id": "spout_channels_260928",
+      "command": [
+        "D:\\python\\python.exe",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\research.py",
+        "worker",
+        "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁\\work\\structural_dream_20260927_r16_conditional\\runs\\dev1\\queue\\spout_channels_260928.json",
+        "--fold",
+        "dev1"
+      ],
+      "cwd": "C:\\Users\\huani\\.codex\\worktrees\\duration-ordinal\\AI+钢铁",
+      "estimate_gib": 1.1,
+      "threads": 1,
+      "resource_group": "neural"
+    }
+  ],
+  "source_hashes": {
+    "work/structural_dream_20260927_r16_conditional/neural.py": "eac7b4f28351bf16cd6d73d930ec6158e1df40c2d7ea3f4a6c79f52afb5d9720",
+    "work/structural_dream_20260927_r16_conditional/research.py": "d871e6115cad5f8904845ffb2b3e89887afabeac192c760ea836d8218f411f87",
+    "work/structural_dream_20260927_r16_conditional/test_neural.py": "4bcc78dc584ef9eae7a05a6d4c680574b27f9e61d5199b773dbbbff18fcb243a",
+    "work/overnight_dream_20260927/complementarity.py": "aac201b7bfb223c72c0f40a75edf5dbb703d5526601e9288f1a7871131a4f995",
+    "work/overnight_dream_20260927/neural.py": "41a9cbdcc1b467ac082246924e1da2d2a9783591b0066ffefcd8c21d720b7313",
+    "work/overnight_dream_20260927/policy_replay.py": "53b3068884e867c3b06393438a044e6d8751e8c16704331b31cb28068f56fcdc",
+    "work/overnight_dream_20260927/runner.py": "0f07c6189734032cf6646d06cb9b4160c56c8783470c25ea33732da36afdaf7b",
+    "work/overnight_dream_20260927/structural.py": "86e9044f9bf25c75ea73e942d2f6d7013511ae341cbc458ee5b7df1d64737682",
+    "work/overnight_dream_20260927/test_complementarity.py": "93a72053f8573c4b7cc9b4b2eca63b8692d8c0da9e264ded67f974cf1ce93d8a",
+    "work/structural_dream_20260927_r03_confirm/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+    "work/v20y_final_20260926/additive.py": "037d5981399df48cecc0a48bb518c6da3daff90219934051cae7a29ef278bb68",
+    "work/v20y_final_20260926/assemble.py": "34ea090e852463ba6c000fbe1fb14b4dec77e61994c3edb2d7c61f2084c231ea",
+    "work/v20y_final_20260926/core.py": "19acd1efd33e3e1bdefab034ad83b803dab45b28a586aeb84e5a0bc3f988adbf",
+    "work/v20y_final_20260926/package_release.py": "d9438d7462b5e09141ea66074ee0443a8cdb0f43cc1900146460c71bd6a3ca71",
+    "work/v20y_final_20260926/run.py": "2674e2119833ecd70dd3cb0e9d74526e68a87b4112ca9c402a7d3a9850b33732",
+    "work/v20y_final_20260926/v16_pipeline.py": "d0852d5ee5ca4cc4b1597c754f99491788a1885b8b20a0f370cc8dcf5c058b5f",
+    "work/v20y_final_20260926/v17_pipeline.py": "8b0821363f7b603ecde48b5803bdaee524a7d89d7e0914eb6a324498472fc604",
+    "work/v20y_final_20260926/v20y_model.py": "4a8d4a5b00c2bf769ffa34a0efbef50e8363d9a4b81100571ba259779ad784d8",
+    "work/structural_dream_20260927_r09_verify/review_policy.py": "1df50ec826751a516091c4468377023c3ae2feab1fc7716e472934a0c37bbac2",
+    "work/massdream_rrsi_v2_20260926/engine.py": "21d7659f5d959421a4ebd664c93b13f92480534a082870722eb0ab90807a85e6",
+    "work/massdream_rrsi_v2_20260926/export_candidate.py": "b881e08263deacdabdcfd43eff76071cf0593b90900b28d2bf44f8fc261b13af",
+    "work/massdream_rrsi_v2_20260926/history.py": "90a47c3faab492ecf6c3fff05cf10d9e2baeeb59afebcaadec6964650ad7abf1",
+    "work/massdream_rrsi_v2_20260926/learners.py": "ee13e208c63953b3239ffaabcd05a4565f207a2ab57bea499238586bb1b9d7c0",
+    "work/massdream_rrsi_v2_20260926/profiling.py": "cd20a4427980bdef7d563b65f951d8ed80c55b32f9f6a17f632c591c5df5fc12",
+    "work/massdream_rrsi_v2_20260926/run.py": "0ea6adb13f897e720d411f3f05c958940bfbd80d143705721d70cae78a998a1b",
+    "work/massdream_rrsi_v2_20260926/verify.py": "1f501e81b96f6345b025483bee0452c53e87809b8f57f84d7681844e7cf9ef78",
+    "work/structural_dream_20260927_r07_crossfit/neural.py": "e916cd4ea1476d07383fedf9902bb29d944a8455653b10d98c6e4f5d43a6cd6d",
+    "work/structural_dream_20260927_r07_crossfit/distribution.py": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+    "work/structural_dream_20260927_r08_honest/neural.py": "661b00524d154c25d63d2ad2a15835bca79c1a6c8a7cc3de45dfcd6b89966b1f",
+    "work/feedback_dream_20260927/composition.py": "110eae274c34d94964cf9d94dd588f861865efca6252fdb30583cc38479f57d1"
+  },
+  "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+  "no_rl": true,
+  "no_automatic_recipe_rotation": true
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "round_id": "r16_dev1_260927",
+  "cutoff": "2026-09-27T10:25:53.894734+00:00",
+  "proposal_budget": 2,
+  "context": {
+    "baseline": "ProductAugmented_322",
+    "split": "dev1",
+    "seed": 260927,
+    "metric": "joint_wmape_score_v1",
+    "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+  },
+  "policy": {
+    "id": "v2_lineage_causal",
+    "stall_patience": 2,
+    "edit_budget": 2,
+    "protected_novel_slots": 1
+  },
+  "history": [],
+  "proposals": [
+    {
+      "id": "conditional_response_260927",
+      "family": "spout_conditional",
+      "component": "conditional_response",
+      "parent_id": null,
+      "based_on": [],
+      "created_at": "2026-09-27T10:25:53.627531+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev1",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+      },
+      "hypothesis": "Existing Product errors on reused dev0 differ by spout and pressure; shared conditional channel weights may express this without independent per-spout networks.",
+      "falsifier": "Fails same-seed Product/control and pooled second-fold comparison; no tuning the observed fold.",
+      "operations": [
+        "condition pressure and declared pair channel readout on training-centered spout contrast"
+      ],
+      "batch_path": "work/structural_dream_20260927_r16_conditional/runs/dev1/BATCH.json",
+      "candidate_job_ids": [
+        "spout_channels_260927"
+      ]
+    },
+    {
+      "id": "output_link_260927",
+      "family": "softplus_link",
+      "component": "output_link",
+      "parent_id": null,
+      "based_on": [],
+      "created_at": "2026-09-27T10:25:53.627531+00:00",
+      "split_role": "development",
+      "uses_confirmation": false,
+      "context": {
+        "baseline": "ProductAugmented_322",
+        "split": "dev1",
+        "seed": 260927,
+        "metric": "joint_wmape_score_v1",
+        "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+      },
+      "hypothesis": "Test whether reduced output-link curvature transfers better than exponential response with matched starting value and slope.",
+      "falsifier": "Fails same-seed Product/control and pooled second-fold comparison; no tuning the observed fold.",
+      "operations": [
+        "replace exponential link with scaled softplus on identical additive coordinates"
+      ],
+      "batch_path": "work/structural_dream_20260927_r16_conditional/runs/dev1/BATCH.json",
+      "candidate_job_ids": [
+        "softplus_260927"
+      ]
+    }
+  ],
+  "resource_policy": {}
+}
