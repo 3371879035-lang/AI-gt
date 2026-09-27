@@ -14,60 +14,63 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13.5'
-      - name: Verify and restore the actual source and 58-record history
+      - name: Restore source and development history after checking exact payload hashes
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import base64, gzip, hashlib, json, lzma, pathlib, re, subprocess, zipfile
+          import base64, hashlib, io, json, lzma, pathlib, subprocess, tarfile, zipfile
           root=pathlib.Path.cwd()
           dst=root/'work/massdream_rrsi_v2_20260926/continuation_20260927'
           payload=dst/'recovery_payload'
-          groups={}
-          for p in sorted(payload.glob('*.part*')):
-              key,part=p.name.rsplit('.part',1)
-              if not part.isdigit():
-                  raise ValueError('Unexpected part name: '+p.name)
-              groups.setdefault(key,[]).append((int(part),p))
-          restored={}
-          for name,parts in groups.items():
-              parts.sort()
-              assert [n for n,p in parts]==list(range(len(parts))), (name,'missing chunk')
-              b=base64.b64decode(b''.join(p.read_bytes().strip() for n,p in parts),validate=True)
-              for _ in range(3):
-                  if b.startswith(b'\xfd7zXZ\x00'): b=lzma.decompress(b)
-                  elif b.startswith(b'\x1f\x8b'): b=gzip.decompress(b)
-                  else: break
-              restored[name]=b
-          patch_candidates=[b for b in restored.values() if b.startswith(b'diff --git ')]
-          history_candidates=[b for b in restored.values() if b.lstrip().startswith(b'[')]
-          assert len(patch_candidates)==len(history_candidates)==1, list(restored)
-          patch=patch_candidates[0]; history=history_candidates[0]
+          def decode(prefix):
+              parts=sorted(payload.glob(prefix+'.part*'))
+              assert [int(p.name.rsplit('.part',1)[1]) for p in parts]==list(range(len(parts)))
+              return base64.b64decode(b''.join(p.read_bytes().strip() for p in parts),validate=True)
+          # Earlier upload added an extra 896 characters to part006, although
+          # part007/008 already contain the continuation. Repair only the
+          # independently identified file; validate the complete decoded bytes.
+          bad=payload/'NEXT_DEVELOPMENT_HISTORY.json.xz.b64.part006'
+          old=bad.read_bytes()
+          if len(old)==8896:
+              assert hashlib.sha1(b'blob '+str(len(old)).encode()+b'\0'+old).hexdigest()=='0b9fe1a1893b84280751549bbbc4adfaf0d5ef5f'
+              bad.write_bytes(old[:8000])
+          hc=decode('NEXT_DEVELOPMENT_HISTORY.json.xz.b64')
+          assert hashlib.sha256(hc).hexdigest()=='8ce3f5d742b130345df83ad34a067094c1cc54576b9efa0c215850200638c1d7'
+          history=lzma.decompress(hc)
           assert hashlib.sha256(history).hexdigest()=='19d93556662876efcbd939446f7d5c46fb93949c363a5404f8dfcebf6042f7de'
-          rows=json.loads(history); assert isinstance(rows,list) and len(rows)==58
-          assert len({r['id'] for r in rows})==58
+          rows=json.loads(history)
+          assert len(rows)==len({r['id'] for r in rows})==58
           assert not any(str(r['id']).startswith('confirm_') for r in rows)
-          original_patch=dst/'MassDream_CPU_Continuation_20260927.patch'
-          original_patch.write_bytes(patch)
+          sc=decode('source_snapshot.tar.xz.b64')
+          assert hashlib.sha256(sc).hexdigest()=='4252a0ab5cb246be4c64edc95248936d95fe1bc307b30008b3fbb3cbccaa271f'
+          sources_tar=lzma.decompress(sc)
+          assert hashlib.sha256(sources_tar).hexdigest()=='dfcc4822895ddcd7f7de0a189f1e9caaf06004e18b83c254f57b4d500bb3228b'
           snapshot=dst/'snapshot'
           assert not snapshot.exists(), 'Refusing to overwrite existing snapshot'
           base=root/'work/massdream_rrsi_v2_20260926/delivery/AI_gt_MassDream_v2_1_CPU_20260926.zip'
           assert subprocess.check_output(['git','hash-object',str(base)],text=True).strip()=='7085124a560bbb4c6efb90421b3be0ad70f0b15d'
+          def safe(n):
+              p=pathlib.PurePosixPath(n)
+              assert not p.is_absolute() and '..' not in p.parts and '.git' not in p.parts, n
           with zipfile.ZipFile(base) as z:
               assert z.testzip() is None
-              for n in z.namelist():
-                  assert not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts
+              for n in z.namelist(): safe(n)
               z.extractall(snapshot)
-          subprocess.run(['git','apply','--check',str(original_patch)],cwd=snapshot,check=True)
-          subprocess.run(['git','apply',str(original_patch)],cwd=snapshot,check=True)
+          new_sources={}
+          with tarfile.open(fileobj=io.BytesIO(sources_tar)) as t:
+              assert len(t.getmembers())==27
+              for m in t.getmembers():
+                  safe(m.name); assert m.isfile()
+                  b=t.extractfile(m).read()
+                  p=snapshot/m.name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+                  new_sources[m.name]=hashlib.sha256(b).hexdigest()
           hp=snapshot/'continuation_runs/NEXT_DEVELOPMENT_HISTORY.json'
           hp.parent.mkdir(parents=True,exist_ok=True); hp.write_bytes(history)
-          compiled=subprocess.run(['python','-m','compileall','-q',str(snapshot)],check=True)
-          sources={str(p.relative_to(snapshot)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(snapshot.rglob('*.py')) if '__pycache__' not in p.parts}
-          summary={'history_records':len(rows),'history_sha256':hashlib.sha256(history).hexdigest(),'patch_sha256':hashlib.sha256(patch).hexdigest(),'source_files':sources,'compileall_passed':True,'full_continuation_evidence_present':False,'original_44MB_archive_present':False,'note':'Actual source and full development history are restored; missing new binary evidence is NOT claimed uploaded.'}
+          subprocess.run(['python','-m','compileall','-q',str(snapshot)],check=True)
+          summary={'history_records':58,'history_sha256':hashlib.sha256(history).hexdigest(),'source_payload_sha256':hashlib.sha256(sc).hexdigest(),'source_payload_members':27,'source_files':new_sources,'compileall_passed':True,'full_continuation_evidence_present':False,'original_44MB_archive_present':False,'note':'Native source and exact development history restored; new binary evidence is not yet fully uploaded.'}
           (dst/'RESTORED_CORE_VERIFIED.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
           print(json.dumps({k:v for k,v in summary.items() if k!='source_files'},indent=2))
-          print('source files:',len(sources))
           PY
       - name: Commit only the handoff directory
         shell: bash
@@ -76,8 +79,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           find work/massdream_rrsi_v2_20260926/continuation_20260927/snapshot -type d -name __pycache__ -prune -exec rm -rf '{}' +
-          git add -f work/massdream_rrsi_v2_20260926/continuation_20260927/snapshot work/massdream_rrsi_v2_20260926/continuation_20260927/RESTORED_CORE_VERIFIED.json work/massdream_rrsi_v2_20260926/continuation_20260927/MassDream_CPU_Continuation_20260927.patch
-          git diff --cached --quiet || git commit -m 'handoff: store native source snapshot and exact 58-record development history'
+          git add -f work/massdream_rrsi_v2_20260926/continuation_20260927/snapshot work/massdream_rrsi_v2_20260926/continuation_20260927/RESTORED_CORE_VERIFIED.json work/massdream_rrsi_v2_20260926/continuation_20260927/recovery_payload/NEXT_DEVELOPMENT_HISTORY.json.xz.b64.part006
+          git diff --cached --quiet || git commit -m 'handoff: store verified native implementation and all 58 development records'
           git push origin HEAD:codex/massdream-continuation-20260927
       - uses: actions/upload-artifact@v4
         if: always()
