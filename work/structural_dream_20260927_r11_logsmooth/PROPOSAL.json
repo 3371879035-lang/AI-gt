@@ -1,0 +1,108 @@
+{
+  "id": "multiplicative_smooth_functions",
+  "family": "joint_log_spline",
+  "component": "output_coordinate",
+  "created_at": "2026-09-27T07:33:20.505723+00:00",
+  "parent_id": "structural_dream_20260927_r10b_smooth/dev0/product_smooth_absolute_s260927",
+  "based_on": [
+    "structural_dream_20260927_r10b_smooth/dev0/product_smooth_absolute_s260927",
+    "structural_dream_20260927_r10b_smooth/dev0/tensor_smooth_absolute_s260927",
+    "structural_dream_20260927_r10b_smooth/dev0/product_smooth_absolute_s260928",
+    "structural_dream_20260927_r10b_smooth/dev0/tensor_smooth_absolute_s260928",
+    "structural_dream_20260927_r10b_smooth/dev1/product_smooth_absolute_s260927",
+    "structural_dream_20260927_r10b_smooth/dev1/tensor_smooth_absolute_s260927",
+    "structural_dream_20260927_r10b_smooth/dev1/product_smooth_absolute_s260928",
+    "structural_dream_20260927_r10b_smooth/dev1/tensor_smooth_absolute_s260928",
+    "structural_dream_20260927_r10b_smooth/dev2/product_smooth_absolute_s260927",
+    "structural_dream_20260927_r10b_smooth/dev2/tensor_smooth_absolute_s260927",
+    "structural_dream_20260927_r10b_smooth/dev2/product_smooth_absolute_s260928",
+    "structural_dream_20260927_r10b_smooth/dev2/tensor_smooth_absolute_s260928"
+  ],
+  "split_role": "development",
+  "uses_confirmation": false,
+  "hypothesis": "Raw additive splines underfit even training rows. Restore multiplicative relationships through exponentiated additive/pair functions; evaluate train-label weighted log loss as a local raw-MAE approximation.",
+  "falsifier": "Log-coordinate models fail to improve both fitted error and same-row development over raw counterparts, or remain weaker than the historical local reference.",
+  "operations": [
+    "replace raw additive output by exponential of additive log output",
+    "compare uniform log absolute loss with fixed training-label weighted log absolute loss"
+  ],
+  "new_component": true,
+  "consecutive_mechanism_failures": 1,
+  "parent_review_sha256": "9be95d67d353f618c6bf7b28b931607642d154ebe0b071bfc6b34d036374c1a1",
+  "parent_results": [
+    {
+      "id": "product_squared_two_seed",
+      "metrics": {
+        "score": 96.18198157649255,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03897241325324844,
+        "n": 2065
+      },
+      "delta": -0.110051311917303,
+      "control_id": "product_squared_two_seed",
+      "control_delta": 0.0,
+      "fold_deltas": [
+        -0.07490496509072386,
+        -0.0830453362521979,
+        -0.1726529063474942
+      ]
+    },
+    {
+      "id": "product_smooth_absolute_two_seed",
+      "metrics": {
+        "score": 96.15989043819836,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.03941423601913217,
+        "n": 2065
+      },
+      "delta": -0.1321424502114894,
+      "control_id": "product_squared_two_seed",
+      "control_delta": -0.022091138294186408,
+      "fold_deltas": [
+        -0.11064536563506522,
+        -0.08838377101054107,
+        -0.19759463898846263
+      ]
+    },
+    {
+      "id": "tensor_squared_two_seed",
+      "metrics": {
+        "score": 96.18368804887123,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.038938283805674614,
+        "n": 2065
+      },
+      "delta": -0.10834483953861707,
+      "control_id": "product_squared_two_seed",
+      "control_delta": 0.0017064723786859304,
+      "fold_deltas": [
+        -0.06816429282858394,
+        -0.10570419492871963,
+        -0.1517608809408415
+      ]
+    },
+    {
+      "id": "tensor_smooth_absolute_two_seed",
+      "metrics": {
+        "score": 96.1704875554259,
+        "wmape_iron": 0.03738795521690068,
+        "wmape_time": 0.039202293674581355,
+        "n": 2065
+      },
+      "delta": -0.1215453329839562,
+      "control_id": "product_smooth_absolute_two_seed",
+      "control_delta": 0.010597117227533204,
+      "fold_deltas": [
+        -0.06699658152660959,
+        -0.11385906926375355,
+        -0.1845761119448781
+      ]
+    }
+  ],
+  "protected_boundaries": [
+    "No competition test features or labels",
+    "No historical confirmation evaluation",
+    "No external API or RL",
+    "No smoothing-grid enlargement using development outcomes"
+  ]
+}
