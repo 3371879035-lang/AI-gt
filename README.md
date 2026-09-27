@@ -9,6 +9,8 @@
 
 ## 直接使用当前冠军
 
+2026-09-27 午后继续研究完成：[第五轮三线对照](work/structural_dream_20260927_r05/README.md)、[第六轮精确保留主干](work/structural_dream_20260927_r06_exact/README.md)。共 84 个训练/评估任务，检验 5 项新机制；未找到更有依据替换上面未评分 ZIP 的结果，官方最佳与候选字节均保持不变。全套失败记录、曲线和隔离复核一并保存。
+
 - [精确提交ZIP](work/structural_dream_20260927_r03_submission/submission/求放过_ProductAugmented_322_submission.zip)；[预测CSV](work/structural_dream_20260927_r03_submission/submission/result.csv)；[官方回执](work/structural_dream_20260927_r03_submission/official_feedback/OFFICIAL_SCORE.json)。
 - [交付与线上复盘](work/structural_dream_20260927_r03_submission/README.md)：相比上一冠军 96.5011 提升 0.0056；本地确认排序与本次线上排序相反。
 - 铁量不变；时长为半权重 MDV2 加半权重双种子 ProductAugmented 专家。新增神经网络尚未保存权重或完成独立冷复跑；下列CI及模型二进制说明仅属于V20Y基线。

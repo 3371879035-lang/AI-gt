@@ -1,0 +1,270 @@
+[
+  {
+    "id": "T_raw_s260927",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": "F_product_augmented_joint_s260927",
+    "mechanism_control": "T_raw_s260927",
+    "hypothesis": "Expose three training-standardized multiplicative edge tokens to sparse attention while preserving augmented main and joint training. Each product token only links its two endpoints; no graph widening between independent components.",
+    "recipe": {
+      "family": "additive_neural",
+      "width": 16,
+      "depth": 2,
+      "max_epochs": 240,
+      "patience": 30,
+      "min_epochs": 30,
+      "dropout": 0.0,
+      "weight_decay": 0.003,
+      "lr": 0.001,
+      "target_scope": "time",
+      "target": "log",
+      "teacher_kind": "none",
+      "residual_penalty": 0.0,
+      "batch_size": 256,
+      "inner_fraction": 0.2,
+      "early_stop_min_delta": 1e-06,
+      "pair_count": 0,
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "teacher_oof_folds": 3,
+      "pair_mode": "product_augmented",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "residual_scale": "target",
+      "additive_attention": true,
+      "attention_scale": 0.1,
+      "attention_width": 32,
+      "attention_depth": 1,
+      "teacher_eval_mode": "full",
+      "main_warmup_epochs": 160,
+      "freeze_main_after_warmup": false,
+      "attention_graph": "declared_pairs",
+      "attention_pooling": "token_norm",
+      "attention_representation": "raw"
+    }
+  },
+  {
+    "id": "T_product_tokens_s260927",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": "F_product_augmented_joint_s260927",
+    "mechanism_control": "T_raw_s260927",
+    "hypothesis": "Expose three training-standardized multiplicative edge tokens to sparse attention while preserving augmented main and joint training. Each product token only links its two endpoints; no graph widening between independent components.",
+    "recipe": {
+      "family": "additive_neural",
+      "width": 16,
+      "depth": 2,
+      "max_epochs": 240,
+      "patience": 30,
+      "min_epochs": 30,
+      "dropout": 0.0,
+      "weight_decay": 0.003,
+      "lr": 0.001,
+      "target_scope": "time",
+      "target": "log",
+      "teacher_kind": "none",
+      "residual_penalty": 0.0,
+      "batch_size": 256,
+      "inner_fraction": 0.2,
+      "early_stop_min_delta": 1e-06,
+      "pair_count": 0,
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "teacher_oof_folds": 3,
+      "pair_mode": "product_augmented",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "residual_scale": "target",
+      "additive_attention": true,
+      "attention_scale": 0.1,
+      "attention_width": 32,
+      "attention_depth": 1,
+      "teacher_eval_mode": "full",
+      "main_warmup_epochs": 160,
+      "freeze_main_after_warmup": false,
+      "attention_graph": "declared_pairs",
+      "attention_pooling": "token_norm",
+      "attention_representation": "product_tokens"
+    }
+  },
+  {
+    "id": "T_raw_s260928",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260928,
+    "parent_id": "F_product_augmented_joint_s260928",
+    "mechanism_control": "T_raw_s260928",
+    "hypothesis": "Expose three training-standardized multiplicative edge tokens to sparse attention while preserving augmented main and joint training. Each product token only links its two endpoints; no graph widening between independent components.",
+    "recipe": {
+      "family": "additive_neural",
+      "width": 16,
+      "depth": 2,
+      "max_epochs": 240,
+      "patience": 30,
+      "min_epochs": 30,
+      "dropout": 0.0,
+      "weight_decay": 0.003,
+      "lr": 0.001,
+      "target_scope": "time",
+      "target": "log",
+      "teacher_kind": "none",
+      "residual_penalty": 0.0,
+      "batch_size": 256,
+      "inner_fraction": 0.2,
+      "early_stop_min_delta": 1e-06,
+      "pair_count": 0,
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "teacher_oof_folds": 3,
+      "pair_mode": "product_augmented",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "residual_scale": "target",
+      "additive_attention": true,
+      "attention_scale": 0.1,
+      "attention_width": 32,
+      "attention_depth": 1,
+      "teacher_eval_mode": "full",
+      "main_warmup_epochs": 160,
+      "freeze_main_after_warmup": false,
+      "attention_graph": "declared_pairs",
+      "attention_pooling": "token_norm",
+      "attention_representation": "raw"
+    }
+  },
+  {
+    "id": "T_product_tokens_s260928",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260928,
+    "parent_id": "F_product_augmented_joint_s260928",
+    "mechanism_control": "T_raw_s260928",
+    "hypothesis": "Expose three training-standardized multiplicative edge tokens to sparse attention while preserving augmented main and joint training. Each product token only links its two endpoints; no graph widening between independent components.",
+    "recipe": {
+      "family": "additive_neural",
+      "width": 16,
+      "depth": 2,
+      "max_epochs": 240,
+      "patience": 30,
+      "min_epochs": 30,
+      "dropout": 0.0,
+      "weight_decay": 0.003,
+      "lr": 0.001,
+      "target_scope": "time",
+      "target": "log",
+      "teacher_kind": "none",
+      "residual_penalty": 0.0,
+      "batch_size": 256,
+      "inner_fraction": 0.2,
+      "early_stop_min_delta": 1e-06,
+      "pair_count": 0,
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "teacher_oof_folds": 3,
+      "pair_mode": "product_augmented",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "residual_scale": "target",
+      "additive_attention": true,
+      "attention_scale": 0.1,
+      "attention_width": 32,
+      "attention_depth": 1,
+      "teacher_eval_mode": "full",
+      "main_warmup_epochs": 160,
+      "freeze_main_after_warmup": false,
+      "attention_graph": "declared_pairs",
+      "attention_pooling": "token_norm",
+      "attention_representation": "product_tokens"
+    }
+  }
+]

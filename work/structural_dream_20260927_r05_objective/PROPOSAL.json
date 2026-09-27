@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-09-27T05:58:07.444005+00:00",
+  "status": "implemented_and_tested_not_frozen_or_trained",
+  "official_best": 96.5067,
+  "trigger": "R04 augmentation plus sparse Attention is promising but mixed across development folds; previous optimizer resets pretrained-main moments before joint learning.",
+  "loss_audit": "Both R04 and R03 already compute original-unit MAE after decoding. No log-loss mismatch is claimed.",
+  "mechanisms": [
+    "Preserve all main AdamW moments and step counters when enabling Attention",
+    "On preserved-state transition, reduce only pretrained-main learning rate to a preregistered one tenth"
+  ],
+  "control": "R04 augmented sparse Attention joint path, identical predictions and inner curves under toy regression test",
+  "seeds": [
+    260927,
+    260928
+  ],
+  "capacity_unchanged": true,
+  "test_data_used": false,
+  "outer_labels_used_for_training": false,
+  "rl": false,
+  "diagnostics": [
+    "main_parameter_drift_l2",
+    "main_parameter_relative_drift_l2",
+    "main_training_prediction_drift_mae",
+    "main_eval_prediction_drift_mae",
+    "attention_training_contribution_mae",
+    "attention_eval_contribution_mae",
+    "warmup_main_adam_state_sha256",
+    "initial_joint_main_adam_state_sha256"
+  ],
+  "unit_tests": {
+    "passed": 8,
+    "receipt": "TEST_RESULTS.xml"
+  },
+  "training_launcher_owner": "root coordinator; do not launch from child agent",
+  "model_sha256": "15f44b44685917d6fc307fb6fb8ee4ee375594bcf87446412e086943da6bdf5f",
+  "history_search": "rg found reset optimizer after warmup in overnight, r01, r04, r04_confirm and r04_complement; no previous carry_main/add_param_group mechanism outside new r05 paths"
+}

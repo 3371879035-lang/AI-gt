@@ -1,0 +1,290 @@
+[
+  {
+    "id": "E_exact_control_s260927",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": null,
+    "mechanism_control": "E_exact_control_s260927",
+    "hypothesis": "Preserve the exact online-effective ProductAugmented backbone and gradient coordinates; test whether a nested sparse residual adds information without replacing its training contract.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "control",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06
+    }
+  },
+  {
+    "id": "E_exact_sparse_residual_s260927",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "parent_id": "E_exact_control_s260927",
+    "mechanism_control": "E_exact_control_s260927",
+    "hypothesis": "Preserve the exact online-effective ProductAugmented backbone and gradient coordinates; test whether a nested sparse residual adds information without replacing its training contract.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06
+    }
+  },
+  {
+    "id": "E_exact_control_s260928",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260928,
+    "parent_id": null,
+    "mechanism_control": "E_exact_control_s260928",
+    "hypothesis": "Preserve the exact online-effective ProductAugmented backbone and gradient coordinates; test whether a nested sparse residual adds information without replacing its training contract.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "control",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06
+    }
+  },
+  {
+    "id": "E_exact_sparse_residual_s260928",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260928,
+    "parent_id": "E_exact_control_s260928",
+    "mechanism_control": "E_exact_control_s260928",
+    "hypothesis": "Preserve the exact online-effective ProductAugmented backbone and gradient coordinates; test whether a nested sparse residual adds information without replacing its training contract.",
+    "recipe": {
+      "family": "exact_champion_residual",
+      "target_scope": "time",
+      "mechanism": "frozen_sparse_residual",
+      "main_recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "attention_width": 32,
+      "attention_scale": 0.1,
+      "attention_depth": 1,
+      "residual_max_epochs": 240,
+      "residual_min_epochs": 30,
+      "residual_patience": 30,
+      "residual_lr": 0.001,
+      "residual_weight_decay": 0.003,
+      "residual_early_stop_min_delta": 1e-06
+    }
+  }
+]
