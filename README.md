@@ -1,15 +1,15 @@
 # AI-gt — 当前接手入口
 
-> **当前复赛已评分最佳：MDV2_TimeResidual＝96.4825**
-> Iron WMAPE `0.035057`；Time WMAPE `0.035293`；`synthetic_round2_v2`，322行。
+> **当前复赛已评分最佳：ProductAugmented＝96.5067**
+> Iron WMAPE `0.035057`；Time WMAPE `0.034810`；`synthetic_round2_v2`，322行。
 
 分数来自用户提供的官方评测回执，助手未独立查询排行榜。冠军唯一机器指针为 [CURRENT_BEST.json](CURRENT_BEST.json)，不以本地CV成绩替换。
 
 ## 直接使用当前冠军
 
-- [精确提交ZIP](work/massdream_rrsi_v2_20260926/submissions/MDV2_TimeResidual_20260926/submission.zip)；[预测CSV](work/massdream_rrsi_v2_20260926/submissions/MDV2_TimeResidual_20260926/result.csv)；[官方回执](work/massdream_rrsi_v2_20260926/submissions/MDV2_TimeResidual_20260926/OFFICIAL_SCORE.json)。
-- [两版官方结果与选择复盘](work/massdream_rrsi_v2_20260926/OFFICIAL_FEEDBACK_20260927.md)：TimeResidual 96.4825；Attention外推94.0391。
-- 新模型以25%权重更新Time，Iron沿用V20Y。新增神经网络尚未保存权重或完成独立冷复跑；下列CI及模型二进制说明仅属于V20Y基线。
+- [精确提交ZIP](work/structural_dream_20260927_r03_submission/submission/求放过_ProductAugmented_322_submission.zip)；[预测CSV](work/structural_dream_20260927_r03_submission/submission/result.csv)；[官方回执](work/structural_dream_20260927_r03_submission/official_feedback/OFFICIAL_SCORE.json)。
+- [交付与线上复盘](work/structural_dream_20260927_r03_submission/README.md)：相比上一冠军 96.5011 提升 0.0056；本地确认排序与本次线上排序相反。
+- 铁量不变；时长为半权重 MDV2 加半权重双种子 ProductAugmented 专家。新增神经网络尚未保存权重或完成独立冷复跑；下列CI及模型二进制说明仅属于V20Y基线。
 
 ## 历史 V20Y 基线与复现
 
