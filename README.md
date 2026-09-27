@@ -5,6 +5,8 @@
 
 分数来自用户提供的官方评测回执，助手未独立查询排行榜。冠军唯一机器指针为 [CURRENT_BEST.json](CURRENT_BEST.json)，不以本地CV成绩替换。
 
+2026-09-27 新的**未评分候选**：[AugmentedSparseJoint 提交 ZIP](work/structural_dream_20260927_r04_submission/submission/求放过_AugmentedSparseJoint_322_submission.zip) · [交付说明](work/structural_dream_20260927_r04_submission/README.md) · [结构研究报告](work/structural_dream_20260927_r04/README.md)。本地历史确认 96.519128 不是官方成绩，不替换上面的 96.5067。
+
 ## 直接使用当前冠军
 
 - [精确提交ZIP](work/structural_dream_20260927_r03_submission/submission/求放过_ProductAugmented_322_submission.zip)；[预测CSV](work/structural_dream_20260927_r03_submission/submission/result.csv)；[官方回执](work/structural_dream_20260927_r03_submission/official_feedback/OFFICIAL_SCORE.json)。
