@@ -1,0 +1,285 @@
+"""Line C: median regression with optional noncrossing quantile supervision.
+
+Only inner-training labels select the epoch. The chosen epoch is replayed from
+fresh initialization on the full supplied training set. Outer evaluation inputs
+are used solely for final inference; this module never accepts their labels.
+"""
+from __future__ import annotations
+
+import hashlib
+import math
+import time
+from collections.abc import Mapping
+
+import numpy as np
+from threadpoolctl import threadpool_limits
+
+
+DEFAULTS = {
+    "family": "distribution_neural", "mode": "median_mae",
+    "target_scope": "time", "width": 32, "depth": 2,
+    "epochs": 240, "min_epochs": 60, "patience": 40, "eval_every": 5,
+    "inner_fraction": .2, "learning_rate": .001, "weight_decay": .01,
+    "batch_size": 128, "aux_weight": .2, "quantiles": [.1, .5, .9],
+}
+
+
+def validate_recipe(recipe):
+    if not isinstance(recipe, Mapping):
+        raise TypeError("recipe must be a mapping")
+    unknown = set(recipe) - set(DEFAULTS)
+    if unknown:
+        raise ValueError("Unknown recipe fields: " + ", ".join(sorted(unknown)))
+    p = {**DEFAULTS, **dict(recipe)}
+    if p["family"] != "distribution_neural":
+        raise ValueError("family must be distribution_neural")
+    if p["mode"] not in ("median_mae", "auxiliary_quantiles"):
+        raise ValueError("Unknown distribution mode")
+    if p["target_scope"] not in ("iron", "time", "both"):
+        raise ValueError("Unknown target_scope")
+    for name in ("width", "depth", "epochs", "min_epochs", "patience", "eval_every", "batch_size"):
+        v = p[name]
+        if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, np.integer)) or v < 1:
+            raise ValueError(name + " must be a positive integer")
+        p[name] = int(v)
+    if p["min_epochs"] > p["epochs"]:
+        raise ValueError("min_epochs must not exceed epochs")
+    for name in ("inner_fraction", "learning_rate", "weight_decay", "aux_weight"):
+        v = p[name]
+        if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, float, np.number)) or not np.isfinite(v):
+            raise ValueError(name + " must be finite numeric")
+        p[name] = float(v)
+    if not 0 < p["inner_fraction"] < .5 or p["learning_rate"] <= 0:
+        raise ValueError("Invalid inner fraction or learning rate")
+    if p["weight_decay"] < 0 or p["aux_weight"] < 0:
+        raise ValueError("Negative regularization or auxiliary weight")
+    if p["mode"] == "auxiliary_quantiles" and p["aux_weight"] <= 0:
+        raise ValueError("Auxiliary mode needs a positive auxiliary weight")
+    if not isinstance(p["quantiles"], (list, tuple)) or list(p["quantiles"]) != [.1, .5, .9]:
+        raise ValueError("This mechanism comparison fixes quantiles to [0.1, 0.5, 0.9]")
+    p["quantiles"] = [.1, .5, .9]
+    return p
+
+
+def _hash_arrays(*arrays):
+    h = hashlib.sha256()
+    for value in arrays:
+        a = np.ascontiguousarray(value)
+        h.update(str((a.dtype.str, a.shape)).encode("ascii"))
+        h.update(a.tobytes())
+    return h.hexdigest()
+
+
+def _model(x_width, y, cols, p, seed):
+    import torch
+    from torch import nn
+
+    torch.manual_seed(seed)
+    active_y = y[:, cols]
+    log_center = np.log(np.median(active_y, axis=0))
+    q = np.quantile(active_y, [.1, .5, .9], axis=0)
+    gaps = np.maximum(np.stack([np.log(q[1] / q[0]), np.log(q[2] / q[1])]), 1e-4)
+    gap_bias = np.log(np.expm1(gaps))
+
+    class DistributionNet(nn.Module):
+        def __init__(self):
+            super().__init__()
+            layers = []
+            previous = x_width
+            for _ in range(p["depth"]):
+                layers += [nn.Linear(previous, p["width"]), nn.GELU()]
+                previous = p["width"]
+            self.backbone = nn.Sequential(*layers)
+            self.median_head = nn.Linear(previous, len(cols))
+            nn.init.zeros_(self.median_head.weight)
+            nn.init.zeros_(self.median_head.bias)
+            self.register_buffer("log_center", torch.tensor(log_center, dtype=torch.float32))
+            # These extra heads are deliberately initialized after the identical
+            # backbone and median head. They add parameters, not extra examples.
+            self.auxiliary = p["mode"] == "auxiliary_quantiles"
+            if self.auxiliary:
+                self.lower_gap_head = nn.Linear(previous, len(cols))
+                self.upper_gap_head = nn.Linear(previous, len(cols))
+                for j, head in enumerate((self.lower_gap_head, self.upper_gap_head)):
+                    nn.init.zeros_(head.weight)
+                    with torch.no_grad():
+                        head.bias.copy_(torch.tensor(gap_bias[j], dtype=torch.float32))
+
+        def forward(self, x):
+            h = self.backbone(x)
+            log_median = self.log_center + self.median_head(h)
+            if not self.auxiliary:
+                return torch.exp(torch.clamp(log_median, -25., 25.))
+            lower = log_median - torch.nn.functional.softplus(self.lower_gap_head(h))
+            upper = log_median + torch.nn.functional.softplus(self.upper_gap_head(h))
+            # A shared monotone bound preserves order and positive outputs.
+            return torch.exp(torch.clamp(torch.stack([lower, log_median, upper], dim=-1), -25., 25.))
+
+    return DistributionNet()
+
+
+def _stage(x, y, cols, p, seed, *, stop_x=None, stop_y=None, epochs=None):
+    import torch
+
+    center = x.mean(0)
+    scale = x.std(0)
+    scale = np.where(scale > 1e-8, scale, 1.)
+    loss_scale = y[:, cols].mean(0)
+    tx = torch.tensor((x - center) / scale, dtype=torch.float32)
+    ty = torch.tensor(y[:, cols], dtype=torch.float32)
+    ls = torch.tensor(loss_scale, dtype=torch.float32)
+    model = _model(x.shape[1], y, cols, p, seed)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=p["learning_rate"], weight_decay=p["weight_decay"])
+    auxiliary = p["mode"] == "auxiliary_quantiles"
+    qlevels = torch.tensor([.1, .9], dtype=torch.float32)
+
+    def loss_for(output, target):
+        median = output[:, :, 1] if auxiliary else output
+        median_loss = torch.mean(torch.abs(median - target) / ls)
+        if not auxiliary:
+            return median_loss
+        residual = (target[:, :, None] - output[:, :, [0, 2]]) / ls[None, :, None]
+        pinball = torch.maximum(qlevels * residual, (qlevels - 1.) * residual).mean()
+        return median_loss + p["aux_weight"] * 2. * pinball
+
+    def infer(values):
+        a = torch.tensor((values - center) / scale, dtype=torch.float32)
+        model.eval()
+        with torch.no_grad():
+            return np.concatenate([model(a[j:j + p["batch_size"]]).numpy()
+                                   for j in range(0, len(a), p["batch_size"])])
+
+    curve = []
+
+    def measure(epoch):
+        train_output = infer(x)
+        train_median = train_output[:, :, 1] if auxiliary else train_output
+        train_mae = (np.abs(train_median - y[:, cols]) / loss_scale).mean(0)
+        row = {"epoch": epoch, "train_normalized_mae": float(train_mae.mean()),
+               "train_target_normalized_mae": train_mae.tolist()}
+        if stop_y is not None:
+            stop_output = infer(stop_x)
+            stop_median = stop_output[:, :, 1] if auxiliary else stop_output
+            stop_mae = (np.abs(stop_median - stop_y[:, cols]) / loss_scale).mean(0)
+            row.update(inner_stop_normalized_mae=float(stop_mae.mean()),
+                       inner_stop_target_normalized_mae=stop_mae.tolist())
+        curve.append(row)
+        return row
+
+    first = measure(0)
+    best_epoch = 0
+    best_loss = first.get("inner_stop_normalized_mae", math.inf)
+    last_improvement = 0
+    actual_epochs = 0
+    rng = np.random.default_rng(seed)
+    maximum = p["epochs"] if epochs is None else int(epochs)
+    for epoch in range(1, maximum + 1):
+        model.train()
+        order = rng.permutation(len(x))
+        for start in range(0, len(x), p["batch_size"]):
+            ids = order[start:start + p["batch_size"]]
+            loss = loss_for(model(tx[ids]), ty[ids])
+            if not torch.isfinite(loss):
+                raise FloatingPointError("Nonfinite distribution training loss")
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 5.)
+            optimizer.step()
+        actual_epochs = epoch
+        if epoch % p["eval_every"] == 0 or epoch == maximum:
+            row = measure(epoch)
+            if stop_y is not None:
+                value = row["inner_stop_normalized_mae"]
+                if value < best_loss - 1e-10:
+                    best_loss, best_epoch, last_improvement = value, epoch, epoch
+                if epoch >= p["min_epochs"] and epoch - last_improvement >= p["patience"]:
+                    break
+    state_hash = hashlib.sha256()
+    for name, value in model.state_dict().items():
+        state_hash.update(name.encode("utf-8"))
+        state_hash.update(value.detach().cpu().numpy().tobytes())
+    count = lambda part: sum(v.numel() for v in part.parameters())
+    meta = {
+        "actual_epochs": actual_epochs, "selected_epochs": best_epoch if stop_y is not None else actual_epochs,
+        "curve": curve, "train_rows": len(x), "preprocessing_mean": center.tolist(),
+        "preprocessing_scale": scale.tolist(), "loss_scale": loss_scale.tolist(),
+        "trainable_parameters": count(model), "backbone_parameters": count(model.backbone),
+        "median_head_parameters": count(model.median_head),
+        "auxiliary_head_parameters": count(model.lower_gap_head) + count(model.upper_gap_head) if auxiliary else 0,
+        "fitted_state_sha256": state_hash.hexdigest(),
+        "optimization_steps": actual_epochs * int(np.ceil(len(x) / p["batch_size"])),
+        "training_data_sha256": _hash_arrays(x, y),
+    }
+    if stop_y is not None:
+        meta["best_inner_stop_normalized_mae"] = best_loss
+    return infer, meta
+
+
+def fit_predict(recipe, X_train, y_train, X_eval, seed=260927, feature_names=None):
+    """Return positive Nx2 predictions and metadata with ndarray diagnostics.
+
+    Inactive targets are training medians solely to keep the shape valid. The
+    caller MUST replace their columns with its frozen champion predictions.
+    Quantile arrays, when present, have shape N x 2 x 3; inactive target columns
+    are NaN and must never be deployed. Models are refitted, not serialized here.
+    """
+    import torch
+
+    started = time.perf_counter()
+    p = validate_recipe(recipe)
+    if isinstance(seed, (bool, np.bool_)) or not isinstance(seed, (int, np.integer)) or seed < 0:
+        raise ValueError("seed must be a nonnegative integer")
+    seed = int(seed)
+    x, y, xe = [np.asarray(a, dtype=np.float64) for a in (X_train, y_train, X_eval)]
+    if x.ndim != 2 or xe.ndim != 2 or not x.shape[1] or xe.shape[1] != x.shape[1] or y.shape != (len(x), 2):
+        raise ValueError("Expected matching feature matrices and Nx2 training targets")
+    if len(x) < 30 or len(xe) < 1:
+        raise ValueError("Need at least 30 training rows and one evaluation row")
+    if not all(np.isfinite(a).all() for a in (x, y, xe)) or (y <= 0).any():
+        raise ValueError("Finite features and positive finite training targets required")
+    if feature_names is not None and (len(feature_names) != x.shape[1] or len(set(feature_names)) != len(feature_names)):
+        raise ValueError("feature_names must be unique and match input width")
+    cols = {"iron": [0], "time": [1], "both": [0, 1]}[p["target_scope"]]
+    order = np.random.default_rng(seed).permutation(len(x))
+    n_stop = max(1, int(math.ceil(len(x) * p["inner_fraction"])))
+    stop_ids, train_ids = order[:n_stop], order[n_stop:]
+    torch.set_num_threads(1)
+    with threadpool_limits(limits=1):
+        _, inner = _stage(x[train_ids], y[train_ids], cols, p, seed,
+                          stop_x=x[stop_ids], stop_y=y[stop_ids])
+        infer, final = _stage(x, y, cols, p, seed, epochs=inner["selected_epochs"])
+        eval_out, train_out = infer(xe), infer(x)
+    auxiliary = p["mode"] == "auxiliary_quantiles"
+    eval_median = eval_out[:, :, 1] if auxiliary else eval_out
+    train_median = train_out[:, :, 1] if auxiliary else train_out
+    prediction = np.tile(np.median(y, 0), (len(xe), 1))
+    train_prediction = np.tile(np.median(y, 0), (len(x), 1))
+    prediction[:, cols] = eval_median
+    train_prediction[:, cols] = train_median
+    if not np.isfinite(prediction).all() or (prediction <= 0).any():
+        raise FloatingPointError("Invalid final prediction")
+    final.update({
+        "recipe": p, "seed": seed, "family": p["family"], "target_scope": p["target_scope"],
+        "active_target_indices": cols, "train_predictions": train_prediction,
+        "inner": inner, "inner_train_indices": train_ids.tolist(), "inner_stop_indices": stop_ids.tolist(),
+        "inner_indices_sha256": _hash_arrays(train_ids, stop_ids), "fit_count": 2,
+        "evaluation_rows": len(xe), "feature_names": None if feature_names is None else list(feature_names),
+        "evaluation_labels_used": False, "evaluation_features_used_for_fitting": False,
+        "early_stopping": "inner median normalized MAE; fresh full-training refit at the selected epoch",
+        "minimum_inner_training_epochs": p["min_epochs"],
+        "zero_epoch_selection_allowed": True,
+        "loss": "raw_target_normalized_MAE" + (" + auxiliary normalized pinball tails" if auxiliary else ""),
+        "prediction_coordinate": "exp of log predictions bounded to [-25,25] for numerical stability",
+        "inactive_parameters": [] if auxiliary else ["aux_weight", "quantiles"],
+        "inactive_target_policy": "Shape placeholders only; runner must preserve champion columns",
+        "scope_limit": "Fitted training predictions are not out-of-fold generalization estimates",
+        "model_weights_saved": False, "runtime_seconds": time.perf_counter() - started,
+    })
+    if auxiliary:
+        eq = np.full((len(xe), 2, 3), np.nan)
+        tq = np.full((len(x), 2, 3), np.nan)
+        eq[:, cols, :] = eval_out
+        tq[:, cols, :] = train_out
+        final.update(eval_quantiles=eq, train_quantiles=tq, quantile_levels=[.1, .5, .9],
+                     quantile_ordering="positive logmedian minus/plus softplus gaps; noncrossing by construction")
+    return prediction, final

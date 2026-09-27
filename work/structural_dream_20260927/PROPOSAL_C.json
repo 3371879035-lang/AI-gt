@@ -1,0 +1,24 @@
+{
+  "line": "C",
+  "independent_origin": true,
+  "parent_id": null,
+  "mechanism": "Conditional distribution auxiliary supervision; deploy only the learned median",
+  "hypothesis": "Joint lower and upper conditional quantile supervision can improve the median representation beyond an otherwise identical median-only backbone, without using uncertainty for sample gating.",
+  "first_comparison": [
+    {
+      "id": "c_median_control",
+      "recipe": {"family": "distribution_neural", "mode": "median_mae", "target_scope": "time", "width": 32, "depth": 2, "epochs": 240, "min_epochs": 60, "patience": 40, "eval_every": 5, "inner_fraction": 0.2, "learning_rate": 0.001, "weight_decay": 0.01, "batch_size": 128, "aux_weight": 0.2, "quantiles": [0.1, 0.5, 0.9]}
+    },
+    {
+      "id": "c_quantile_auxiliary",
+      "recipe": {"family": "distribution_neural", "mode": "auxiliary_quantiles", "target_scope": "time", "width": 32, "depth": 2, "epochs": 240, "min_epochs": 60, "patience": 40, "eval_every": 5, "inner_fraction": 0.2, "learning_rate": 0.001, "weight_decay": 0.01, "batch_size": 128, "aux_weight": 0.2, "quantiles": [0.1, 0.5, 0.9]}
+    }
+  ],
+  "comparison_contract": "Same median backbone, median initialization, split, seed, median raw normalized MAE, and minimum inner training opportunity. Auxiliary mode adds two gap heads and a tail pinball term. Its extra parameters and total optimization steps must be reported; this is not equal parameter count or guaranteed equal compute.",
+  "budget_protection": "Each mechanism completes at least 60 inner epochs before patience may stop it. The best median epoch, including epoch zero, is then selected using inner rows only; a slow start is not a reason to cut the predeclared initial opportunity.",
+  "promotion_evidence": "Outer same-fold gain relative to the frozen 96.5011 pipeline and paired auxiliary-minus-control median error. Quantile coverage is diagnostic only; no outer quantile retuning.",
+  "data_boundary": "No labels or IDs from the official test set, no outer labels for fitting or stopping, no test feature fitting. Full refit preprocessing uses only supplied outer training rows. The runner must preserve champion Iron predictions for this Time-only comparison.",
+  "noncrossing": "log_q10 = log_median - softplus(lower_gap), log_q90 = log_median + softplus(upper_gap); shared monotone exp/clamp preserves positive noncrossing predictions.",
+  "saved_evidence": ["inner curve", "full refit curve", "selected and actual epochs", "train predictions", "active-target training and evaluation quantiles", "parameter counts", "fit state fingerprint", "training row split and preprocessing"],
+  "limits": "The historical confirmation split is not pristine. Multi-quantile learning can still overfit and is a hypothesis, not an expected score guarantee. No RL or bandit. No official training performed during implementation."
+}

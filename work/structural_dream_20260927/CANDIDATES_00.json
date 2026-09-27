@@ -1,0 +1,260 @@
+[
+  {
+    "id": "A_main_only_raw_sparse_control_s260927",
+    "module": "interaction",
+    "kind": "candidate",
+    "seed": 260927,
+    "recipe": {
+      "family": "additive_neural",
+      "width": 16,
+      "depth": 2,
+      "max_epochs": 240,
+      "patience": 30,
+      "min_epochs": 30,
+      "dropout": 0.0,
+      "weight_decay": 0.003,
+      "lr": 0.001,
+      "target_scope": "time",
+      "target": "log",
+      "teacher_kind": "none",
+      "residual_penalty": 0.0,
+      "batch_size": 256,
+      "inner_fraction": 0.2,
+      "early_stop_min_delta": 1e-06,
+      "pair_count": 0,
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "teacher_oof_folds": 3,
+      "pair_mode": "product",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "residual_scale": "target",
+      "additive_attention": true,
+      "attention_scale": 0.1,
+      "attention_width": 32,
+      "attention_depth": 1,
+      "teacher_eval_mode": "full",
+      "main_warmup_epochs": 160,
+      "freeze_main_after_warmup": true,
+      "attention_graph": "declared_pairs",
+      "attention_pooling": "token_norm",
+      "main_pair_effects": false,
+      "interaction_centering": "off"
+    },
+    "hypothesis": "Univariate main plus original uncentered sparse correction; matched control.",
+    "mechanism_control": "A_main_only_raw_sparse_control_s260927",
+    "parent_id": null,
+    "proposal_source": "PROPOSAL_A.json",
+    "scope": "single-fold first-seed mechanism screen, additional seeds require subsequent proposal"
+  },
+  {
+    "id": "A_main_only_anchored_sparse_s260927",
+    "module": "interaction",
+    "kind": "candidate",
+    "seed": 260927,
+    "recipe": {
+      "family": "additive_neural",
+      "width": 16,
+      "depth": 2,
+      "max_epochs": 240,
+      "patience": 30,
+      "min_epochs": 30,
+      "dropout": 0.0,
+      "weight_decay": 0.003,
+      "lr": 0.001,
+      "target_scope": "time",
+      "target": "log",
+      "teacher_kind": "none",
+      "residual_penalty": 0.0,
+      "batch_size": 256,
+      "inner_fraction": 0.2,
+      "early_stop_min_delta": 1e-06,
+      "pair_count": 0,
+      "pair_names": [
+        [
+          "coal_rate",
+          "all_quality"
+        ],
+        [
+          "lower_press_diff",
+          "coke_rate"
+        ],
+        [
+          "upper_press_diff",
+          "coke_rate"
+        ]
+      ],
+      "teacher_oof_folds": 3,
+      "pair_mode": "product",
+      "input_features": [
+        "total_press_diff",
+        "upper_press_diff",
+        "lower_press_diff",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "coal_rate",
+        "all_quality",
+        "air_press_ratio",
+        "spout_no",
+        "coke_rate"
+      ],
+      "residual_scale": "target",
+      "additive_attention": true,
+      "attention_scale": 0.1,
+      "attention_width": 32,
+      "attention_depth": 1,
+      "teacher_eval_mode": "full",
+      "main_warmup_epochs": 160,
+      "freeze_main_after_warmup": true,
+      "attention_graph": "declared_pairs",
+      "attention_pooling": "token_norm",
+      "main_pair_effects": false,
+      "interaction_centering": "anchored_mean"
+    },
+    "hypothesis": "Identical architecture/hyperparameters with anchored main-effect subtraction only.",
+    "mechanism_control": "A_main_only_raw_sparse_control_s260927",
+    "parent_id": "A_main_only_raw_sparse_control_s260927",
+    "proposal_source": "PROPOSAL_A.json",
+    "scope": "single-fold first-seed mechanism screen, additional seeds require subsequent proposal"
+  },
+  {
+    "id": "c_median_control_s260927",
+    "module": "distribution",
+    "kind": "candidate",
+    "seed": 260927,
+    "recipe": {
+      "family": "distribution_neural",
+      "mode": "median_mae",
+      "target_scope": "time",
+      "width": 32,
+      "depth": 2,
+      "epochs": 240,
+      "min_epochs": 60,
+      "patience": 40,
+      "eval_every": 5,
+      "inner_fraction": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "aux_weight": 0.2,
+      "quantiles": [
+        0.1,
+        0.5,
+        0.9
+      ]
+    },
+    "hypothesis": "Joint lower and upper conditional quantile supervision can improve the median representation beyond an otherwise identical median-only backbone, without using uncertainty for sample gating.",
+    "mechanism_control": "c_median_control_s260927",
+    "parent_id": null,
+    "proposal_source": "PROPOSAL_C.json",
+    "scope": "single-fold first-seed mechanism screen, additional seeds require subsequent proposal"
+  },
+  {
+    "id": "c_quantile_auxiliary_s260927",
+    "module": "distribution",
+    "kind": "candidate",
+    "seed": 260927,
+    "recipe": {
+      "family": "distribution_neural",
+      "mode": "auxiliary_quantiles",
+      "target_scope": "time",
+      "width": 32,
+      "depth": 2,
+      "epochs": 240,
+      "min_epochs": 60,
+      "patience": 40,
+      "eval_every": 5,
+      "inner_fraction": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "aux_weight": 0.2,
+      "quantiles": [
+        0.1,
+        0.5,
+        0.9
+      ]
+    },
+    "hypothesis": "Joint lower and upper conditional quantile supervision can improve the median representation beyond an otherwise identical median-only backbone, without using uncertainty for sample gating.",
+    "mechanism_control": "c_median_control_s260927",
+    "parent_id": "c_median_control_s260927",
+    "proposal_source": "PROPOSAL_C.json",
+    "scope": "single-fold first-seed mechanism screen, additional seeds require subsequent proposal"
+  },
+  {
+    "id": "B_separate_direct_iron_control_s260927",
+    "module": "joint",
+    "kind": "candidate",
+    "seed": 260927,
+    "recipe": {
+      "family": "shared_private_joint",
+      "target": "log",
+      "target_scope": "iron",
+      "rank": 8,
+      "max_epochs": 240,
+      "min_epochs": 20,
+      "patience": 30,
+      "batch_size": 128,
+      "lr": 0.001,
+      "weight_decay": 0.003,
+      "inner_fraction": 0.2,
+      "early_stop_min_delta": 1e-06,
+      "architecture": "separate",
+      "width": 36
+    },
+    "hypothesis": "Parameter-budget comparator with separate target trunks and heads.",
+    "mechanism_control": "B_separate_direct_iron_control_s260927",
+    "parent_id": null,
+    "proposal_source": "PROPOSAL_B.json",
+    "scope": "single-fold first-seed mechanism screen, additional seeds require subsequent proposal"
+  },
+  {
+    "id": "B_shared_private_direct_iron_s260927",
+    "module": "joint",
+    "kind": "candidate",
+    "seed": 260927,
+    "recipe": {
+      "family": "shared_private_joint",
+      "target": "log",
+      "target_scope": "iron",
+      "rank": 8,
+      "max_epochs": 240,
+      "min_epochs": 20,
+      "patience": 30,
+      "batch_size": 128,
+      "lr": 0.001,
+      "weight_decay": 0.003,
+      "inner_fraction": 0.2,
+      "early_stop_min_delta": 1e-06,
+      "architecture": "shared_private",
+      "width": 24
+    },
+    "hypothesis": "Introduce jointly learned rank8 shared representation plus per-target private rank8 representations.",
+    "mechanism_control": "B_separate_direct_iron_control_s260927",
+    "parent_id": "B_separate_direct_iron_control_s260927",
+    "proposal_source": "PROPOSAL_B.json",
+    "scope": "single-fold first-seed mechanism screen, additional seeds require subsequent proposal"
+  }
+]

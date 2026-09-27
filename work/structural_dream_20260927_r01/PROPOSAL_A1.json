@@ -1,0 +1,149 @@
+{
+  "schema_version": "structural_dream_proposal_v1",
+  "id": "A1_preserved_pair_backbone",
+  "module": "interaction",
+  "seeds": [
+    260927
+  ],
+  "source": {
+    "path": "work\\structural_dream_20260927\\interaction.py",
+    "sha256": "55ba836283d3869f57bcb1e2bf975510ee88437a8d2572e149c6043e36fd6e84"
+  },
+  "rationale": "Batch00 both univariate-backbone arms start inner epoch0 MAE .0650071, versus pair-backbone champion experts .03632/.03538 with other seeds. Pair removal is a plausible confound, not established sole cause. Restore original backbone and vary centering alone.",
+  "observed_mechanism": {
+    "raw_time_wmape": 0.0410473435539915,
+    "anchored_time_wmape": 0.040722492096013634,
+    "joint_score_improvement_if_iron_fixed": 0.0162425728988935,
+    "scope": "Same seed260927 exploratory development fold; small improvement is not a champion win or official score."
+  },
+  "constraint": "Only Attention correction H(x) has cancellation on training-reference one-coordinate axes. Pair-bearing backbone remains intact; overlapping interactions allowed. No global orthogonality or probability ANOVA. Final log decoding is nonlinear.",
+  "candidates": [
+    {
+      "id": "A1_pair_backbone_raw_control",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm",
+        "main_pair_effects": true,
+        "interaction_centering": "off"
+      },
+      "hypothesis": "Exact prior successful pair-bearing backbone plus uncentered sparse Attention."
+    },
+    {
+      "id": "A1_pair_backbone_anchored",
+      "recipe": {
+        "family": "additive_neural",
+        "width": 16,
+        "depth": 2,
+        "max_epochs": 240,
+        "patience": 30,
+        "min_epochs": 30,
+        "dropout": 0.0,
+        "weight_decay": 0.003,
+        "lr": 0.001,
+        "target_scope": "time",
+        "target": "log",
+        "teacher_kind": "none",
+        "residual_penalty": 0.0,
+        "batch_size": 256,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "pair_count": 0,
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "teacher_oof_folds": 3,
+        "pair_mode": "product",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "residual_scale": "target",
+        "additive_attention": true,
+        "attention_scale": 0.1,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "teacher_eval_mode": "full",
+        "main_warmup_epochs": 160,
+        "freeze_main_after_warmup": true,
+        "attention_graph": "declared_pairs",
+        "attention_pooling": "token_norm",
+        "main_pair_effects": true,
+        "interaction_centering": "anchored_mean"
+      },
+      "hypothesis": "Same backbone/seed/initialization/warmup; only center Attention correction on training reference axes."
+    }
+  ],
+  "evaluation_policy": "One mechanism pair, one prespecified seed, no scan. Compare target Time and main-only diagnostics. Deploy with frozen baseline Iron; eval labels never enter fit."
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "structural_dream_proposal_v1",
+  "id": "B_shared_private_direct",
+  "module": "joint",
+  "seeds": [
+    260927,
+    260928
+  ],
+  "phase": "B phase one: direct independent-root supervised model",
+  "scope_revision": "This minimal experiment tests shared/private representation against separate networks; it does not implement OOF residual learning or any RL/bandit controller.",
+  "hypothesis": "Iron and Time may share nonlinear furnace representation but require target-specific private functions. A shared low-rank trunk can transfer reusable information without using observed evaluation Time.",
+  "deployment": "Train both targets using raw-scale mean-normalized MAE. Candidate deployment preserves official baseline Time and evaluates the new Iron column. Eval inputs contain features only, never true Time.",
+  "parameter_budget": {
+    "shared_private": "72*input_dimensions+706 parameters (width24,rank8)",
+    "separate": "72*input_dimensions+682 parameters (width36,rank8)",
+    "difference": 24,
+    "qualification": "Near-matched total count, not equal. Allocation among shared and private trunks differs by design; this is a representation-sharing test, not an isolated depth experiment."
+  },
+  "stopping": "Training-inner both-target normalized MAE selects one epoch, then fresh full-training refit. Shared stopping may couple the final separate-model result across target labels; separate fixed-epoch forward/training branches are isolated and gradient clipping is branch-local.",
+  "expected_failure": "Negative transfer if targets need incompatible representations; shared bottleneck may discard Iron detail. Neither train score nor small development gains establish official improvement.",
+  "candidates": [
+    {
+      "id": "B_separate_direct_iron_control",
+      "recipe": {
+        "family": "shared_private_joint",
+        "target": "log",
+        "target_scope": "iron",
+        "rank": 8,
+        "max_epochs": 240,
+        "min_epochs": 20,
+        "patience": 30,
+        "batch_size": 128,
+        "lr": 0.001,
+        "weight_decay": 0.003,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "architecture": "separate",
+        "width": 36
+      },
+      "hypothesis": "Parameter-budget comparator with separate target trunks and heads."
+    },
+    {
+      "id": "B_shared_private_direct_iron",
+      "recipe": {
+        "family": "shared_private_joint",
+        "target": "log",
+        "target_scope": "iron",
+        "rank": 8,
+        "max_epochs": 240,
+        "min_epochs": 20,
+        "patience": 30,
+        "batch_size": 128,
+        "lr": 0.001,
+        "weight_decay": 0.003,
+        "inner_fraction": 0.2,
+        "early_stop_min_delta": 1e-06,
+        "architecture": "shared_private",
+        "width": 24
+      },
+      "hypothesis": "Introduce jointly learned rank8 shared representation plus per-target private rank8 representations."
+    }
+  ],
+  "evidence_policy": "Report exact trainable parameters, train/inner/outer metrics and both seeds. No test or confirmation labels used to design this first experiment."
+}
