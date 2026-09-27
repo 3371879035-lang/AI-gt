@@ -1,4 +1,12 @@
-# 可提交候选：AugmentedSparseJoint
+# 已评分：AugmentedSparseJoint，96.5002，未晋级
+
+2026-09-27 最新用户官方回执：Iron WMAPE 0.035057，Time 0.034940，总分96.5002，比当前ProductAugmented 96.5067低0.0065。最后一次提交未带来提升。见[回执](official_feedback/OFFICIAL_SCORE.json)、[选择复盘](../submission_review_20260927/REPORT.md)。当前最佳指针保持不变，ZIP/CSV仍保留原字节；本包不再是未评分优先候选。
+
+以下是提交前原始交付记录；其中“未评分”描述当时状态，原冻结MANIFEST不回写。
+
+---
+
+## 原交付说明
 
 2026-09-27，供用户自行使用一次官方提交机会评估。**未自动上传，官方未评分，当前最佳仍为 96.5067。**
 

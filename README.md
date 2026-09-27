@@ -5,9 +5,9 @@
 
 分数来自用户提供的官方评测回执，助手未独立查询排行榜。冠军唯一机器指针为 [CURRENT_BEST.json](CURRENT_BEST.json)，不以本地CV成绩替换。
 
-2026-09-27 新的**未评分候选**：[AugmentedSparseJoint 提交 ZIP](work/structural_dream_20260927_r04_submission/submission/求放过_AugmentedSparseJoint_322_submission.zip) · [交付说明](work/structural_dream_20260927_r04_submission/README.md) · [结构研究报告](work/structural_dream_20260927_r04/README.md)。本地历史确认 96.519128 不是官方成绩，不替换上面的 96.5067。
+2026-09-27 最后一次提交回执：**AugmentedSparseJoint＝96.5002，低于当前最佳 0.0065，未晋级**。[回执](work/structural_dream_20260927_r04_submission/official_feedback/OFFICIAL_SCORE.json) · [历史对照与选择失误复盘](work/submission_review_20260927/REPORT.md) · [后续提交选择规则](SUBMISSION_SELECTION.md)。其本地历史确认96.519128未转化为官方提升；开发差 -0.001808、旧确认差 +0.019241 原本冲突，旧确认不能独自裁决最后一个名额。原ZIP保留作证据，不再标记为待评分优先候选。
 
-2026-09-27 后续反馈闭环：[两代机制、固定组合与新种子验证报告](work/feedback_dream_20260927/REPORT.md)。70 个训练/评估任务全部结束。新机制在同四种子的历史确认本地对照上从 96.498443 提升至 96.503394；原待提交候选同集本地分 96.519128，仍优先。比较未使用官方分数作本地基准，未改冠军指针或候选 ZIP。
+2026-09-27 后续反馈闭环：[两代机制、固定组合与新种子验证报告](work/feedback_dream_20260927/REPORT.md)。70 个训练/评估任务全部结束。R09新机制在同四种子的历史确认本地对照上从 96.498443 提升至 96.503394，尚无官方回执，不能声称提交它就会更好。当时因旧确认较高而优先R04的决定已在上述复盘中纠正。
 
 2026-09-27 再次转向结构研究：[联合平滑函数与乘法表达](work/smooth_dream_20260927/REPORT.md)。两阶段八个配置已完成；本地最好 96.244021，低于同数据、同划分和部署方式的原配方 96.292033。未评分确认集、未导出新提交包。保留数值失败与修复、真实父子反馈、负结果和策略回放，不继续小幅扫描这组配置。
 
@@ -15,7 +15,7 @@
 
 ## 直接使用当前冠军
 
-2026-09-27 午后继续研究完成：[第五轮三线对照](work/structural_dream_20260927_r05/README.md)、[第六轮精确保留主干](work/structural_dream_20260927_r06_exact/README.md)。共 84 个训练/评估任务，检验 5 项新机制；未找到更有依据替换上面未评分 ZIP 的结果，官方最佳与候选字节均保持不变。全套失败记录、曲线和隔离复核一并保存。
+2026-09-27 午后研究历史：[第五轮三线对照](work/structural_dream_20260927_r05/README.md)、[第六轮精确保留主干](work/structural_dream_20260927_r06_exact/README.md)。共 84 个训练/评估任务，检验 5 项新机制。当时保留R04候选；其最新官方结果与选择纠正见本页顶部。全套失败记录、曲线和隔离复核一并保存。
 
 - [精确提交ZIP](work/structural_dream_20260927_r03_submission/submission/求放过_ProductAugmented_322_submission.zip)；[预测CSV](work/structural_dream_20260927_r03_submission/submission/result.csv)；[官方回执](work/structural_dream_20260927_r03_submission/official_feedback/OFFICIAL_SCORE.json)。
 - [交付与线上复盘](work/structural_dream_20260927_r03_submission/README.md)：相比上一冠军 96.5011 提升 0.0056；本地确认排序与本次线上排序相反。

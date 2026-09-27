@@ -1,0 +1,106 @@
+{
+  "purpose": "Retrospective ranking/selection audit only",
+  "cases": [
+    {
+      "candidate": "MDV2_TimeResidual_322",
+      "reference": "V20Y_Iron2p5_V18E_Time",
+      "local_deltas": {
+        "development": -0.03615090022923949,
+        "historical_confirmation": -0.0395391595153647
+      },
+      "official": {
+        "candidate": 96.4825,
+        "reference": 96.4786,
+        "delta": 0.0039
+      },
+      "identity_note": "Exact delivered seed260926 recipe; 25 percent residual Time expert."
+    },
+    {
+      "candidate": "MDV2_Attention_Dual_1p5_322",
+      "reference": "V20Y_Iron2p5_V18E_Time",
+      "local_deltas": {
+        "development": -2.8592155344050942,
+        "historical_confirmation": null
+      },
+      "official": {
+        "candidate": 94.0391,
+        "reference": 96.4786,
+        "delta": -2.4395
+      },
+      "identity_note": "Exact delivered seed260926 recipe including 1.5x extrapolation, not raw Attention."
+    },
+    {
+      "candidate": "Night_SparseAttention_Half_322",
+      "reference": "MDV2_TimeResidual_322",
+      "local_deltas": {
+        "development": null,
+        "historical_confirmation": 0.035467535650695936
+      },
+      "official": {
+        "candidate": 96.5011,
+        "reference": 96.4825,
+        "delta": 0.0186
+      },
+      "identity_note": "Actual deployed seed260929/260930 arithmetic mean; fixed half blend."
+    },
+    {
+      "candidate": "Night_SparseAttention_Calibrated5_322",
+      "reference": "Night_SparseAttention_Half_322",
+      "local_deltas": {
+        "development": null,
+        "historical_confirmation": -0.004470183950147089
+      },
+      "official": {
+        "candidate": 96.4982,
+        "reference": 96.5011,
+        "delta": -0.0029
+      },
+      "identity_note": "Same expert seeds, different predeclared training-only calibration."
+    },
+    {
+      "candidate": "ProductAugmented_322",
+      "reference": "Night_SparseAttention_Half_322",
+      "local_deltas": {
+        "development": 0.00912937949128434,
+        "historical_confirmation": -0.015696501470472413
+      },
+      "official": {
+        "candidate": 96.5067,
+        "reference": 96.5011,
+        "delta": 0.0056
+      },
+      "identity_note": "Candidate27/28 versus deployed Night29/30; complete-pipeline comparison, not same-seed causal ablation."
+    },
+    {
+      "candidate": "AugmentedSparseJoint_322",
+      "reference": "ProductAugmented_322",
+      "local_deltas": {
+        "development": -0.0018075864300328703,
+        "historical_confirmation": 0.01924136111878738
+      },
+      "official": {
+        "candidate": 96.5002,
+        "reference": 96.5067,
+        "delta": -0.0065
+      },
+      "identity_note": "Both candidate and reference use seed260927/260928."
+    }
+  ],
+  "missing_values": "Not established for this exact deployment comparison, not zero.",
+  "separation": "Local deltas compare local with local; official deltas compare receipts with receipts.",
+  "limitations": [
+    "Small adaptively selected history; no calibrated probability or universal ranking rule.",
+    "Official receipts were supplied by the user, not independently queried.",
+    "Repeated confirmation is not a fresh holdout; no hidden labels inferred."
+  ],
+  "input_sha256": {
+    "SUBMISSION_LEDGER.csv": "110b1869297fcaca14f3abb39df0d07a44a8cdcd909dcf78ed98c343794e0535",
+    "work/massdream_rrsi_v2_20260926/submissions/MDV2_TimeResidual_20260926/VERIFIED.json": "4d77b76e86a04c0b83f01795591c03eb2f893c7363d579b1042732f56e01f25c",
+    "work/massdream_rrsi_v2_20260926/submissions/MDV2_Attention_Dual_1p5_20260926/VERIFIED.json": "7927abeae14b84c6fc0370a9c295e4e47768bff06545a4631cd4d1a781f5b919",
+    "work/overnight_dream_20260927/runs/night_01/reviews/confirmation_aggregate.json": "6f494ecad90872e274e4095eb4361415402cc424e27dd9371409a3d5a504602f",
+    "work/structural_dream_20260927_r03_hybrid/POOLED_REVIEW.json": "e9bd183326a6fe7c73b5933233658ae872fce69d1b344f12f5b56d8f46c44aa3",
+    "work/structural_dream_20260927_r03_confirm/POOLED_REVIEW.json": "e4eb91d4c157769e0a456fb7c9272afed8bc96025cde2cb5c898dd419c03267a",
+    "work/structural_dream_20260927_r04/POOLED_REVIEW.json": "c95b977732a549446a4049cf935e20ff20d47b3b3726f2849a714f90c8783843",
+    "work/structural_dream_20260927_r04_confirm/POOLED_REVIEW.json": "38afd96da9eed9fd3f9c0af5be2bc041030de4dc52b0ccd097dd31bea8214f3e"
+  }
+}

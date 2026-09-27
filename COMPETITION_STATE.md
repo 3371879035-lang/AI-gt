@@ -2,6 +2,8 @@
 
 更新：2026-09-27。当前冠军 **ProductAugmented_322：96.5067**，Iron WMAPE 0.035057，Time WMAPE 0.034810，322行。上一冠军 Night_SparseAttention_Half 为 96.5011，原工件保留。
 
+最新回执：**AugmentedSparseJoint_322：96.5002，未晋级**；Iron 0.035057、Time 0.034940。相对当前冠军下降0.0065，冠军指针和提交包字节不变。[回执](work/structural_dream_20260927_r04_submission/official_feedback/OFFICIAL_SCORE.json) · [选择复盘](work/submission_review_20260927/REPORT.md) · [提交选择规则](SUBMISSION_SELECTION.md)。R04不再是未评分优先候选；R09未提交、线上表现未知。本轮只做历史审计，没有训练或自动上传。
+
 [当前机器指针](CURRENT_BEST.json) · [精确提交ZIP](work/structural_dream_20260927_r03_submission/submission/求放过_ProductAugmented_322_submission.zip) · [官方回执](work/structural_dream_20260927_r03_submission/official_feedback/OFFICIAL_SCORE.json) · [复盘](work/structural_dream_20260927_r03_submission/README.md)。回执由用户提供；未独立查询排行榜。
 
 Attention双目标外推94.0391，未晋级。新增神经权重尚未单独保存；新冠军独立冷复跑/CI尚未完成。以下为旧V20Y历史状态，不能作为新冠军复现证明。

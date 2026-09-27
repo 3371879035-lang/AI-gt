@@ -1,5 +1,9 @@
 # 第四轮：ProductAugmented × 稀疏 Attention
 
+**后续回执更新（2026-09-27）：AugmentedSparseJoint 官方96.5002，未超过ProductAugmented 96.5067。** [回执](../structural_dream_20260927_r04_submission/official_feedback/OFFICIAL_SCORE.json) · [历史证据与选择复盘](../submission_review_20260927/REPORT.md)。下文保留提交前的研究与选择记录，不能将当时“未评分”状态当作最新状态。
+
+---
+
 2026-09-27。本轮沿用用户授权的无 RL、按本机资源并行的结构研究。当前官方最佳为 **ProductAugmented 96.5067**。交付的下一候选是 **AugmentedSparseJoint**，官方未评分，ZIP 见相邻 `structural_dream_20260927_r04_submission`。
 
 ## 实际结果与选择
