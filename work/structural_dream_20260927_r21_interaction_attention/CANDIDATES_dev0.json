@@ -1,0 +1,322 @@
+[
+  {
+    "id": "attention_control_260927",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "attention_control_260927",
+    "hypothesis": "Fresh exact unprojected R14 control on this fold.",
+    "recipe": {
+      "projected": false,
+      "base_recipe": {
+        "family": "learned_sparse_graph",
+        "target_scope": "time",
+        "mechanism": "residual",
+        "graph_mode": "learned",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "edge_budget": 3,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "attention_scale": 0.1,
+        "crossfit_folds": 3,
+        "residual_max_epochs": 120,
+        "residual_min_epochs": 30,
+        "residual_patience": 20,
+        "residual_lr": 0.001,
+        "residual_weight_decay": 0.003,
+        "residual_early_stop_min_delta": 1e-06,
+        "selector_epochs": 30,
+        "selector_lr": 0.01,
+        "selector_sparsity": 0.0001
+      }
+    }
+  },
+  {
+    "id": "projected_attention_260927",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260927,
+    "mechanism_control": "attention_control_260927",
+    "parent_id": "work/structural_dream_20260927_r14_graph/runs/dev0/BATCH.json::learned_260927",
+    "hypothesis": "Learn only anchored multivariate corrections, without univariate duplication.",
+    "recipe": {
+      "base_recipe": {
+        "family": "learned_sparse_graph",
+        "target_scope": "time",
+        "mechanism": "residual",
+        "graph_mode": "learned",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "edge_budget": 3,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "attention_scale": 0.1,
+        "crossfit_folds": 3,
+        "residual_max_epochs": 120,
+        "residual_min_epochs": 30,
+        "residual_patience": 20,
+        "residual_lr": 0.001,
+        "residual_weight_decay": 0.003,
+        "residual_early_stop_min_delta": 1e-06,
+        "selector_epochs": 30,
+        "selector_lr": 0.01,
+        "selector_sparsity": 0.0001
+      }
+    }
+  },
+  {
+    "id": "attention_control_260928",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260928,
+    "mechanism_control": "attention_control_260928",
+    "hypothesis": "Fresh exact unprojected R14 control on this fold.",
+    "recipe": {
+      "projected": false,
+      "base_recipe": {
+        "family": "learned_sparse_graph",
+        "target_scope": "time",
+        "mechanism": "residual",
+        "graph_mode": "learned",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "edge_budget": 3,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "attention_scale": 0.1,
+        "crossfit_folds": 3,
+        "residual_max_epochs": 120,
+        "residual_min_epochs": 30,
+        "residual_patience": 20,
+        "residual_lr": 0.001,
+        "residual_weight_decay": 0.003,
+        "residual_early_stop_min_delta": 1e-06,
+        "selector_epochs": 30,
+        "selector_lr": 0.01,
+        "selector_sparsity": 0.0001
+      }
+    }
+  },
+  {
+    "id": "projected_attention_260928",
+    "module": "neural",
+    "kind": "candidate",
+    "seed": 260928,
+    "mechanism_control": "attention_control_260928",
+    "parent_id": "work/structural_dream_20260927_r14_graph/runs/dev0/BATCH.json::learned_260928",
+    "hypothesis": "Learn only anchored multivariate corrections, without univariate duplication.",
+    "recipe": {
+      "base_recipe": {
+        "family": "learned_sparse_graph",
+        "target_scope": "time",
+        "mechanism": "residual",
+        "graph_mode": "learned",
+        "main_recipe": {
+          "family": "distribution_neural",
+          "mode": "median_mae",
+          "target_scope": "time",
+          "width": 16,
+          "depth": 2,
+          "epochs": 300,
+          "min_epochs": 80,
+          "patience": 40,
+          "eval_every": 5,
+          "inner_fraction": 0.2,
+          "learning_rate": 0.001,
+          "weight_decay": 0.003,
+          "batch_size": 256,
+          "aux_weight": 0.2,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "backbone": "additive",
+          "input_features": [
+            "total_press_diff",
+            "upper_press_diff",
+            "lower_press_diff",
+            "furnace_throat_temp",
+            "hot_air_temp",
+            "coal_rate",
+            "all_quality",
+            "air_press_ratio",
+            "spout_no",
+            "coke_rate"
+          ],
+          "pair_names": [
+            [
+              "coal_rate",
+              "all_quality"
+            ],
+            [
+              "lower_press_diff",
+              "coke_rate"
+            ],
+            [
+              "upper_press_diff",
+              "coke_rate"
+            ]
+          ],
+          "interaction_kind": "product_augmented"
+        },
+        "edge_budget": 3,
+        "attention_width": 32,
+        "attention_depth": 1,
+        "attention_scale": 0.1,
+        "crossfit_folds": 3,
+        "residual_max_epochs": 120,
+        "residual_min_epochs": 30,
+        "residual_patience": 20,
+        "residual_lr": 0.001,
+        "residual_weight_decay": 0.003,
+        "residual_early_stop_min_delta": 1e-06,
+        "selector_epochs": 30,
+        "selector_lr": 0.01,
+        "selector_sparsity": 0.0001
+      }
+    }
+  }
+]

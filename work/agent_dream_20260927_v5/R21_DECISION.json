@@ -1,0 +1,86 @@
+{
+  "created_at": "2026-09-27T13:24:38.219278+00:00",
+  "feedback_sha256": "1c8974368c49766150c0fa6bdf7830acb79d9977bb4b40724c2be5c3c9bba6e6",
+  "observations": {
+    "dev0/pressure_triad": {
+      "raw": {
+        "score": 89.20825752700226,
+        "wmape_iron": 0.17723140812087265,
+        "wmape_time": 0.038603441339082036,
+        "n": 689
+      },
+      "training": {
+        "score": 88.97462893767563,
+        "wmape_iron": 0.18588569233634086,
+        "wmape_time": 0.03462172891014651,
+        "n": 1376
+      },
+      "delta_parent": -0.0013778110439375268,
+      "delta_strong": -0.0013984685153758392
+    },
+    "dev0/iron_oof5": {
+      "raw": {
+        "score": 96.25720829058824,
+        "wmape_iron": 0.03767017198819384,
+        "wmape_time": 0.037185662200041276,
+        "n": 689
+      },
+      "training": {
+        "score": 96.71697071210025,
+        "wmape_iron": 0.03369429924438053,
+        "wmape_time": 0.03196628651361448,
+        "n": 1376
+      },
+      "delta_parent": 0.0007305742230272472,
+      "delta_strong": 0.001496909628841081
+    },
+    "dev1/pressure_triad": {
+      "raw": {
+        "score": 89.05903368918503,
+        "wmape_iron": 0.18261922504098071,
+        "wmape_time": 0.03620010117531882,
+        "n": 688
+      },
+      "training": {
+        "score": 89.03682412500791,
+        "wmape_iron": 0.18313582779473586,
+        "wmape_time": 0.03612768970510588,
+        "n": 1377
+      },
+      "delta_parent": -0.0017641866676143536,
+      "delta_strong": -0.00669287065116464
+    },
+    "dev1/iron_oof5": {
+      "raw": {
+        "score": 96.33878296103406,
+        "wmape_iron": 0.0373171600017488,
+        "wmape_time": 0.035907180777569984,
+        "n": 688
+      },
+      "training": {
+        "score": 96.67424272798297,
+        "wmape_iron": 0.0338201724759254,
+        "wmape_time": 0.032694972964415224,
+        "n": 1377
+      },
+      "delta_parent": -0.00024687606811824025,
+      "delta_strong": 0.005409537972454359
+    }
+  },
+  "historical_basis": "R04 Attention helped the ordinary Product branch but did not help enhanced Product; R14/R15 Attention gains remained tiny. R20 explicit third-order term did not improve matched raw Time on either fold.",
+  "hypothesis": "A correction can spend capacity re-learning univariate main effects. Remove those functions explicitly from the existing learned-graph Attention correction while leaving Product and graph selection unchanged.",
+  "change": "Anchored inclusion-exclusion output projection; no extra trainable parameters. This removes constant/univariate functions, NOT already learned pair functions or statistical correlation.",
+  "ancestry": "R14 learned_sparse_graph child; R20 is evidence informing direction, not its numerical parent.",
+  "allocation": "Reserved Attention mechanism pilot. One proposal admitted per context, not falsely described as another competitive menu.",
+  "seeds": [
+    260927,
+    260928
+  ],
+  "folds": [
+    "dev0",
+    "dev1"
+  ],
+  "falsifier": "No pooled same-seed parent improvement, or no strong pipeline improvement. Do not widen/deepen it to rescue the same result.",
+  "official_reward_used": false,
+  "test_labels_used": false
+}

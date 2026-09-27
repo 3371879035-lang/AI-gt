@@ -1,0 +1,151 @@
+{
+  "created_at": "2026-09-27T13:24:23.585417+00:00",
+  "status": "completed",
+  "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87",
+  "baseline_metrics": {
+    "score": 96.34478319573552,
+    "wmape_iron": 0.0374253507611979,
+    "wmape_time": 0.03567898532409189,
+    "n": 688
+  },
+  "rows": [
+    {
+      "id": "pressure_triad",
+      "status": "completed",
+      "metrics": {
+        "score": 96.33809032508435,
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03581284273711494,
+        "n": 688
+      },
+      "signed_delta_score": -0.00669287065116464,
+      "raw_metrics": {
+        "score": 89.05903368918503,
+        "wmape_iron": 0.18261922504098071,
+        "wmape_time": 0.03620010117531882,
+        "n": 688
+      },
+      "fitted_training_metrics": {
+        "score": 89.03682412500791,
+        "wmape_iron": 0.18313582779473586,
+        "wmape_time": 0.03612768970510588,
+        "n": 1377
+      },
+      "active_target_diagnostics": {
+        "target": "time",
+        "evaluation_mae": 4.602771809167906,
+        "evaluation_wmape": 0.03620010117531882,
+        "training_wmape": 0.03612768970510588,
+        "inactive_columns": "May be placeholders; do not use raw joint score for generalization assessment"
+      },
+      "seconds": 11.26846380007919,
+      "parent_id": null,
+      "mechanism_control": "pressure_triad",
+      "target_scope": "time",
+      "signed_control_improvement": 0.0
+    },
+    {
+      "id": "iron_oof5",
+      "status": "completed",
+      "metrics": {
+        "score": 96.35019273370797,
+        "wmape_iron": 0.0373171600017488,
+        "wmape_time": 0.03567898532409189,
+        "n": 688
+      },
+      "signed_delta_score": 0.005409537972454359,
+      "raw_metrics": {
+        "score": 96.33878296103406,
+        "wmape_iron": 0.0373171600017488,
+        "wmape_time": 0.035907180777569984,
+        "n": 688
+      },
+      "fitted_training_metrics": {
+        "score": 96.67424272798297,
+        "wmape_iron": 0.0338201724759254,
+        "wmape_time": 0.032694972964415224,
+        "n": 1377
+      },
+      "active_target_diagnostics": {
+        "target": "iron",
+        "evaluation_mae": 20.028254441727885,
+        "evaluation_wmape": 0.0373171600017488,
+        "training_wmape": 0.0338201724759254,
+        "inactive_columns": "May be placeholders; do not use raw joint score for generalization assessment"
+      },
+      "seconds": 745.7196559999138,
+      "parent_id": "work/structural_dream_20260927_r19b_oof_mix/runs/dev1/BATCH.json::iron_oof_mix",
+      "mechanism_control": "iron_oof5",
+      "target_scope": "iron",
+      "signed_control_improvement": 0.0
+    }
+  ],
+  "selection_sha256": "27e8a290af670ab9f89a7831574b2c2fcd41d932cf9ed1f35ea8e80be17980b4",
+  "deferred_job_ids": [
+    "inverse_posterior_median"
+  ],
+  "best_retained_delta": 0.005409537972454359,
+  "important": "Single reused dev fold, one candidate seed versus two-seed deployed reference. Mechanism screening only; no official promotion or confirmation claim.",
+  "official_best": 96.5067,
+  "needs_research_agent_review": true,
+  "trajectory_review": {
+    "evidence_context": {
+      "evidence_group": "c42188b04d129365b9e28a257631032479f9c337eff0972d94d9442f1ce97a87"
+    },
+    "included_records": 2,
+    "excluded_records": {},
+    "duplicate_seed_records": 0,
+    "conflicting_seed_records": 0,
+    "recipes": [
+      {
+        "recipe_key": "656a4529b43ef201781b85d8de728764f910f0a11c2a90c4d45464e75d32db88",
+        "branch_id": "neural",
+        "ids": [
+          "pressure_triad"
+        ],
+        "seed_scores": {
+          "260927": -0.00669287065116464
+        },
+        "signed_score": -0.00669287065116464,
+        "scored_seed_count": 1,
+        "parent_deltas": []
+      },
+      {
+        "recipe_key": "fc1a746b5ad96660fba136c77baa9149293a2b697d59b3c3c33d290114c30e44",
+        "branch_id": "neural",
+        "ids": [
+          "iron_oof5"
+        ],
+        "seed_scores": {
+          "260927": 0.005409537972454359
+        },
+        "signed_score": 0.005409537972454359,
+        "scored_seed_count": 1,
+        "parent_deltas": [
+          {
+            "parent_id": "work/structural_dream_20260927_r19b_oof_mix/runs/dev1/BATCH.json::iron_oof_mix",
+            "signed_delta": null
+          }
+        ]
+      }
+    ],
+    "branches": [
+      {
+        "branch_id": "neural",
+        "best_signed_score": 0.005409537972454359,
+        "best_recipe_key": "fc1a746b5ad96660fba136c77baa9149293a2b697d59b3c3c33d290114c30e44",
+        "stalled_recipe_count": 0,
+        "unique_scored_recipes": 2,
+        "recent_scored_recipe_keys": [
+          "656a4529b43ef201781b85d8de728764f910f0a11c2a90c4d45464e75d32db88",
+          "fc1a746b5ad96660fba136c77baa9149293a2b697d59b3c3c33d290114c30e44"
+        ],
+        "recommendation": "review_or_continue",
+        "automatic_family_stop": false
+      }
+    ],
+    "rule": "Signed seed means; unique recipes in first-occurrence order; unknowns do not count as stalled trials",
+    "decision_owner": "research_agent",
+    "rl_enabled": false
+  }
+}
