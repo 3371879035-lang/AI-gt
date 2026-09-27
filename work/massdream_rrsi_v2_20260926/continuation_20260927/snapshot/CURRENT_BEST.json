@@ -1,0 +1,74 @@
+{
+  "updated_at": "2026-09-26",
+  "competition": "2026AIC AI+钢铁 高炉铁次预测",
+  "stage": "复赛",
+  "dataset": "synthetic_round2_v2",
+  "current_best": {
+    "version": "V20Y_Iron2p5_V18E_Time",
+    "method": "I=I_V18E+2.5*(I_V19A-I_V18E); T=T_V18E. Frozen target-wise extrapolation; no new architecture claimed.",
+    "score": 96.4786,
+    "wmape_iron": 0.035057,
+    "wmape_time": 0.035371,
+    "samples": 322,
+    "archive": "work/v20y_final_20260926/",
+    "submission": "work/v20y_final_20260926/submission/submission.zip",
+    "prediction": "work/v20y_final_20260926/submission/result.csv",
+    "submission_zip_sha256": "e20b9aa7fde0e1719cd7bdb27cf29492a362c1f4f413e52c7133831f5b5c3ee7",
+    "result_csv_sha256": "d6264a891299a8f846cd6e58e026b5ad44fa735f28d27b24391dcaafc25d8852",
+    "answer_sha256": "ef2a5fa946f504b39e952c0d27875e0fd563e0800fdeaa6b85ea1dc82bcc03d7",
+    "score_source": "user_reported_official_evaluator_feedback; exact submitted bytes verified; leaderboard not independently queried"
+  },
+  "reproduction": {
+    "entry": "work/v20y_final_20260926/README.md",
+    "trained_model": "work/v20y_final_20260926/models/pipeline.joblib",
+    "code_model_zip": "work/v20y_final_20260926/V20Y_96_4786_Code_Model.zip",
+    "code_model_zip_bytes": 5551136,
+    "code_model_zip_sha256": "e523f1394f42ed9806cd97301d549f081487bd76f35d9d16f07d54e683a9c98c",
+    "github_actions_run": 36237770251,
+    "github_actions_job": 108392574400,
+    "cloud_conclusion": "success",
+    "cloud_tests_passed": 15,
+    "cloud_max_abs_difference": 3.000195647473447e-10,
+    "local_max_abs_difference": 2.000888343900442e-10,
+    "absolute_tolerance": 1e-8,
+    "cold_retrained_csv_byte_identical": false,
+    "exact_submission_archive_separately_preserved": true,
+    "model_and_zip_actually_stored_in_repository": true,
+    "final_competition_paperwork": "Code/model reproducibility delivered; final technical-report format, team details and official acceptance remain separate requirements."
+  },
+  "target_champions": {
+    "iron": {"source": "V20Y_Iron2p5_V18E_Time", "wmape": 0.035057},
+    "time": {"source": "V18E_direction_1p5x", "wmape": 0.035371}
+  },
+  "current_candidate": {
+    "version": "V19B_time_alt_trajectory_probe",
+    "status": "probe_unscored_retained",
+    "official_score": null,
+    "method": "10% alternative Time ensemble (reverse-SVR c=.35 + spout P-spline) with c=.35 Iron propagation",
+    "archive": "work/v19b_time_alt_trajectory_20260925/",
+    "submission_zip_sha256": "ad8c5295e68ae55b5b00ae7d908209abb49429249cd635b63a672dc5ad27ad38",
+    "result_csv_sha256": "259b4044c9fe93c1552ea3bc6d3c9482533ffefaf015ecb2168e18fc27452c27",
+    "note": "V20X tested a 2.5x Time variant and failed; this is not a direct official score for the original V19B."
+  },
+  "unscored_candidates": [],
+  "withdrawn_candidates": [{
+    "version": "V18F_direction_2p5x",
+    "status": "withdrawn_unsubmitted",
+    "reason": "User chose a new-direction training search instead of further extrapolating the V18D-minus-V17 direction. No official score exists.",
+    "archive": "work/v18f_direction_2p5x_20260925/",
+    "submission_zip_sha256": "c41621486f65a50f538dc2b2d599cfdacb0d3748e268ecb84406dffe4581ea89",
+    "result_csv_sha256": "0585e2fffb05e382c20a430e555a7f962f28191e69169bb0c5224d140e5a8f90"
+  }],
+  "other_candidates": [
+    {"version":"V20X_Aggressive_Dual_2p5x","status":"official_scored_not_promoted","score":96.4731,"wmape_iron":0.035057,"wmape_time":0.035482,"samples":322,"receipt":"work/v20y_final_20260926/OFFICIAL_SCORE.json","submission_zip_sha256":"ecc8a5e085d1697f4b5bdb3284fcfd660958531b408c2da224a12f73b6d18af1","result_csv_sha256":"4b4cbc69808b35c4e078e2b2a2168cd00739d0fb0f68c2625f60f888c8359c82","score_source":"user_reported_official_evaluator_feedback"},
+    {"version":"V19A_Iron_V18E_Time","status":"official_scored_previous_best","score":96.4769,"wmape_iron":0.035092,"wmape_time":0.035371,"archive":"work/v19a_iron_v18e_time_20260926/","submission_zip_sha256":"15c8475b821cbcb88aba3e4921da59f5a49b0e64b5bc044acab18720ae46c145","result_csv_sha256":"8ca161756182e59cafb505366025fbd1671ff24d7a8d3fe5d7bc374c01137282"},
+    {"version":"V19A_new_direction_combo_probe","status":"official_scored_previous_best","score":96.4751,"wmape_iron":0.035092,"wmape_time":0.035407,"samples":322,"archive":"work/v19a_new_direction_combo_20260925/","submission_zip_sha256":"19f1f56b787da6631019c0ee7f9cac527f47633244f660cf6eddfa466133fdfb","result_csv_sha256":"0c5d4260ccfb1ff43d4a83ce3cbebf0996a5f58b135b8219966904b8256e607c","score_source":"user_reported_official_evaluator_feedback"},
+    {"version":"V18E_direction_1p5x","status":"official_scored_previous_best","score":96.4745,"wmape_iron":0.035140,"wmape_time":0.035371,"archive":"work/v18e_direction_1p5x_20260925/","submission_zip_sha256":"897d2fbab1df0aa8dd2fe24861975b95ee1ade33b66ca654b3b2ad38ba1fcec3","result_csv_sha256":"b0c6efe569ab38ecbcffba99b66dc2bf7a52e1f83e2ae315ecf279a39f063472"},
+    {"version":"V18D_cat_bag_combo","status":"official_scored_previous_best","score":96.4723,"archive":"work/v18d_cat_bag_combo_20260925/"},
+    {"version":"V17_bagged_joint_latent","status":"official_scored","score":96.4662,"archive":"work/v17_bagged_latent_20260925/"},
+    {"version":"V16_pressure_cross_target","status":"official_scored","score":96.4618,"archive":"work/v16_pressure_cross_target_20260924/"}
+  ],
+  "critic": "work/leaderboard_trajectory_critic_20260925/REPORT.md",
+  "critic_status": "historical diagnostic only; not a veto or calibrated predictor of new official records",
+  "deadlines": {"round2_result":"2026-10-05T20:00:00+08:00","round2_code":"2026-10-07T23:59:00+08:00"}
+}

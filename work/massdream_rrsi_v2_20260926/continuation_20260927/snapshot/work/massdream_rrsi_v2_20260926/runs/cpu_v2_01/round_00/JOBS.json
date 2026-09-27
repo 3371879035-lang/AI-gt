@@ -1,0 +1,502 @@
+[
+  {
+    "program_id": "p-0-3aba0426bb634039",
+    "island": "exploitation",
+    "recipe": {
+      "family": "resmlp",
+      "target": "latent",
+      "representation": "pressure",
+      "depth": 1,
+      "width": 128,
+      "epochs": 240,
+      "ridge": 1.0,
+      "mix": 0.25,
+      "target_scope": "iron",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "3aba0426bb634039f05b984a858f759bf2698724b1c758acb7edabad60aa7c3c",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r00-iron_pressure_latent",
+        "rationale": "近期线上收益集中于Iron，跨目标重构曾有用，但增加树和袋装的增益已很小。让独立残差MLP学习压力交互下的潜坐标，以原尺度归一化MAE训练；预测时由其预测Time还原Iron，只部署Iron列。",
+        "source_operations": [
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "CHANGE_REPRESENTATION"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "TARGET_SPECIALIZE"
+          }
+        ]
+      }
+    ],
+    "parent_id": null,
+    "lineage_id": "lineage-p-0-3aba0426bb634039",
+    "depth": 0,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_iron",
+    "round_index": 0,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 5,
+    "faithful_agent_founder": true,
+    "family": "resmlp",
+    "target": "latent",
+    "representation": "pressure",
+    "width": 128,
+    "epochs": 240,
+    "ridge": 1.0,
+    "mix": 0.25,
+    "target_scope": "iron",
+    "teacher_kind": "spline",
+    "lineage_depth": 0,
+    "id": "r00_0_3aba0426bb63",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-0-3aba0426bb634039",
+      "events": [],
+      "executed_count": 0,
+      "consumed_cost": 0.0,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [],
+      "evidence_group_count": 0,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 0
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-0-222c2a0df0eaf1ac",
+    "island": "time_reboot",
+    "recipe": {
+      "family": "resmlp",
+      "target": "raw",
+      "representation": "pressure",
+      "depth": 1,
+      "width": 128,
+      "epochs": 240,
+      "ridge": 10.0,
+      "mix": 1.0,
+      "target_scope": "time",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "222c2a0df0eaf1acbc8f724c63289bb52dc84ed32c8c3cc243249239a4a0ecb7",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r00-time_raw_pressure_reboot",
+        "rationale": "Time从V16起停滞，V20X延长旧方向反而恶化。取消部署端旧Time的残留权重，直接学习原尺度Time相关压力非线性，验证是否被旧平滑结构束缚；共享网络仍联合训练两个目标。",
+        "source_operations": [
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "CHANGE_REPRESENTATION"
+          },
+          {
+            "op": "TARGET_SPECIALIZE"
+          }
+        ]
+      }
+    ],
+    "parent_id": null,
+    "lineage_id": "lineage-p-0-222c2a0df0eaf1ac",
+    "depth": 0,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_time",
+    "round_index": 0,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 5,
+    "faithful_agent_founder": true,
+    "family": "resmlp",
+    "target": "raw",
+    "representation": "pressure",
+    "width": 128,
+    "epochs": 240,
+    "ridge": 10.0,
+    "mix": 1.0,
+    "target_scope": "time",
+    "teacher_kind": "spline",
+    "lineage_depth": 0,
+    "id": "r00_1_222c2a0df0ea",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-0-222c2a0df0eaf1ac",
+      "events": [],
+      "executed_count": 0,
+      "consumed_cost": 0.0,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [],
+      "evidence_group_count": 0,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 0
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-0-173cc10cb907ece5",
+    "island": "fresh_origin",
+    "recipe": {
+      "family": "feature_attention",
+      "target": "raw",
+      "representation": "standard",
+      "depth": 0,
+      "width": 64,
+      "epochs": 120,
+      "ridge": 1.0,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "173cc10cb907ece58bebd5f82cadba4b18dc0f7810b4fb45372d724974ae1996",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r00-attention_raw_independent",
+        "rationale": "建立不依赖冠军的字段交互起点。以标准化原字段作为token，通过单层特征注意力检验跨字段非线性交互，而非叠加旧冠军附近残差。",
+        "source_operations": [
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "SWITCH_INDUCTIVE_BIAS"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          }
+        ]
+      }
+    ],
+    "parent_id": null,
+    "lineage_id": "lineage-p-0-173cc10cb907ece5",
+    "depth": 0,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 0,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 5,
+    "faithful_agent_founder": true,
+    "family": "feature_attention",
+    "target": "raw",
+    "representation": "standard",
+    "width": 64,
+    "epochs": 120,
+    "ridge": 1.0,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "spline",
+    "lineage_depth": 0,
+    "id": "r00_2_173cc10cb907",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-0-173cc10cb907ece5",
+      "events": [],
+      "executed_count": 0,
+      "consumed_cost": 0.0,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [],
+      "evidence_group_count": 0,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 0
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-0-a7a1a8d0db6ab9a4",
+    "island": "representation",
+    "recipe": {
+      "family": "rff_ridge",
+      "target": "raw",
+      "representation": "fourier",
+      "depth": 1,
+      "width": 128,
+      "epochs": 120,
+      "ridge": 0.1,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "a7a1a8d0db6ab9a4955d2d54de719ff495ebd6a0ba35afaadc5d2f9f34c88138",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r00-spectral_raw_basis",
+        "rationale": "旧低维平滑历史有效，但新固定门控不佳。采用sin/cos输入加随机傅里叶基形成不同函数先验，直接原尺度拟合，避免把线性共享回归器的log/latent坐标重命名误算新模型。",
+        "source_operations": [
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "CHANGE_REPRESENTATION"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          }
+        ]
+      }
+    ],
+    "parent_id": null,
+    "lineage_id": "lineage-p-0-a7a1a8d0db6ab9a4",
+    "depth": 0,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 0,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 5,
+    "faithful_agent_founder": true,
+    "family": "rff_ridge",
+    "target": "raw",
+    "representation": "fourier",
+    "width": 128,
+    "epochs": 120,
+    "ridge": 0.1,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "spline",
+    "lineage_depth": 0,
+    "id": "r00_3_a7a1a8d0db6a",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-0-a7a1a8d0db6ab9a4",
+      "events": [],
+      "executed_count": 0,
+      "consumed_cost": 0.0,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [],
+      "evidence_group_count": 0,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 0
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-0-87a09364325116c8",
+    "island": "history_teacher",
+    "recipe": {
+      "family": "residual_mlp",
+      "target": "latent",
+      "representation": "standard",
+      "depth": 0,
+      "width": 64,
+      "epochs": 240,
+      "ridge": 10.0,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "v16_components"
+    },
+    "fingerprint": "87a09364325116c8ab8abcdb01c577fcb86b1a26c831265a198f7dd7f70dcd5b",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r00-oof_v16_neural_residual",
+        "rationale": "折内重训历史V16的IMQJointBasis与pressure PSplineTime组件，经过3折OOF构造教师训练信号，让神经网络学习残差；检验历史结构是否提供较通用样条更有效的优化起点。教师源于冻结代码，训练只读外层训练行。",
+        "source_operations": [
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "DISTILL_HISTORY_COMPONENTS"
+          },
+          {
+            "op": "RESIDUAL_ATTACK"
+          }
+        ]
+      },
+      {
+        "op": "DISTILL_HISTORY",
+        "teacher_contract": "outer_training_only_oof",
+        "teacher_kind": "v16_components"
+      }
+    ],
+    "parent_id": null,
+    "lineage_id": "lineage-p-0-87a09364325116c8",
+    "depth": 0,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 0,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 5,
+    "faithful_agent_founder": true,
+    "family": "residual_mlp",
+    "target": "latent",
+    "representation": "standard",
+    "width": 64,
+    "epochs": 240,
+    "ridge": 10.0,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "v16_components",
+    "lineage_depth": 0,
+    "id": "r00_4_87a093643251",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-0-87a09364325116c8",
+      "events": [],
+      "executed_count": 0,
+      "consumed_cost": 0.0,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [],
+      "evidence_group_count": 0,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 0
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-0-b77d09671241b3e0",
+    "island": "revival",
+    "recipe": {
+      "family": "spline_interactions",
+      "target": "raw",
+      "representation": "pressure",
+      "depth": 2,
+      "width": 128,
+      "epochs": 120,
+      "ridge": 10.0,
+      "mix": 0.5,
+      "target_scope": "both",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "b77d09671241b3e087938c49da0fe3d338c33f78dc2b939af6f826e5667f898c",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r00-raw_pressure_spline_revival",
+        "rationale": "历史非树并非全无信号，但纯组合差于冠军；给样条一个明确不同的原尺度+压力交互子空间，而不是重复全局乘积门控。保留50%部署混合测互补性。",
+        "source_operations": [
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "REVIVE_FAMILY"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "CHANGE_REPRESENTATION"
+          }
+        ]
+      }
+    ],
+    "parent_id": null,
+    "lineage_id": "lineage-p-0-b77d09671241b3e0",
+    "depth": 0,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 0,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 5,
+    "faithful_agent_founder": true,
+    "family": "spline_interactions",
+    "target": "raw",
+    "representation": "pressure",
+    "width": 128,
+    "epochs": 120,
+    "ridge": 10.0,
+    "mix": 0.5,
+    "target_scope": "both",
+    "teacher_kind": "spline",
+    "lineage_depth": 0,
+    "id": "r00_5_b77d09671241",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-0-b77d09671241b3e0",
+      "events": [],
+      "executed_count": 0,
+      "consumed_cost": 0.0,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [],
+      "evidence_group_count": 0,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 0
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  }
+]

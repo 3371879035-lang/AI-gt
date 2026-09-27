@@ -1,0 +1,129 @@
+{
+  "recipes": [
+    {
+      "id": "teacher_only",
+      "mode": "identity",
+      "family": "teacher_calibration",
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "bias_raw",
+      "mode": "bias_lad",
+      "coordinate": "raw",
+      "family": "teacher_calibration",
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "bias_log",
+      "mode": "bias_lad",
+      "coordinate": "log",
+      "family": "teacher_calibration",
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "affine_raw",
+      "mode": "affine_lad",
+      "coordinate": "raw",
+      "penalty": 0.0001,
+      "family": "teacher_calibration",
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "affine_log",
+      "mode": "affine_lad",
+      "coordinate": "log",
+      "penalty": 0.0001,
+      "family": "teacher_calibration",
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "context_l2",
+      "mode": "context_ridge",
+      "coordinate": "raw",
+      "penalty": 10.0,
+      "family": "teacher_calibration",
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "context_lad_1e3",
+      "mode": "context_lad",
+      "coordinate": "raw",
+      "penalty": 0.001,
+      "family": "teacher_calibration",
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "context_lad_1e4",
+      "mode": "context_lad",
+      "coordinate": "raw",
+      "penalty": 0.0001,
+      "family": "teacher_calibration",
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "neural_fixed_e30",
+      "family": "neural_residual",
+      "coordinate": "log",
+      "depth": 0,
+      "width": 64,
+      "epochs": 30,
+      "ridge": 10.0,
+      "seed": 260927,
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "neural_fixed_e120",
+      "family": "neural_residual",
+      "coordinate": "log",
+      "depth": 0,
+      "width": 64,
+      "epochs": 120,
+      "ridge": 10.0,
+      "seed": 260927,
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    },
+    {
+      "id": "neural_fixed_e360",
+      "family": "neural_residual",
+      "coordinate": "log",
+      "depth": 0,
+      "width": 64,
+      "epochs": 360,
+      "ridge": 10.0,
+      "seed": 260927,
+      "target_scope": "both",
+      "mix": 1.0,
+      "teacher_seed": 260927
+    }
+  ],
+  "development_folds": [
+    "dev0",
+    "dev1",
+    "dev2"
+  ],
+  "baseline": "archived_same_fold_V20Y",
+  "recipe_selection": "diagnostic panel fixed before these new results",
+  "heldout": "confirmation not used in panel",
+  "no_global_teacher_oof": true,
+  "external_current_best_note": "codex/massdream-v2 records 96.4825 separately; no overwrite"
+}

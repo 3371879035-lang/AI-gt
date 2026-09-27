@@ -1,0 +1,51 @@
+{
+  "version": "V19A_new_direction_combo_probe",
+  "status": "official_scored_previous_best",
+  "official_score": 96.4751,
+  "official_result": {
+    "recorded_at": "2026-09-26",
+    "source": "user supplied official evaluator feedback in conversation; not independently fetched from leaderboard",
+    "split": "synthetic_round2_v2",
+    "samples": 322,
+    "wmape_iron": 0.035092,
+    "wmape_time": 0.035407,
+    "answer_sha256": "ef2a5fa946f504b39e952c0d27875e0fd563e0800fdeaa6b85ea1dc82bcc03d7",
+    "superseded_by": "V19A_Iron_V18E_Time",
+    "superseding_score": 96.4769
+  },
+  "parent": "V18E_direction_1p5x",
+  "parent_score": 96.4745,
+  "selected_portfolio": "COMBINED_STRONG",
+  "iron_rule": "I19=I_E+0.15*(I_newCat-I_oldCat)",
+  "time_rule": "T19=0.8*T_E+(0.2/3)*(T_group+T_residual+T_reverse)",
+  "components": [
+    {"id":"Rc56a52a33e02","family":"iron_tree","cols":"uc","depth":3,"iterations":700,"loss":"MAE","target":"raw","c":0.35,"route":"replace_cat","seeds":[42,137,271]},
+    {"id":"R2e7b5747a59b","family":"spout","knots":7,"alpha":10.0,"local_weight":0.5,"target":"log"},
+    {"id":"Rb4358deb02b6","family":"residual","learner":"cat","depth":1,"loss":"Huber:delta=0.035","residual_source":"three-fold TimeParent OOF within fitting rows"},
+    {"id":"Rf921c732e5ad","family":"reverse_svr","cols":"union","target":"log","c":0.5,"epsilon":0.025,"C":3.0,"gamma":0.25,"tol":0.000001,"max_iter":100000}
+  ],
+  "final_local_evidence": {
+    "partition_seeds":[260925821,260925823],
+    "phase_a_mean_gain":0.0005096835288981083,
+    "phase_b_mean_gain":0.0040105964571239385,
+    "combined_mean_gain":0.0022601399930110232,
+    "positive_folds":6,
+    "total_folds":10,
+    "worst_gain":-0.004241730143306199,
+    "interpretation":"weak conditional probe evidence; reused historical rows, not independent new data or a calibrated generalization guarantee"
+  },
+  "solver_caveat":"Selected reverse SVR reaches the frozen finite iteration budget in some fits, including full-data training; deterministic prediction is not proof of complete optimization convergence.",
+  "reproduction": {
+    "local_source_only_cold_start":true,
+    "max_abs_diff":1.000444171950221e-10,
+    "mean_abs_diff":3.1052041545391706e-13,
+    "delivered_zip_model_reload_max_diff":0.0,
+    "tests_passed":16,
+    "new_cross_machine_ci":false
+  },
+  "submission_zip_sha256":"19f1f56b787da6631019c0ee7f9cac527f47633244f660cf6eddfa466133fdfb",
+  "result_csv_sha256":"0c5d4260ccfb1ff43d4a83ce3cbebf0996a5f58b135b8219966904b8256e607c",
+  "code_model_attachment":{"file":"V19A_new_direction_code_model.zip","bytes":6000118,"sha256":"98b6f8e4a2fe7dc3ed47600ff934b8dc0fbb92c80e7d81c97169868b62f62108"},
+  "research_attachment":{"file":"Post_V18E_Parallel_Research_20260925.zip","bytes":19874974,"sha256":"c57885eff232abb499a0abdddfa501697923ddb0f3b7ae45c4763d965853ae5e"},
+  "github_storage":"report, configuration/status and fingerprints only; complete source/model/evidence are in the named conversation attachments"
+}

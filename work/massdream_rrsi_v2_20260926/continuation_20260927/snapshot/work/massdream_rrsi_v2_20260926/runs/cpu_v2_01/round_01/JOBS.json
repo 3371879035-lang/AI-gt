@@ -1,0 +1,997 @@
+[
+  {
+    "program_id": "p-1-ebc73934b52a538a",
+    "island": "exploitation",
+    "recipe": {
+      "family": "local_ridge",
+      "target": "log",
+      "representation": "standard",
+      "depth": 2,
+      "width": 128,
+      "epochs": 360,
+      "ridge": 10.0,
+      "mix": 0.25,
+      "target_scope": "iron",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "ebc73934b52a538a2ae75a38ef12e0eaf33b6fea15afe8aca095bf59ed3670aa",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r01-iron_log_compact",
+        "rationale": "原Pressure MLP独立双目标-2.20963，而25%Iron部署仅-0.06858，混合掩盖了弱专家。保持部署mix不变，移除64维压力扩展、缩小共享网络、改独立log坐标并增加迭代，检验表示/优化偏差而非缩权重。",
+        "source_operations": [
+          {
+            "op": "CHANGE_REPRESENTATION"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "REDUCE_CAPACITY"
+          },
+          {
+            "op": "DEEPEN_OPTIMIZATION"
+          }
+        ]
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "target_scope",
+        "before": "iron",
+        "after": "both"
+      },
+      {
+        "op": "SWITCH_INDUCTIVE_BIAS",
+        "parameter": "family",
+        "before": "resmlp",
+        "after": "local_ridge"
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "width",
+        "before": 64,
+        "after": 128
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "depth",
+        "before": 0,
+        "after": 2
+      }
+    ],
+    "parent_id": "r00_1_222c2a0df0ea",
+    "lineage_id": "lineage-p-0-222c2a0df0eaf1ac",
+    "depth": 1,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_iron",
+    "round_index": 1,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 4,
+    "faithful_agent_founder": false,
+    "family": "local_ridge",
+    "target": "log",
+    "representation": "standard",
+    "width": 128,
+    "epochs": 360,
+    "ridge": 10.0,
+    "mix": 0.25,
+    "target_scope": "iron",
+    "teacher_kind": "spline",
+    "lineage_depth": 1,
+    "id": "r01_0_ebc73934b52a",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-1-ebc73934b52a538a",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436285.0216596,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436285.0216596,
+          "revealed_at": 1790436314.6377282,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436314.6377282,
+          "revealed_at": 1790436314.9877064,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436314.9877064,
+          "revealed_at": 1790436315.2849374,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        }
+      ],
+      "executed_count": 5,
+      "consumed_cost": 73.27527499990538,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 1
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-1-c8e75289b96bf06b",
+    "island": "time_reboot",
+    "recipe": {
+      "family": "local_ridge",
+      "target": "raw",
+      "representation": "standard",
+      "depth": 1,
+      "width": 128,
+      "epochs": 360,
+      "ridge": 1.0,
+      "mix": 0.5,
+      "target_scope": "time",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "c8e75289b96bf06b5ac63b4ad0cbf62e598a297ab662d54b827b8c7c1146c161",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r01-time_local_log_newroot",
+        "rationale": "所有已跑globalTime方向都弱，尚未实际运行局部回归。用训练特征邻域内log目标Ridge，384邻居避免第一批备选128邻居过窄，测试局部斜率而不是全局随机基。",
+        "source_operations": [
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "SWITCH_INDUCTIVE_BIAS"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          }
+        ]
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "mix",
+        "before": 1.0,
+        "after": 0.5
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "epochs",
+        "before": 120,
+        "after": 360
+      },
+      {
+        "op": "ROTATE_TARGET",
+        "parameter": "target",
+        "before": "log",
+        "after": "raw"
+      }
+    ],
+    "parent_id": "r00_0_3aba0426bb63",
+    "lineage_id": "lineage-p-0-3aba0426bb634039",
+    "depth": 1,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_time",
+    "round_index": 1,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 4,
+    "faithful_agent_founder": false,
+    "family": "local_ridge",
+    "target": "raw",
+    "representation": "standard",
+    "width": 128,
+    "epochs": 360,
+    "ridge": 1.0,
+    "mix": 0.5,
+    "target_scope": "time",
+    "teacher_kind": "spline",
+    "lineage_depth": 1,
+    "id": "r01_1_c8e75289b96b",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-1-c8e75289b96bf06b",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436302.2829013,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436302.2829013,
+          "revealed_at": 1790436302.6328795,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436302.6328795,
+          "revealed_at": 1790436314.987707,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436314.987707,
+          "revealed_at": 1790436315.2849379,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        }
+      ],
+      "executed_count": 5,
+      "consumed_cost": 73.27527499990538,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 1
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-1-dae534ad35315309",
+    "island": "fresh_origin",
+    "recipe": {
+      "family": "local_ridge",
+      "target": "log",
+      "representation": "fourier",
+      "depth": 0,
+      "width": 64,
+      "epochs": 240,
+      "ridge": 1.0,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "dae534ad35315309ab058fba764bc5cef08806e1b4091c3a45d4691c38a96ce9",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r01-attention_log_longer",
+        "rationale": "单层原字段attention在所有独立新专家中相对最好，三折-0.87450，仍全负，值得保护一次改变坐标与双倍训练。改log输出而非raw，保持36k级容量与完整独立部署，观察是否降低乘性尺度优化难度。",
+        "source_operations": [
+          {
+            "op": "NEW_ORIGIN"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "DEEPEN_OPTIMIZATION"
+          }
+        ]
+      },
+      {
+        "op": "HYBRIDIZE",
+        "parameter": "family",
+        "before": "feature_attention",
+        "after": "rff_ridge",
+        "program_id": "p-1-69e864701e89676c"
+      },
+      {
+        "op": "HYBRIDIZE",
+        "parameter": "target",
+        "before": "log",
+        "after": "raw",
+        "program_id": "p-1-69e864701e89676c"
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "target_scope",
+        "before": "both",
+        "after": "iron"
+      },
+      {
+        "op": "SWITCH_INDUCTIVE_BIAS",
+        "parameter": "family",
+        "before": "rff_ridge",
+        "after": "local_ridge"
+      },
+      {
+        "op": "CHANGE_REPRESENTATION",
+        "parameter": "representation",
+        "before": "standard",
+        "after": "fourier"
+      },
+      {
+        "op": "ROTATE_TARGET",
+        "parameter": "target",
+        "before": "raw",
+        "after": "log"
+      }
+    ],
+    "parent_id": null,
+    "lineage_id": "lineage-p-1-dae534ad35315309",
+    "depth": 0,
+    "policy_parent_id": "p-1-69e864701e89676c",
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 1,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 4,
+    "faithful_agent_founder": false,
+    "family": "local_ridge",
+    "target": "log",
+    "representation": "fourier",
+    "width": 64,
+    "epochs": 240,
+    "ridge": 1.0,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "spline",
+    "lineage_depth": 0,
+    "id": "r01_2_dae534ad3531",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-1-dae534ad35315309",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436273.0168102,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436273.0168102,
+          "revealed_at": 1790436302.6328788,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436302.6328788,
+          "revealed_at": 1790436314.987706,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436314.987706,
+          "revealed_at": 1790436315.284937,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        }
+      ],
+      "executed_count": 5,
+      "consumed_cost": 73.27527499990538,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 1
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-1-7a8ae8b6078ddbfd",
+    "island": "representation",
+    "recipe": {
+      "family": "local_ridge",
+      "target": "latent",
+      "representation": "standard",
+      "depth": 1,
+      "width": 128,
+      "epochs": 120,
+      "ridge": 0.1,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "spline"
+    },
+    "fingerprint": "7a8ae8b6078ddbfdc1e4ca52f57d8e38f565e2e28e1f1d05b636b6cdbcbe9bfa",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r01-spline_log_standard",
+        "rationale": "raw压力Spline独立-2.60413，显示当前扩展+尺度组合差，不足以否定全样条。去掉压力扩展，改log目标及更弱平滑收缩，用标准字段样条另测历史上成功的平滑先验；完整替换避免50%混合造成假进步。",
+        "source_operations": [
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "CHANGE_REPRESENTATION"
+          },
+          {
+            "op": "CHANGE_REGULARIZATION"
+          }
+        ]
+      },
+      {
+        "op": "SWITCH_INDUCTIVE_BIAS",
+        "parameter": "family",
+        "before": "spline_interactions",
+        "after": "local_ridge"
+      },
+      {
+        "op": "ROTATE_TARGET",
+        "parameter": "target",
+        "before": "log",
+        "after": "latent"
+      }
+    ],
+    "parent_id": "r00_0_3aba0426bb63",
+    "lineage_id": "lineage-p-0-3aba0426bb634039",
+    "depth": 1,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 1,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 4,
+    "faithful_agent_founder": false,
+    "family": "local_ridge",
+    "target": "latent",
+    "representation": "standard",
+    "width": 128,
+    "epochs": 120,
+    "ridge": 0.1,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "spline",
+    "lineage_depth": 1,
+    "id": "r01_3_7a8ae8b6078d",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-1-7a8ae8b6078ddbfd",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436285.0216596,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436285.0216596,
+          "revealed_at": 1790436314.6377282,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436314.6377282,
+          "revealed_at": 1790436314.9877064,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436314.9877064,
+          "revealed_at": 1790436315.2849374,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        }
+      ],
+      "executed_count": 5,
+      "consumed_cost": 73.27527499990538,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 1
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-1-11a816a5d48017b0",
+    "island": "history_teacher",
+    "recipe": {
+      "family": "residual_mlp",
+      "target": "log",
+      "representation": "standard",
+      "depth": 0,
+      "width": 64,
+      "epochs": 360,
+      "ridge": 0.1,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "v16_components"
+    },
+    "fingerprint": "11a816a5d48017b0824f86a32734c7e6b41b4dacbc536d8c726e8a84d8a09aff",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r01-v16_teacher_short_log_residual",
+        "rationale": "历史组件+240轮latent残差三折-1.81977，没有teacher-only成绩，尚不能归因为教师。保留同一V16组件教师与OOF隔离，改独立log残差并减少神经纠偏步数，测试过度纠偏假设。",
+        "source_operations": [
+          {
+            "op": "DISTILL_HISTORY_COMPONENTS"
+          },
+          {
+            "op": "ROTATE_TARGET"
+          },
+          {
+            "op": "SHORTEN_RESIDUAL_FIT"
+          }
+        ]
+      },
+      {
+        "op": "HYBRIDIZE",
+        "parameter": "target",
+        "before": "log",
+        "after": "log",
+        "program_id": "p-1-384cff805832739b"
+      },
+      {
+        "op": "HYBRIDIZE",
+        "parameter": "representation",
+        "before": "standard",
+        "after": "standard",
+        "program_id": "p-1-384cff805832739b"
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "ridge",
+        "before": 10.0,
+        "after": 0.1
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "epochs",
+        "before": 120,
+        "after": 360
+      },
+      {
+        "op": "SWITCH_INDUCTIVE_BIAS",
+        "parameter": "family",
+        "before": "residual_mlp",
+        "after": "local_ridge"
+      },
+      {
+        "op": "DISTILL_HISTORY",
+        "teacher_contract": "outer_training_only_oof",
+        "teacher_kind": "v16_components"
+      }
+    ],
+    "parent_id": "r00_0_3aba0426bb63",
+    "lineage_id": "lineage-p-0-3aba0426bb634039",
+    "depth": 1,
+    "policy_parent_id": "p-1-384cff805832739b",
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 1,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 4,
+    "faithful_agent_founder": false,
+    "family": "residual_mlp",
+    "target": "log",
+    "representation": "standard",
+    "width": 64,
+    "epochs": 360,
+    "ridge": 0.1,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "v16_components",
+    "lineage_depth": 1,
+    "id": "r01_4_11a816a5d480",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-1-11a816a5d48017b0",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436285.0216596,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436285.0216596,
+          "revealed_at": 1790436314.6377282,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436314.6377282,
+          "revealed_at": 1790436314.9877064,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436314.9877064,
+          "revealed_at": 1790436315.2849374,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        }
+      ],
+      "executed_count": 5,
+      "consumed_cost": 73.27527499990538,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 1
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  },
+  {
+    "program_id": "p-1-8bb216fdfc73f926",
+    "island": "revival",
+    "recipe": {
+      "family": "local_ridge",
+      "target": "raw",
+      "representation": "pressure",
+      "depth": 2,
+      "width": 64,
+      "epochs": 240,
+      "ridge": 10.0,
+      "mix": 1.0,
+      "target_scope": "both",
+      "teacher_kind": "v16_components"
+    },
+    "fingerprint": "8bb216fdfc73f9260af8dec9c4c1eb0a7cf75c8f52f21777e1d5b860bf4d6ac2",
+    "operations": [
+      {
+        "op": "IMPORT_AGENT_PROPOSAL",
+        "proposal_id": "agent-r01-attention_deeper_raw_protected",
+        "rationale": "attention36,462参数是独立raw结果最好但尚负的结构。给它真实第二层与240轮保护预算，维持原raw目标和字段，检验交互深度；加强weight decay避免把新增容量纯当收益。",
+        "source_operations": [
+          {
+            "op": "REVIVE_OBSERVED_FAMILY"
+          },
+          {
+            "op": "DEEPEN_ARCHITECTURE"
+          },
+          {
+            "op": "DEEPEN_OPTIMIZATION"
+          }
+        ]
+      },
+      {
+        "op": "CHANGE_REPRESENTATION",
+        "parameter": "representation",
+        "before": "standard",
+        "after": "pressure"
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "depth",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "op": "SWITCH_INDUCTIVE_BIAS",
+        "parameter": "family",
+        "before": "feature_attention",
+        "after": "local_ridge"
+      },
+      {
+        "op": "EDIT_PARAMETER",
+        "parameter": "teacher_kind",
+        "before": "spline",
+        "after": "v16_components"
+      },
+      {
+        "op": "REVIVE",
+        "node_id": "r00_3_a7a1a8d0db6a",
+        "protected_until_depth": 2
+      }
+    ],
+    "parent_id": "r00_3_a7a1a8d0db6a",
+    "lineage_id": "lineage-p-0-a7a1a8d0db6ab9a4",
+    "depth": 1,
+    "policy_parent_id": null,
+    "protected_depth": 2,
+    "objective": "delta_score",
+    "round_index": 1,
+    "seed": 260926,
+    "engine_kind": "bounded_typed_program_evolution",
+    "edit_budget": 4,
+    "faithful_agent_founder": false,
+    "family": "local_ridge",
+    "target": "raw",
+    "representation": "pressure",
+    "width": 64,
+    "epochs": 240,
+    "ridge": 10.0,
+    "mix": 1.0,
+    "target_scope": "both",
+    "teacher_kind": "v16_components",
+    "lineage_depth": 1,
+    "id": "r01_5_8bb216fdfc73",
+    "status": "queued",
+    "replay_selection": {
+      "program_id": "p-1-8bb216fdfc73f926",
+      "events": [
+        {
+          "node_id": "r00_0_3aba0426bb63",
+          "launched_at": 1790436242.009713,
+          "revealed_at": 1790436272.6668322,
+          "outcome": {
+            "delta_score": -0.068581764056359,
+            "delta_iron": -0.068581764056359,
+            "delta_time": 0.0
+          },
+          "cost": 30.65714119997574
+        },
+        {
+          "node_id": "r00_1_222c2a0df0ea",
+          "launched_at": 1790436272.6668322,
+          "revealed_at": 1790436302.2829013,
+          "outcome": {
+            "delta_score": -1.2528201685297409,
+            "delta_iron": 0.0,
+            "delta_time": -1.2528201685297409
+          },
+          "cost": 29.61607659998117
+        },
+        {
+          "node_id": "r00_5_b77d09671241",
+          "launched_at": 1790436302.2829013,
+          "revealed_at": 1790436302.5801325,
+          "outcome": {
+            "delta_score": -0.876840922522109,
+            "delta_iron": -0.2428228755110357,
+            "delta_time": -0.6340180470110732
+          },
+          "cost": 0.2972334999940358
+        },
+        {
+          "node_id": "r00_3_a7a1a8d0db6a",
+          "launched_at": 1790436302.5801325,
+          "revealed_at": 1790436302.9301102,
+          "outcome": {
+            "delta_score": -2.1113623788878217,
+            "delta_iron": -0.750850652870019,
+            "delta_time": -1.3605117260178028
+          },
+          "cost": 0.34999179997248575
+        },
+        {
+          "node_id": "r00_4_87a093643251",
+          "launched_at": 1790436302.9301102,
+          "revealed_at": 1790436315.2849376,
+          "outcome": {
+            "delta_score": -1.8197671380061915,
+            "delta_iron": -0.8908625541536427,
+            "delta_time": -0.9289045838525488
+          },
+          "cost": 12.354831899981946
+        }
+      ],
+      "executed_count": 5,
+      "consumed_cost": 73.27527499990538,
+      "best": {
+        "delta_score": 0.0,
+        "delta_iron": 0.0,
+        "delta_time": 0.0
+      },
+      "area_under_best": 0.0,
+      "evidence_groups": [
+        "v2_training_rows_2754"
+      ],
+      "evidence_group_count": 1,
+      "excluded": {
+        "unobserved_or_invalid_outcome": 53
+      },
+      "proposal_observed": false,
+      "proposal_outcome": null,
+      "replay_scope": "retrospective_recorded_nodes_only",
+      "unknown_proposal_reward": null,
+      "blocked_count": 1
+    },
+    "selection_reason": "reserved_island; protected_depth; stall_redirect; agent_proposal; novelty; retrospective_policy_replay_vector_and_cost; observed_specialist"
+  }
+]

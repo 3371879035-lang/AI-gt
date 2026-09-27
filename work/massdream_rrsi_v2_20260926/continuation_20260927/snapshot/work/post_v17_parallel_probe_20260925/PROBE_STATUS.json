@@ -1,0 +1,48 @@
+{
+  "version": "P18T_time_spline_probe",
+  "status": "experimental_unscored",
+  "official_score": null,
+  "parent": "V17_bagged_joint_latent",
+  "parent_official_score": 96.4662,
+  "source_component": "N56874854b89e",
+  "recipe": {
+    "time_predictors": ["total_press_diff", "upper_press_diff", "lower_press_diff", "furnace_throat_temp", "hot_air_temp", "coal_rate", "all_quality", "air_press_ratio", "spout_no", "coke_rate"],
+    "pairs": [["coal_rate", "all_quality"], ["lower_press_diff", "coke_rate"], ["upper_press_diff", "coke_rate"]],
+    "knots": 21,
+    "main_alpha": 10.0,
+    "pair_alpha": 3.0,
+    "anova": false,
+    "time_delta_weight": 0.35,
+    "iron_change": "none; preserve rebuilt V17 Iron",
+    "time_formula": "V17_Time + 0.35 * (new_spline_raw_Time - original_V16_spline_raw_Time)",
+    "propagate_to_iron": false
+  },
+  "local_final_evidence": {
+    "partition_seeds": [260925011, 260925017],
+    "partition_mean_score_gains": [0.0010267245131757364, 0.00014176115803934408],
+    "mean_score_gain": 0.0005842428356075402,
+    "positive_folds": 8,
+    "fold_count": 10,
+    "worst_gain": -0.008838303718817997,
+    "probe_heuristic_passed": true,
+    "strong_evidence_gate_passed": false,
+    "limitation": "Same 2754 historical rows after adaptive selection; no calibrated generalization or official score guarantee. Weaker mean evidence than V17 before submission."
+  },
+  "submission_zip_sha256": "833dabe0cf761028dd624f08010d43a98fab96610a4ce238aefbde8b4b4de477",
+  "result_csv_sha256": "04621a0ba4f6b98debc1d6626368f812465e8efc9dc8f0fae2c50d1bc829f866",
+  "pipeline_sha256": "031ad37d98885534d242082b198e5fe69b534ae399b06392910246a0646039b9",
+  "pipeline_bytes": 4814518,
+  "code_model_attachment": {
+    "filename": "P18T_time_probe_code_model.zip",
+    "bytes": 5062537,
+    "sha256": "827aef7a06646fe759c7a7f3704e2f07b0223b1553b568b166c9029ca2e0c10a"
+  },
+  "research_attachment": {
+    "filename": "Post_V17_Parallel_Research_20260925.zip",
+    "bytes": 12180379,
+    "sha256": "748a7bfb2d6f5aa372c0e062724d4cf7ec286f5397dd510522f516c4ecd83452"
+  },
+  "binary_packages_in_repository": false,
+  "new_cross_machine_CI_run": false,
+  "submitted_to_official_leaderboard": false
+}
