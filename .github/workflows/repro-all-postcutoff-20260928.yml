@@ -1,0 +1,92 @@
+name: All post-cutoff cold reproduction
+on:
+  push:
+    branches: [repro/post-20260927-1300-20260928]
+    paths: [.github/workflows/repro-all-postcutoff-20260928.yml]
+permissions:
+  contents: read
+jobs:
+  cold:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ['0', '1', '2', '3', 'caches']
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      AI_GT_REPO: ${{ github.workspace }}
+      AI_GT_REPRO_OUT: ${{ github.workspace }}/work/repro_all_20260928/runs
+      REPRO_WORKERS: '3'
+      REPRO_SHARDS: '4'
+      REPRO_SHARD: ${{ matrix.group }}
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.3'
+      - name: Install recorded CPU packages
+        run: |
+          python -m pip install numpy==2.4.2 pandas==3.0.2 scipy==1.17.1 scikit-learn==1.8.0 catboost==1.2.10 lightgbm==4.7.0 threadpoolctl==3.6.0 pytest==9.0.3 psutil==7.2.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install torch==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check adapter boundaries
+        shell: python
+        run: |
+          import sys,py_compile
+          from pathlib import Path
+          p=Path('work/repro_all_20260928')
+          for f in ('harness.py','catalogue.py','driver.py'): py_compile.compile(str(p/f),doraise=True)
+          sys.path.insert(0,str(p.resolve()))
+          import harness as h
+          import numpy as np
+          y=np.array([[100.,10.],[200.,20.]])
+          assert h.score(y,y)['score']==100
+          try: h.validate_split([0],[0],2)
+          except ValueError: pass
+          else: raise AssertionError('overlap accepted')
+          assert h.previously_submitted(y,[y.copy()])
+          assert not h.previously_submitted(y+1,[y])
+          d=h.deploy(y+2,y,y,'iron')
+          assert np.array_equal(d[:,1],y[:,1])
+      - name: Execute ordinary shard
+        if: matrix.group != 'caches'
+        run: python -X utf8 -B work/repro_all_20260928/driver.py ordinary
+      - name: Build training-only teacher caches
+        if: matrix.group == 'caches'
+        run: python -X utf8 -B work/repro_all_20260928/driver.py caches
+      - name: Execute dependent fits
+        if: matrix.group == 'caches'
+        run: python -X utf8 -B work/repro_all_20260928/driver.py dependent
+      - name: Package all outputs including failures
+        if: always()
+        shell: python
+        run: |
+          from pathlib import Path
+          import zipfile,hashlib
+          r=Path.cwd();out=r/'reproduction_download';out.mkdir(exist_ok=True)
+          groups=[r/'work/repro_all_20260928']
+          if '${{ matrix.group }}'=='caches':
+              groups += [r/'work/agent_dream_20260927_v6/teachers',r/'work/agent_dream_20260927_v8/pipeline_cache']
+          zpath=out/'cold_${{ matrix.group }}.zip'
+          with zipfile.ZipFile(zpath,'w',zipfile.ZIP_DEFLATED) as z:
+              for base in groups:
+                  if not base.exists():continue
+                  for p in sorted(base.rglob('*')):
+                      if p.is_file() and p.name!='runner_payload.zip.b64' and '__pycache__' not in p.parts:
+                          z.write(p,p.relative_to(r).as_posix())
+          (out/'SHA256SUMS.txt').write_text(hashlib.sha256(zpath.read_bytes()).hexdigest()+'  '+zpath.name,encoding='utf-8')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cold-postcutoff-${{ matrix.group }}
+          path: reproduction_download/
+          retention-days: 7
+          compression-level: 0
