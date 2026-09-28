@@ -1,0 +1,28 @@
+name: Reproduction source snapshot 20260928
+on:
+  push:
+    branches: [repro/post-20260927-1300-20260928]
+    paths: [.github/workflows/repro-source-snapshot-20260928.yml]
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 33b22b95d0b790ad8ba1c8948809cadc032d69d8
+          persist-credentials: false
+      - name: Archive exact original source and evidence
+        run: |
+          test "$(git rev-parse HEAD)" = "33b22b95d0b790ad8ba1c8948809cadc032d69d8"
+          mkdir -p /tmp/repro-source
+          git archive --format=zip --output=/tmp/repro-source/AI_gt_33b22b9.zip HEAD
+          sha256sum /tmp/repro-source/AI_gt_33b22b9.zip > /tmp/repro-source/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI-gt-pinned-source-33b22b9
+          path: /tmp/repro-source/
+          retention-days: 3
+          compression-level: 0
