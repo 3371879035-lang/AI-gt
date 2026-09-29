@@ -1,0 +1,70 @@
+{
+  "generation": 0,
+  "status": "reviewed_continue_with_structural_child",
+  "evidence": {
+    "workflow_run_id": 36594521963,
+    "executed_commit": "778760bfa8eb92bf347847508bb6803bab737d6b",
+    "branch_head_before_review": "80f05032f04e26bcf7f2322a1ae412464636570b",
+    "report_dev0_path": "work/pcnight_20260929/reports/g00_dev0.json",
+    "report_dev0_sha256": "bb89014a59d390a42d4241132c924ae612dc9a34ab3514433911a1464c7ce70a",
+    "report_dev0_git_blob_sha": "23007ce1de258083fa46497eacf0f9795e1d18fc",
+    "report_dev1_path": "work/pcnight_20260929/reports/g00_dev1.json",
+    "report_dev1_sha256": "7309cc8f855f757b92f9f7f9ab4efe6101b53c517b03f4abba735d199efd4107",
+    "report_dev1_git_blob_sha": "9fc57e88496e4e91c4776e81d5d1234e894e9558",
+    "source_sha256": {
+      "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+      "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+      "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+      "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+    },
+    "parent_contexts": {
+      "dev0": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+      "dev1": "ed440887bc97a62236f994a9680b920041e4539f7c0902197fe1f16e25a254d2"
+    },
+    "actions_jobs": {"dev0": "success", "dev1": "success", "artifacts_preserved": true}
+  },
+  "pooled_recompute": {
+    "method": "sum absolute error across dev0+dev1 divided by summed absolute labels",
+    "parent": {"score": 96.28646021605552, "wmape_iron": 0.037563109353680006, "wmape_time": 0.0367076863252098},
+    "arms": {
+      "residual": {"score": 96.28646021605552, "delta": 0.0},
+      "pc0": {"score": 96.28650075344629, "delta": 0.00004053739077392038},
+      "pc5": {"score": 96.2865053923617, "delta": 0.000045176306187499904},
+      "apc0": {"score": 96.28650041104915, "delta": 0.00004019499363039358},
+      "apc5": {"score": 96.28650557911749, "delta": 0.000045363061971670504}
+    },
+    "interpretation": "Micro-positive pooled values are not replicated model gains: dev0 always fell back to parent; in dev1 one trained seed was negative and the other was parent fallback. Their average acts as shrinkage."
+  },
+  "observations": {
+    "dev0": "All 10 jobs selected epoch 0. Training WMAPE fell with epochs while inner-stop WMAPE worsened, so all outer predictions equal parent.",
+    "dev1": "Only seed 2026093001 selected epoch 5 for PC/APC; its outer deltas were pc0 -0.00006042084, pc5 -0.00007154450, apc0 -0.00006165307, apc5 -0.00007069289. Seed 2026093002 selected epoch 0.",
+    "inference": "For the trained dev1 seed, five-step inference was worse than zero-step: pc5 iterative delta -0.00001983518; apc5 -0.00001778535, despite lower energy.",
+    "attention": "The trained apc5 dev1 mean weights were [0.9921415,1.0013559,1.0059983,1.0005041]; fallback jobs were exactly uniform.",
+    "overfit_signature": "Training error decreased while inner-stop error generally increased. More epochs or width would repeat the observed failure."
+  },
+  "four_questions": {
+    "what_changed": "G0 used task-trained latent inference over raw-feature reconstruction errors with bounded group-precision Attention, a real mechanism change from historical feature-only PC.",
+    "where_gain_came_from": "No replicated model gain. Tiny pooled positivity came from paired-seed shrinkage; iterative inference itself was slightly harmful.",
+    "repeatability": "No: dev0 had zero movement; dev1 had one negative trained seed plus one parent fallback.",
+    "next_decision": "Use the allowed feedback-justified child: replace raw reconstruction state with a one-dimensional task-residual state. Four physical groups propose bounded parent-aware log-Time corrections; PC reconciles task-space disagreement and Attention only redistributes bounded precision."
+  },
+  "structural_child": {
+    "new_models_sha256_precommit": "4a169097d1eba7d67ddb194a4d5799ee2efdde35b87106c7466d6ef2ef20eb80",
+    "new_tests_sha256_precommit": "77a8b75d99c0f9b6cc6c8af0e41bd6ca256e15569f1d6cc0f5a2d645f16ad065",
+    "differences": [
+      "Remove full raw-feature reconstruction from the child.",
+      "Use a parent-aware direct residual prior plus four physical-group residual proposals bounded to +/-0.04 log correction.",
+      "Make PC state the scalar Time residual and use differentiable fixed-step relaxation so target gradients reach proposals from exact-parent initialization.",
+      "Attention uses observed group summaries plus proposal disagreement and can only redistribute precision in [0.5,2.5] with total 4."
+    ],
+    "falsifier": "If G1 again shows widespread epoch-0 fallback, nonpositive pooled deltas, or no fold/seed replication, stop these PC/Attention-PC lineages instead of sweeping widths, epochs, seeds, or iteration counts."
+  },
+  "scope": {
+    "official_t2_score_used_for_training": false,
+    "official_t2_replaced": false,
+    "test_labels_read": false,
+    "competition_zip_created": false,
+    "independent_confirmation": false,
+    "dream_rrsi_claim": "Actual feedback was used to author one structural child; this is bounded agentic research, not proof of full autonomous Dream-RSI/RRSI or policy superiority."
+  }
+}
