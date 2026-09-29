@@ -1,0 +1,1701 @@
+{
+  "generation": 0,
+  "fold": "dev0",
+  "status": "completed",
+  "source_sha256": {
+    "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+    "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+    "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+    "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+  },
+  "request": {
+    "generation": 0,
+    "seeds": [
+      2026093001,
+      2026093002
+    ],
+    "parent_id": "T2_dev_proxy_sixseed",
+    "based_on": [
+      "aa0814f7a3fb7670e5bd921e30fe61bed1deb41b/R41: energy decreased without consistent Time gain; T2 gate was blocked",
+      "33b22b9/R21-R27: routing/midpoint/orthogonality refinements did not beat local Product"
+    ],
+    "arms": [
+      {
+        "id": "residual",
+        "config": {
+          "attention": false,
+          "steps": 0,
+          "latent": 8,
+          "energy_weight": 0
+        },
+        "hypothesis": "Ordinary bounded feedforward residual is the non-PC control."
+      },
+      {
+        "id": "pc0",
+        "config": {
+          "attention": false,
+          "steps": 0,
+          "latent": 8,
+          "energy_weight": 0.001
+        },
+        "hypothesis": "Task-trained hierarchical representation without state refinement isolates the PC representation."
+      },
+      {
+        "id": "pc5",
+        "config": {
+          "attention": false,
+          "steps": 5,
+          "latent": 8,
+          "energy_weight": 0.001
+        },
+        "hypothesis": "Train final raw Time MAE through latent energy descent: test whether task-relevant states resolve feature-only PC failure."
+      },
+      {
+        "id": "apc0",
+        "config": {
+          "attention": true,
+          "steps": 0,
+          "latent": 8,
+          "energy_weight": 0.001
+        },
+        "hypothesis": "Bounded additive group precision without refinement isolates the attention representation."
+      },
+      {
+        "id": "apc5",
+        "config": {
+          "attention": true,
+          "steps": 5,
+          "latent": 8,
+          "energy_weight": 0.001
+        },
+        "hypothesis": "Observation-conditioned bounded error precision guides latent inference; not QK routing or output-expert gating."
+      }
+    ]
+  },
+  "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+  "parent_scope": "six-seed fold-local research proxy, NOT original 322-row frozen T2",
+  "records": [
+    {
+      "id": "residual",
+      "config": {
+        "attention": false,
+        "steps": 0,
+        "latent": 8,
+        "energy_weight": 0
+      },
+      "hypothesis": "Ordinary bounded feedforward residual is the non-PC control.",
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "iterative_delta": 0,
+      "absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "parent_absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "label_sum": [
+        371294.45333200006,
+        89045.62872800001
+      ],
+      "n": 689,
+      "seconds": 3.4920287999999573,
+      "seeds": [
+        2026093001,
+        2026093002
+      ],
+      "single_seed_deltas": [
+        0,
+        0
+      ],
+      "selected_epochs": [
+        0,
+        0
+      ],
+      "energy_before": [
+        0.5893511772155762,
+        0.6201475858688354
+      ],
+      "energy_after": [
+        0.5893511772155762,
+        0.6201475858688354
+      ]
+    },
+    {
+      "id": "pc0",
+      "config": {
+        "attention": false,
+        "steps": 0,
+        "latent": 8,
+        "energy_weight": 0.001
+      },
+      "hypothesis": "Task-trained hierarchical representation without state refinement isolates the PC representation.",
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "iterative_delta": 0,
+      "absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "parent_absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "label_sum": [
+        371294.45333200006,
+        89045.62872800001
+      ],
+      "n": 689,
+      "seconds": 3.6728423649999513,
+      "seeds": [
+        2026093001,
+        2026093002
+      ],
+      "single_seed_deltas": [
+        0,
+        0
+      ],
+      "selected_epochs": [
+        0,
+        0
+      ],
+      "energy_before": [
+        0.5893511772155762,
+        0.6201475858688354
+      ],
+      "energy_after": [
+        0.5893511772155762,
+        0.6201475858688354
+      ]
+    },
+    {
+      "id": "pc5",
+      "config": {
+        "attention": false,
+        "steps": 5,
+        "latent": 8,
+        "energy_weight": 0.001
+      },
+      "hypothesis": "Train final raw Time MAE through latent energy descent: test whether task-relevant states resolve feature-only PC failure.",
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "iterative_delta": 0,
+      "absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "parent_absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "label_sum": [
+        371294.45333200006,
+        89045.62872800001
+      ],
+      "n": 689,
+      "seconds": 13.26926827900013,
+      "seeds": [
+        2026093001,
+        2026093002
+      ],
+      "single_seed_deltas": [
+        0,
+        0
+      ],
+      "selected_epochs": [
+        0,
+        0
+      ],
+      "energy_before": [
+        0.5893511772155762,
+        0.6201475858688354
+      ],
+      "energy_after": [
+        0.5620509386062622,
+        0.5815220475196838
+      ]
+    },
+    {
+      "id": "apc0",
+      "config": {
+        "attention": true,
+        "steps": 0,
+        "latent": 8,
+        "energy_weight": 0.001
+      },
+      "hypothesis": "Bounded additive group precision without refinement isolates the attention representation.",
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "iterative_delta": 0,
+      "absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "parent_absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "label_sum": [
+        371294.45333200006,
+        89045.62872800001
+      ],
+      "n": 689,
+      "seconds": 3.9457904070001177,
+      "seeds": [
+        2026093001,
+        2026093002
+      ],
+      "single_seed_deltas": [
+        0,
+        0
+      ],
+      "selected_epochs": [
+        0,
+        0
+      ],
+      "energy_before": [
+        0.5893511772155762,
+        0.6201475858688354
+      ],
+      "energy_after": [
+        0.5893511772155762,
+        0.6201475858688354
+      ]
+    },
+    {
+      "id": "apc5",
+      "config": {
+        "attention": true,
+        "steps": 5,
+        "latent": 8,
+        "energy_weight": 0.001
+      },
+      "hypothesis": "Observation-conditioned bounded error precision guides latent inference; not QK routing or output-expert gating.",
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "iterative_delta": 0,
+      "absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "parent_absolute_error_sum": [
+        13997.841800126158,
+        3353.219698828819
+      ],
+      "label_sum": [
+        371294.45333200006,
+        89045.62872800001
+      ],
+      "n": 689,
+      "seconds": 13.392985041999964,
+      "seeds": [
+        2026093001,
+        2026093002
+      ],
+      "single_seed_deltas": [
+        0,
+        0
+      ],
+      "selected_epochs": [
+        0,
+        0
+      ],
+      "energy_before": [
+        0.5893511772155762,
+        0.6201475858688354
+      ],
+      "energy_after": [
+        0.5620509386062622,
+        0.5815220475196838
+      ]
+    }
+  ],
+  "worker_results": [
+    {
+      "status": "completed",
+      "task": {
+        "id": "residual_2026093001",
+        "fold": "dev0",
+        "arm": {
+          "id": "residual",
+          "config": {
+            "attention": false,
+            "steps": 0,
+            "latent": 8,
+            "energy_weight": 0
+          },
+          "hypothesis": "Ordinary bounded feedforward residual is the non-PC control."
+        },
+        "seed": 2026093001,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/residual_2026093001"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.5799309611320496,
+          "energy_after": 0.5799309611320496,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6253578662872314,
+          "inner_energy_after": 0.6253578662872314
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.03753476821686358,
+          "energy_before": 0.5790250301361084,
+          "energy_after": 0.5790250301361084,
+          "correction_std": 0.0005187223432585597,
+          "inner_wmape": 0.036963880716919896,
+          "inner_energy_before": 0.6244692802429199,
+          "inner_energy_after": 0.6244692802429199
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.03747323682742544,
+          "energy_before": 0.5806953310966492,
+          "energy_after": 0.5806953310966492,
+          "correction_std": 0.0014332550344988704,
+          "inner_wmape": 0.03703400418727463,
+          "inner_energy_before": 0.6263436675071716,
+          "inner_energy_after": 0.6263436675071716
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.03741513486896995,
+          "energy_before": 0.5852763652801514,
+          "energy_after": 0.5852763652801514,
+          "correction_std": 0.002538898028433323,
+          "inner_wmape": 0.03715576482797429,
+          "inner_energy_before": 0.6316657662391663,
+          "inner_energy_after": 0.6316657662391663
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.03736962439915688,
+          "energy_before": 0.5879884958267212,
+          "energy_after": 0.5879884958267212,
+          "correction_std": 0.003094516461715102,
+          "inner_wmape": 0.03721720672896532,
+          "inner_energy_before": 0.6351949572563171,
+          "inner_energy_after": 0.6351949572563171
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.5802202820777893,
+          "energy_after": 0.5802202820777893,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1111,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.5893511772155762,
+      "energy_after": 0.5893511772155762,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "72c54065d9e4563da0f7f66fd5d08816fed797b5180dcd30e78385dab84c82ff",
+      "model_sha256": "adb3d57505408e6b10e29c273285479d38d7c4c454259ab623ba4fbf811f934d",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 1.7451174980000133
+    },
+    {
+      "status": "completed",
+      "task": {
+        "id": "residual_2026093002",
+        "fold": "dev0",
+        "arm": {
+          "id": "residual",
+          "config": {
+            "attention": false,
+            "steps": 0,
+            "latent": 8,
+            "energy_weight": 0
+          },
+          "hypothesis": "Ordinary bounded feedforward residual is the non-PC control."
+        },
+        "seed": 2026093002,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/residual_2026093002"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.607438862323761,
+          "energy_after": 0.607438862323761,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6483821868896484,
+          "inner_energy_after": 0.6483821868896484
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.03754920593881974,
+          "energy_before": 0.6077544689178467,
+          "energy_after": 0.6077544689178467,
+          "correction_std": 0.00044918153434991837,
+          "inner_wmape": 0.036955020019539195,
+          "inner_energy_before": 0.6485353708267212,
+          "inner_energy_after": 0.6485353708267212
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.03752046007407446,
+          "energy_before": 0.615714967250824,
+          "energy_after": 0.615714967250824,
+          "correction_std": 0.0011184526374563575,
+          "inner_wmape": 0.036986596861486115,
+          "inner_energy_before": 0.6569972634315491,
+          "inner_energy_after": 0.6569972634315491
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.0374812308502688,
+          "energy_before": 0.6245696544647217,
+          "energy_after": 0.6245696544647217,
+          "correction_std": 0.001926071592606604,
+          "inner_wmape": 0.037056908705749854,
+          "inner_energy_before": 0.666692316532135,
+          "inner_energy_after": 0.666692316532135
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.03744222274784084,
+          "energy_before": 0.6284027695655823,
+          "energy_after": 0.6284027695655823,
+          "correction_std": 0.0025370109360665083,
+          "inner_wmape": 0.037127281139132474,
+          "inner_energy_before": 0.6714107394218445,
+          "inner_energy_after": 0.6714107394218445
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.6080644130706787,
+          "energy_after": 0.6080644130706787,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1111,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.6201475858688354,
+      "energy_after": 0.6201475858688354,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "1cf7e085f4804b276170a0e0b242940f9c7404cd1f270115eda0adda0c371c85",
+      "model_sha256": "42aa3ddd91d5b2e969e1641be291669509b2a9b4dc8908522d9f0119d8df279f",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 1.746911301999944
+    },
+    {
+      "status": "completed",
+      "task": {
+        "id": "pc0_2026093001",
+        "fold": "dev0",
+        "arm": {
+          "id": "pc0",
+          "config": {
+            "attention": false,
+            "steps": 0,
+            "latent": 8,
+            "energy_weight": 0.001
+          },
+          "hypothesis": "Task-trained hierarchical representation without state refinement isolates the PC representation."
+        },
+        "seed": 2026093001,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/pc0_2026093001"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.5799309611320496,
+          "energy_after": 0.5799309611320496,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6253578662872314,
+          "inner_energy_after": 0.6253578662872314
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.037537531726006636,
+          "energy_before": 0.5209555625915527,
+          "energy_after": 0.5209555625915527,
+          "correction_std": 0.0004383887571748346,
+          "inner_wmape": 0.03696959836778451,
+          "inner_energy_before": 0.5626116394996643,
+          "inner_energy_after": 0.5626116394996643
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.03748654125493256,
+          "energy_before": 0.48987632989883423,
+          "energy_after": 0.48987632989883423,
+          "correction_std": 0.00124728016089648,
+          "inner_wmape": 0.037038268761485,
+          "inner_energy_before": 0.5306679010391235,
+          "inner_energy_after": 0.5306679010391235
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.037436850403872735,
+          "energy_before": 0.4570860266685486,
+          "energy_after": 0.4570860266685486,
+          "correction_std": 0.002192872576415539,
+          "inner_wmape": 0.03713039989151328,
+          "inner_energy_before": 0.4968167841434479,
+          "inner_energy_after": 0.4968167841434479
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.03739042020194676,
+          "energy_before": 0.4242636263370514,
+          "energy_after": 0.4242636263370514,
+          "correction_std": 0.0027254484593868256,
+          "inner_wmape": 0.03717625636265469,
+          "inner_energy_before": 0.4623865783214569,
+          "inner_energy_after": 0.4623865783214569
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.5802202820777893,
+          "energy_after": 0.5802202820777893,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1111,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.5893511772155762,
+      "energy_after": 0.5893511772155762,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "72c54065d9e4563da0f7f66fd5d08816fed797b5180dcd30e78385dab84c82ff",
+      "model_sha256": "3c03d09011d9e6d6f0b4d704bdcf525fb2e9abf38a32fb310a24baa714a6c2d4",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 1.8351530059999277
+    },
+    {
+      "status": "completed",
+      "task": {
+        "id": "pc0_2026093002",
+        "fold": "dev0",
+        "arm": {
+          "id": "pc0",
+          "config": {
+            "attention": false,
+            "steps": 0,
+            "latent": 8,
+            "energy_weight": 0.001
+          },
+          "hypothesis": "Task-trained hierarchical representation without state refinement isolates the PC representation."
+        },
+        "seed": 2026093002,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/pc0_2026093002"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.607438862323761,
+          "energy_after": 0.607438862323761,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6483821868896484,
+          "inner_energy_after": 0.6483821868896484
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.03755382668202842,
+          "energy_before": 0.5324822664260864,
+          "energy_after": 0.5324822664260864,
+          "correction_std": 0.0002808494900818914,
+          "inner_wmape": 0.036949775091075145,
+          "inner_energy_before": 0.5724810361862183,
+          "inner_energy_after": 0.5724810361862183
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.037532752589539,
+          "energy_before": 0.4929514527320862,
+          "energy_after": 0.4929514527320862,
+          "correction_std": 0.0006978893652558327,
+          "inner_wmape": 0.036971417375845035,
+          "inner_energy_before": 0.5317091941833496,
+          "inner_energy_after": 0.5317091941833496
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.03750228470388443,
+          "energy_before": 0.4575992524623871,
+          "energy_after": 0.4575992524623871,
+          "correction_std": 0.0013401188189163804,
+          "inner_wmape": 0.037016117792334075,
+          "inner_energy_before": 0.4944092035293579,
+          "inner_energy_after": 0.4944092035293579
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.0374707195630496,
+          "energy_before": 0.4255489706993103,
+          "energy_after": 0.4255489706993103,
+          "correction_std": 0.0019967162515968084,
+          "inner_wmape": 0.03707659166806181,
+          "inner_energy_before": 0.4605752229690552,
+          "inner_energy_after": 0.4605752229690552
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.6080644130706787,
+          "energy_after": 0.6080644130706787,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1111,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.6201475858688354,
+      "energy_after": 0.6201475858688354,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "1cf7e085f4804b276170a0e0b242940f9c7404cd1f270115eda0adda0c371c85",
+      "model_sha256": "5b562311f2bdd14d0d7b5fa20a98d044fdc006a764b58184f7c8d2aadb885672",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 1.8376893590000236
+    },
+    {
+      "status": "completed",
+      "task": {
+        "id": "pc5_2026093001",
+        "fold": "dev0",
+        "arm": {
+          "id": "pc5",
+          "config": {
+            "attention": false,
+            "steps": 5,
+            "latent": 8,
+            "energy_weight": 0.001
+          },
+          "hypothesis": "Train final raw Time MAE through latent energy descent: test whether task-relevant states resolve feature-only PC failure."
+        },
+        "seed": 2026093001,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/pc5_2026093001"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.5799309611320496,
+          "energy_after": 0.5522321462631226,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6253578662872314,
+          "inner_energy_after": 0.5967297554016113
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.03753670405645871,
+          "energy_before": 0.5217965245246887,
+          "energy_after": 0.5076491832733154,
+          "correction_std": 0.0004671158967539668,
+          "inner_wmape": 0.03697087772289378,
+          "inner_energy_before": 0.5632349848747253,
+          "inner_energy_after": 0.54867023229599
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.03748770141119138,
+          "energy_before": 0.48931440711021423,
+          "energy_after": 0.4775632619857788,
+          "correction_std": 0.0013124134857207537,
+          "inner_wmape": 0.03704066600965721,
+          "inner_energy_before": 0.5295290946960449,
+          "inner_energy_after": 0.5169429183006287
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.03744225538275332,
+          "energy_before": 0.4572215676307678,
+          "energy_after": 0.4436379671096802,
+          "correction_std": 0.002158498391509056,
+          "inner_wmape": 0.03712363824081587,
+          "inner_energy_before": 0.49617910385131836,
+          "inner_energy_after": 0.4810560941696167
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.037398662225314426,
+          "energy_before": 0.42616885900497437,
+          "energy_after": 0.4097815454006195,
+          "correction_std": 0.0026929073501378298,
+          "inner_wmape": 0.03717590338183971,
+          "inner_energy_before": 0.46336954832077026,
+          "inner_energy_after": 0.4447926878929138
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.5802202820777893,
+          "energy_after": 0.5526440143585205,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1111,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.5893511772155762,
+      "energy_after": 0.5620509386062622,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "f74ca51e619367c06a890ecfeaa7501296bf237874c0355ba3605f057f7892ad",
+      "model_sha256": "8f1692bfbdca74191a4c3de63b23b85b8cbc92a21f1f91c540de3378f11078bf",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 6.626038738000034
+    },
+    {
+      "status": "completed",
+      "task": {
+        "id": "pc5_2026093002",
+        "fold": "dev0",
+        "arm": {
+          "id": "pc5",
+          "config": {
+            "attention": false,
+            "steps": 5,
+            "latent": 8,
+            "energy_weight": 0.001
+          },
+          "hypothesis": "Train final raw Time MAE through latent energy descent: test whether task-relevant states resolve feature-only PC failure."
+        },
+        "seed": 2026093002,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/pc5_2026093002"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.607438862323761,
+          "energy_after": 0.5700712203979492,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6483821868896484,
+          "inner_energy_after": 0.60926353931427
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.037552124174083164,
+          "energy_before": 0.5346188545227051,
+          "energy_after": 0.5150664448738098,
+          "correction_std": 0.00030853974749334157,
+          "inner_wmape": 0.03695254665154095,
+          "inner_energy_before": 0.5747564435005188,
+          "inner_energy_after": 0.5538681149482727
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.037529557973453816,
+          "energy_before": 0.49486950039863586,
+          "energy_after": 0.48044365644454956,
+          "correction_std": 0.0007917244802229106,
+          "inner_wmape": 0.03698058100855862,
+          "inner_energy_before": 0.5337909460067749,
+          "inner_energy_after": 0.518016517162323
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.03749912210110628,
+          "energy_before": 0.45999979972839355,
+          "energy_after": 0.44565045833587646,
+          "correction_std": 0.0014844851102679968,
+          "inner_wmape": 0.037033028524170356,
+          "inner_energy_before": 0.4972711205482483,
+          "inner_energy_after": 0.4812932312488556
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.037468694683466135,
+          "energy_before": 0.42955338954925537,
+          "energy_after": 0.41285404562950134,
+          "correction_std": 0.002033569850027561,
+          "inner_wmape": 0.03708546899141018,
+          "inner_energy_before": 0.4653763771057129,
+          "inner_energy_after": 0.4467505216598511
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.6080644130706787,
+          "energy_after": 0.5706735849380493,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1111,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.6201475858688354,
+      "energy_after": 0.5815220475196838,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "40a1d31b49b4437f13f7313096bc2ef853abcd919c167e3b0b5fc61fdf3e6b6f",
+      "model_sha256": "23712d97d4c53c40de85487e1ebff5d7979257750aec37e43cd0681b1b99233d",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 6.643229541000096
+    },
+    {
+      "status": "completed",
+      "task": {
+        "id": "apc0_2026093001",
+        "fold": "dev0",
+        "arm": {
+          "id": "apc0",
+          "config": {
+            "attention": true,
+            "steps": 0,
+            "latent": 8,
+            "energy_weight": 0.001
+          },
+          "hypothesis": "Bounded additive group precision without refinement isolates the attention representation."
+        },
+        "seed": 2026093001,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/apc0_2026093001"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.5799309611320496,
+          "energy_after": 0.5799309611320496,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6253578662872314,
+          "inner_energy_after": 0.6253578662872314
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.03753753230287035,
+          "energy_before": 0.5164982676506042,
+          "energy_after": 0.5164982676506042,
+          "correction_std": 0.00043832664960063994,
+          "inner_wmape": 0.03696959267407728,
+          "inner_energy_before": 0.5566757917404175,
+          "inner_energy_after": 0.5566757917404175
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.037486545072404225,
+          "energy_before": 0.48044854402542114,
+          "energy_after": 0.48044854402542114,
+          "correction_std": 0.0012466106563806534,
+          "inner_wmape": 0.03703820166670289,
+          "inner_energy_before": 0.51816326379776,
+          "inner_energy_after": 0.51816326379776
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.037436819017974354,
+          "energy_before": 0.4432354271411896,
+          "energy_after": 0.4432354271411896,
+          "correction_std": 0.0021895577665418386,
+          "inner_wmape": 0.03713000068636363,
+          "inner_energy_before": 0.4784632623195648,
+          "inner_energy_after": 0.4784632623195648
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.037390111020451484,
+          "energy_before": 0.40714016556739807,
+          "energy_after": 0.40714016556739807,
+          "correction_std": 0.0027275460306555033,
+          "inner_wmape": 0.037175839029954284,
+          "inner_energy_before": 0.43972012400627136,
+          "inner_energy_after": 0.43972012400627136
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.5802202820777893,
+          "energy_after": 0.5802202820777893,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1219,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.5893511772155762,
+      "energy_after": 0.5893511772155762,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "72c54065d9e4563da0f7f66fd5d08816fed797b5180dcd30e78385dab84c82ff",
+      "model_sha256": "7d465bc7faa7f3d18ad81245baf00b2df1b652ed788afad8b7ac9486e041a8f3",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 1.972395188000064
+    },
+    {
+      "status": "completed",
+      "task": {
+        "id": "apc0_2026093002",
+        "fold": "dev0",
+        "arm": {
+          "id": "apc0",
+          "config": {
+            "attention": true,
+            "steps": 0,
+            "latent": 8,
+            "energy_weight": 0.001
+          },
+          "hypothesis": "Bounded additive group precision without refinement isolates the attention representation."
+        },
+        "seed": 2026093002,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/apc0_2026093002"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.607438862323761,
+          "energy_after": 0.607438862323761,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6483821868896484,
+          "inner_energy_after": 0.6483821868896484
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.037553828835173296,
+          "energy_before": 0.5274567604064941,
+          "energy_after": 0.5274567604064941,
+          "correction_std": 0.000280659063719213,
+          "inner_wmape": 0.036949786257677565,
+          "inner_energy_before": 0.5657366514205933,
+          "inner_energy_after": 0.5657366514205933
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.037532811889887795,
+          "energy_before": 0.48253390192985535,
+          "energy_after": 0.48253390192985535,
+          "correction_std": 0.0006949418457224965,
+          "inner_wmape": 0.036971436075980454,
+          "inner_energy_before": 0.5178119540214539,
+          "inner_energy_after": 0.5178119540214539
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.03750246160934657,
+          "energy_before": 0.44230231642723083,
+          "energy_after": 0.44230231642723083,
+          "correction_std": 0.0013279172126203775,
+          "inner_wmape": 0.0370158028955027,
+          "inner_energy_before": 0.4741209149360657,
+          "inner_energy_after": 0.4741209149360657
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.037470684387176635,
+          "energy_before": 0.40671616792678833,
+          "energy_after": 0.40671616792678833,
+          "correction_std": 0.001968868775293231,
+          "inner_wmape": 0.03707540325705183,
+          "inner_energy_before": 0.43560725450515747,
+          "inner_energy_after": 0.43560725450515747
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.6080644130706787,
+          "energy_after": 0.6080644130706787,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1219,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.6201475858688354,
+      "energy_after": 0.6201475858688354,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "1cf7e085f4804b276170a0e0b242940f9c7404cd1f270115eda0adda0c371c85",
+      "model_sha256": "febcae1e97038c9b8afa2aa44d3c4215a700f14c20e270b59aaf619cf0e0707b",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 1.9733952190000537
+    },
+    {
+      "status": "completed",
+      "task": {
+        "id": "apc5_2026093001",
+        "fold": "dev0",
+        "arm": {
+          "id": "apc5",
+          "config": {
+            "attention": true,
+            "steps": 5,
+            "latent": 8,
+            "energy_weight": 0.001
+          },
+          "hypothesis": "Observation-conditioned bounded error precision guides latent inference; not QK routing or output-expert gating."
+        },
+        "seed": 2026093001,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/apc5_2026093001"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.5799309611320496,
+          "energy_after": 0.5522321462631226,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6253578662872314,
+          "inner_energy_after": 0.5967297554016113
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.03753670469167173,
+          "energy_before": 0.5173316597938538,
+          "energy_after": 0.5032461881637573,
+          "correction_std": 0.0004671078349929303,
+          "inner_wmape": 0.03697083181744504,
+          "inner_energy_before": 0.5572652220726013,
+          "inner_energy_after": 0.5427898168563843
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.03748773075188108,
+          "energy_before": 0.4799145460128784,
+          "energy_after": 0.46837130188941956,
+          "correction_std": 0.0013117423513904214,
+          "inner_wmape": 0.03704041769016328,
+          "inner_energy_before": 0.5170225501060486,
+          "inner_energy_after": 0.5047277808189392
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.03744232955815109,
+          "energy_before": 0.4433806836605072,
+          "energy_after": 0.4302293658256531,
+          "correction_std": 0.0021551575046032667,
+          "inner_wmape": 0.037122984907415696,
+          "inner_energy_before": 0.47784900665283203,
+          "inner_energy_after": 0.46331390738487244
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.0373987968859098,
+          "energy_before": 0.4088045358657837,
+          "energy_after": 0.3930044174194336,
+          "correction_std": 0.0026855752803385258,
+          "inner_wmape": 0.03717475233615496,
+          "inner_energy_before": 0.4405148923397064,
+          "inner_energy_after": 0.42274683713912964
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.5802202820777893,
+          "energy_after": 0.5526440143585205,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1219,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.5893511772155762,
+      "energy_after": 0.5620509386062622,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "f74ca51e619367c06a890ecfeaa7501296bf237874c0355ba3605f057f7892ad",
+      "model_sha256": "75554ac5c97ae9acc3e5cac0ebbc2274d471ad2297e4c49257af4971b7169f16",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 6.696806878999951
+    },
+    {
+      "status": "completed",
+      "task": {
+        "id": "apc5_2026093002",
+        "fold": "dev0",
+        "arm": {
+          "id": "apc5",
+          "config": {
+            "attention": true,
+            "steps": 5,
+            "latent": 8,
+            "energy_weight": 0.001
+          },
+          "hypothesis": "Observation-conditioned bounded error precision guides latent inference; not QK routing or output-expert gating."
+        },
+        "seed": 2026093002,
+        "request": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/requests/g00.json",
+        "request_sha256": "9531d227e81bc8ee696185e160d7f65fa2a0e0bf073f6f7f9fef0f446d928c45",
+        "sources": {
+          "contracts.py": "00df400f14fc186aa1be58bde30f93457d4c77f9675fc255d148db9289735d4b",
+          "models.py": "ae7a59fc22519ff8a1035f06c175f5837d6f210e5fedfd6b45ee9139f2ed049a",
+          "parents.py": "b959e170ff797e89cc64bea8e1b4667aeb7c3dd9d41157b35dd4670835a545ad",
+          "study.py": "baa37debede52c48ecb87cbae44158258636a34ef0095e14a408a3e36dc52aa2"
+        },
+        "parent_context": "4f22cd99c9dd93bf6c2af1893763ea11b0c0f991e470ed973ac5131b414be914",
+        "output": "/home/runner/work/AI-gt/AI-gt/work/pcnight_20260929/runs/g00/dev0/jobs/apc5_2026093002"
+      },
+      "parent_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "delta": 0,
+      "zero_step_metrics": {
+        "score": 96.2321285116152,
+        "wmape_iron": 0.03770011018077267,
+        "wmape_time": 0.03765731958692335,
+        "n": 689
+      },
+      "iterative_delta": 0,
+      "inner_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037565236906834124,
+          "energy_before": 0.607438862323761,
+          "energy_after": 0.5700712203979492,
+          "correction_std": 0,
+          "inner_wmape": 0.03694622062822172,
+          "inner_energy_before": 0.6483821868896484,
+          "inner_energy_after": 0.60926353931427
+        },
+        {
+          "epoch": 5,
+          "train_wmape": 0.037552156836518254,
+          "energy_before": 0.52960205078125,
+          "energy_after": 0.5101028680801392,
+          "correction_std": 0.00030801555840298533,
+          "inner_wmape": 0.036952587281130794,
+          "inner_energy_before": 0.5679749250411987,
+          "inner_energy_after": 0.5471608638763428
+        },
+        {
+          "epoch": 10,
+          "train_wmape": 0.037529756848737536,
+          "energy_before": 0.48446711897850037,
+          "energy_after": 0.4701661169528961,
+          "correction_std": 0.0007869847468100488,
+          "inner_wmape": 0.03698074471052455,
+          "inner_energy_before": 0.5198705792427063,
+          "inner_energy_after": 0.5042835474014282
+        },
+        {
+          "epoch": 15,
+          "train_wmape": 0.037499373632546795,
+          "energy_before": 0.4447750449180603,
+          "energy_after": 0.4306754171848297,
+          "correction_std": 0.0014750846894457936,
+          "inner_wmape": 0.03703388650457,
+          "inner_energy_before": 0.47702524065971375,
+          "inner_energy_after": 0.4613907039165497
+        },
+        {
+          "epoch": 20,
+          "train_wmape": 0.037468560622701395,
+          "energy_before": 0.41078782081604004,
+          "energy_after": 0.39454442262649536,
+          "correction_std": 0.0020193636883050203,
+          "inner_wmape": 0.03708692498118738,
+          "inner_energy_before": 0.4403815269470215,
+          "inner_energy_after": 0.422322541475296
+        }
+      ],
+      "refit_curve": [
+        {
+          "epoch": 0,
+          "train_wmape": 0.037064882847664925,
+          "energy_before": 0.6080644130706787,
+          "energy_after": 0.5706735849380493,
+          "correction_std": 0
+        }
+      ],
+      "selected_epochs": 0,
+      "parameters": 1219,
+      "parent_exact_bytes_preserved_iron": true,
+      "energy_before": 0.6201475858688354,
+      "energy_after": 0.5815220475196838,
+      "attention_mean": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "prediction_sha256": "40a1d31b49b4437f13f7313096bc2ef853abcd919c167e3b0b5fc61fdf3e6b6f",
+      "model_sha256": "32744cad6cf2cc2eab0675b41f83741f9435e02ff72eb7e3500e751f43d3af38",
+      "no_outer_labels_in_fit": true,
+      "official_performance": null,
+      "seconds": 6.696178163000013
+    }
+  ],
+  "execution": [
+    {
+      "id": "residual_2026093001",
+      "returncode": 0,
+      "seconds": 6.00933171600002
+    },
+    {
+      "id": "residual_2026093002",
+      "returncode": 0,
+      "seconds": 6.008927040999993
+    },
+    {
+      "id": "pc0_2026093001",
+      "returncode": 0,
+      "seconds": 7.014766960999964
+    },
+    {
+      "id": "pc0_2026093002",
+      "returncode": 0,
+      "seconds": 7.014338420999934
+    },
+    {
+      "id": "pc5_2026093001",
+      "returncode": 0,
+      "seconds": 11.02350023200006
+    },
+    {
+      "id": "pc5_2026093002",
+      "returncode": 0,
+      "seconds": 11.023135399000012
+    },
+    {
+      "id": "apc0_2026093001",
+      "returncode": 0,
+      "seconds": 7.0138492510000106
+    },
+    {
+      "id": "apc0_2026093002",
+      "returncode": 0,
+      "seconds": 7.013360517000024
+    },
+    {
+      "id": "apc5_2026093001",
+      "returncode": 0,
+      "seconds": 11.022551800000087
+    },
+    {
+      "id": "apc5_2026093002",
+      "returncode": 0,
+      "seconds": 11.022131784000067
+    }
+  ],
+  "final_zip_created": false,
+  "test_data_read": false,
+  "official_score_used": false,
+  "interpretation": "Reused development rows; no independent confirmation or autonomous-policy superiority claim",
+  "realized_sequential_replay": {
+    "recorded": {
+      "completed": [
+        "residual",
+        "pc0"
+      ],
+      "seconds": 7.164871164999909,
+      "best_delta": 0,
+      "unknown_is_not_zero": true
+    },
+    "reverse": {
+      "completed": [
+        "apc5",
+        "apc0"
+      ],
+      "seconds": 17.33877544900008,
+      "best_delta": 0,
+      "unknown_is_not_zero": true
+    }
+  },
+  "replay_scope": "Descriptive replay of executed arms; not unknown-code prediction, not concurrency simulation; no policy promotion from this alone",
+  "workflow_run_id": 36594521963,
+  "executed_commit": "778760bfa8eb92bf347847508bb6803bab737d6b",
+  "published_at": "2026-09-29T16:09:19.724Z"
+}
