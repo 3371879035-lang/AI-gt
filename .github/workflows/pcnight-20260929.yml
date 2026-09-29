@@ -1,0 +1,88 @@
+name: Bounded PC and Attention night 20260929
+on:
+  push:
+    branches: [research/pc-attention-night-20260929]
+    paths: ['work/pcnight_20260929/requests/*.json']
+permissions:
+  contents: write
+concurrency:
+  group: pcnight-20260929
+  cancel-in-progress: false
+jobs:
+  paired-fold:
+    strategy:
+      fail-fast: false
+      matrix:
+        fold: [dev0, dev1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Select immutable request and check night deadline
+        id: request
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from datetime import datetime,timezone
+          import json,os
+          root=Path('work/pcnight_20260929')
+          path=max(root.glob('requests/g*.json'),key=lambda p:json.loads(p.read_text())['generation'])
+          g=json.loads(path.read_text())['generation']
+          assert g in (0,1,2)
+          assert datetime.now(timezone.utc)<datetime.fromisoformat('2026-09-30T06:30:00+08:00'),'No new batch after cutoff'
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(f'path={path}\ngen={g:02d}\n')
+          PY
+      - name: Install CPU environment
+        run: |
+          python -m pip install -r work/pcnight_20260929/requirements.txt
+          python -m pip install torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/cache@v4
+        with:
+          path: work/pcnight_20260929/cache/${{ matrix.fold }}
+          key: pcnight-v1-${{ runner.os }}-py313-${{ matrix.fold }}-${{ hashFiles('work/pcnight_20260929/contracts.py','work/pcnight_20260929/parents.py','work/pcnight_20260929/requirements.txt','work/v20y_final_20260926/*.py','work/v20y_final_20260926/data/train_*.csv','work/structural_dream_20260927_r03_confirm/distribution.py','work/massdream_rrsi_v2_20260926/learners.py') }}
+      - name: Verify boundaries before any experiment
+        run: python -m pytest work/pcnight_20260929/tests -q
+      - name: Build honest parent pack and run protected paired-seed arms
+        run: python -X utf8 -B work/pcnight_20260929/study.py run '${{ steps.request.outputs.path }}' --fold '${{ matrix.fold }}'
+      - name: Publish readable outcome capsule on research branch
+        if: always() && steps.request.outputs.gen != ''
+        uses: actions/github-script@v7
+        env:
+          FOLD: ${{ matrix.fold }}
+          GENERATION: ${{ steps.request.outputs.gen }}
+        with:
+          script: |
+            const fs=require('fs');
+            const path=`work/pcnight_20260929/reports/g${process.env.GENERATION}_${process.env.FOLD}.json`;
+            const report=fs.existsSync(path)?JSON.parse(fs.readFileSync(path,'utf8')):{status:'execution_failed_before_report',generation:Number(process.env.GENERATION),fold:process.env.FOLD,records:[],note:'Inspect Actions logs; this is not a model negative result.'};
+            report.workflow_run_id=context.runId;report.executed_commit=context.sha;report.published_at=new Date().toISOString();
+            const branch='research/pc-attention-night-20260929';
+            for(let attempt=0;attempt<4;attempt++){
+              let sha;
+              try{sha=(await github.rest.repos.getContent({...context.repo,path,ref:branch})).data.sha;}catch(e){if(e.status!==404)throw e;}
+              try{await github.rest.repos.createOrUpdateFileContents({...context.repo,path,branch,sha,message:`results: PC generation ${process.env.GENERATION} ${process.env.FOLD}`,content:Buffer.from(JSON.stringify(report,null,2)+'\n').toString('base64')});break;}
+              catch(e){if(attempt===3||![409,422].includes(e.status))throw e;await new Promise(r=>setTimeout(r,1000*(attempt+1)));}
+            }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcnight-g${{ steps.request.outputs.gen }}-${{ matrix.fold }}-${{ github.run_id }}
+          path: |
+            work/pcnight_20260929/runs/g${{ steps.request.outputs.gen }}/${{ matrix.fold }}/
+            work/pcnight_20260929/cache/${{ matrix.fold }}/
+            work/pcnight_20260929/reports/g${{ steps.request.outputs.gen }}_${{ matrix.fold }}.json
+            work/pcnight_20260929/requests/
+            work/pcnight_20260929/*.py
+            work/pcnight_20260929/SUPERVISOR.md
+          retention-days: 7

@@ -1,0 +1,16 @@
+{
+  "generation": 0,
+  "seeds": [2026093001,2026093002],
+  "parent_id": "T2_dev_proxy_sixseed",
+  "based_on": [
+    "aa0814f7a3fb7670e5bd921e30fe61bed1deb41b/R41: energy decreased without consistent Time gain; T2 gate was blocked",
+    "33b22b9/R21-R27: routing/midpoint/orthogonality refinements did not beat local Product"
+  ],
+  "arms": [
+    {"id":"residual","config":{"attention":false,"steps":0,"latent":8,"energy_weight":0.0},"hypothesis":"Ordinary bounded feedforward residual is the non-PC control."},
+    {"id":"pc0","config":{"attention":false,"steps":0,"latent":8,"energy_weight":0.001},"hypothesis":"Task-trained hierarchical representation without state refinement isolates the PC representation."},
+    {"id":"pc5","config":{"attention":false,"steps":5,"latent":8,"energy_weight":0.001},"hypothesis":"Train final raw Time MAE through latent energy descent: test whether task-relevant states resolve feature-only PC failure."},
+    {"id":"apc0","config":{"attention":true,"steps":0,"latent":8,"energy_weight":0.001},"hypothesis":"Bounded additive group precision without refinement isolates the attention representation."},
+    {"id":"apc5","config":{"attention":true,"steps":5,"latent":8,"energy_weight":0.001},"hypothesis":"Observation-conditioned bounded error precision guides latent inference; not QK routing or output-expert gating."}
+  ]
+}
