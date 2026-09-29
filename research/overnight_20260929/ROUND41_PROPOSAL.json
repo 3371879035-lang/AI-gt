@@ -1,0 +1,51 @@
+{
+  "round": 41,
+  "author": "codex_research_agent",
+  "parent_id": "T2_6seed_ProductTime",
+  "phase": "development",
+  "family": "predictive_coding_error_gate",
+  "title": "group predictive-coding error gate for bounded Time correction",
+  "hypothesis": "The current residual branches learn a target correction directly from raw furnace variables. A predictive-coding block may expose a different signal: each legal sensor group predicts the latent state of another group, and the signed prediction errors describe regime mismatch before tap-time prediction. A small target head then uses only these cross-group errors to make a bounded correction to the frozen T2 parent. This is a new hierarchical state-inference mechanism, not a repeat of the earlier 21-field conditional-Ridge/IRLS PC route.",
+  "prior_attempt_boundary": {
+    "historical_route": "B5PC/V2: 21-field conditional Ridge views, OOF residual scales/skill, IRLS state iterations and boosted-tree readout",
+    "historical_local_result": "predictive-coding fast/slow + boosted tree 95.927405 development OOF and 95.911274 repeat OOF; state-only route 95.130674 development OOF",
+    "reuse_rule": "reuse the failure diagnosis, not fitted state or old weights; do not relabel the old route as new evidence"
+  },
+  "structure": {
+    "groups": {
+      "pressure": ["cold_air_press", "hot_air_press", "furnace_top_press", "upper_press_diff", "lower_press_diff", "total_press_diff", "air_press_ratio"],
+      "thermal": ["hot_air_temp", "furnace_top_temp_avg", "furnace_throat_temp", "air_speed"],
+      "burden": ["pig", "all_quality", "consumption", "fuel_rate", "coke_rate", "coal_rate", "gas_rate", "humidity"],
+      "operation": ["air_volume", "oxygen", "spout_no"]
+    },
+    "encoder_width": 8,
+    "predictor": "leave-one-group-out latent predictor",
+    "error_features": ["signed_group_error", "absolute_group_error", "cross_group_error_mean", "cross_group_error_std"],
+    "target_head": "fixed low-capacity Huber residual head over predictive-coding errors and final latent states only",
+    "target": "log(tap_time_len / honest_inner_oof_T2_parent_time)",
+    "correction": "T2_time * exp(0.20*tanh(residual))",
+    "correction_clip_log": [-0.04, 0.04],
+    "target_scope": "time",
+    "iron": "inherited exactly from T2",
+    "inner_oof_parent_required": true,
+    "state_inference": "fixed-parameter energy descent for K=0 and K=5; no test-target feedback",
+    "energy_terms": ["input_explanation_error", "layer_prediction_error", "state_prior_penalty"]
+  },
+  "protocol": {
+    "pretraining": "fold-local feature-only predictive coding; group masking and latent prediction use no target labels",
+    "normalization": "fit on outer-train only",
+    "epoch_selection": "inner feature-reconstruction/prediction loss only, then refit at fixed selected epoch on full outer-train",
+    "target_residual": "honest inner-OOF T2 parent predictions; no in-sample residual promotion",
+    "outer_validation": "held-out dev0/dev1/dev2 exact comparison versus the same frozen T2 parent",
+    "parent_hash_gate": "MDV2 and six T2 expert arrays must match the frozen T2 reproduction manifest before scoring",
+    "split_hashes": true,
+    "save_predictions": true,
+    "save_curves": true,
+    "ablation": "zero-step versus fixed five-step inference under one pre-registered recipe; no K/weight sweep"
+  },
+  "expected_failure": "Group prediction errors may be too noisy for the small target head, or may repeat the residual-family distribution shift. A large pretraining-to-outer mismatch or all-fold negative exact delta rejects the family.",
+  "success_diagnostic": "At least two held-out folds improve versus exact T2, mean exact delta is positive, predictive-coding reconstruction remains stable across folds, train-to-outer target gap is small, and all outputs are finite and positive.",
+  "comparison": "LOCAL ONLY: exact held-out dev0/dev1/dev2 Time and total deltas versus T2_6seed_ProductTime; platform receipts are posthoc and never training signals.",
+  "guardrails": ["no test labels", "no platform score", "no RL", "no external data", "one structural edit", "no ZIP before all gates", "no upload"],
+  "status": "proposal_only_waiting_for_round38_and_resource_slot"
+}
