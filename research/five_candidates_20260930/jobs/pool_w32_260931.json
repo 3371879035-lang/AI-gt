@@ -1,0 +1,54 @@
+{
+  "id": "pool_w32_260931",
+  "recipe": {
+    "family": "distribution_neural",
+    "mode": "median_mae",
+    "target_scope": "time",
+    "width": 32,
+    "depth": 2,
+    "epochs": 300,
+    "min_epochs": 80,
+    "patience": 40,
+    "eval_every": 5,
+    "inner_fraction": 0.2,
+    "learning_rate": 0.001,
+    "weight_decay": 0.003,
+    "batch_size": 256,
+    "aux_weight": 0.2,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "backbone": "additive",
+    "input_features": [
+      "total_press_diff",
+      "upper_press_diff",
+      "lower_press_diff",
+      "furnace_throat_temp",
+      "hot_air_temp",
+      "coal_rate",
+      "all_quality",
+      "air_press_ratio",
+      "spout_no",
+      "coke_rate"
+    ],
+    "pair_names": [
+      [
+        "coal_rate",
+        "all_quality"
+      ],
+      [
+        "lower_press_diff",
+        "coke_rate"
+      ],
+      [
+        "upper_press_diff",
+        "coke_rate"
+      ]
+    ],
+    "interaction_kind": "product_augmented"
+  },
+  "seed": 260931,
+  "module": "distribution.py"
+}

@@ -1,0 +1,761 @@
+{
+  "ledger_lines": 443,
+  "unique_world_names": 367,
+  "promoted_prediction_files": 35,
+  "official_receipts_verified_from_local_record_only": {
+    "candidate": "T2",
+    "official_score": 96.5116,
+    "score_provenance": "Archived user-reported platform receipt, not a new evaluation",
+    "reference_csv_sha256": "1716f4bad0db4424c33f5f97356b4a17241df95da66eaed946729a70f678837a",
+    "lower_scoring_new_candidate_does_not_replace_best_reproduction_target": true
+  },
+  "findings": [
+    "443 ledger rows contain367 unique world names; repeated names are not independent research worlds.",
+    "Engine selection compared worlds with mean(six base experts), not the submitted full T2.",
+    "gate_promoted uses seeds1..6 on the already selected2065 rows; final_confirm reuses seed6 and these predictions. It is not untouched model validation.",
+    "Published s units are incorrect: labels and CSV output use minutes. These MAE deltas are minutes.",
+    "ThreadPool fits reset shared torch RNG. New models below train in isolated processes, so copied validation predictions are historical evidence, not exact promises for regenerated models.",
+    "Original W07b kit contains test prediction arrays, not learned weights; copied arrays alone do not establish model inference reproducibility.",
+    "W07b base6 actually has7 members, including260975. Regeneration preserves explicit archived role indices rather than the misleading name.",
+    "The empirical V-law is not used to predict official scores or to calibrate the new models. No test labels or official scores train these candidates.",
+    "Zero strict-gate passes does not prove that all architectures or all363+recipes are exhausted."
+  ],
+  "matched_local_ranking": [
+    {
+      "world": "deep_c238",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.0017600877005716452,
+      "fold_score_gains": [
+        -0.01961147605198041,
+        0.01176405798925112,
+        0.0025671549610143535
+      ],
+      "mae_change_minutes": [
+        0.05069132700530356,
+        -0.02991553764565593,
+        -0.006547009712468445
+      ],
+      "level_change_minutes": [
+        0.20058395823389166,
+        -0.23868801270587497,
+        -0.025713801156485156
+      ],
+      "validation_prediction_sha256": "8de5c8a81c572ec233018e81173563249d3527ca5ae1ce3bd237e79fb9cc4d3c"
+    },
+    {
+      "world": "narrow_c41",
+      "axis": "narrow",
+      "mean_local_score_gain_vs_actual_T2": -0.0023951550623328246,
+      "fold_score_gains": [
+        -0.004926440838931914,
+        0.0071739227767871755,
+        -0.009432947124853736
+      ],
+      "mae_change_minutes": [
+        0.012733759706647037,
+        -0.018243003995058144,
+        0.02405682453201583
+      ],
+      "level_change_minutes": [
+        0.4611579640916721,
+        0.06341373245602434,
+        -0.15728475026735908
+      ],
+      "validation_prediction_sha256": "6f59735869f7bbaf98bca6084b91aaa8b840abf827d17e1a9600e8426ef88629"
+    },
+    {
+      "world": "deep_c227",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.0027067796051887436,
+      "fold_score_gains": [
+        -0.011305029323678897,
+        -0.0025716510034835827,
+        0.00575634151159625
+      ],
+      "mae_change_minutes": [
+        0.029220999823380833,
+        0.00653960754668995,
+        -0.01468038523463838
+      ],
+      "level_change_minutes": [
+        0.23822594857439164,
+        -0.16971430510756577,
+        -0.08346740012374902
+      ],
+      "validation_prediction_sha256": "b6b04f5ee0590d99aceb09188e67a8c330f3a36132c0abf0467d577633069cab"
+    },
+    {
+      "world": "huber_c16",
+      "axis": "huber",
+      "mean_local_score_gain_vs_actual_T2": -0.0028167974263524262,
+      "fold_score_gains": [
+        -0.016256515465437257,
+        0.016109420622124546,
+        -0.008303297435744567
+      ],
+      "mae_change_minutes": [
+        0.0420194960971359,
+        -0.040965624235380575,
+        0.021175881387328368
+      ],
+      "level_change_minutes": [
+        0.39017567190530594,
+        -0.04079391078674512,
+        0.4886375390708637
+      ],
+      "validation_prediction_sha256": "9e6461a6038efa63fe71ad75bd88e868cd3c4a895c8510dbee61474e0099e45d"
+    },
+    {
+      "world": "deep_c234",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.005268417889342167,
+      "fold_score_gains": [
+        -0.022566160285002537,
+        0.013114534050103627,
+        -0.00635362743312759
+      ],
+      "mae_change_minutes": [
+        0.0583285320915785,
+        -0.0333497452528365,
+        0.01620364222097991
+      ],
+      "level_change_minutes": [
+        0.3739240068370104,
+        -0.10479268759963122,
+        0.1644617557028196
+      ],
+      "validation_prediction_sha256": "4a27f718e7078bca5c829e1150ab292b1fd09d3efcc4fce50b3d6f054c861237"
+    },
+    {
+      "world": "deep_c97",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.006225027694408437,
+      "fold_score_gains": [
+        -0.027415964546281466,
+        0.014223362819108451,
+        -0.005482481356052296
+      ],
+      "mae_change_minutes": [
+        0.07086420319907692,
+        -0.03616945328318241,
+        0.013981960275711471
+      ],
+      "level_change_minutes": [
+        0.11111747016666333,
+        -0.25846928339838976,
+        -0.3878823142216458
+      ],
+      "validation_prediction_sha256": "4ce8b654c43d0cd850c457a4f41fddbeb672e401120b643314f7417754417eac"
+    },
+    {
+      "world": "wf10_c66",
+      "axis": "wf10",
+      "mean_local_score_gain_vs_actual_T2": -0.006334809666487413,
+      "fold_score_gains": [
+        -0.0277349701097912,
+        0.007101852749488366,
+        0.0016286883608405966
+      ],
+      "mae_change_minutes": [
+        0.07168876200808871,
+        -0.018059732744887716,
+        -0.004153640383592357
+      ],
+      "level_change_minutes": [
+        0.21811120491673278,
+        -0.15431435006776517,
+        0.30696386537456755
+      ],
+      "validation_prediction_sha256": "7b4de381c7aa0043b3eaf77593ef54d7e3d6597c3d4c0584c43fa27baeec43b2"
+    },
+    {
+      "world": "deep_c247",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.007204393886141534,
+      "fold_score_gains": [
+        -0.02880746444499302,
+        0.0030820875259792574,
+        0.00411219526058916
+      ],
+      "mae_change_minutes": [
+        0.07446092259982326,
+        -0.007837627585216896,
+        -0.010487322627383234
+      ],
+      "level_change_minutes": [
+        0.026753981250966615,
+        0.2254454606238909,
+        -0.18127697683473834
+      ],
+      "validation_prediction_sha256": "6e99e4f8753edd7fcdcbd5429749fab3b5b7ec306e4a95379b2b79fdc3b0520e"
+    },
+    {
+      "world": "deep_c233",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.007242916282405286,
+      "fold_score_gains": [
+        -0.01923640875353058,
+        -0.004510846706418797,
+        0.00201850661273352
+      ],
+      "mae_change_minutes": [
+        0.049721861013844675,
+        0.011470906092349914,
+        -0.005147793023380764
+      ],
+      "level_change_minutes": [
+        0.19011063214741272,
+        -0.061783245647258504,
+        -0.3005064571123986
+      ],
+      "validation_prediction_sha256": "336c09281472957595ddeeed0facef99fd0f5a51e71f3fc0f53bfa098d795eab"
+    },
+    {
+      "world": "deep_c269",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.0074754215324184204,
+      "fold_score_gains": [
+        -0.02423004472239254,
+        -0.003058488869757056,
+        0.0048622689948943365
+      ],
+      "mae_change_minutes": [
+        0.06262930526598058,
+        0.0077776171288545465,
+        -0.01240023404026549
+      ],
+      "level_change_minutes": [
+        0.3861921922795321,
+        -0.18404760314755658,
+        0.17727326815088648
+      ],
+      "validation_prediction_sha256": "94099fc4d52bf2f37465596b5d775182e9ce958fa99b2ec24264b76df3b9b529"
+    },
+    {
+      "world": "deep_c259",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.007900106910092042,
+      "fold_score_gains": [
+        -0.01526836612053932,
+        -0.001948809243479399,
+        -0.006483145366257409
+      ],
+      "mae_change_minutes": [
+        0.039465348645942845,
+        0.004955745401864931,
+        0.01653395152408614
+      ],
+      "level_change_minutes": [
+        0.6524627425907494,
+        -0.12307083449865493,
+        -0.24424161583308043
+      ],
+      "validation_prediction_sha256": "4a8119475e2359baab4d359d1bd1ef5ce415265a1f1b8dcc03d0be745c0df29f"
+    },
+    {
+      "world": "deep_c256",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.008151428348001158,
+      "fold_score_gains": [
+        -0.01683870927182661,
+        -0.007115622471169647,
+        -0.0004999533010072166
+      ],
+      "mae_change_minutes": [
+        0.043524338289632154,
+        0.018094748606565455,
+        0.0012750298159570448
+      ],
+      "level_change_minutes": [
+        0.44233295075518037,
+        0.1409561899256984,
+        0.16207105359936003
+      ],
+      "validation_prediction_sha256": "4325d7be693a244d4b63bfa24e71487096641c2652a4d5492b19ed1476f899df"
+    },
+    {
+      "world": "huber_c107",
+      "axis": "huber",
+      "mean_local_score_gain_vs_actual_T2": -0.008210175108330775,
+      "fold_score_gains": [
+        -0.026160034194299547,
+        0.00886652281090021,
+        -0.0073370139415929875
+      ],
+      "mae_change_minutes": [
+        0.0676179010849751,
+        -0.02254721943549775,
+        0.01871157069425292
+      ],
+      "level_change_minutes": [
+        0.5926351927075755,
+        0.12679399880084885,
+        0.17864804235185822
+      ],
+      "validation_prediction_sha256": "f1c0d87e2e863ab0ad9c19a0fea5c8f901eb9da09e750433b765c66c53a8c744"
+    },
+    {
+      "world": "deep_c213",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.008337129905799934,
+      "fold_score_gains": [
+        -0.021489178144623935,
+        -0.006942956517289045,
+        0.0034207449445131793
+      ],
+      "mae_change_minutes": [
+        0.05554477151628535,
+        0.017655665864184864,
+        -0.00872391839047887
+      ],
+      "level_change_minutes": [
+        0.5081917889292779,
+        0.13876977511835656,
+        -0.2404196828408106
+      ],
+      "validation_prediction_sha256": "c47504bba6f404add694b9f4c068e45181c45d63789011c47f97697bc690c191"
+    },
+    {
+      "world": "deep_c158",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.008468903445765785,
+      "fold_score_gains": [
+        -0.027109884996337485,
+        0.005889928807243858,
+        -0.004186754148203728
+      ],
+      "mae_change_minutes": [
+        0.07007305527554791,
+        -0.014977857736193655,
+        0.010677469996269812
+      ],
+      "level_change_minutes": [
+        0.36033639567595693,
+        0.05341391110362012,
+        -0.2689986046467912
+      ],
+      "validation_prediction_sha256": "2329a836f13cbc41ae36114f5101b040506dc4cc1fee86464b1fb886d87237cd"
+    },
+    {
+      "world": "deep_c192",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.008834888043377648,
+      "fold_score_gains": [
+        -0.027760593197309266,
+        0.0032118707111620376,
+        -0.0019559416439857147
+      ],
+      "mae_change_minutes": [
+        0.07175499202080247,
+        -0.00816766113024538,
+        0.004988233719687441
+      ],
+      "level_change_minutes": [
+        -0.06784318605339489,
+        -0.5737153386909185,
+        -0.11165781885508362
+      ],
+      "validation_prediction_sha256": "2fa5c2a992e1ed04f17888ce52361ad51173b499bdf42f62fb1e74a89cf15c17"
+    },
+    {
+      "world": "deep_c35",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.008879275822966845,
+      "fold_score_gains": [
+        -0.02670662520629051,
+        0.0026678063244949674,
+        -0.0025990085871049895
+      ],
+      "mae_change_minutes": [
+        0.06903071793025287,
+        -0.006784126753258111,
+        0.006628245945792224
+      ],
+      "level_change_minutes": [
+        -0.031213300229000387,
+        0.09134497633033024,
+        0.03206588662518144
+      ],
+      "validation_prediction_sha256": "d3ae288919ebb3876b0cf0cb0b4e79f3ab73688aa40c6c84530d9908ad9a33db"
+    },
+    {
+      "world": "narrow_c178",
+      "axis": "narrow",
+      "mean_local_score_gain_vs_actual_T2": -0.008986106703746827,
+      "fold_score_gains": [
+        -0.026362099500750955,
+        -0.0023405889476271063,
+        0.0017443683371375779
+      ],
+      "mae_change_minutes": [
+        0.06814019519983945,
+        0.005952025809437692,
+        -0.004448658775490084
+      ],
+      "level_change_minutes": [
+        0.4431580160689985,
+        0.2843591323170274,
+        -0.020981825833939195
+      ],
+      "validation_prediction_sha256": "3b964236b42b527ffaa67b945245c40ce37be18b3ee69c790f76721aa3314910"
+    },
+    {
+      "world": "huber_c111",
+      "axis": "huber",
+      "mean_local_score_gain_vs_actual_T2": -0.009046800076231478,
+      "fold_score_gains": [
+        -0.02940162403535264,
+        0.009456725086818413,
+        -0.0071955012801602075
+      ],
+      "mae_change_minutes": [
+        0.07599669369672707,
+        -0.024048080653617507,
+        0.018350671261649232
+      ],
+      "level_change_minutes": [
+        0.5130368973822838,
+        0.1466116116928223,
+        0.03866146770204742
+      ],
+      "validation_prediction_sha256": "1e79b9cb4d7e7b4255638fa19df1598efe9ac5214014185f840db5e0c0fc2db1"
+    },
+    {
+      "world": "deep_c95",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.009242796961876748,
+      "fold_score_gains": [
+        -0.016263085921919274,
+        -0.0036013878901251795,
+        -0.007863917073585788
+      ],
+      "mae_change_minutes": [
+        0.0420364792735791,
+        0.00915818802509209,
+        0.020055330605546196
+      ],
+      "level_change_minutes": [
+        0.526200537331202,
+        0.1709471319048627,
+        -0.372944199534192
+      ],
+      "validation_prediction_sha256": "c91c5da4aee19d29c95d36309f9701be617f2eace18fe48b247eb313c04e7f11"
+    },
+    {
+      "world": "deep_c85",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.00948487813653455,
+      "fold_score_gains": [
+        -0.025324331432817135,
+        -0.0005896809549450072,
+        -0.002540622021841507
+      ],
+      "mae_change_minutes": [
+        0.06545779432660265,
+        0.0014995355193505174,
+        0.006479342815416292
+      ],
+      "level_change_minutes": [
+        0.3946133524196596,
+        -0.012922509975793715,
+        0.12903386515810567
+      ],
+      "validation_prediction_sha256": "ca1d6cc9081641d9d044ebe6c0fea3fca12914f92e406b8d3b1abe0b448e93f3"
+    },
+    {
+      "world": "deep_c39",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.009559800580757316,
+      "fold_score_gains": [
+        -0.015609499126718884,
+        -0.0015868398411167384,
+        -0.011483062774436323
+      ],
+      "mae_change_minutes": [
+        0.04034710199906729,
+        0.0040352714214713144,
+        0.029285230013309783
+      ],
+      "level_change_minutes": [
+        0.49106456225338885,
+        0.17630642116288808,
+        -0.25772445262294347
+      ],
+      "validation_prediction_sha256": "e089de61966c60ce68f8465196972aecca585c950a3f79d19c4f55755424c799"
+    },
+    {
+      "world": "deep_c82",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.009815071132048455,
+      "fold_score_gains": [
+        -0.026973121257655233,
+        0.0004010949602714642,
+        -0.0028731870987615954
+      ],
+      "mae_change_minutes": [
+        0.06971955126689346,
+        -0.0010199687382066085,
+        0.007327482807619972
+      ],
+      "level_change_minutes": [
+        0.9921747526573867,
+        -0.018687609833922463,
+        -0.036757312314297234
+      ],
+      "validation_prediction_sha256": "ab0b568bddd1ec6031cb6960ee24f3933f27c8e7c0c5f11e8874de60c38177ae"
+    },
+    {
+      "world": "huber_c166",
+      "axis": "huber",
+      "mean_local_score_gain_vs_actual_T2": -0.009862397295761055,
+      "fold_score_gains": [
+        -0.0308576254361443,
+        0.012281263391285269,
+        -0.01101082984242413
+      ],
+      "mae_change_minutes": [
+        0.07976013521087363,
+        -0.0312307706791245,
+        0.028080895394098318
+      ],
+      "level_change_minutes": [
+        0.39758862527515526,
+        0.2546437162737237,
+        0.1076185802583275
+      ],
+      "validation_prediction_sha256": "397f4d5baa22e8b2ca472bc1a2b734388cf7b8254638b945f2355e3f716d4415"
+    },
+    {
+      "world": "deep_c91",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.010807998863890852,
+      "fold_score_gains": [
+        -0.027506571762186613,
+        -0.003517109116028469,
+        -0.0014003157134574729
+      ],
+      "mae_change_minutes": [
+        0.0710984028074243,
+        0.008943870411091168,
+        0.003571222117773591
+      ],
+      "level_change_minutes": [
+        0.22927234472745825,
+        0.07578961118928225,
+        0.23096709357321785
+      ],
+      "validation_prediction_sha256": "a533fb65b0fa257e17a9ebf6913cc7cdcaaed939b334cdca2b8cced943a12ee3"
+    },
+    {
+      "world": "huber_c42",
+      "axis": "huber",
+      "mean_local_score_gain_vs_actual_T2": -0.010882980505456477,
+      "fold_score_gains": [
+        -0.030925682935308355,
+        -0.003364832799675546,
+        0.0016415742186144666
+      ],
+      "mae_change_minutes": [
+        0.07993604879005321,
+        0.00855663771650955,
+        -0.0041865031586410025
+      ],
+      "level_change_minutes": [
+        0.30398280865134025,
+        0.11375886497328451,
+        0.12248959397730959
+      ],
+      "validation_prediction_sha256": "93ddac479938b58b70e0c2e05c4e52763f5ec281d15c070c518ec836d716d7cf"
+    },
+    {
+      "world": "deep_c102",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.010997157771453747,
+      "fold_score_gains": [
+        -0.028907211475534544,
+        -0.0016297162043845542,
+        -0.00245454563444214
+      ],
+      "mae_change_minutes": [
+        0.07471874660703198,
+        0.004144304330066205,
+        0.006259822391881926
+      ],
+      "level_change_minutes": [
+        -0.033993688561417164,
+        0.044153359229592425,
+        -0.013877111584483544
+      ],
+      "validation_prediction_sha256": "4f9cb35e35dd83735e967a63d194d9b50c6ded51fcddf1183aa928c51db7c27b"
+    },
+    {
+      "world": "narrow_c154",
+      "axis": "narrow",
+      "mean_local_score_gain_vs_actual_T2": -0.011164505727539326,
+      "fold_score_gains": [
+        -0.03269842737123434,
+        -0.0016764853469769525,
+        0.0008813955355933129
+      ],
+      "mae_change_minutes": [
+        0.0845182009778933,
+        0.0042632364236644274,
+        -0.0022478211170292917
+      ],
+      "level_change_minutes": [
+        0.2392296845637671,
+        0.07901364028672843,
+        0.023242105112677044
+      ],
+      "validation_prediction_sha256": "b7373ecdfc0c97938678a0dbfbafde8cac673dcf61a00de04b904c5604aca896"
+    },
+    {
+      "world": "deep_c277",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.011183361047600293,
+      "fold_score_gains": [
+        -0.01975468324563294,
+        -0.00662814310489028,
+        -0.007167256792277657
+      ],
+      "mae_change_minutes": [
+        0.05106148591959021,
+        0.01685510771506894,
+        0.018278639405644614
+      ],
+      "level_change_minutes": [
+        0.05847283190582335,
+        0.17159100345619893,
+        0.30502675600400325
+      ],
+      "validation_prediction_sha256": "1e6db7ac10911cf4f8172e973cee2ec4688d4ec49c9ea0a8e0fdfc71b76f1b94"
+    },
+    {
+      "world": "deep_c278",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.011416568168238933,
+      "fold_score_gains": [
+        -0.02372321576226792,
+        0.0011345715950052127,
+        -0.011661060337454093
+      ],
+      "mae_change_minutes": [
+        0.061319264528335735,
+        -0.0028851710262797385,
+        0.02973917681105768
+      ],
+      "level_change_minutes": [
+        0.5818483887519658,
+        -0.2191016602910119,
+        -0.04457264006953774
+      ],
+      "validation_prediction_sha256": "47986b4af4ac0706eb353edb00a9533f06d762ecde6cd66a3b55771fb1f79802"
+    },
+    {
+      "world": "huber_c181",
+      "axis": "huber",
+      "mean_local_score_gain_vs_actual_T2": -0.011440062282488603,
+      "fold_score_gains": [
+        -0.030224285853329078,
+        0.002056187111299998,
+        -0.006152088105436729
+      ],
+      "mae_change_minutes": [
+        0.07812309250114649,
+        -0.0052288031044060625,
+        0.015689656912000024
+      ],
+      "level_change_minutes": [
+        0.6437775987559557,
+        0.019405635472757907,
+        0.11448863933822963
+      ],
+      "validation_prediction_sha256": "fdd3946893a880657b2f5fb274d49cc63b79bfdbd351bff67243b7f8696cddb6"
+    },
+    {
+      "world": "huber_c70",
+      "axis": "huber",
+      "mean_local_score_gain_vs_actual_T2": -0.01300424573367348,
+      "fold_score_gains": [
+        -0.03144469981016078,
+        0.0029121899536424523,
+        -0.010480227344502116
+      ],
+      "mae_change_minutes": [
+        0.08127759259097188,
+        -0.007405584728423858,
+        0.0267277009979241
+      ],
+      "level_change_minutes": [
+        0.579851585745103,
+        0.2858164187525317,
+        0.24411268312447815
+      ],
+      "validation_prediction_sha256": "a81bdd116c7e420f3ed4b79e1c652161d023d344f00b3ff18b8d3908b8a8b0a9"
+    },
+    {
+      "world": "narrow_c125",
+      "axis": "narrow",
+      "mean_local_score_gain_vs_actual_T2": -0.013333034249425613,
+      "fold_score_gains": [
+        -0.024861040771287368,
+        -0.00617123517169145,
+        -0.00896682680529802
+      ],
+      "mae_change_minutes": [
+        0.06426029045897583,
+        0.015693208777754944,
+        0.02286807889505352
+      ],
+      "level_change_minutes": [
+        0.25493671716469035,
+        -0.0035558507448295866,
+        -0.0821584474706182
+      ],
+      "validation_prediction_sha256": "5be6e5fda10ae917bb757ade2691c99580a854292fdd0d3015da0cc5d737b779"
+    },
+    {
+      "world": "deep_c249",
+      "axis": "deep",
+      "mean_local_score_gain_vs_actual_T2": -0.013470661289791594,
+      "fold_score_gains": [
+        -0.026723386072190214,
+        -0.005454286105572789,
+        -0.008234311691611776
+      ],
+      "mae_change_minutes": [
+        0.0690740410606459,
+        0.013870035447847007,
+        0.02099994719413852
+      ],
+      "level_change_minutes": [
+        0.5447602852568926,
+        0.4234770136261818,
+        -0.29465323941081933
+      ],
+      "validation_prediction_sha256": "8771ea623f76536cd461aaa67efa58c3994b006ab99e75738e5ddd11ef7ebfbf"
+    },
+    {
+      "world": "huber_c214",
+      "axis": "huber",
+      "mean_local_score_gain_vs_actual_T2": -0.013569357786811254,
+      "fold_score_gains": [
+        -0.028690606734615987,
+        -0.006938282373869162,
+        -0.005079184251948615
+      ],
+      "mae_change_minutes": [
+        0.07415887127058564,
+        0.01764377970096137,
+        0.012953432548451198
+      ],
+      "level_change_minutes": [
+        0.6751054401728006,
+        0.2945817253362024,
+        0.17685611880673052
+      ],
+      "validation_prediction_sha256": "7edc90c18119e39f7a8e0b93f1b9a3b946d51494db51c91388ec20e8c6e0c21a"
+    }
+  ],
+  "full_origin_time_snapshot_verification_pending": true
+}
