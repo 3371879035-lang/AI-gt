@@ -1,0 +1,124 @@
+{
+  "generation": 0,
+  "status": "completed_no_promoted_arm_feedback_generated_g01",
+  "evidence": {
+    "run_id": 36745057534,
+    "executed_commit": "66c240bbb350810343f1dc4ab0f407aa20c4140a",
+    "summary_artifact_id": 11112652598,
+    "summary_zip_sha256": "df45c376ab8937af664d74f4beb5a8a9a307e6de4a8f5647ff7cd7fd4238a7a5",
+    "report_sha256": {
+      "dev0/direct": "2aa39c5bc52aee45f99fd28c35d5a4e4e1d601aae2d665bd74f70c4ecdcbacb6",
+      "dev0/pc0": "3a3bbaab790164a52ea9d5f3ee6d36b39b5179c0b81071193178dd5d1caafd30",
+      "dev0/pc3": "ba8824833af0992ba483c740473580ae751a354d4d2e6a1a81234e1546498cc7",
+      "dev0/apc0": "b5918121799bb0059af47e7ef832470eea6f6e758fa6d7b91c3f2d4dd508a2f5",
+      "dev0/apc3": "f31dafbcdd41eddd25ff92e1cbd951a903cb5d41cf2a59ea11c4da1fd15ef698",
+      "dev1/direct": "c969d5d9180647986ec0d460bb6925d08184298abe45f1ff58fb03e965b7ee61",
+      "dev1/pc0": "18fc6880eac9e815d6be2ee198cbda774b3f46266b97b3abd82deadc2a97f83a",
+      "dev1/pc3": "d043fdb8ced55f50e03cdf45cfbccf47545a3192acd08e2d399f47b60041b50d",
+      "dev1/apc0": "fa515195b9458af80646a85a91674f53e8af599828f27974f645c6d406af646e",
+      "dev1/apc3": "a5695f13ab82ec93904c175f9fd572cdd576ae7e615b2bccbfb1b720953c1aff"
+    },
+    "all_27_jobs_success": true,
+    "completed_reports": 10
+  },
+  "g00_result": {
+    "pooled_parent_score": 96.2962431190403,
+    "pooled_candidate_scores": {
+      "direct": 96.2962431190403,
+      "pc0": 96.2962431190403,
+      "pc3": 96.2962431190403,
+      "apc0": 96.2962431190403,
+      "apc3": 96.2962431190403
+    },
+    "all_outer_deltas_zero_due_epoch0_fallback": true,
+    "all_20_seed_fold_fits_selected_epoch0": true,
+    "epoch5_train_wmape_delta_range": [
+      -0.000048271554185401466,
+      -0.000026885001455617674
+    ],
+    "epoch5_inner_stop_wmape_delta_range": [
+      0.000008291994428775984,
+      0.0000569268753299948
+    ],
+    "pc3_apc3_epoch0_energy_drop_range": [
+      0.021749436855316162,
+      0.022787198424339294
+    ],
+    "interpretation": "Training error improved immediately while every inner-stop curve worsened; PC reduced internal energy without target benefit. Epoch-0 fallback therefore preserved the W07b-family proxy exactly. This is model-negative evidence for this residual-state mechanism, not an engineering failure."
+  },
+  "mechanism_audit": {
+    "direct_pc0_apc0_predictor_equivalence_at_g00": "At steps=0, the clamped reconstruction auxiliary trained decoder/encoder parameters that did not affect the direct prior output, so direct/pc0/apc0 had identical target curves; they were useful zero-step controls but not three distinct predictors.",
+    "pc_inference": "pc3/apc3 lowered energy by about 0.0217-0.0228 at epoch0 diagnostics, yet inner-stop WMAPE worsened, so lower reconstruction energy is not a target surrogate.",
+    "attention": "Because every arm selected epoch0, deployed diagnostic precision stayed uniform; there is no adopted Attention gain to claim."
+  },
+  "posthoc_parent_component_diagnostic": {
+    "outer_development_only": true,
+    "not_candidate_evidence": true,
+    "folds": {
+      "dev0": {
+        "time_wmape": {
+          "B": 0.03817315040562079,
+          "base7": 0.03820428249640904,
+          "top16": 0.03786887565016155,
+          "parent": 0.037446580461015615,
+          "t2": 0.03763240771098272
+        },
+        "oracle5_time_wmape": 0.03205728302851991,
+        "rows": 689,
+        "posthoc_pooled_weight_time_wmape": 0.03739438083626633
+      },
+      "dev1": {
+        "time_wmape": {
+          "B": 0.03657680674486041,
+          "base7": 0.03592302652091526,
+          "top16": 0.03558499694260644,
+          "parent": 0.03556072701330898,
+          "t2": 0.035766637275424104
+        },
+        "oracle5_time_wmape": 0.030082072943591994,
+        "rows": 688,
+        "posthoc_pooled_weight_time_wmape": 0.0355491834740179
+      }
+    },
+    "coarse_pooled_global_weights_B_base7_top16": [
+      0.38,
+      0.05,
+      0.57
+    ],
+    "coarse_pooled_time_wmape": 0.036479976141606626,
+    "observation": "The fixed three W07b component families retain row-level complementarity even though arbitrary residual learning failed. A post-hoc global reweight improved both already-inspected outer folds slightly and a per-row oracle was much better; neither number is an independent validation or a promotable candidate."
+  },
+  "source_dedup": {
+    "t2_deep_dive_blob": "f0216bad97972ef2dd194449af9e180d84b57c2d",
+    "dream_policy_blob": "6f3fa2c512c84e14a57fd5f7ee1ab2bbf6326215",
+    "difference": "Historical scripts search global MDV2/mean6 and top-k/global alpha weights. g01 instead uses exact W07b B/base7/top16 components and learns bounded row-conditional simplex redistribution, with free PC over observable component-disagreement coordinates."
+  },
+  "decision": {
+    "next_generation": "g01",
+    "hypothesis": "The remaining learnable structure is more likely to be conditional trust among W07b component families than an unconstrained additive residual. Represent the latent state as bounded mixture-weight perturbations initialized at the exact W07b weights; optionally refine them by reconstructing observable component disagreement. Attention may only redistribute precision over those disagreement channels.",
+    "falsifier": "If g01 again selects epoch0 across both folds or any selected mixture lacks positive fold/seed replication, stop this component-mixture PC lineage rather than sweep width, epochs, or seeds.",
+    "parent_run_reuse": 36745057534
+  },
+  "g01_local_verification": {
+    "pytest": "8 passed",
+    "synthetic_real_fit_rows": 64,
+    "synthetic_real_fit_epochs": 2,
+    "checkpoint_reload_exact": true,
+    "checkpoint_sha256": "1c487e666a98ae656d3a7d15448e29fa3575fe47260649ad6e3e7944acb76509",
+    "source_sha256": {
+      "model.py": "2f255d7ab8eac5a5d8fbea3562513b9ee9c40b786b96f83087f7db49649d73e4",
+      "night.py": "a765f13fcf7906dc18a89f54a3703b4d8cdda1e34befe34fc0c40f65ad2d5cc4",
+      "tests/test_night.py": "b449aa9749fec30011739ae6b0916344b9bc6638f92fbcbaaef13926e180473f"
+    },
+    "nonempty_diff": true,
+    "cloud_admission_required_before_models": true
+  },
+  "scope": {
+    "official_w07b_user_receipt": 96.513,
+    "official_score_used_for_fit": false,
+    "test_labels_read": false,
+    "submission_created": false,
+    "independent_confirmation": false,
+    "dream_rrsi_claim": "Feedback was used to author one bounded structural child; this is not proof of full autonomous Dream-RSI/RRSI or exploration-policy superiority."
+  }
+}

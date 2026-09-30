@@ -97,9 +97,11 @@ def parent_task(folder,fold,index,out):
     write(dest/'DONE.json',{'status':'completed','fold':fold,'job':j,'source_commit':read(HERE/'SESSION.json')['parent_source'],'parent_context':m['key'],'seconds':time.monotonic()-start,'prediction_sha256':sha(dest/'pred.npz'),'member_fits':metas,'fixed_epoch_correction':[205,290],'scope':'fold-local W07b-family proxy; original scored prediction not reproduced or replaced','calibration_pending':True})
 
 def assemble(folder,parents,fold):
-    root,m,pack=g0(folder,fold);s=m['identity']['splits']
+    root,m,pack=g0(folder,fold);s=m['identity']['splits'];candidate,_=definition()
+    base_idx=candidate['roles']['base6'];top_idx=candidate['roles']['top16']
     roles={'outer':'valid','full_oof':'train','inner_oof':'inner_train','inner_stop':'inner_stop'}
-    arrays={k:{n:np.full(len(pack[k]),np.nan) for n in ('iron','raw','t2')} for k in ('train','valid','inner_train','inner_stop')}
+    names=('iron','raw','t2','base','base7','top16')
+    arrays={k:{n:np.full(len(pack[k]),np.nan) for n in names} for k in ('train','valid','inner_train','inner_stop')}
     seen={k:set() for k in arrays};index={k:{v:i for i,v in enumerate(pack[k])} for k in arrays}
     for j in s['jobs']:
         k=roles[j['role']];dest=Path(parents)/fold/f"{j['role']}_{j['index']}";meta=read(dest/'DONE.json')
@@ -108,7 +110,8 @@ def assemble(folder,parents,fold):
             if z['fit'].tolist()!=j['fit'] or z['query'].tolist()!=j['query']:raise ValueError('New parent rows')
             if seen[k]&set(j['query']):raise ValueError('Duplicate OOF rows')
             ii=[index[k][v] for v in j['query']]
-            for n in arrays[k]:arrays[k][n][ii]=z[n]
+            arrays[k]['iron'][ii]=z['iron'];arrays[k]['raw'][ii]=z['raw'];arrays[k]['t2'][ii]=z['t2'];arrays[k]['base'][ii]=z['base']
+            arrays[k]['base7'][ii]=z['members'][:,base_idx].mean(1);arrays[k]['top16'][ii]=z['members'][:,top_idx].mean(1)
         seen[k].update(j['query'])
     for k in arrays:
         if not all(np.isfinite(v).all() for v in arrays[k].values()):raise ValueError('Incomplete new parent')
@@ -116,6 +119,9 @@ def assemble(folder,parents,fold):
         fit_side='inner_train' if k.startswith('inner') else 'train'
         t,c=calibrate(arrays[fit_side]['raw'],arrays[fit_side]['t2'],arrays[k]['raw'])
         pack['w07_'+k]=np.column_stack([arrays[k]['iron'],t]);pack['shift_'+k]=c
+        components=np.column_stack([arrays[k]['base']-c,arrays[k]['base7']-c,arrays[k]['top16']-c])
+        if not np.allclose(components@np.array([.35,.15,.5]),t,rtol=0,atol=2e-5):raise ValueError('W07 component reconstruction mismatch')
+        pack['w07_components_'+k]=components
     return pack,m
 
 def metric(y,p):
@@ -131,15 +137,15 @@ def model_task(folder,parents,fold,arm,out):
     dest=Path(out)/fold/arm;dest.mkdir(parents=True,exist_ok=True);records=[];preds=[]
     parent=pack['w07_valid'];bm=metric(y[va],parent)
     for seed in session['candidate_seeds']:
-        guard();_,inner=fit(x[it],y[it,1],pack['w07_inner_train'][:,1],groups,cfg,seed,stop=(x[st],y[st,1],pack['w07_inner_stop'][:,1]))
-        net,state=fit(x[tr],y[tr,1],pack['w07_train'][:,1],groups,cfg,seed,epochs=inner['selected_epochs'])
-        raw,aux=evaluate(net,state,x[va],parent[:,1]);zero,_=evaluate(net,state,x[va],parent[:,1],steps=0)
+        guard();_,inner=fit(x[it],y[it,1],pack['w07_inner_train'][:,1],pack['w07_components_inner_train'],groups,cfg,seed,stop=(x[st],y[st,1],pack['w07_inner_stop'][:,1],pack['w07_components_inner_stop']))
+        net,state=fit(x[tr],y[tr,1],pack['w07_train'][:,1],pack['w07_components_train'],groups,cfg,seed,epochs=inner['selected_epochs'])
+        raw,aux=evaluate(net,state,x[va],parent[:,1],pack['w07_components_valid']);zero,_=evaluate(net,state,x[va],parent[:,1],pack['w07_components_valid'],steps=0)
         # Epoch-0 choice always means exact frozen-parent fallback.
         active=inner['selected_epochs']>0;t=raw if active else parent[:,1].copy();pred=compose(parent,t)
         f=dest/f'model_{seed}.pt';torch.save({'weights':net.state_dict(),'state':state},f)
-        re,rs=load(f);q,_=evaluate(re,rs,x[va],parent[:,1]);assert np.array_equal(q,raw)
-        np.savez_compressed(dest/f'pred_{seed}.npz',valid=va,parent=parent,pred=pred,raw_time=raw,zero_step=zero,y=y[va],energy=aux['energy'],precision=aux['precision'])
-        cm=metric(y[va],pred);records.append({'seed':seed,'selected_epochs':inner['selected_epochs'],'inner_curve':inner['curve'],'refit_curve':state['curve'],'metrics':cm,'delta':cm['score']-bm['score'],'raw_metrics':metric(y[va],compose(parent,raw)),'zero_step_metrics':metric(y[va],compose(parent,zero)),'checkpoint_sha256':sha(f),'roundtrip_exact':True,'parameters':state['parameters']})
+        re,rs=load(f);q,_=evaluate(re,rs,x[va],parent[:,1],pack['w07_components_valid']);assert np.array_equal(q,raw)
+        np.savez_compressed(dest/f'pred_{seed}.npz',valid=va,parent=parent,pred=pred,raw_time=raw,zero_step=zero,y=y[va],components=pack['w07_components_valid'],energy=aux['energy'],precision=aux['precision'],weights=aux['weights'],disagreement=aux['disagreement'])
+        cm=metric(y[va],pred);records.append({'seed':seed,'selected_epochs':inner['selected_epochs'],'inner_curve':inner['curve'],'refit_curve':state['curve'],'metrics':cm,'delta':cm['score']-bm['score'],'raw_metrics':metric(y[va],compose(parent,raw)),'zero_step_metrics':metric(y[va],compose(parent,zero)),'weight_mean':aux['weights'].mean(0).tolist(),'precision_mean':aux['precision'].mean(0).tolist(),'checkpoint_sha256':sha(f),'roundtrip_exact':True,'parameters':state['parameters']})
         preds.append(t);print('FIT_COMPLETE',arm,fold,seed,records[-1]['delta'],flush=True)
     pred=compose(parent,np.mean(preds,axis=0));cm=metric(y[va],pred)
     np.savez_compressed(dest/'ensemble.npz',valid=va,parent=parent,pred=pred,y=y[va])
@@ -151,9 +157,12 @@ def smoke(folder,fold,out):
     root,m,pack=g0(folder,fold);x,y,names=data(m);groups=[[names.index(n) for n in g] for g in GROUPS]
     c,jobs=definition();assert all(j['rebuilt_job'] in jobs for j in c['members'] if 'rebuilt_job' in j)
     tr=pack['train'][:64];va=pack['valid'][:8];p=np.full(64,float(np.median(y[tr,1])))
-    net,state=fit(x[tr],y[tr,1],p,groups,{'attention':True,'steps':3,'aux':.01},26100101,epochs=2)
+    # Synthetic component geometry exactly reconstructs p under frozen weights.
+    d1=.01*np.tanh(x[tr,0]);d2=.01*np.tanh(x[tr,1]);d3=-(.35*d1+.15*d2)/.5
+    comp=p[:,None]*(1+np.column_stack([d1,d2,d3]));cv=np.tile(float(np.median(y[tr,1])),(8,3))
+    net,state=fit(x[tr],y[tr,1],p,comp,groups,{'attention':True,'steps':3,'aux':.01},26100101,epochs=2)
     dest=Path(out);dest.mkdir(parents=True,exist_ok=True);f=dest/'smoke.pt';torch.save({'weights':net.state_dict(),'state':state},f)
-    q,_=evaluate(net,state,x[va],p[:8]);m2,s2=load(f);q2,_=evaluate(m2,s2,x[va],p[:8]);assert np.array_equal(q,q2)
+    pv=np.full(8,float(np.median(y[tr,1])));q,_=evaluate(net,state,x[va],pv,cv);m2,s2=load(f);q2,_=evaluate(m2,s2,x[va],pv,cv);assert np.array_equal(q,q2)
     write(dest/'SMOKE.json',{'status':'completed','actual_training_rows':64,'epochs':2,'query_rows':8,'checkpoint_roundtrip_exact':True,'parent_context':m['key'],'w07_member_count':len(c['members']),'scope':'Engineering smoke, not a scored candidate'})
     print('REAL_FIT_RELOAD_SMOKE_PASSED',flush=True)
 

@@ -1,0 +1,20 @@
+{
+  "generation": 1,
+  "parent_run": 36745057534,
+  "review_path": "review_g00.json",
+  "reason": "g00 residual-state family selected epoch0 for all 20 seed-fold fits; feedback-generated g01 tests bounded conditional redistribution among exact W07b component families.",
+  "feedback_review": {
+    "summary_sha256": "df45c376ab8937af664d74f4beb5a8a9a307e6de4a8f5647ff7cd7fd4238a7a5",
+    "observed": "Training WMAPE improved while inner-stop WMAPE worsened for every g00 fit; PC energy fell without target gain. Outer development diagnostics show B/base7/top16 complementarity.",
+    "decision": "Replace arbitrary residual state with W07b component-mixture logits; preserve exact frozen-parent zero point and parent artifacts."
+  },
+  "structural_change": "Use calibrated B/base7/top16 predictions as observable components. Learn bounded row-conditional simplex redistribution; PC state is mixture logits and reconstructs component disagreement; Attention weights only disagreement precision.",
+  "source_sha256": {
+    "model.py": "2f255d7ab8eac5a5d8fbea3562513b9ee9c40b786b96f83087f7db49649d73e4",
+    "night.py": "a765f13fcf7906dc18a89f54a3703b4d8cdda1e34befe34fc0c40f65ad2d5cc4",
+    "tests/test_night.py": "b449aa9749fec30011739ae6b0916344b9bc6638f92fbcbaaef13926e180473f"
+  },
+  "local_tests": "8 passed",
+  "local_fit_reload_rows": 64,
+  "no_competition_upload": true
+}
