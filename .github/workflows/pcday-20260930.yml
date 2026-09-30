@@ -31,8 +31,8 @@ jobs:
           files=sorted(root.glob('requests/r*.json'))
           r=json.loads(files[-1].read_text())
           assert r['id'] in (0,1) and r['stage'] in ('screen','confirm')
-          assert datetime.now(timezone.utc)<datetime.fromisoformat('2026-09-30T18:00:00+08:00')
-          assert r['deadline']=='2026-09-30T19:00:00+08:00' and r['no_competition_upload'] is True
+          assert datetime.now(timezone.utc)<datetime.fromisoformat('2026-09-30T21:15:00+08:00')
+          assert r['deadline']=='2026-09-30T22:00:00+08:00' and r['no_competition_upload'] is True
           assert set(r['islands'])<=set(['pc','attention','t2']) and r['islands']
           if r['id']==1:
               assert r['stage']=='confirm' and 't2' not in r['islands']
@@ -81,12 +81,12 @@ jobs:
           github-token: ${{ github.token }}
       - name: Run boundary and model tests
         run: python -m pytest work/pcday_20260930/tests -q
-      - name: Finite training with absolute 19:00 deadline
+      - name: Finite training with absolute 22:00 deadline
         shell: python
         run: |
           from datetime import datetime,timezone
           import subprocess,sys,os
-          remaining=(datetime.fromisoformat('2026-09-30T19:00:00+08:00')-datetime.now(timezone.utc)).total_seconds()
+          remaining=(datetime.fromisoformat('2026-09-30T22:00:00+08:00')-datetime.now(timezone.utc)).total_seconds()
           assert remaining>0,'User deadline passed'
           dest=f"work/pcday_20260930/runs/r0{os.environ['TRIAL']}_{os.environ['ISLAND']}_{os.environ['FOLD']}"
           cmd=[sys.executable,'-u','work/pcday_20260930/runner.py','--island',os.environ['ISLAND'],'--fold',os.environ['FOLD'],'--stage',os.environ['STAGE'],'--artifact','g00_parent','--output',dest]
