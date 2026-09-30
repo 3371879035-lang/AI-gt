@@ -1,0 +1,196 @@
+{
+  "primary_exact_direction": [
+    {
+      "k": 1.0,
+      "fold_wmape_iron": [
+        0.037510414349705735,
+        0.03736867256549381,
+        0.03713632970954896
+      ],
+      "fold_score_changes": [
+        0.009484791553244706,
+        0.002833909785201344,
+        -0.005078068580169348
+      ],
+      "mean_fold_score_change": 0.0024135442527589007
+    },
+    {
+      "k": 1.5,
+      "fold_wmape_iron": [
+        0.03755938326236423,
+        0.03737980195653479,
+        0.037094100373971976
+      ],
+      "fold_score_changes": [
+        0.007036345920320014,
+        0.0022774402331521976,
+        -0.002966601801320315
+      ],
+      "mean_fold_score_change": 0.0021157281173839657
+    },
+    {
+      "k": 2.5,
+      "fold_wmape_iron": [
+        0.03770011018077063,
+        0.03742535076119784,
+        0.03703476833794557
+      ],
+      "fold_score_changes": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_fold_score_change": 0.0
+    },
+    {
+      "k": 3.0,
+      "fold_wmape_iron": [
+        0.037790546554924524,
+        0.03747113665597945,
+        0.037024512873671506
+      ],
+      "fold_score_changes": [
+        -0.004521818707694733,
+        -0.0022892947390808216,
+        0.0005127732137032159
+      ],
+      "mean_fold_score_change": -0.0020994467443574464
+    },
+    {
+      "k": 3.5,
+      "fold_wmape_iron": [
+        0.037883468669233755,
+        0.03752198754204418,
+        0.037032658680879564
+      ],
+      "fold_score_changes": [
+        -0.009167924423156282,
+        -0.004831839042317154,
+        0.0001054828533002955
+      ],
+      "mean_fold_score_change": -0.00463142687072438
+    },
+    {
+      "k": 4.0,
+      "fold_wmape_iron": [
+        0.03798250425192537,
+        0.0375841964355088,
+        0.0370681732984315
+      ],
+      "fold_score_changes": [
+        -0.014119703557737007,
+        -0.007942283715548296,
+        -0.0016702480242963835
+      ],
+      "mean_fold_score_change": -0.007910745099193895
+    }
+  ],
+  "baseline_k2p5_fold_wmape": [
+    0.03770011018077063,
+    0.03742535076119784,
+    0.03703476833794557
+  ],
+  "matched_parent_exact_in_all_folds": true,
+  "all_ancestors_fold_local": true,
+  "validation_is_historically_reused_development_data": true,
+  "official_score": null,
+  "artifact_audit_sha256": "42d639ec38fcfd9550032c7432e4b637c64e6057f0bcd7dfdf218b8677fd161f",
+  "findings": [
+    "The original strong model saw every local validation label; the old proxy overshoot result cannot be treated as validation evidence.",
+    "Actual exact-direction k3.5 worsens two folds and improves one; it remains a risk candidate, not a validated improvement.",
+    "V17 outputs and model file genuinely exist; high prediction correlation alone does not prove lack of useful residual information.",
+    "Cached-output assembly and an algebraic identity alone do not establish learned model provenance; independent V20Y parameter predictions match the claimed Iron direction within 5e-10 tons.",
+    "Iron-NN and lineB used the same full-data fitted parent, so their relative comparisons need correction; the large observed NN error still rejects only that tested recipe, not all Iron neural networks.",
+    "Original W07b and the old combined ticket use test-batch mean correction and cached predictions. Newly generated combinations below use parameter inference and a fixed training-only correction.",
+    "All reported Iron unit changes are tons; all duration changes are minutes.",
+    "Best-score retention does not eliminate wasted submission slots or reproduction/compliance obligations."
+  ],
+  "updated_five_selection": [
+    "01_T2W07b_TrainCal_Rebuilt",
+    "02_deep_c238_Rebuilt",
+    "03_narrow_c41_Rebuilt",
+    "04_IronK3p5_Parameter_Rebuilt",
+    "05_IronK3p5_x_W07bTrainCal_Rebuilt"
+  ],
+  "selection_reason": "Keep three Time alternatives and add one orthogonal Iron direction plus its joint test; do not spend three slots on near-identical k values.",
+  "nn_recomparison_to_actual_local_parent": [
+    {
+      "fold": "dev0",
+      "scope": "iron",
+      "member_wmape_iron": 0.10476001333661566,
+      "correct_fold_local_parent_wmape_iron": 0.03770011018077063,
+      "member_error_ratio_to_correct_parent": 2.778772073458016,
+      "archived_cache_sha256": {
+        "iron_nn_cache_iron_dev0_262401.npz": "ae1529266ceab8d4633fce92ff7160968124a6addeacc84b15ebcbb0ce2f8ff4",
+        "iron_nn_cache_iron_dev0_262402.npz": "13ce96a5fca7eb7f4bd54f869fc6a8030a37af905f14e27bb093100db4e55c8b",
+        "iron_nn_cache_iron_dev0_262403.npz": "3dacb56e6f9669d9ef4bd64eca7465d2739fec55773cff2819cdbe7768210d09"
+      },
+      "scope_limit": "One existing Time-feature recipe reused for Iron, not proof that all Iron neural models fail; concurrent shared Torch RNG in the original script."
+    },
+    {
+      "fold": "dev1",
+      "scope": "iron",
+      "member_wmape_iron": 0.11422411133589364,
+      "correct_fold_local_parent_wmape_iron": 0.03742535076119784,
+      "member_error_ratio_to_correct_parent": 3.0520518582372205,
+      "archived_cache_sha256": {
+        "iron_nn_cache_iron_dev1_262401.npz": "96c1206c605ba87d22821758ac9adb4fe68df6be6045ec2a769c9ade9bc7ef2f",
+        "iron_nn_cache_iron_dev1_262402.npz": "a2e8552d368611ec2898cb581e69f6becbcbe509bdcd54330499df37f4ad19e3",
+        "iron_nn_cache_iron_dev1_262403.npz": "b0b5acdaa27af46171666b92098cdf76c35bdd355cba1057817a5c86e58d9ac3"
+      },
+      "scope_limit": "One existing Time-feature recipe reused for Iron, not proof that all Iron neural models fail; concurrent shared Torch RNG in the original script."
+    },
+    {
+      "fold": "dev2",
+      "scope": "iron",
+      "member_wmape_iron": 0.11064596143176703,
+      "correct_fold_local_parent_wmape_iron": 0.03703476833794557,
+      "member_error_ratio_to_correct_parent": 2.9876239651916476,
+      "archived_cache_sha256": {
+        "iron_nn_cache_iron_dev2_262401.npz": "89991f0e74620dc936b6a49f885a40d7826dd4ba03d87dfdffb1894f1fc9787d",
+        "iron_nn_cache_iron_dev2_262402.npz": "8ccad0fa068e2c522659687f0347c4368b12272b23535786689e55dd47409635",
+        "iron_nn_cache_iron_dev2_262403.npz": "058e388d2220b162987a49092b1a6c28f76077fe98b71374bdedd37998a8c8a3"
+      },
+      "scope_limit": "One existing Time-feature recipe reused for Iron, not proof that all Iron neural models fail; concurrent shared Torch RNG in the original script."
+    },
+    {
+      "fold": "dev0",
+      "scope": "both",
+      "member_wmape_iron": 0.10560881625302102,
+      "correct_fold_local_parent_wmape_iron": 0.03770011018077063,
+      "member_error_ratio_to_correct_parent": 2.8012866738752398,
+      "archived_cache_sha256": {
+        "iron_nn_cache_both_dev0_262401.npz": "96b67ff2219a2cdf560d7ac1ea70d5babb6e546c8bfe60b553db39a5628e3a53",
+        "iron_nn_cache_both_dev0_262402.npz": "47f5cf98335b3da6a90ac613489101c8218e87dafe18ffd2acda5538b4993109",
+        "iron_nn_cache_both_dev0_262403.npz": "3ea1ff28df52fd317ba11b901359cd69b9215214ba290d2202b118745fe00ad2"
+      },
+      "scope_limit": "One existing Time-feature recipe reused for Iron, not proof that all Iron neural models fail; concurrent shared Torch RNG in the original script."
+    },
+    {
+      "fold": "dev1",
+      "scope": "both",
+      "member_wmape_iron": 0.11373034883130509,
+      "correct_fold_local_parent_wmape_iron": 0.03742535076119784,
+      "member_error_ratio_to_correct_parent": 3.0388585949933,
+      "archived_cache_sha256": {
+        "iron_nn_cache_both_dev1_262401.npz": "d8a1c21b9cd5435dfaa98dfc817eadac7ecde0a1a5dd0d33d77cd8c685ded116",
+        "iron_nn_cache_both_dev1_262402.npz": "45284b2a4db2e7d8c6256fd5fd36caf4ecc7b96ec6c5e6cc4a70da126758bd76",
+        "iron_nn_cache_both_dev1_262403.npz": "b0869481d05df803459efaaaf1f812587f323a151d54eb587ac34bda094872b1"
+      },
+      "scope_limit": "One existing Time-feature recipe reused for Iron, not proof that all Iron neural models fail; concurrent shared Torch RNG in the original script."
+    },
+    {
+      "fold": "dev2",
+      "scope": "both",
+      "member_wmape_iron": 0.11008790508025637,
+      "correct_fold_local_parent_wmape_iron": 0.03703476833794557,
+      "member_error_ratio_to_correct_parent": 2.972555520685168,
+      "archived_cache_sha256": {
+        "iron_nn_cache_both_dev2_262401.npz": "52bb4abdff74df55170e908b0f83b301a31ffacc13e09e63d226341d094589d7",
+        "iron_nn_cache_both_dev2_262402.npz": "fb385ccc61d857a1945a4996b4b6d57af5e3e5e6ce839828c3a2059558ba37c3",
+        "iron_nn_cache_both_dev2_262403.npz": "b06fc7a4e5a454d0b61a05d49713db5171506baeff9578ff7a37ba182a8bfd8a"
+      },
+      "scope_limit": "One existing Time-feature recipe reused for Iron, not proof that all Iron neural models fail; concurrent shared Torch RNG in the original script."
+    }
+  ]
+}
