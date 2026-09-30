@@ -1,11 +1,11 @@
-"""Daytime continuation: immutable parent evidence and strict 19:00 stop."""
+"""Daytime continuation: immutable parent evidence and strict 22:00 stop."""
 from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 import hashlib, json, os, importlib.util
 import numpy as np
-DEADLINE='2026-09-30T19:00:00+08:00'
-LAST_NEW='2026-09-30T18:00:00+08:00'
+DEADLINE='2026-09-30T22:00:00+08:00'
+LAST_NEW='2026-09-30T21:15:00+08:00'
 SOURCE_RUN=36594521963
 GROUPS=[['cold_air_press','hot_air_press','furnace_top_press','upper_press_diff','lower_press_diff','total_press_diff','air_press_ratio'],['hot_air_temp','furnace_top_temp_avg','furnace_throat_temp','air_speed'],['pig','all_quality','consumption','fuel_rate','coke_rate','coal_rate','gas_rate','humidity'],['air_volume','oxygen','spout_no']]
 TARGETS=['tap_iron','tap_time_len']
@@ -16,7 +16,7 @@ def check_time(now=None, *, new=False):
     return current<datetime.fromisoformat(LAST_NEW if new else DEADLINE)
 
 def guard():
-    if not check_time():raise TimeoutError('User 19:00 deadline reached')
+    if not check_time():raise TimeoutError('User 22:00 deadline reached')
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read(path):return json.loads(Path(path).read_text(encoding='utf-8'))
