@@ -30,7 +30,7 @@ jobs:
           root=Path('work/pcday_20260930')
           files=sorted(root.glob('requests/r*.json'))
           r=json.loads(files[-1].read_text())
-          assert r['id'] in (0,1,2) and r['stage'] in ('screen','confirm','multi')
+          assert r['id'] in (0,1,2,3) and r['stage'] in ('screen','confirm','multi')
           assert datetime.now(timezone.utc)<datetime.fromisoformat('2026-09-30T21:15:00+08:00')
           assert r['deadline']=='2026-09-30T22:00:00+08:00' and r['no_competition_upload'] is True
           old={'pc','attention','t2'}; new={'seed8','r09','common'}
@@ -43,7 +43,7 @@ jobs:
                   eligible=[{v['id'] for v in q['records'] if v['delta']>0 and any(w['delta']>0 for w in v.get('workers',[]))} for q in reports]
                   assert eligible[0]&eligible[1], 'No same-arm positive two-fold signal to confirm'
               assert r.get('review_path') and (root/r['review_path']).exists()
-          if r['id']==2:
+          if r['id'] in (2,3):
               assert r['stage']=='multi' and set(r['islands'])<=new
           matrix={'include':[{'island':i,'fold':f} for i in r['islands'] for f in ['dev0','dev1']]}
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
