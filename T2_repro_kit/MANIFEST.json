@@ -1,0 +1,49 @@
+{
+  "candidate": "求放过_T2_6seed_ProductTime_322",
+  "official": {
+    "split": "synthetic_round2_v2",
+    "samples": 322,
+    "wmape_iron": 0.035057,
+    "wmape_time": 0.034711,
+    "score": 96.5116,
+    "source": "user-reported official feedback"
+  },
+  "submitted_result_csv_sha256": "1716f4bad0db4424c33f5f97356b4a17241df95da66eaed946729a70f678837a",
+  "formula": "pred_tap_time_len = 0.5*MDV2_time + 0.5*mean(pred_time of experts 260927,260928,260931,260932,260933,260934); pred_tap_iron = champion iron (unchanged)",
+  "experts": {
+    "260927": {
+      "npz": "experts/pred_260927.npz",
+      "sha256": "e8b9dd5c01d654ae93e40eff1a4740839036b065809aa83b46c6b733938db709"
+    },
+    "260928": {
+      "npz": "experts/pred_260928.npz",
+      "sha256": "44fbd251b460cb50f321045364753c99b6b61f874d74679cfb344ad4065abfa8"
+    },
+    "260931": {
+      "npz": "experts/pred_260931.npz",
+      "sha256": "47743d670f29e6af9082be50279b41591d937ea9d04f8f5f275990999c183f5e"
+    },
+    "260932": {
+      "npz": "experts/pred_260932.npz",
+      "sha256": "1c75b5ceefad460a957bba02b12a9466f6b9f241a7b7da211fd4e41cbe22dbe3"
+    },
+    "260933": {
+      "npz": "experts/pred_260933.npz",
+      "sha256": "4a196ae471e3337808c3daf17d45a3c10016cc40d7ea85ee9ce163537165b960"
+    },
+    "260934": {
+      "npz": "experts/pred_260934.npz",
+      "sha256": "36faac69c614bbf1f11e6506f5923be450b10f2fa875b3d8a3c0e59e9deee013"
+    }
+  },
+  "baseline": {
+    "npz": "baseline/mdv2_time.npz",
+    "sha256": "45dd9354fdcb77a1bbf75470be48064f3358941338f38c4b8fbeacc9828c3c65",
+    "derivation": "base_time = 2*champion_time - mean(expert_time 260927,260928); verified max|reconstructed-published|=0.0"
+  },
+  "champion_iron": {
+    "csv": "champion/ProductAugmented_322_result.csv",
+    "sha256": "41a5239c34e12264896b05fc9a7c507457691f999a2fb71a51baf9d3cd21e729"
+  },
+  "no_training_required": true
+}
