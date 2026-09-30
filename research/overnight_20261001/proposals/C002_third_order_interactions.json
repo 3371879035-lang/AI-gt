@@ -1,0 +1,179 @@
+{
+  "batch": "C002",
+  "created_at": "2026-09-30T16:41:38.342662+00:00",
+  "experiments": [
+    {
+      "experiment_id": "C007_ThirdOrderParentTime",
+      "mechanism_id": "C007_ThirdOrderParentTime",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": null,
+      "family": "tensor_interaction",
+      "config": {
+        "family": "tensor_interaction",
+        "degree": 3,
+        "rank": 6,
+        "origin": "parent",
+        "task_weights": [
+          0,
+          1
+        ],
+        "max_epochs": 250,
+        "patience": 35,
+        "eval_every": 5,
+        "batch_size": 128,
+        "lr": 0.002,
+        "weight_decay": 0.05
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "Distinct-feature third-order interaction factors may expose structure not learned by plain grouped point predictors; additive control tests ordinary residual correction.",
+      "structural_edit": "Low-rank sums over i<j<k feature triples; repeated indices exactly removed by Newton identities",
+      "component_edits": [
+        "input/distinct_feature_three_way_interactions",
+        "backbone/low_rank_factorization"
+      ],
+      "tags": [
+        "existing_direction",
+        "tensor_interaction"
+      ],
+      "priority": 6,
+      "experiment_order": 6,
+      "estimated_cost_seconds": 200.0,
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent"
+      ],
+      "external_evidence_refs": [
+        "FIRST_BATCH_REVIEW.json",
+        "old pair-factor models are not evidence of third-order success"
+      ],
+      "claims_scope": "LOCAL ONLY; same canonical parent and historically reused partitions; not a new independent test"
+    },
+    {
+      "experiment_id": "C008_ThirdOrderIndependent",
+      "mechanism_id": "C008_ThirdOrderIndependent",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": null,
+      "family": "tensor_interaction",
+      "config": {
+        "family": "tensor_interaction",
+        "degree": 3,
+        "rank": 6,
+        "origin": "independent",
+        "task_weights": [
+          1,
+          1
+        ],
+        "max_epochs": 250,
+        "patience": 35,
+        "eval_every": 5,
+        "batch_size": 128,
+        "lr": 0.002,
+        "weight_decay": 0.05
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "Distinct-feature third-order interaction factors may expose structure not learned by plain grouped point predictors; additive control tests ordinary residual correction.",
+      "structural_edit": "Low-rank sums over i<j<k feature triples; repeated indices exactly removed by Newton identities",
+      "component_edits": [
+        "input/distinct_feature_three_way_interactions",
+        "backbone/low_rank_factorization"
+      ],
+      "tags": [
+        "independent_origin",
+        "tensor_interaction"
+      ],
+      "priority": 7,
+      "experiment_order": 7,
+      "estimated_cost_seconds": 200.0,
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent"
+      ],
+      "external_evidence_refs": [
+        "FIRST_BATCH_REVIEW.json",
+        "old pair-factor models are not evidence of third-order success"
+      ],
+      "claims_scope": "LOCAL ONLY; same canonical parent and historically reused partitions; not a new independent test"
+    },
+    {
+      "experiment_id": "C009_AdditiveParentControl",
+      "mechanism_id": "C009_AdditiveParentControl",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": null,
+      "family": "tensor_interaction",
+      "config": {
+        "family": "tensor_interaction",
+        "degree": 1,
+        "rank": 6,
+        "origin": "parent",
+        "task_weights": [
+          0,
+          1
+        ],
+        "max_epochs": 250,
+        "patience": 35,
+        "eval_every": 5,
+        "batch_size": 128,
+        "lr": 0.002,
+        "weight_decay": 0.05
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "Distinct-feature third-order interaction factors may expose structure not learned by plain grouped point predictors; additive control tests ordinary residual correction.",
+      "structural_edit": "Additive physical-loss control with no triple interactions",
+      "component_edits": [
+        "input/distinct_feature_three_way_interactions",
+        "backbone/low_rank_factorization"
+      ],
+      "tags": [
+        "control",
+        "existing_direction"
+      ],
+      "priority": 8,
+      "experiment_order": 8,
+      "estimated_cost_seconds": 200.0,
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent"
+      ],
+      "external_evidence_refs": [
+        "FIRST_BATCH_REVIEW.json",
+        "old pair-factor models are not evidence of third-order success"
+      ],
+      "claims_scope": "LOCAL ONLY; same canonical parent and historically reused partitions; not a new independent test"
+    }
+  ],
+  "causal_feedback_path": "D:\\AI+钢铁\\research\\overnight_20261001\\FIRST_BATCH_REVIEW.json",
+  "causal_feedback_hash": "ef2591b725014024c9ddef1bc0bba932fc13d02598aec404f5b0d426ce1938ca"
+}

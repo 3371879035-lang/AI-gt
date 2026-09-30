@@ -1,0 +1,120 @@
+2026-10-01 exploration engine: execution contract and evidence limits
+
+The implemented recursive object is now the exploration policy, not just the
+next item in a three-template scheduler. A policy has a stable ID and explicit
+exploitation/novelty/cost coefficients, protected Attention and independent-root
+shares, stall patience and an effective component-edit budget. Feedback creates
+bounded candidate edits to that policy. Every candidate, reason, observation
+prefix, replay trace, selected edit and next deployment is recorded.
+
+Interfaces
+  make_nodes(completed_fold_records)
+  mutate_policies(incumbent, visible_nodes, seed=261001, count=8)
+  replay(policy, nodes, initial_visible=(), budget_seconds=None)
+  evolve(records, incumbent=None, budget_seconds=None, seed=261001, edit_history=None)
+  critic_proposal(proposal, policy, discovery_nodes)
+  rank_pending(job_paths, deployed_policy_dict_or_path, completed_fold_records)
+  python exploration.py update --root <this research root>
+
+The update CLI writes exploration_feedback.json, deployed_policy.json and
+append-only policy_history.jsonl. The runner must record policy_id and enforce
+critic_proposal before queueing a Codex-authored new mechanism. This module
+does not start training, call an API or synthesize new model code.
+
+rank_pending returns executable Path objects in mutable-policy order. It uses
+completed local feedback and frozen proposal cost estimates/tags only. Unknown
+dependencies and retired unchanged mechanisms remain on disk but are omitted
+from the returned executable list. The runner should log blocked-pending counts.
+Simulated allocation while ranking is not a simulated future reward. Six initial
+single-seed mechanisms are recorded as exploratory evidence; the incumbent policy
+is retained until the suffix has at least two complete multi-seed nodes. Even then
+selection remains retrospective fitting, never an independently verified policy.
+
+Record contract
+Required fields are experiment_id, parent_id, parent_recipe_hash, protocol_hash,
+source_hash, family, seed, split, expected_splits, status, protocol_valid,
+metrics, compute_cost, structural_edit, hypothesis, observed_history_ids and
+experiment_order. metrics contains metric_name, direction lower/higher, unit,
+train, select, test and parent_test; compute_cost contains wall_seconds.
+Expected splits must all complete before a seed is evidence. Recommended fields
+are recipe_hash, mechanism_id, mechanism_parent_experiment, estimated_cost_seconds,
+tags (attention, independent_origin), selected_epochs and evidence_group.
+
+observed_history_ids are discovery-node IDs actually imported into this tree.
+Historical documents, official receipts, failed/invalid-run logs and missing
+old nodes belong in external_evidence_refs for Codex to read, not fabricated
+scored nodes. A missing prerequisite blocks that branch during replay; its
+unknown outcome is never filled by zero or a guessed gain. The engine deliberately
+does not infer an entire tree from narrative summaries.
+
+Leakage and causality boundary
+Mutation generation sees only the first chronological half of completed nodes.
+Policy candidates are frozen before suffix replay. During replay each decision
+uses only then-visible compatible-context feedback and proposal cost estimates.
+The selected node's outcome is revealed afterwards. Its measured work cost is
+used for observed-node budget accounting, not a forecast of parallel wall time.
+Protected shares cannot force a previously retired unchanged mechanism to run;
+the Attention family retains allocation for a genuinely new mechanism.
+
+The best suffix discovery-area result selects a deployable policy; ties preserve
+the incumbent. This is retrospective policy fitting within the realized history.
+It is not independent-world validation or proof of prospective improvement.
+The next actual batch must establish whether deployment helped. New folds and
+seeds on the same reused dataset do not create independent historical worlds.
+Official scores are excluded from the metric projection and mutation randomness.
+
+Legacy dual-target worker records are projected in memory through their frozen
+jobs/<job_id>.json config.task_weights. train/select/test/parent_test use weighted
+WMAPE derived from the corresponding *_full metrics. [1,1] becomes wmape_mean;
+[0,1] remains wmape_time. The K3/K0 diagnostic uses the same objective. Future
+worker records may declare task_weights directly, but cannot disagree with their
+frozen job. Missing objective/full metrics fail closed rather than reuse a wrong
+Time-only scalar. Original files are never rewritten. feedback_projections stores
+each raw record SHA-256, projection rule, frozen job hash and objective weights.
+Mechanism evidence remains isolated by target objective. Scheduling additionally
+uses full local two-target score delta / 100 as a common fraction-valued benefit;
+this is separate from weighted-objective gains and is never an official score.
+
+RRSI adaptation
+The critic rejects unverified protocols, leakage, duplicate effective recipes,
+over-budget component edits and unmodified retired mechanisms. The edit budget
+can shrink when work is productive and expand when mechanisms stall, within
+one to three components. Seed confirmations are explicitly labelled and do not
+become new mechanisms. A single complete seed with all three expected folds
+negative and no recorded positive same-checkpoint K3-vs-K0 mechanism signal can
+already retire the recipe; extra seeds are not compulsory before a pivot. Mixed
+folds or a positive mechanism signal may retain optional confirmation budget.
+K3-vs-K0 is a fixed diagnostic, not the best post-hoc choice among K values, and
+three folds are not three independent worlds. Missing diagnostics are unknown,
+not proof that no mechanism exists. Two negative seed means can also retire the
+current recipe without erasing a positive internal mechanism diagnostic. Multiple
+unproductive substantive nodes retire an unchanged mechanism in its local parent
+context, while permitting a new objective/representation/origin within the family.
+All-epoch-zero, zero-gain results are recorded as parent fallback, not learning.
+
+Read historical evidence
+  research/next_structural_20261001/AUDIT_AND_NEXT_PLAN.json
+  research/overnight_20260930/REVIEW_B015.json
+  research/overnight_20260930/REVIEW_B017.json
+  research/submission_feedback_20261001/MATCHED_OFFICIAL_RECEIPTS.json
+
+B015 noise-prediction families were valid negative local experiments. B017's
+canonical expert-bank Attention gain came from one of six cases, five others
+used the zero-update parent; its reused confirmation was negative. Those facts
+justify changing supervision rather than reopening the identical zero residual
+or Gaussian denoising mechanism under a new name. The latest matched receipt
+belongs to TrainCal, but the receipt is not used to choose any policy or target.
+
+Independent-origin proposal distinct from previous tensor spline/noise/ordinal
+residual mechanisms: a continuous conditional density for physical Time,
+trained directly on fold-training labels; infer its conditional median. Compare
+one-location L1, one-component density and a small mixture on identical splits.
+The new object is the continuous target distribution, not duration-bin class
+membership, Gaussian-noise prediction, or a fixed parent's residual. This is a
+testable proposal with unknown efficacy, not a promised score gain. The separate
+target-conditioned joint energy branches can use the same direct-target controls.
+
+The implementation adapts Dream-RSI/RRSI concepts to this competition. It is not
+a claim to reproduce every component of either paper or to operate an autonomous
+external LLM. Codex remains the explicitly identified author of model hypotheses
+after reading the actual batch feedback and representative curves.

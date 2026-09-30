@@ -1,0 +1,302 @@
+{
+  "batch": "C003",
+  "created_at": "2026-09-30T16:47:24.016847+00:00",
+  "experiments": [
+    {
+      "experiment_id": "C010_AttentionFactorBalanced",
+      "mechanism_id": "C010_AttentionFactorBalanced",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C001_AttentionJointPC",
+      "family": "factor_pc",
+      "config": {
+        "family": "factor_pc",
+        "dim": 12,
+        "max_epochs": 180,
+        "eval_every": 5,
+        "patience": 35,
+        "min_epochs": 20,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": true,
+        "factor_basis": "common_contrast",
+        "scale_factors": true,
+        "factor_scale_floor": 0.1
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "PC K3 has positive same-weight task signal yet loses to T2; train-only common/contrast factor scaling changes target-conditioned energy geometry. Rotation alone is a control, not a claimed new learning mechanism.",
+      "structural_edit": "Invertible train-only common/contrast target coordinates with factor-variance balance",
+      "component_edits": [
+        "target/energy_geometry"
+      ],
+      "tags": [
+        "attention",
+        "predictive_coding",
+        "independent_origin"
+      ],
+      "priority": 0,
+      "experiment_order": 9,
+      "estimated_cost_seconds": 700.0,
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl"
+      ],
+      "external_evidence_refs": [
+        "FIRST_BATCH_REVIEW.json",
+        "LOCAL_SUMMARY.json",
+        "factor tests actual training logtarget correlation=.542917, residual correlation=.349428; not extreme collinearity"
+      ],
+      "claims_scope": "LOCAL ONLY; same canonical parent/protocol; no unseen-world validation; do not claim fixed transform itself is full Dream-RSI or a proven gain"
+    },
+    {
+      "experiment_id": "C011_AttentionRotationControl",
+      "mechanism_id": "C011_AttentionRotationControl",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C001_AttentionJointPC",
+      "family": "factor_pc",
+      "config": {
+        "family": "factor_pc",
+        "dim": 12,
+        "max_epochs": 180,
+        "eval_every": 5,
+        "patience": 35,
+        "min_epochs": 20,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": true,
+        "factor_basis": "common_contrast",
+        "scale_factors": false,
+        "factor_scale_floor": 0.1
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "PC K3 has positive same-weight task signal yet loses to T2; train-only common/contrast factor scaling changes target-conditioned energy geometry. Rotation alone is a control, not a claimed new learning mechanism.",
+      "structural_edit": "Invertible unscaled rotation control",
+      "component_edits": [
+        "target/energy_geometry"
+      ],
+      "tags": [
+        "attention",
+        "control",
+        "independent_origin"
+      ],
+      "priority": 1,
+      "experiment_order": 10,
+      "estimated_cost_seconds": 700.0,
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl"
+      ],
+      "external_evidence_refs": [
+        "FIRST_BATCH_REVIEW.json",
+        "LOCAL_SUMMARY.json",
+        "factor tests actual training logtarget correlation=.542917, residual correlation=.349428; not extreme collinearity"
+      ],
+      "claims_scope": "LOCAL ONLY; same canonical parent/protocol; no unseen-world validation; do not claim fixed transform itself is full Dream-RSI or a proven gain"
+    },
+    {
+      "experiment_id": "C012_AttentionFactorParentTime",
+      "mechanism_id": "C012_AttentionFactorParentTime",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C004_AttentionParentTime",
+      "family": "factor_pc",
+      "config": {
+        "family": "factor_pc",
+        "dim": 12,
+        "max_epochs": 180,
+        "eval_every": 5,
+        "patience": 35,
+        "min_epochs": 20,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          0,
+          1
+        ],
+        "origin": "parent",
+        "target_steps": 3,
+        "attention": true,
+        "factor_basis": "common_contrast",
+        "scale_factors": true,
+        "factor_scale_floor": 0.1,
+        "parent_context": true
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "PC K3 has positive same-weight task signal yet loses to T2; train-only common/contrast factor scaling changes target-conditioned energy geometry. Rotation alone is a control, not a claimed new learning mechanism.",
+      "structural_edit": "Invertible train-only common/contrast target coordinates with factor-variance balance",
+      "component_edits": [
+        "target/energy_geometry",
+        "input/honest_OOF_parent_context"
+      ],
+      "tags": [
+        "attention",
+        "predictive_coding",
+        "existing_direction"
+      ],
+      "priority": 2,
+      "experiment_order": 11,
+      "estimated_cost_seconds": 700.0,
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl"
+      ],
+      "external_evidence_refs": [
+        "FIRST_BATCH_REVIEW.json",
+        "LOCAL_SUMMARY.json",
+        "factor tests actual training logtarget correlation=.542917, residual correlation=.349428; not extreme collinearity"
+      ],
+      "claims_scope": "LOCAL ONLY; same canonical parent/protocol; no unseen-world validation; do not claim fixed transform itself is full Dream-RSI or a proven gain"
+    }
+  ],
+  "causal_evidence_hash": "ef2591b725014024c9ddef1bc0bba932fc13d02598aec404f5b0d426ce1938ca",
+  "module_hash": "b81eb20cc3cb60ca5949b78c84047b3b826de5f075a7f5b7bac9bf379d81ecfe",
+  "tests": "6 target-coordinate tests and 55 combined checks passed; actual short-fit parent fallback, not a model efficacy claim"
+}

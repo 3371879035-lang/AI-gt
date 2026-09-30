@@ -1,0 +1,447 @@
+{
+  "batch": "C001",
+  "created_at": "2026-09-30T16:28:59.621179+00:00",
+  "experiments": [
+    {
+      "experiment_id": "C001_AttentionJointPC",
+      "mechanism_id": "C001_AttentionJointPC",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": null,
+      "family": "joint_pc",
+      "config": {
+        "family": "joint_pc",
+        "dim": 12,
+        "max_epochs": 180,
+        "eval_every": 5,
+        "patience": 35,
+        "min_epochs": 20,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": true
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "Joint target-conditioned energy may learn task-relevant inference, unlike input-only or artificial-noise PC.",
+      "structural_edit": "joint inferred target state and latent state",
+      "component_edits": [
+        "energy/target_state",
+        "training/objective"
+      ],
+      "tags": [
+        "attention",
+        "predictive_coding",
+        "independent_origin"
+      ],
+      "priority": 0,
+      "experiment_order": 0,
+      "estimated_cost_seconds": 1200.0,
+      "observed_history_ids": [],
+      "external_evidence_refs": [
+        "overnight_20260930 B015 Gaussian-denoiser failure",
+        "B017 input-latent PC inert/weak",
+        "matched receipts 20261001 W07b gain, deep network decline"
+      ],
+      "claims_scope": "LOCAL ONLY; reused historical dev partitions; not an untouched confirmation or official score"
+    },
+    {
+      "experiment_id": "C002_IndependentJointPC",
+      "mechanism_id": "C002_IndependentJointPC",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": null,
+      "family": "joint_pc",
+      "config": {
+        "family": "joint_pc",
+        "dim": 12,
+        "max_epochs": 180,
+        "eval_every": 5,
+        "patience": 35,
+        "min_epochs": 20,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": false
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "The same target/latent energy without Attention tests whether cross-group mixing helps.",
+      "structural_edit": "joint inferred target state and latent state",
+      "component_edits": [
+        "energy/target_state",
+        "training/objective"
+      ],
+      "tags": [
+        "predictive_coding",
+        "independent_origin"
+      ],
+      "priority": 1,
+      "experiment_order": 1,
+      "estimated_cost_seconds": 1200.0,
+      "observed_history_ids": [],
+      "external_evidence_refs": [
+        "overnight_20260930 B015 Gaussian-denoiser failure",
+        "B017 input-latent PC inert/weak",
+        "matched receipts 20261001 W07b gain, deep network decline"
+      ],
+      "claims_scope": "LOCAL ONLY; reused historical dev partitions; not an untouched confirmation or official score"
+    },
+    {
+      "experiment_id": "C003_IndependentK0Control",
+      "mechanism_id": "C003_IndependentK0Control",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": null,
+      "family": "joint_pc",
+      "config": {
+        "family": "joint_pc",
+        "dim": 12,
+        "max_epochs": 180,
+        "eval_every": 5,
+        "patience": 35,
+        "min_epochs": 20,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 0,
+        "attention": false
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "Same feedforward skeleton without energy updates controls for ordinary supervised feature learning.",
+      "structural_edit": "joint inferred target state and latent state",
+      "component_edits": [
+        "energy/target_state",
+        "training/objective"
+      ],
+      "tags": [
+        "control",
+        "independent_origin"
+      ],
+      "priority": 2,
+      "experiment_order": 2,
+      "estimated_cost_seconds": 1200.0,
+      "observed_history_ids": [],
+      "external_evidence_refs": [
+        "overnight_20260930 B015 Gaussian-denoiser failure",
+        "B017 input-latent PC inert/weak",
+        "matched receipts 20261001 W07b gain, deep network decline"
+      ],
+      "claims_scope": "LOCAL ONLY; reused historical dev partitions; not an untouched confirmation or official score"
+    },
+    {
+      "experiment_id": "C004_AttentionParentTime",
+      "mechanism_id": "C004_AttentionParentTime",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": null,
+      "family": "joint_pc",
+      "config": {
+        "family": "joint_pc",
+        "dim": 12,
+        "max_epochs": 180,
+        "eval_every": 5,
+        "patience": 35,
+        "min_epochs": 20,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          0,
+          1
+        ],
+        "origin": "parent",
+        "target_steps": 3,
+        "attention": true
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "Honest parent-relative target inference may exploit residual structure while retaining the original Iron prediction.",
+      "structural_edit": "joint inferred target state and latent state",
+      "component_edits": [
+        "energy/target_state",
+        "training/objective"
+      ],
+      "tags": [
+        "attention",
+        "predictive_coding",
+        "existing_direction"
+      ],
+      "priority": 3,
+      "experiment_order": 3,
+      "estimated_cost_seconds": 1200.0,
+      "observed_history_ids": [],
+      "external_evidence_refs": [
+        "overnight_20260930 B015 Gaussian-denoiser failure",
+        "B017 input-latent PC inert/weak",
+        "matched receipts 20261001 W07b gain, deep network decline"
+      ],
+      "claims_scope": "LOCAL ONLY; reused historical dev partitions; not an untouched confirmation or official score"
+    },
+    {
+      "experiment_id": "C005_ConditionalDensityParent",
+      "mechanism_id": "C005_ConditionalDensityParent",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": null,
+      "family": "conditional_density",
+      "config": {
+        "family": "conditional_density",
+        "origin": "parent",
+        "parent_context": true,
+        "task_weights": [
+          0,
+          1
+        ],
+        "components": 3,
+        "width": 32,
+        "max_epochs": 200,
+        "patience": 35,
+        "eval_every": 5,
+        "batch_size": 128,
+        "lr": 0.002
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "Learn a continuous conditional residual distribution and deploy its median, instead of a noise predictor or ordinal residual.",
+      "structural_edit": "continuous conditional target CDF",
+      "component_edits": [
+        "target/conditional_distribution",
+        "decision/median"
+      ],
+      "tags": [
+        "density",
+        "existing_direction"
+      ],
+      "priority": 4,
+      "experiment_order": 4,
+      "estimated_cost_seconds": 1200.0,
+      "observed_history_ids": [],
+      "external_evidence_refs": [
+        "overnight_20260930 B015 Gaussian-denoiser failure",
+        "B017 input-latent PC inert/weak",
+        "matched receipts 20261001 W07b gain, deep network decline"
+      ],
+      "claims_scope": "LOCAL ONLY; reused historical dev partitions; not an untouched confirmation or official score"
+    },
+    {
+      "experiment_id": "C006_ConditionalDensityIndependent",
+      "mechanism_id": "C006_ConditionalDensityIndependent",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": null,
+      "family": "conditional_density",
+      "config": {
+        "family": "conditional_density",
+        "origin": "independent",
+        "task_weights": [
+          1,
+          1
+        ],
+        "components": 3,
+        "width": 32,
+        "max_epochs": 200,
+        "patience": 35,
+        "eval_every": 5,
+        "batch_size": 128,
+        "lr": 0.002
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "hypothesis": "An independent continuous density may learn a different conditional target structure than parent ensembles.",
+      "structural_edit": "continuous conditional target CDF",
+      "component_edits": [
+        "target/conditional_distribution",
+        "decision/median"
+      ],
+      "tags": [
+        "density",
+        "independent_origin"
+      ],
+      "priority": 5,
+      "experiment_order": 5,
+      "estimated_cost_seconds": 1200.0,
+      "observed_history_ids": [],
+      "external_evidence_refs": [
+        "overnight_20260930 B015 Gaussian-denoiser failure",
+        "B017 input-latent PC inert/weak",
+        "matched receipts 20261001 W07b gain, deep network decline"
+      ],
+      "claims_scope": "LOCAL ONLY; reused historical dev partitions; not an untouched confirmation or official score"
+    }
+  ],
+  "not_a_seed_parameter_sweep": true,
+  "confirmation_plan": "Additional seeds and W07b exact recipe comparison only after learning mechanism diagnostics; frozen finalists reuse historical confirmation honestly."
+}
