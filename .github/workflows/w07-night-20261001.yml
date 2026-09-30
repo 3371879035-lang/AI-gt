@@ -1,0 +1,190 @@
+name: W07b overnight verified structural research
+on:
+  push:
+    branches: [research/w07-night-20261001]
+    paths: ['work/w07night_20261001/requests/g*.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w07-night-20261001
+  cancel-in-progress: false
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      parent_run: ${{ steps.request.outputs.parent_run }}
+      generation: ${{ steps.request.outputs.generation }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: request
+        shell: python
+        run: |
+          from pathlib import Path
+          from datetime import datetime,timezone
+          import json,os
+          root=Path('work/w07night_20261001')
+          cfg=json.loads((root/'SESSION.json').read_text())
+          req=json.loads(sorted((root/'requests').glob('g*.json'))[-1].read_text())
+          assert req['generation'] in (0,1,2)
+          assert datetime.now(timezone.utc)<datetime.fromisoformat(cfg['deadline'])
+          if req['generation']>0:
+              assert req['parent_run']>0 and req['review_path'] and (root/req['review_path']).exists()
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f"parent_run={req['parent_run']}\ngeneration={req['generation']}\n")
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Install pinned CPU dependencies
+        run: |
+          python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0 catboost==1.2.8 pytest==9.0.2 threadpoolctl==3.6.0
+          python -m pip install torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: pcnight-g00-dev0-36594521963
+          path: g0
+          run-id: 36594521963
+          github-token: ${{ github.token }}
+      - name: Complete subsystem tests before fanout
+        run: python -m pytest work/w07night_20261001/tests -q
+      - name: Actual fit and checkpoint reload admission
+        run: python -u work/w07night_20261001/night.py smoke --g0 g0 --out admission
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w07-admission-${{ github.run_id }}
+          path: |
+            admission/
+            work/w07night_20261001/
+          retention-days: 7
+  parents:
+    needs: admission
+    if: needs.admission.outputs.parent_run == '0'
+    strategy:
+      fail-fast: true
+      max-parallel: 4
+      matrix:
+        fold: [dev0,dev1]
+        index: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Install pinned CPU dependencies
+        run: |
+          python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0 catboost==1.2.8 threadpoolctl==3.6.0
+          python -m pip install torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: pcnight-g00-${{ matrix.fold }}-36594521963
+          path: g0
+          run-id: 36594521963
+          github-token: ${{ github.token }}
+      - name: Fit frozen W07b parent component with absolute deadline
+        shell: python
+        env:
+          FOLD: ${{ matrix.fold }}
+          INDEX: ${{ matrix.index }}
+        run: |
+          import json,subprocess,sys,os
+          from datetime import datetime,timezone
+          c=json.load(open('work/w07night_20261001/SESSION.json'))
+          remaining=(datetime.fromisoformat(c['deadline'])-datetime.now(timezone.utc)).total_seconds()
+          assert remaining>0
+          cmd=[sys.executable,'-u','work/w07night_20261001/night.py','parent','--g0','g0','--fold',os.environ['FOLD'],'--index',os.environ['INDEX'],'--out','parent_out']
+          sys.exit(subprocess.run(cmd,timeout=min(remaining,1350)).returncode)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w07-parent-${{ matrix.fold }}-${{ matrix.index }}-${{ github.run_id }}
+          path: parent_out/
+          retention-days: 7
+  models:
+    needs: [admission,parents]
+    if: always() && needs.admission.result == 'success' && (needs.parents.result == 'success' || needs.parents.result == 'skipped')
+    strategy:
+      fail-fast: true
+      max-parallel: 4
+      matrix:
+        fold: [dev0,dev1]
+        arm: [direct,pc0,pc3,apc0,apc3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Install pinned CPU dependencies
+        run: |
+          python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0 catboost==1.2.8 threadpoolctl==3.6.0
+          python -m pip install torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: pcnight-g00-${{ matrix.fold }}-36594521963
+          path: g0
+          run-id: 36594521963
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w07-parent-${{ matrix.fold }}-*
+          path: parents
+          merge-multiple: true
+          run-id: ${{ needs.admission.outputs.parent_run != '0' && needs.admission.outputs.parent_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Fit and evaluate paired-seed mechanism
+        shell: python
+        env:
+          FOLD: ${{ matrix.fold }}
+          ARM: ${{ matrix.arm }}
+        run: |
+          import json,subprocess,sys,os
+          from datetime import datetime,timezone
+          c=json.load(open('work/w07night_20261001/SESSION.json'))
+          remaining=(datetime.fromisoformat(c['deadline'])-datetime.now(timezone.utc)).total_seconds()
+          assert remaining>0
+          cmd=[sys.executable,'-u','work/w07night_20261001/night.py','model','--g0','g0','--parents','parents','--fold',os.environ['FOLD'],'--arm',os.environ['ARM'],'--out','model_out']
+          sys.exit(subprocess.run(cmd,timeout=min(remaining,600)).returncode)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w07-model-${{ matrix.fold }}-${{ matrix.arm }}-${{ github.run_id }}
+          path: model_out/
+          retention-days: 7
+  summary:
+    needs: [admission,parents,models]
+    if: always() && needs.admission.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w07-model-*
+          merge-multiple: true
+          path: results
+      - run: mkdir -p results && python work/w07night_20261001/summarize.py results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w07-summary-${{ github.run_id }}
+          path: results/
+          retention-days: 7
