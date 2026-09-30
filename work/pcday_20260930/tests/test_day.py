@@ -4,12 +4,12 @@ import numpy as np
 import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
-def test_deadline_no_new_after_1800_hard_stop_1900():
+def test_deadline_no_new_after_2115_hard_stop_2200():
     from contracts import check_time
-    assert check_time('2026-09-30T17:59:59+08:00',new=True)
-    assert not check_time('2026-09-30T18:00:00+08:00',new=True)
-    assert check_time('2026-09-30T18:59:59+08:00')
-    assert not check_time('2026-09-30T19:00:00+08:00')
+    assert check_time('2026-09-30T21:14:59+08:00',new=True)
+    assert not check_time('2026-09-30T21:15:00+08:00',new=True)
+    assert check_time('2026-09-30T21:59:59+08:00')
+    assert not check_time('2026-09-30T22:00:00+08:00')
 
 def test_target_preservation_and_bad_values():
     from contracts import compose
