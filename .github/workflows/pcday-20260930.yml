@@ -1,0 +1,125 @@
+name: Daytime T2 and task-space PC 20260930
+on:
+  push:
+    branches: [research/daytime-t2-pc-20260930]
+    paths: ['work/pcday_20260930/requests/*.json']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: pcday-20260930
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      matrix: ${{ steps.config.outputs.matrix }}
+      stage: ${{ steps.config.outputs.stage }}
+      id: ${{ steps.config.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: config
+        shell: python
+        run: |
+          from pathlib import Path
+          from datetime import datetime,timezone
+          import json,os
+          root=Path('work/pcday_20260930')
+          files=sorted(root.glob('requests/r*.json'))
+          r=json.loads(files[-1].read_text())
+          assert r['id'] in (0,1) and r['stage'] in ('screen','confirm')
+          assert datetime.now(timezone.utc)<datetime.fromisoformat('2026-09-30T18:00:00+08:00')
+          assert r['deadline']=='2026-09-30T19:00:00+08:00' and r['no_competition_upload'] is True
+          assert set(r['islands'])<=set(['pc','attention','t2']) and r['islands']
+          if r['id']==1:
+              assert r['stage']=='confirm' and 't2' not in r['islands']
+              for island in r['islands']:
+                  reports=[json.loads((root/'reports'/f'r00_{island}_{fold}.json').read_text()) for fold in ['dev0','dev1']]
+                  assert all(q['status']=='completed' for q in reports)
+                  eligible=[{v['id'] for v in q['records'] if v['delta']>0 and any(w['delta']>0 for w in v.get('workers',[]))} for q in reports]
+                  assert eligible[0]&eligible[1], 'No same-arm positive two-fold signal to confirm'
+              assert r.get('review_path') and (root/r['review_path']).exists()
+          matrix={'include':[{'island':i,'fold':f} for i in r['islands'] for f in ['dev0','dev1']]}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps(matrix)+'\n'+'stage='+r['stage']+'\n'+'id='+str(r['id'])+'\n')
+  experiment:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      FOLD: ${{ matrix.fold }}
+      ISLAND: ${{ matrix.island }}
+      STAGE: ${{ needs.prepare.outputs.stage }}
+      TRIAL: ${{ needs.prepare.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: CPU dependencies
+        run: |
+          python -m pip install -r work/pcnight_20260929/requirements.txt
+          python -m pip install torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: pcnight-g00-${{ matrix.fold }}-36594521963
+          path: g00_parent
+          run-id: 36594521963
+          github-token: ${{ github.token }}
+      - name: Run boundary and model tests
+        run: python -m pytest work/pcday_20260930/tests -q
+      - name: Finite training with absolute 19:00 deadline
+        shell: python
+        run: |
+          from datetime import datetime,timezone
+          import subprocess,sys,os
+          remaining=(datetime.fromisoformat('2026-09-30T19:00:00+08:00')-datetime.now(timezone.utc)).total_seconds()
+          assert remaining>0,'User deadline passed'
+          dest=f"work/pcday_20260930/runs/r0{os.environ['TRIAL']}_{os.environ['ISLAND']}_{os.environ['FOLD']}"
+          cmd=[sys.executable,'-u','work/pcday_20260930/runner.py','--island',os.environ['ISLAND'],'--fold',os.environ['FOLD'],'--stage',os.environ['STAGE'],'--artifact','g00_parent','--output',dest]
+          try:code=subprocess.run(cmd,timeout=min(remaining,1500)).returncode
+          except subprocess.TimeoutExpired:code=124
+          sys.exit(code)
+      - name: Publish outcome, including explicit failures
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('fs');
+            const key=`r0${process.env.TRIAL}_${process.env.ISLAND}_${process.env.FOLD}`;
+            const source=`work/pcday_20260930/runs/${key}/REPORT.json`;
+            const report=fs.existsSync(source)?JSON.parse(fs.readFileSync(source,'utf8')):{status:'execution_failed_before_report',stage:process.env.STAGE,island:process.env.ISLAND,fold:process.env.FOLD};
+            report.workflow_run_id=context.runId;report.executed_commit=context.sha;report.published_at=new Date().toISOString();
+            const path=`work/pcday_20260930/reports/${key}.json`,branch='research/daytime-t2-pc-20260930';
+            for(let n=0;n<5;n++){
+              let sha;
+              try{sha=(await github.rest.repos.getContent({...context.repo,path,ref:branch})).data.sha;}catch(e){if(e.status!==404)throw e;}
+              if(sha)throw new Error('Refuse to overwrite an existing trial report; no duplicate experiment');
+              try{await github.rest.repos.createOrUpdateFileContents({...context.repo,path,branch,message:`results: daytime ${key}`,content:Buffer.from(JSON.stringify(report,null,2)+'\n').toString('base64')});break;}
+              catch(e){if(n===4||![409,422].includes(e.status))throw e;await new Promise(r=>setTimeout(r,1000*(n+1)));}
+            }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcday-r0${{ needs.prepare.outputs.id }}-${{ matrix.island }}-${{ matrix.fold }}-${{ github.run_id }}
+          path: |
+            work/pcday_20260930/runs/
+            work/pcday_20260930/*.py
+            work/pcday_20260930/PLAN.md
+            work/pcday_20260930/requests/
+            g00_parent/cache/${{ matrix.fold }}/PACK.json
+            g00_parent/cache/${{ matrix.fold }}/MANIFEST.json
+          retention-days: 7
