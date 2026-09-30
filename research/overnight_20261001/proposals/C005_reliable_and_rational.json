@@ -1,0 +1,634 @@
+{
+  "batch": "C005",
+  "created_at": "2026-09-30T17:55:06.664762+00:00",
+  "experiments": [
+    {
+      "experiment_id": "C018_PCSharedInputUniform",
+      "mechanism_id": "C018_PCSharedInputUniform",
+      "family": "reliable_energy",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C016_IndependentTeacherForceK3",
+      "config": {
+        "family": "reliable_energy",
+        "dim": 12,
+        "max_epochs": 60,
+        "eval_every": 5,
+        "patience": 25,
+        "min_epochs": 10,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": false,
+        "heads": 2,
+        "parent_context": false,
+        "max_distill_epochs": 100,
+        "max_energy_epochs": 80,
+        "weight_decay": 0.01,
+        "candidate_perturbation": 0.5,
+        "direct_loss_weight": 0.25,
+        "force_retention_weight": 0.01,
+        "target_step_size": 0.2,
+        "latent_step_size": 0.2,
+        "teacher_mode": "force",
+        "learn_reliability": false
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "independent_origin",
+        "predictive_coding",
+        "control"
+      ],
+      "hypothesis": "Change information paths/energy weighting where teacher transfer learned something but still trails T2; independently test rational input interactions rather than further deepening or rotating the failed network.",
+      "structural_edit": "Shared full-input target function for both direct initialization and local group deviations",
+      "component_edits": [
+        "input/shared_function"
+      ],
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0"
+      ],
+      "experiment_order": 17,
+      "priority": 0,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C004_TEACHER_REVIEW.json",
+        "C003_FACTOR_REVIEW.json",
+        "NEW_STRUCTURES_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; inner selection only; no unknown worlds or official-feedback calibration; controls are not independent research worlds"
+    },
+    {
+      "experiment_id": "C019_PCSharedInputReliability",
+      "mechanism_id": "C019_PCSharedInputReliability",
+      "family": "reliable_energy",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C016_IndependentTeacherForceK3",
+      "config": {
+        "family": "reliable_energy",
+        "dim": 12,
+        "max_epochs": 60,
+        "eval_every": 5,
+        "patience": 25,
+        "min_epochs": 10,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": false,
+        "heads": 2,
+        "parent_context": false,
+        "max_distill_epochs": 100,
+        "max_energy_epochs": 80,
+        "weight_decay": 0.01,
+        "candidate_perturbation": 0.5,
+        "direct_loss_weight": 0.25,
+        "force_retention_weight": 0.01,
+        "target_step_size": 0.2,
+        "latent_step_size": 0.2,
+        "teacher_mode": "force",
+        "learn_reliability": true
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "independent_origin",
+        "predictive_coding"
+      ],
+      "hypothesis": "Change information paths/energy weighting where teacher transfer learned something but still trails T2; independently test rational input interactions rather than further deepening or rotating the failed network.",
+      "structural_edit": "Shared full-input target path and candidate-dependent positive group reliability inside learned energy",
+      "component_edits": [
+        "input/shared_function",
+        "energy/reliability"
+      ],
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0"
+      ],
+      "experiment_order": 18,
+      "priority": 1,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C004_TEACHER_REVIEW.json",
+        "C003_FACTOR_REVIEW.json",
+        "NEW_STRUCTURES_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; inner selection only; no unknown worlds or official-feedback calibration; controls are not independent research worlds"
+    },
+    {
+      "experiment_id": "C020_AttentionSharedInputReliability",
+      "mechanism_id": "C020_AttentionSharedInputReliability",
+      "family": "reliable_energy",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C013_AttentionTeacherForceK3",
+      "config": {
+        "family": "reliable_energy",
+        "dim": 12,
+        "max_epochs": 60,
+        "eval_every": 5,
+        "patience": 25,
+        "min_epochs": 10,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": true,
+        "heads": 2,
+        "parent_context": false,
+        "max_distill_epochs": 100,
+        "max_energy_epochs": 80,
+        "weight_decay": 0.01,
+        "candidate_perturbation": 0.5,
+        "direct_loss_weight": 0.25,
+        "force_retention_weight": 0.01,
+        "target_step_size": 0.2,
+        "latent_step_size": 0.2,
+        "teacher_mode": "force",
+        "learn_reliability": true
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "attention",
+        "independent_origin",
+        "predictive_coding"
+      ],
+      "hypothesis": "Change information paths/energy weighting where teacher transfer learned something but still trails T2; independently test rational input interactions rather than further deepening or rotating the failed network.",
+      "structural_edit": "Attention with shared target path and candidate-dependent group reliability",
+      "component_edits": [
+        "input/shared_function",
+        "energy/reliability"
+      ],
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0"
+      ],
+      "experiment_order": 19,
+      "priority": 2,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C004_TEACHER_REVIEW.json",
+        "C003_FACTOR_REVIEW.json",
+        "NEW_STRUCTURES_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; inner selection only; no unknown worlds or official-feedback calibration; controls are not independent research worlds"
+    },
+    {
+      "experiment_id": "C021_RationalParentTime",
+      "mechanism_id": "C021_RationalParentTime",
+      "family": "rational",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C007_ThirdOrderParentTime",
+      "config": {
+        "family": "rational",
+        "rank": 6,
+        "rational": true,
+        "origin": "parent",
+        "parent_context": true,
+        "task_weights": [
+          0,
+          1
+        ],
+        "max_epochs": 200,
+        "batch_size": 128,
+        "eval_every": 5,
+        "patience": 35,
+        "lr": 0.002,
+        "weight_decay": 0.05
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "existing_direction",
+        "independent_function_class"
+      ],
+      "hypothesis": "Change information paths/energy weighting where teacher transfer learned something but still trails T2; independently test rational input interactions rather than further deepening or rotating the failed network.",
+      "structural_edit": "Learned positive-denominator damping of pair interactions on honest parent residuals",
+      "component_edits": [
+        "function/rational_pair"
+      ],
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0"
+      ],
+      "experiment_order": 20,
+      "priority": 3,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C004_TEACHER_REVIEW.json",
+        "C003_FACTOR_REVIEW.json",
+        "NEW_STRUCTURES_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; inner selection only; no unknown worlds or official-feedback calibration; controls are not independent research worlds"
+    },
+    {
+      "experiment_id": "C022_RationalIndependent",
+      "mechanism_id": "C022_RationalIndependent",
+      "family": "rational",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C008_ThirdOrderIndependent",
+      "config": {
+        "family": "rational",
+        "rank": 6,
+        "rational": true,
+        "origin": "independent",
+        "parent_context": false,
+        "task_weights": [
+          1,
+          1
+        ],
+        "max_epochs": 200,
+        "batch_size": 128,
+        "eval_every": 5,
+        "patience": 35,
+        "lr": 0.002,
+        "weight_decay": 0.05
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "independent_origin"
+      ],
+      "hypothesis": "Change information paths/energy weighting where teacher transfer learned something but still trails T2; independently test rational input interactions rather than further deepening or rotating the failed network.",
+      "structural_edit": "Independent full-target rational pair function, outside PC and teacher transfer",
+      "component_edits": [
+        "function/rational_pair"
+      ],
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0"
+      ],
+      "experiment_order": 21,
+      "priority": 4,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C004_TEACHER_REVIEW.json",
+        "C003_FACTOR_REVIEW.json",
+        "NEW_STRUCTURES_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; inner selection only; no unknown worlds or official-feedback calibration; controls are not independent research worlds"
+    },
+    {
+      "experiment_id": "C023_PolynomialParentControl",
+      "mechanism_id": "C023_PolynomialParentControl",
+      "family": "rational",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C007_ThirdOrderParentTime",
+      "config": {
+        "family": "rational",
+        "rank": 6,
+        "rational": false,
+        "origin": "parent",
+        "parent_context": true,
+        "task_weights": [
+          0,
+          1
+        ],
+        "max_epochs": 200,
+        "batch_size": 128,
+        "eval_every": 5,
+        "patience": 35,
+        "lr": 0.002,
+        "weight_decay": 0.05
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "control",
+        "existing_direction"
+      ],
+      "hypothesis": "Change information paths/energy weighting where teacher transfer learned something but still trails T2; independently test rational input interactions rather than further deepening or rotating the failed network.",
+      "structural_edit": "Matched pair polynomial removes only rational denominator",
+      "component_edits": [
+        "function/pair_control"
+      ],
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0"
+      ],
+      "experiment_order": 22,
+      "priority": 5,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C004_TEACHER_REVIEW.json",
+        "C003_FACTOR_REVIEW.json",
+        "NEW_STRUCTURES_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; inner selection only; no unknown worlds or official-feedback calibration; controls are not independent research worlds"
+    },
+    {
+      "experiment_id": "C024_PolynomialIndependentControl",
+      "mechanism_id": "C024_PolynomialIndependentControl",
+      "family": "rational",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C008_ThirdOrderIndependent",
+      "config": {
+        "family": "rational",
+        "rank": 6,
+        "rational": false,
+        "origin": "independent",
+        "parent_context": false,
+        "task_weights": [
+          1,
+          1
+        ],
+        "max_epochs": 200,
+        "batch_size": 128,
+        "eval_every": 5,
+        "patience": 35,
+        "lr": 0.002,
+        "weight_decay": 0.05
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "control",
+        "independent_origin"
+      ],
+      "hypothesis": "Change information paths/energy weighting where teacher transfer learned something but still trails T2; independently test rational input interactions rather than further deepening or rotating the failed network.",
+      "structural_edit": "Independent matched pair polynomial removes only rational denominator",
+      "component_edits": [
+        "function/pair_control"
+      ],
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0"
+      ],
+      "experiment_order": 23,
+      "priority": 6,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C004_TEACHER_REVIEW.json",
+        "C003_FACTOR_REVIEW.json",
+        "NEW_STRUCTURES_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; inner selection only; no unknown worlds or official-feedback calibration; controls are not independent research worlds"
+    }
+  ],
+  "causal_evidence_sha256": "09d6498ada06e7b796804e082fa43d0f250f4cad5e48faab64f503a70e528110",
+  "source_sha256": {
+    "reliable_energy.py": "691b7981a1664a07fe622bdc7fad1d6f2a2686591070b5eb3261cfe2df97ddc9",
+    "rational_models.py": "c9a7f46385a8a7fed7bc6ef1270184a01872e6c1fa4d9c5e597ca54e4f5721a6",
+    "teacher_energy.py": "ce741a70b1178fad096ba5f6cf46f53ced37fcb92b95c1f92a1c9141028604d7",
+    "joint_pc.py": "00deb65136db65e1c9b1f99507e2194e78349184d0c4843a8dbad12355e2f3e6"
+  },
+  "learning_changes": "Full-information energy plus learned reliability, and a separately originated rational model with two matched controls.",
+  "all_prior_training_snapshots_unchanged": true,
+  "no_seed_or_epoch_only_retry": true
+}

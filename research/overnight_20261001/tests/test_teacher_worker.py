@@ -15,6 +15,15 @@ spec.loader.exec_module(worker)
 
 class TeacherWorkerIntegration(unittest.TestCase):
     def test_outer_labels_cannot_change_phase_choice_or_fitted_predictions(self):
+        self.check_label_isolation('teacher_energy')
+
+    def test_reliable_worker_outer_label_isolation(self):
+        self.check_label_isolation('reliable_energy')
+
+    def test_rational_worker_outer_label_isolation(self):
+        self.check_label_isolation('rational')
+
+    def check_label_isolation(self,family):
         rng=np.random.default_rng(413)
         x=rng.normal(size=(64,8))
         teacher=np.column_stack([800*np.exp(.10*x[:,0]),130*np.exp(.09*x[:,1])])
@@ -36,9 +45,9 @@ class TeacherWorkerIntegration(unittest.TestCase):
                 meta.write_text(json.dumps({'parent_recipe_hash':'synthetic_test_teacher',
                     'prediction_sha256':worker.sha(parent)}),'utf-8')
                 job={'root':str(root),'job_id':'integration','experiment_id':'synthetic_protocol_check',
-                    'config':{'family':'teacher_energy','dim':8,'attention':True,'target_steps':3,
+                    'config':{'family':family,'origin':'independent','task_weights':[1,1],'dim':8,'attention':True,'target_steps':3,
                         'max_distill_epochs':2,'max_energy_epochs':2,'max_epochs':2,'eval_every':1,'batch_size':64},
-                    'source_dir':str(SOURCE),'source_files':{n:worker.sha(SOURCE/n) for n in ('worker.py','teacher_energy.py','joint_pc.py')},
+                    'source_dir':str(SOURCE),'source_files':{n:worker.sha(SOURCE/n) for n in ('worker.py','teacher_energy.py','joint_pc.py','reliable_energy.py','rational_models.py','density_models.py')},
                     'dataset_hash':worker.sha(data),'protocol_hash':worker.sha(protocol),'parent_recipe_hash':'synthetic_test_teacher',
                     'seed':413,'created_at':'test','folds':[{'id':'dev0','parent_path':str(parent),'metadata_path':str(meta),
                         'parent_hash':worker.sha(parent),'metadata_hash':worker.sha(meta)}]}
@@ -46,7 +55,7 @@ class TeacherWorkerIntegration(unittest.TestCase):
                 worker.run(path)
                 record=json.loads((root/'results/integration__dev0.json').read_text('utf-8'))
                 choices.append(record['selected_settings'])
-                self.assertEqual(record['selected_iterations'],sum(record['selected_settings'][k]
+                self.assertEqual(record['selected_iterations'],sum(record['selected_settings'].get(k,0)
                     for k in ('distill_epochs','energy_epochs','epochs')))
                 self.assertFalse(record['outer_labels_used_for_selection'])
                 with np.load(record['predictions_path'],allow_pickle=False) as arr:

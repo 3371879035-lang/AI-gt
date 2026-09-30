@@ -44,6 +44,8 @@ def queue(path):
     if 'factor_pc' in families:files.add('factor_pc.py')
     if 'tensor_interaction' in families:files.add('tensor_models.py')
     if 'teacher_energy' in families:files.add('teacher_energy.py')
+    if 'reliable_energy' in families:files.update({'teacher_energy.py','reliable_energy.py'})
+    if 'rational' in families:files.add('rational_models.py')
     hashes={n:sha(ROOT/n) for n in sorted(files)}
     digest=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
     source=ROOT/'snapshots'/digest[:20];source.mkdir(parents=True,exist_ok=True)

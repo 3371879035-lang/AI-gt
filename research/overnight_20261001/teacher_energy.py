@@ -38,7 +38,7 @@ class TeacherEnergyNetwork(joint.JointEnergyNetwork):
         raw = self.precision_head(torch.cat([z.mean(1), target], 1))
         a, b = .5+torch.sigmoid(raw[:, 0]), .5+torch.sigmoid(raw[:, 2])
         c = .25*torch.tanh(raw[:, 1])
-        residual = target[:, None, :]-self.group_targets(z)
+        residual = target[:, None, :]-self.target_estimates(x,z)
         u = a[:, None]*residual[:, :, 0]
         v = c[:, None]*residual[:, :, 0]+b[:, None]*residual[:, :, 1]
         terms["target_compatibility"] = .25*(u.square()+v.square()).mean(1)
@@ -112,11 +112,12 @@ class TeacherEnergyCoding(joint.JointPredictiveCoding):
 
 
 def fit_predict(config, x, y, parent, qx, qparent, names, seed,
-                selection_y=None, selected_settings=None, callback=lambda: None):
+                selection_y=None, selected_settings=None, callback=lambda: None,
+                model_class=TeacherEnergyCoding):
     refit = selected_settings is not None
     if not refit and selection_y is None:
         raise ValueError("Inner selection labels required unless phase epochs are frozen")
-    model = TeacherEnergyCoding(config, names, seed)
+    model = model_class(config, names, seed)
     model.initialize(x, y, parent)
     tx = torch.from_numpy(model.transform(x, parent))
     ty = torch.tensor(np.asarray(y), dtype=torch.float32)
@@ -143,8 +144,8 @@ def fit_predict(config, x, y, parent, qx, qparent, names, seed,
 
     def distill_loss(bx, bt):
         z = model.network.encode(bx)
-        direct = model.network.initial_head(z.flatten(1))
-        groups = model.network.group_targets(z)
+        direct = model.network.initial_target(bx,z)
+        groups = model.network.target_estimates(bx,z)
         return ((direct-bt).square()*weights).sum(1).mean()+.25*((groups-bt[:, None]).square()*weights).sum(2).mean()
 
     def selection_value(phase):
@@ -201,7 +202,7 @@ def fit_predict(config, x, y, parent, qx, qparent, names, seed,
                 else:
                     task = physical(model.network(bx), ty[ix])
                     z = model.network.encode(bx)
-                    direct = model.network.initial_head(z.flatten(1))
+                    direct = model.network.initial_target(bx,z)
                     loss = task+float(config.get("direct_loss_weight", .25))*physical(direct, ty[ix])
                     retention = float(config.get("force_retention_weight", .01)) if model.teacher_mode == "force" else 0.
                     if retention:

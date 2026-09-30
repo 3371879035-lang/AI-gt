@@ -86,8 +86,14 @@ class JointEnergyNetwork(nn.Module):
     def group_targets(self, z):
         return torch.stack([head(z[:, j]) for j, head in enumerate(self.group_target_heads)], 1)
 
+    def initial_target(self, x, z):
+        return self.initial_head(z.flatten(1))
+
+    def target_estimates(self, x, z):
+        return self.group_targets(z)
+
     def energy_components(self, x, z, target, anchor):
-        compatible = .5*(self.group_targets(z)-target[:, None, :]).square().mean((1, 2))
+        compatible = .5*(self.target_estimates(x,z)-target[:, None, :]).square().mean((1, 2))
         anchored = .5*(z-anchor).square().mean((1, 2))
         reconstruction = []
         for j, (decoder, group) in enumerate(zip(self.decoders, self.groups)):
@@ -112,7 +118,7 @@ class JointEnergyNetwork(nn.Module):
         differentiable = bool(self.training and torch.is_grad_enabled())
         with torch.enable_grad():
             anchor = self.encode(x)
-            target = self.initial_head(anchor.flatten(1))
+            target = self.initial_target(x,anchor)
             initial_target = target
             # Independent state nodes are essential: dE/dz must hold the
             # candidate target fixed, not differentiate through t0=head(z0).
@@ -150,9 +156,9 @@ class JointEnergyNetwork(nn.Module):
     def supervised_terms(self, x, true_target):
         """Training-only true-target compatibility; never invoked by predict."""
         z = self.encode(x)
-        direct = self.initial_head(z.flatten(1))
+        direct = self.initial_target(x,z)
         terms = self.energy_components(x, z, true_target, z)
-        return direct, self.group_targets(z), terms
+        return direct, self.target_estimates(x,z), terms
 
 
 class JointPredictiveCoding:

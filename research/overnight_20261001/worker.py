@@ -7,7 +7,7 @@ import numpy as np
 
 MODEL_FILES={'joint_pc':'joint_pc.py','conditional_density':'density_models.py',
     'factor_pc':'factor_pc.py','tensor_interaction':'tensor_models.py',
-    'teacher_energy':'teacher_energy.py'}
+    'teacher_energy':'teacher_energy.py','reliable_energy':'reliable_energy.py','rational':'rational_models.py'}
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,v):
