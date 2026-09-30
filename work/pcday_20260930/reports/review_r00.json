@@ -1,0 +1,144 @@
+{
+  "generation": "r00",
+  "status": "reviewed_no_confirmation",
+  "evidence": {
+    "workflow_run_id": 36662533926,
+    "executed_commit": "7367e9ec7e6f85dda8a00f8b039aa28a35554df5",
+    "reports": {
+      "pc_dev0": {
+        "path": "work/pcday_20260930/reports/r00_pc_dev0.json",
+        "git_blob_sha": "315e1bc485583c0154274873afc958159efd7340"
+      },
+      "pc_dev1": {
+        "path": "work/pcday_20260930/reports/r00_pc_dev1.json",
+        "git_blob_sha": "b70d6cb78b3332e3170cc599009abba5ba66a9a0"
+      },
+      "attention_dev0": {
+        "path": "work/pcday_20260930/reports/r00_attention_dev0.json",
+        "git_blob_sha": "e0d3ca2c15a05472d47abcc02b44c65e791af48e"
+      },
+      "attention_dev1": {
+        "path": "work/pcday_20260930/reports/r00_attention_dev1.json",
+        "git_blob_sha": "ff18ef2bc746a73729593cfb2f2f937c5aa4598d"
+      },
+      "t2_dev0": {
+        "path": "work/pcday_20260930/reports/r00_t2_dev0.json",
+        "git_blob_sha": "99b64a7f93dfafa80eed4b8e6554353eeafd2803"
+      },
+      "t2_dev1": {
+        "path": "work/pcday_20260930/reports/r00_t2_dev1.json",
+        "git_blob_sha": "507405465d3e1aa98b0505d754635239c6197e2a"
+      }
+    },
+    "source_sha256": {
+      "taskspace.py": "b96efa51e305a4dabfc0a64865ee570449fa7b162e5de978699f78e904bfc6ec",
+      "t2.py": "1f209f9f1dfa6a2bfd98bae77b92c338402a84ebfa917f37cf2bf95e972a2899",
+      "contracts.py": "7c5f06e4e811a219e4a8e43f26d0f606916da251d580ce7d207f1859a563522e",
+      "runner.py": "a01a3e7e8b6ed1cfb59a02c28bbf140a5692628bed47b3ef065634aa12daee28"
+    }
+  },
+  "pooled_recompute": {
+    "method": "sum absolute error across dev0+dev1 divided by summed labels; score=100-50*(iron_wmape+time_wmape)",
+    "parent": {
+      "score": 96.28646021605552
+    },
+    "prior": {
+      "score": 96.28648216104605,
+      "delta": 0.00002194499053587151
+    },
+    "quadratic_pc": {
+      "score": 96.28646021605552,
+      "delta": 0
+    },
+    "robust_pc": {
+      "score": 96.28646021605552,
+      "delta": 0
+    },
+    "quadratic_apc": {
+      "score": 96.28646021605552,
+      "delta": 0
+    },
+    "robust_apc": {
+      "score": 96.28646021605552,
+      "delta": 0
+    },
+    "t2_blend": {
+      "score": 96.28646021605552,
+      "delta": 0
+    },
+    "t2_seven": {
+      "score": 96.28646021605552,
+      "delta": 0
+    }
+  },
+  "observations": {
+    "pc": {
+      "dev0": "prior/quadratic_pc/robust_pc all selected epoch 0 for both paired seeds, so outer predictions equal parent.",
+      "dev1": "prior selected epoch 5 for both seeds and improved individually by +0.00004840765609515074 and +0.000010985760638959619; ensemble delta +0.0000442832794789183. quadratic_pc and robust_pc both selected epoch 0 and equal parent.",
+      "interpretation": "Only the zero-step direct task-residual prior showed signal, and only on dev1. Consensus state updates did not preserve that signal. This fails the predeclared cross-fold confirmation gate."
+    },
+    "attention": {
+      "dev0": "quadratic_apc and robust_apc selected epoch 0 for both seeds.",
+      "dev1": "quadratic_apc and robust_apc selected epoch 0 for both seeds.",
+      "interpretation": "No adopted Attention effect; adopted precision means remain [1,1,1,1]. Lower internal energy in trained diagnostics did not improve inner-stop target loss."
+    },
+    "t2": {
+      "aggregation": "Both constrained OOF blend and seven-member LAD returned the original anchor weights on both folds and were not selected by inner stop.",
+      "residual_correlation_range": {
+        "dev0": [
+          0.9764855000503133,
+          0.990524377043034
+        ],
+        "dev1": [
+          0.9666075084801905,
+          0.9887744345936497
+        ]
+      },
+      "prefix_wmape": {
+        "dev0": {
+          "2": 0.03708135826358345,
+          "4": 0.03713064445513479,
+          "6": 0.037064882847664925
+        },
+        "dev1": {
+          "2": 0.03748942118163758,
+          "4": 0.03747795376695268,
+          "6": 0.037443481918066845
+        }
+      },
+      "leave_one_out_best": {
+        "dev0": {
+          "expert_index": 2,
+          "wmape": 0.03703171790075666
+        },
+        "dev1": {
+          "expert_index": 0,
+          "wmape": 0.03741621069165521
+        }
+      },
+      "interpretation": "Expert errors are highly shared; the best expert to remove is not stable across folds. More equal-style seeds or simple reweighting is not the best-supported next move."
+    }
+  },
+  "four_questions": {
+    "mechanism_changed": "r00 replaced raw-feature reconstruction PC with scalar task-residual proposals and task-space consensus; Attention only redistributes bounded task-error precision. T2 island fitted honest OOF aggregation only, not new Product experts.",
+    "source_of_gain": "The only gain came from the direct zero-step task-residual prior on dev1. No evidence that iterative PC consensus or Attention caused a gain.",
+    "replication": "No arm has positive delta on both dev0 and dev1 with a positive individual seed in each fold. Therefore no island is eligible for r01.",
+    "next_action": "Do not create r01. The strongest next Product hypothesis is a cross-fitted common-error specialist: freeze the six-expert mean as a common-mode predictor, train a new Product expert only on its OOF residual, penalize correlation of its correction with existing expert corrections, and combine it with the parent through one shrinkage coefficient plus exact parent fallback. Before executable implementation, source-level deduplication against R01 centering, R11 tensor splines, R17 inverse/soft trees, R20 triad Product and R22 deployment-objective variants is still required; repository code search by those labels returned no direct hits."
+  },
+  "eligibility": {
+    "pc": [],
+    "attention": [],
+    "r01_created": false
+  },
+  "scope": {
+    "official_t2_user_reported_score": 96.5116,
+    "official_t2_used_for_fitting": false,
+    "original_csv_sha256": "1716f4bad0db4424c33f5f97356b4a17241df95da66eaed946729a70f678837a",
+    "original_t2_replaced": false,
+    "test_labels_read": false,
+    "new_product_expert_trained": false,
+    "competition_zip_created": false,
+    "competition_upload": false,
+    "independent_confirmation": false
+  }
+}
