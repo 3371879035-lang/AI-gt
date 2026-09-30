@@ -1,0 +1,73 @@
+Teacher-conditioned joint energy supervision, 2026-10-01
+
+Scope: implementation and synthetic short-training checks only. No measured
+local-development gain, no promotion, no official-score fitting. 36 actual
+completed current records cover C001-C012 (three folds each). FIRST_BATCH_REVIEW
+and LOCAL_SUMMARY are earlier snapshots; raw current result completion checked.
+
+Historical audit:
+overnight_20260930/worker.py lines 132-176 distills model output to parent OOF
+predictions with squared error; lines 194-196 retain output-space squared teacher
+anchor during real-label refinement. proposals/B006.json and propose_b006.py
+contain ordinary teacher-only, PC0/PC3 and Attention controls. All six neural
+B006 teacher mechanisms have six completed rows (2 seeds x 3 folds), negative
+mean score delta to their recorded local parent:
+teacher_basis_att0 -0.0713507822; teacher_basis_att3 -0.0729508418;
+teacher_basis_pc0 -0.3135850577; teacher_basis_pc3 -0.3185900970;
+teacher_only_att3 -0.0703812440; teacher_only_pc3 -0.3125070258.
+These parents are historical recorded parents, not asserted equal to current
+exact seven-network canonical T2. Their negative evidence prevents treating
+plain OOF-output distillation/refinement as a new successful mechanism.
+
+New structural intervention:
+E(x,z,t) has bounded positive-definite, candidate-target-dependent two-target
+precision. Off-diagonal precision couples Iron and Time in the energy. Training
+on real x and canonical honest-OOF teacher tau matches partial dE/dt to
+(t-tau)/2 at perturbed candidate states and zero force at tau. Derivatives hold
+latent states fixed; second-order autograd teaches the parameters of the energy.
+The conditional reconstruction couples t and z to observed x. Prediction uses
+joint gradient updates of z and t without teacher labels. Physical refinement
+retains teacher force supervision, not B006's output-space teacher anchor.
+No canonical teacher derivatives at perturbed x are claimed: only its audited
+predictions at actual rows are supplied. Target perturbations are solver probes,
+not invented data, a time sequence, or measured additional observations.
+
+Three necessary matched configurations (same seed, folds, backbone, LR):
+Common = family teacher_energy; attention true; dim 12; heads 2; origin
+independent; parent_context false; task_weights [1,1]; batch_size 128; lr .002;
+weight_decay .01; eval_every 5; patience 25; min_epochs 10;
+max_distill_epochs 100; max_epochs 60; candidate_perturbation .5;
+direct_loss_weight .25; force_retention_weight .01.
+1. Joint teacher energy: teacher_mode force, max_energy_epochs 80,
+   target_steps 3, target_step_size .2, latent_step_size .2.
+2. Ordinary distillation K0 control: teacher_mode distill,
+   max_energy_epochs 0, target_steps 0. Same distill + physical budgets;
+   isolates whether energy force supervision adds anything beyond teacher
+   output transfer under a matched new joint-target representation.
+3. Energy-trained K0 control: teacher_mode force, max_energy_epochs 80,
+   target_steps 0. Matches energy-supervised representation without deploying
+   target/latent updates. Physical training differs through its K0 predictor;
+   additional same-checkpoint K0/K1/K3 controls in worker separately isolate
+   inference updates with identical weights. Do not conflate these comparisons.
+
+Phase choice/replay:
+Select distill epochs on inner valid teacher normalized error at K0; energy
+epochs on inner valid teacher normalized error at configured K; physical epochs
+on inner held-out true labels. Each includes epoch zero. All moments/scalers and
+bounds fit supplied training rows. Every phase uses its own deterministic RNG
+and fresh optimizer; frozen selected_settings records distill_epochs,
+energy_epochs, epochs, origin, target_steps, teacher_mode. Outer refit passes no
+query true labels, replays exact phase epochs, and does not use qparent values
+for training or phase selection. Parent provenance remains the audited caller's
+responsibility; module requires finite positive two-target parent arrays.
+
+Verification:
+Six tests pass in research/overnight_20261001/tests/test_teacher_energy.py:
+energy-force parameter gradients including precision and group encoders;
+three-phase fixed refit; exact save/load; K0/K1/K3 positivity and gradient-free
+prediction; train-only feature scaler; fixed refit unaffected by NaN selection
+labels or changed qteacher; ordinary-distill phase contract; exact deterministic
+replay of selected phases; synthetic short teacher-learning; fail-closed inputs.
+No runner, daemon, official query-label file, or other source file was modified.
+Root must add worker family routing and freeze dependency joint_pc.py together
+with teacher_energy.py before queueing any scientific local job.

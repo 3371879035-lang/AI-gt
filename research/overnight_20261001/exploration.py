@@ -154,6 +154,9 @@ def local_evidence_hash(record):
     projection["objective_weights"] = record.get("objective_weights")
     projection["local_full_score_delta"] = record["metrics"].get("score_delta_vs_same_local_parent")
     projection["mechanism_step3_vs0_gain"] = _step3_vs0_gain(record)
+    if "selected_iterations" in record:
+        projection["selected_iterations"] = record["selected_iterations"]
+        projection["phase_settings"] = record.get("selected_settings", {})
     return digest(projection)
 
 
@@ -294,7 +297,7 @@ def make_nodes(records):
                       "step3_vs0_gains": [_step3_vs0_gain(x) for x in rows],
                       "cost": sum(x["compute_cost"]["wall_seconds"] for x in rows),
                       "parent_metric": statistics.mean(abs(x["metrics"]["parent_test"]) for x in rows),
-                      "all_epoch_zero": all(x.get("selected_epochs") == 0 for x in rows),
+                      "all_epoch_zero": all(x.get("selected_iterations", x.get("selected_epochs")) == 0 for x in rows),
                       "run_hashes": [local_evidence_hash(x) for x in rows]})
     candidates = defaultdict(list)
     for seed in seeds:

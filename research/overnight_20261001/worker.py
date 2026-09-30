@@ -5,6 +5,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
 
+MODEL_FILES={'joint_pc':'joint_pc.py','conditional_density':'density_models.py',
+    'factor_pc':'factor_pc.py','tensor_interaction':'tensor_models.py',
+    'teacher_energy':'teacher_energy.py'}
+
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,v):
     p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+f'.{os.getpid()}.partial')
@@ -23,7 +27,7 @@ def run(path):
     if job.get('kind')=='baseline':
         spec=importlib.util.spec_from_file_location('night_baseline',source/'baseline_worker.py')
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run(path);return
-    filename={'joint_pc':'joint_pc.py','conditional_density':'density_models.py','factor_pc':'factor_pc.py','tensor_interaction':'tensor_models.py'}[job['config']['family']]
+    filename=MODEL_FILES[job['config']['family']]
     spec=importlib.util.spec_from_file_location('night_model',source/filename);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
     with np.load(root/'data/dataset.npz',allow_pickle=False) as data:x,y,names=data['X'].astype(float),data['y'].astype(float),data['names'].tolist()
     artifact=root/'artifacts'/job['job_id'];artifact.mkdir(parents=True,exist_ok=True);rows=[]
@@ -65,7 +69,9 @@ def run(path):
                 'select':objective(select_full),'test':objective(test),'parent_test':objective(par),
                 'train_full':train_full,'select_full':select_full,'test_full':test,'parent_full':par,
                 'score_delta_vs_same_local_parent':test['score']-par['score']},
-            selected_settings=fixed,selected_epochs=fixed['epochs'],curves_path=str(cp),prediction_hash=sha(npz),predictions_path=str(npz),model_path=str(modelpath),
+            selected_settings=fixed,selected_epochs=fixed['epochs'],
+            selected_iterations=int(final.get('selected_iterations',sum(fixed.get(k,0) for k in ('distill_epochs','energy_epochs','epochs')))),
+            curves_path=str(cp),prediction_hash=sha(npz),predictions_path=str(npz),model_path=str(modelpath),
             same_weights_step_ablation=ablation,compute_cost={'wall_seconds':time.monotonic()-tick},created_at=job['created_at'],finished_at=datetime.now(timezone.utc).isoformat(),
             task_weights=weights.tolist(),local_only=True,outer_labels_used_for_selection=False,official_scores_used_for_fitting=False,historical_development_partitions_reused=True)
         save(root/'results'/f"{job['job_id']}__{fold['id']}.json",row);rows.append(row)

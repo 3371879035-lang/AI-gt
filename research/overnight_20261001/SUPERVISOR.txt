@@ -7,3 +7,6 @@
 按实时CPU/RAM动态多个进程，每worker线程1；核对进程PID+创建时间+exe+cmdline再恢复，不重复启动。model代码可增加新文件而不修改在训snapshot。D:\AI+钢铁1允许只读相关证据，不修改。保护root其它脏修改，源码和精简聚合证据按已授权保存到GitHub，不发布原始数据/行级标签。
 09:00优先冻结候选并额外种子/W07本地匹配确认；09:30不新开训练；10:00结束所有本会话训练，保存完整记录/报告和适当离线候选，推送本任务源码与精简证据到 codex/overnight-20261001，随后暂停 dream-rsi-2。不得延长到下一夜，不自动上传比赛、租GPU、使用RL或收费API。没有有价值变化保持安静，仅在结果、故障、需用户操作、收尾时通知。
 用户最新覆盖：不交给Dots，继续由当前Codex聊天监督；后续子代理仅gpt-6.1-sol，不派Astra。新子代理须显式指定model且fork_turns=none或短上下文；无需再次唤醒已完成旧代理。
+当前补充：新派Sol子任务sol_energy_learning_next正在实现teacher_energy.py/tests/test_teacher_energy.py，属于监督机制结构改动；先核对旧teacher-pretrain失败，禁止重贴标签。下次心跳先收其实际代码/测试，扩展worker/runner family映射、核对冻结epoch/teacher隔离再入队，不重复派同任务。用户睡觉且再次强调不得违规。现canonical/T2与W07基准都已完成，必须继续matched本地比较；C010/C011新完成结果需阅读，不把只见部分结果当失败。
+
+01:18补充（覆盖上段当前状态）：Sol首版已收取，7项teacher/worker隔离测试和34项策略回归通过，C010-C012曲线已审阅并记入C003_FACTOR_REVIEW.json；common/contrast缩放与纯旋转未改善，退出原配方。C004_teacher_energy.json的C013-C017已冻结并由同一daemon执行（01:18为4在训1排队，无重复daemon）。新结构为教师中心能量偏导监督及有界跨目标precision，普通蒸馏和force训练K0是必要控制，不当独立新世界。下一次检查读真实新results与分阶段曲线、同checkpoint K0/K1/K3，并与对应本地T2/W07比；所有新模块效果仍未知。selected_epochs仅最后物理阶段轮数，selected_iterations为各阶段总轮数，不能把前两阶段学习过但最后epoch0记成未训练。原snapshot不可变，禁止改在训job。停止时间仍10:00。

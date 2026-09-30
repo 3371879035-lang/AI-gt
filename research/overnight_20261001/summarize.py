@@ -20,7 +20,8 @@ def summarize():
         cm,pm=metric(truth,pred),metric(truth,parent)
         if abs(cm['score']-r['metrics']['test_full']['score'])>1e-10:raise ValueError('Raw prediction/metric mismatch')
         result={'fold':r['split'],'seed':r['seed'],'metrics':cm,'T2_metrics':pm,'score_delta_T2':cm['score']-pm['score'],
-            'selected_epochs':r['selected_epochs'],'source_hash':r['source_hash'],'record_hash':sha(p),'local_only':True}
+            'selected_epochs':r['selected_epochs'],'selected_iterations':r.get('selected_iterations',r['selected_epochs']),
+            'selected_settings':r.get('selected_settings',{}),'source_hash':r['source_hash'],'record_hash':sha(p),'local_only':True}
         if r['split'] in w07:
             b=w07[r['split']]
             if not np.array_equal(idx,b['valid_idx']):raise ValueError('W07 baseline rows differ')
@@ -31,7 +32,7 @@ def summarize():
         complete=len({r['fold'] for r in rows})==3
         summary={'experiment_id':eid,'completed':complete,'rows':rows,'mean_delta_T2':float(np.mean([r['score_delta_T2'] for r in rows])),
             'same_fold_W07b_available':all('score_delta_W07b' in r for r in rows),
-            'zero_epoch_folds':sum(r['selected_epochs']==0 for r in rows),'seed_count':len({r['seed'] for r in rows})}
+            'zero_epoch_folds':sum(r['selected_iterations']==0 for r in rows),'seed_count':len({r['seed'] for r in rows})}
         if summary['same_fold_W07b_available']:summary['mean_delta_W07b']=float(np.mean([r['score_delta_W07b'] for r in rows]))
         summaries.append(summary)
     result={'created_at':now().isoformat(),'status':'LOCAL ONLY','scientific_learning_mechanisms':len(summaries),

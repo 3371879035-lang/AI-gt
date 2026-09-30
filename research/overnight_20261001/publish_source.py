@@ -20,7 +20,7 @@ def publish():
         if local!=parent:raise RuntimeError('Remote/local research branch diverged; do not overwrite')
     else:parent=git('rev-parse','refs/heads/codex/five-candidates-20260930')
     files=list(ROOT.glob('*.py'))+list((ROOT/'tests').glob('*.py'))+list((ROOT/'proposals').glob('*.json'))
-    for name in ('SUPERVISOR.txt','DESIGN_NOTE.txt','README.txt','SETTINGS.json','BASELINE_IDENTITY.json','FIRST_BATCH_REVIEW.json','LOCAL_SUMMARY.json','deployed_policy.json','exploration_feedback.json'):
+    for name in ('SUPERVISOR.txt','DESIGN_NOTE.txt','README.txt','SETTINGS.json','BASELINE_IDENTITY.json','FIRST_BATCH_REVIEW.json','LOCAL_SUMMARY.json','deployed_policy.json','exploration_feedback.json','C012_REVIEW.json','C003_FACTOR_REVIEW.json','TEACHER_ENERGY_NOTE.txt','TEACHER_ENERGY_INTEGRATION.json'):
         if (ROOT/name).exists():files.append(ROOT/name)
     names=sorted(set(p.relative_to(REPO).as_posix() for p in files))
     if any('/data/' in n or '/artifacts/' in n or '/cache/' in n or n.endswith(('.npz','.pt','.zip','.csv')) for n in names):raise ValueError('Raw data or learned artefact selected for publication')
@@ -30,7 +30,7 @@ def publish():
     changes=set(git('diff-tree','--no-commit-id','--name-only','-r',parent,tree,env=env).splitlines())
     if not changes<=set(names):raise ValueError('Publication includes unrelated changes')
     if not changes:raise RuntimeError('No source/evidence changes to publish')
-    message='Start bounded October 1 structural research with joint-target PC and mutable exploration policy\n\nNine initial mechanisms evaluated against exact fold-local seven-network T2; rebuild 19-member W07b using each training subset own OOF calibration. Preserve negative evidence and same-checkpoint PC task signal, queue target-factor geometry and controls. Publish source and aggregate metrics only; no official test labels, raw data, weights or row predictions. Stop at October 1 10:00 Beijing; future subagents use GPT-6.1 Sol.\n'
+    message='Advance bounded structural research from target geometry to teacher-supervised joint energy\n\nRetain the actual negative twelve-recipe local evidence and matched T2/W07b benchmarks. Add teacher-centered energy-force supervision, independent and Attention controls, freeze all training phases, and preserve same-checkpoint inference-step diagnostics. Publish source and aggregate evidence only, without raw data, labels, weights or row predictions. Authorized stop remains October 1 10:00 Beijing.\n'
     commit=git('commit-tree',tree,'-p',parent,input=message)
     if remote:git('update-ref',f'refs/heads/{BRANCH}',commit,parent)
     else:git('update-ref',f'refs/heads/{BRANCH}',commit,'0'*40)

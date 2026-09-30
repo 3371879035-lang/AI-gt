@@ -2,8 +2,10 @@
 
 当前为持续进行的研究，不是新官方获胜模型。使用2754行训练数据，322行官方测试标签不进入研究。数据/原始标签/行级预测/模型权重不在本次新增GitHub提交内。真实数据版本的官方来源凭证仍需完整核对，不能靠成绩或复现SHA认证合规。
 
-首次9个模型机制（每机制1seed，3历史开发fold）已完成，另完成3折W07b基准重建。所有结果仅本地，三个fold已被历史使用，不能称独立新世界或未触碰确认。
-首批PC同checkpoint K3比K0的三折都改善，但整体约落后T2 0.93-1.03分；深挖目标能量几何，不继续堆层数。父残差PC与条件密度多数选择epoch0，不把父回退/浮点误差当进步。低秩三变量输入因子暂未改善，保留负结果。下一批target common/contrast变换及缩放控制已入队。
+前12个模型配方（每配方1seed，3历史开发fold）已完成，另完成3折W07b基准重建。控制配方不冒称独立学习机制。所有结果仅本地，三个fold已被历史使用，不能称独立新世界或未触碰确认。
+首批PC同checkpoint K3比K0的三折都改善，但整体约落后T2 0.93-1.03分。目标common/contrast缩放和纯旋转配方分别落后本地T2平均1.009568和0.984123分，未改善；同权K3仍有正信号。父残差PC与条件密度多数选择epoch0，不把父回退/浮点误差当进步。低秩三变量输入因子未改善，保留负结果。
+
+反馈后的C004批次改变能量监督：teacher_energy.py用合法折内OOF教师、真实输入对应的候选目标状态，监督能量对目标的偏导，学习有界跨目标precision，再以真实训练标签和物理WMAPE微调。不是获取教师函数对输入的导数，也不增加有标签观测。旧B006输出蒸馏/锚定的六配方全负证据已核对，不重贴为突破。新批次5个配方包括Attention/独立编码器、普通蒸馏与force训练K0控制，每项仍保留同checkpoint K0/K1/K3；当前排队/在训，不宣称收益。
 
 探索机制：Codex读取实际反馈设计并实现新实验；exploration.py把显式policy变为可变预算/排序对象，用历史可见前缀生成有限edit候选、后缀回放，不看未知支线收益。当前只有本任务一棵有限历史树，策略优越性证据不足时保留原policy。RRSI采用因果history、edit budget、stall/pivot、novelty、critic以及Attention/独立起点保护预算。这是适配实现，不冒称完整论文、多独立世界验证或训练模型自己写Python。
 
@@ -15,7 +17,8 @@ D:\python\python.exe -X utf8 -B research\overnight_20261001\exploration.py updat
 D:\python\python.exe -X utf8 -B research\overnight_20261001\summarize.py
 D:\python\python.exe -X utf8 -B -m pytest research\overnight_20261001\tests -q
 
-55项相关测试通过，包括真实小规模训练、合法训练侧统计、K同权消融、目标变换可逆和模型恢复。
+首批55项相关测试通过，包括真实小规模训练、合法训练侧统计、K同权消融、目标变换可逆和模型恢复。新增teacher模块与完整worker隔离7项测试通过，34项探索策略测试回归通过；改变测试outer标签后，预测和各训练阶段选择逐位不变。
 工程测试通过不等于学习有效或组委会批准。首批双目标Time标量记账错误由exploration读取冻结job权重与*_full做内存投影、保留原records和投影哈希；新worker已直接记录正确weighted指标，未改变已有模型/预测。
+多阶段配方分别记录distill_epochs/energy_epochs/epochs，outer按内层选定的各阶段轮数重训；selected_epochs只指最后物理阶段，selected_iterations为总轮数，后者用于判断是否没有学习。不得把物理阶段0轮、前阶段已经学习的模型记成父回退。
 
 半小时心跳 dream-rsi-2 已授权至10:00，09:00冻结候选、09:30不新开训练、10:00停止并写最终报告。只用GPT-6.1 Sol派新子代理，不派Astra、不交接Dot。不租GPU/收费API/使用RL，不自动上传比赛。官方已知最佳96.513只归档，不用于训练、奖励或结果校准。保留前任务脏文件/主index，使用独立index发布源码与聚合证据到codex/overnight-20261001。
