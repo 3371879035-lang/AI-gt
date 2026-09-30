@@ -1,0 +1,28 @@
+{
+  "verified_at": "2026-09-30T20:44:00+08:00",
+  "finding": "The research parent labelled retrained_T2 omits the restored original ProductAugmented export lineage. Its cold recipe is not equivalent to the actual submitted T2 time chain.",
+  "evidence": [
+    "research/overnight_20260930/parent_protocol.py:130,194,201,202",
+    "research/t2_full_reproduction_20260930/clean_room_final/T2_model_reproduction/runtime.py:predict_frame",
+    "T2_FRESH_VERIFICATION_20260930_203214.json"
+  ],
+  "legacy_research_formula": "Time = 0.5*M + 0.5*mean(six experts); experts use fold-local internal epoch selection",
+  "actual_submitted_formula": {
+    "M": "0.75*V20Y_time + 0.25*MDV2_residual_time",
+    "P": "round10(0.5*M + 0.25*E260927_290 + 0.25*E260928_140)",
+    "B": "2*P - 0.5*(E260927_205 + E260928_140)",
+    "T2_Time": "0.5*B + 0.5*mean(E260927_205,E260928_140,E260931_195,E260932_275,E260933_290,E260934_125)"
+  },
+  "claim_correction": "Historical research comparisons remain valid against their exact hash-bound local reference. They must not be represented as an improvement over the actual submitted T2 recipe, or as complete cold reproduction of that recipe.",
+  "legacy_matched_composite_recipe_hash": "afbaf14b094d1c302d6e87fd3d229a608b925e91794163e16acae225ef57e842",
+  "legacy_matched_composite_display_scope": "Simplified cold MDV2/six-expert Time plus V16 Iron local research reference; not submitted T2",
+  "existing_source_and_predictions_preserved": true,
+  "future_t2_improvement_claim_requires": [
+    "A new versioned parent identity which preserves the complete seven-network lineage and explicit training procedure.",
+    "Cold train using only the appropriate fold training labels; never use full-data saved T2 weights to predict purported held-out development rows.",
+    "Independent inner OOF for selection A/B and outer fitting if a learned residual child is evaluated.",
+    "Hash-bound matched parent/child comparisons, with reused historical partitions clearly labelled."
+  ],
+  "not_a_finding_of_prohibited_data_use": true,
+  "official_score_not_used_as_local_baseline": true
+}
