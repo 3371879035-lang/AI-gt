@@ -1,0 +1,77 @@
+name: Multi-island T2 structural probes 20260930
+on:
+  push:
+    branches: [research/daytime-t2-pc-20260930]
+    paths: ['work/pcday_20260930/requests/multi_*.json']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: pcday-multi-20260930
+  cancel-in-progress: false
+jobs:
+  experiment:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        island: [seed8, r09, common]
+        fold: [dev0, dev1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install -r work/pcnight_20260929/requirements.txt
+          python -m pip install torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: pcnight-g00-${{ matrix.fold }}-36594521963
+          path: g00_parent
+          run-id: 36594521963
+          github-token: ${{ github.token }}
+      - name: Verify contracts and new composition tests
+        run: python -m pytest work/pcday_20260930/tests -q
+      - name: Run one frozen research island
+        run: python -u work/pcday_20260930/multi_island.py --island ${{ matrix.island }} --fold ${{ matrix.fold }} --artifact g00_parent --output work/pcday_20260930/runs/multi_${{ matrix.island }}_${{ matrix.fold }}
+      - name: Publish immutable report
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          ISLAND: ${{ matrix.island }}
+          FOLD: ${{ matrix.fold }}
+        with:
+          script: |
+            const fs=require('fs');
+            const key='multi_'+process.env.ISLAND+'_'+process.env.FOLD;
+            const src='work/pcday_20260930/runs/'+key+'/REPORT.json';
+            const report=fs.existsSync(src)?JSON.parse(fs.readFileSync(src,'utf8')):{status:'execution_failed_before_report',island:process.env.ISLAND,fold:process.env.FOLD};
+            report.workflow_run_id=context.runId;report.executed_commit=context.sha;report.published_at=new Date().toISOString();
+            const path='work/pcday_20260930/reports/'+key+'.json',branch='research/daytime-t2-pc-20260930';
+            for(let n=0;n<5;n++){
+              let sha;
+              try{sha=(await github.rest.repos.getContent({...context.repo,path,ref:branch})).data.sha;}catch(e){if(e.status!==404)throw e;}
+              if(sha)throw new Error('Refuse overwrite');
+              try{await github.rest.repos.createOrUpdateFileContents({...context.repo,path,branch,message:'results: '+key,content:Buffer.from(JSON.stringify(report,null,2)+'\n').toString('base64')});break;}
+              catch(e){if(n===4||![409,422].includes(e.status))throw e;await new Promise(r=>setTimeout(r,1000*(n+1)));}
+            }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcday-multi-${{ matrix.island }}-${{ matrix.fold }}-${{ github.run_id }}
+          path: |
+            work/pcday_20260930/runs/multi_${{ matrix.island }}_${{ matrix.fold }}/
+            work/pcday_20260930/multi_island.py
+            work/pcday_20260930/tests/test_multi_island.py
+          retention-days: 7
