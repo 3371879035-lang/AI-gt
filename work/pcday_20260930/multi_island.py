@@ -11,15 +11,13 @@ for k in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NU
 import argparse, importlib.util, json, sys, time, traceback
 from pathlib import Path
 import numpy as np
-from sklearn.linear_model import Ridge
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
 sys.path.insert(0,str(HERE))
 from contracts import load_pack,load_data,metric,compose,guard,check_time,write,sha
+import afternoon
 
 NEW_SEEDS=(260935,260936)
 BETA_GRID=(0.0,0.25,0.5,1.0)
@@ -89,36 +87,35 @@ def run_r09(pack,c,x,y,names,fold,output,seeds):
                 prediction_sha256=sha(output/'r09_predictions.npz'),
                 interpretation='Matched T2 six-seed parent: same fold and same seed set, replacing each Product expert by its frozen R09 transfer output.')
 
-def fit_common_model(x,target):
-    # Fixed low-capacity model; no outer-label hyperparameter search.
-    return make_pipeline(StandardScaler(),Ridge(alpha=10.0)).fit(x,target)
-
 def run_common(pack,c,x,y,names,fold,output):
     tr,va,it,st=[pack[k] for k in ('train','valid','inner_train','inner_stop')]
-    # Inner honest parent components select only a single shrinkage coefficient.
-    common_i=c['inner_train'][:,1:].mean(1)
-    model_i=fit_common_model(x[it],y[it,1]-common_i)
-    raw_stop=model_i.predict(x[st])
-    old_stop_mean=c['inner_stop'][:,1:].mean(1)
-    # The seventh expert equals the old mean at beta=0, yielding exact-parent fallback.
-    base_stop=pack['parent_inner_stop'][:,1]
-    specialist_delta=(.5/7.0)*raw_stop
-    beta,inner_wmape=choose_beta(y[st,1],base_stop,specialist_delta)
-    model=fit_common_model(x[tr],y[tr,1]-c['train'][:,1:].mean(1))
-    raw=model.predict(x[va])
-    old=c['valid'][:,1:]
-    specialist=old.mean(1)+beta*raw
-    time=seven_expert_time(c['valid'][:,0],old,specialist)
-    pred=compose(pack['parent_valid'],time)
+    # Fit the seventh expert only from honest inner-OOF parent components.
+    _,beta_i,state_i,fit_i=afternoon.fit_common_error(x[it],y[it,1],names,c['inner_train'])
+    specialist_stop,corr_stop=afternoon.apply_common_error(x[st],names,c['inner_stop'],beta_i,state_i)
+    candidate_stop=seven_expert_time(c['inner_stop'][:,0],c['inner_stop'][:,1:],specialist_stop)
+    alpha,alpha_meta=afternoon._alpha(y[st,1],candidate_stop,pack['parent_inner_stop'][:,1])
+
+    # Refit the same frozen mechanism on outer-training OOF rows.
+    _,beta,state,fit_meta=afternoon.fit_common_error(x[tr],y[tr,1],names,c['train'])
+    specialist,correction=afternoon.apply_common_error(x[va],names,c['valid'],beta,state)
+    candidate_time=seven_expert_time(c['valid'][:,0],c['valid'][:,1:],specialist)
+    parent_time=pack['parent_valid'][:,1]
+    final_time=parent_time+alpha*(candidate_time-parent_time)
+    pred=compose(pack['parent_valid'],final_time)
     bm=metric(y[va],pack['parent_valid']);cm=metric(y[va],pred)
-    # Diagnostics only, computed after fitting is frozen.
+    candidate_metrics=metric(y[va],compose(pack['parent_valid'],candidate_time))
+
+    old=c['valid'][:,1:]
     expert_err=old-y[va,1,None]
-    corr=np.corrcoef(np.column_stack([expert_err, specialist-y[va,1]]),rowvar=False)
-    np.savez_compressed(output/'common_predictions.npz',valid=va,parent=pack['parent_valid'],pred=pred,specialist=specialist,raw=raw)
+    specialist_err=specialist-y[va,1]
+    corr=np.corrcoef(np.column_stack([expert_err,specialist_err]),rowvar=False)
+    np.savez_compressed(output/'common_predictions.npz',valid=va,parent=pack['parent_valid'],pred=pred,
+                        candidate_time=candidate_time,specialist=specialist,correction=correction)
     return dict(id='common_error_specialist',parent_metrics=bm,metrics=cm,delta=cm['score']-bm['score'],
-                selected_beta=beta,inner_stop_wmape=inner_wmape,ridge_alpha=10.0,
-                residual_corr_with_old=corr[-1,:6].tolist(),prediction_sha256=sha(output/'common_predictions.npz'),
-                interpretation='Seventh low-capacity expert predicts the six-expert common residual from outer-training OOF targets; beta selected only on inner stop; beta=0 is exact T2 fallback.')
+                candidate_metrics=candidate_metrics,selected_alpha=alpha,alpha_selection=alpha_meta,
+                inner_fit=fit_i,full_fit=fit_meta,residual_corr_with_old=corr[-1,:6].tolist(),
+                prediction_sha256=sha(output/'common_predictions.npz'),
+                interpretation='Seventh Product-space common-error specialist; inner-stop selects one shrinkage alpha and alpha=0 is exact T2 fallback.')
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--island',choices=['seed8','r09','common'],required=True)
