@@ -28,6 +28,9 @@ def run(path):
     if sha(root/'data/dataset.npz')!=job['dataset_hash'] or sha(root/'data/protocol.json')!=job['protocol_hash']:raise ValueError('Frozen training data changed')
     for name,h in job['source_files'].items():
         if sha(source/name)!=h:raise ValueError('Frozen source changed')
+    if job.get('kind')=='nested_parent_build':
+        spec=importlib.util.spec_from_file_location('steel2_nested_parent_worker',source/'nested_w07_worker.py')
+        mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run(path);return
     if job.get('kind')=='baseline':
         spec=importlib.util.spec_from_file_location('night_baseline',source/'baseline_worker.py')
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run(path);return

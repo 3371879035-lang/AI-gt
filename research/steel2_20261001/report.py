@@ -21,6 +21,7 @@ lines.extend(['', '真实队列状态：' + json.dumps(snapshot['counts'], ensur
               '本地验证使用复制后的嵌套父产物；全部改动、模型与曲线保存在本目录。测试通过只证明工程边界，不代表科学增益或官方认可。', '',
               'B05进一步显示条件中心/尺度监督的训练-选择差距，以及真实辅助函数敏感度未被残差树利用。已据此切换B06直接平滑时长函数、所有字段低秩交互和Attention门控交互，不继续已失败配方参数轮换。最新因果记录见B05_FEEDBACK_REVIEW.json，实际训练状态见SNAPSHOT.json。', '',
               'B06交互函数能降低训练误差，开发选择仍未形成稳定收益。B07改为直接监督联合目标密度能量，并比较Attention/独立编码的联合latent-target PC与边缘中位数读出；最新因果记录见B06_FEEDBACK_REVIEW.json。训练内参考噪声只作密度估计，没有外部数据或新增观测标签。', '',
+              'B07联合密度监督的能量与目标确实运动，但三个配置九fold没有可靠收益。B08转为重建缺失的折内W07训练OOF/内部selection教师，三个任务是父模型准备，不是新候选效果。旧W07外层参考仍是合法比较，但不足以支持W07子模型拟合；每次拟合子集内重新构建19成员与校准，禁止旧全量产物替代。最新原因见B07_FEEDBACK_REVIEW.json及proposals/B08_missing_nested_W07_origin.json。', '',
               '候选尚需冻结配置后额外确认和全量合法重训，不能把折模型直接用于竞赛测试。没有新验证候选时保留96.513部署包，不伪造新提交件。'])
 path = ROOT / ('FINAL_REPORT.md' if is_closed else 'PROGRESS.md')
 path.write_text('\n'.join(lines) + '\n', 'utf-8')

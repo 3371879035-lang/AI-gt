@@ -55,10 +55,14 @@ def queue(path):
     if 'crossfit_sensitivity' in families:files.add('crossfit_sensitivity.py')
     if 'direct_spline_factors' in families:files.add('direct_spline_factors.py')
     if 'joint_density_coding' in families:files.add('joint_density_coding.py')
+    if 'w07_nested_parent' in families:
+        files.update({'nested_w07_worker.py','baseline_protocol.py','runner.py'})
+        files.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'parent_engine').rglob('*') if p.suffix in ('.py','.json'))
     hashes={n:sha(ROOT/n) for n in sorted(files)}
     digest=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
     source=ROOT/'snapshots'/digest[:20];source.mkdir(parents=True,exist_ok=True)
     for name,h in hashes.items():
+        (source/name).parent.mkdir(parents=True,exist_ok=True)
         if not (source/name).exists():shutil.copyfile(ROOT/name,source/name)
         if sha(source/name)!=h:raise ValueError('Frozen source changed')
     dataset=ROOT/'data/dataset.npz';protocol=ROOT/'data/protocol.json';created=[]
