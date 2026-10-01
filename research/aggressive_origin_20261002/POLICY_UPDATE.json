@@ -1,0 +1,88 @@
+{
+  "actual_inner_jobs": [
+    "inner_A0_additive_dev0",
+    "inner_A0_additive_dev1",
+    "inner_A0_additive_dev2",
+    "inner_D1_density_dev0",
+    "inner_D1_density_dev1",
+    "inner_D1_density_dev2",
+    "inner_D3_density_dev0",
+    "inner_D3_density_dev1",
+    "inner_D3_density_dev2",
+    "inner_P2_ANOVA_dev0",
+    "inner_P2_ANOVA_dev1",
+    "inner_P2_ANOVA_dev2",
+    "inner_P3_ANOVA_dev0",
+    "inner_P3_ANOVA_dev1",
+    "inner_P3_ANOVA_dev2",
+    "inner_S2_sparse_dev0",
+    "inner_S2_sparse_dev1",
+    "inner_S2_sparse_dev2",
+    "inner_S3_sparse_dev0",
+    "inner_S3_sparse_dev1",
+    "inner_S3_sparse_dev2",
+    "inner_T2_attention_dev0",
+    "inner_T2_attention_dev1",
+    "inner_T2_attention_dev2",
+    "inner_T3_attention_dev0",
+    "inner_T3_attention_dev1",
+    "inner_T3_attention_dev2"
+  ],
+  "posterior_weights": [
+    -1.6708212233669153,
+    -0.5135760494346716,
+    -0.06291184774863733,
+    0.674656374143868,
+    0.4589145087666194,
+    1.1969237845783913,
+    0.0,
+    0.7265172675197404
+  ],
+  "candidates": [
+    {
+      "config": {
+        "id": "R_rational",
+        "family": "rational",
+        "order": 1
+      },
+      "posterior_mean": -1.8201858516417957,
+      "uncertainty": 1.0297261658810082,
+      "ucb": -0.3785692194083843
+    },
+    {
+      "config": {
+        "id": "P4_ANOVA",
+        "family": "anova",
+        "order": 4
+      },
+      "posterior_mean": -1.5307115145739312,
+      "uncertainty": 0.3148738515392055,
+      "ucb": -1.0898881224190435
+    },
+    {
+      "config": {
+        "id": "T4_attention",
+        "family": "attention_tensor",
+        "order": 4
+      },
+      "posterior_mean": -1.7464533799511799,
+      "uncertainty": 0.31487385153920555,
+      "ucb": -1.305629987796292
+    }
+  ],
+  "policy": {
+    "branch_order": [
+      "R_rational",
+      "P4_ANOVA"
+    ],
+    "unselected": [
+      "T4_attention"
+    ],
+    "batch_width": 2,
+    "stop_after_wave": 2,
+    "uncertainty_weight": 1.4,
+    "mutation": "Actual inner posterior chooses two unseen structural branches and their order; never retune failed seeds"
+  },
+  "outer_score_seen": false,
+  "noise_floor_calibrated": false
+}

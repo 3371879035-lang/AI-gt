@@ -1,0 +1,230 @@
+{
+  "all_configs": [
+    {
+      "id": "A_ratio_attention",
+      "family": "smooth_attention",
+      "config": {
+        "id": "A_ratio_attention",
+        "family": "smooth_attention",
+        "operator": "ratio",
+        "attention": true,
+        "policy_fold": "dev0",
+        "max_steps": 420
+      },
+      "mean_delta": -0.7080298070825582,
+      "fold_deltas": [
+        -0.7565098559425962,
+        -0.6705598666921588,
+        -0.6970196986129196
+      ],
+      "steps": {
+        "dev0": 300,
+        "dev1": 300,
+        "dev2": 160
+      },
+      "iron_delta": -0.004819565441913351,
+      "time_delta": -0.009341030699737846
+    },
+    {
+      "id": "A_product_attention",
+      "family": "smooth_attention",
+      "config": {
+        "id": "A_product_attention",
+        "family": "smooth_attention",
+        "operator": "product",
+        "attention": true,
+        "policy_fold": "dev0",
+        "max_steps": 420
+      },
+      "mean_delta": -0.7703903728567146,
+      "fold_deltas": [
+        -0.7175700760262202,
+        -0.8997225616210329,
+        -0.6938784809228906
+      ],
+      "steps": {
+        "dev0": 240,
+        "dev1": 300,
+        "dev2": 300
+      },
+      "iron_delta": -0.006524866516528061,
+      "time_delta": -0.008882940940606175
+    },
+    {
+      "id": "M_ratio",
+      "family": "smooth_program",
+      "config": {
+        "id": "M_ratio",
+        "family": "smooth_program",
+        "operator": "ratio",
+        "max_steps": 420
+      },
+      "mean_delta": -0.9812901808460026,
+      "fold_deltas": [
+        -1.0135283349819275,
+        -1.0161996711405834,
+        -0.9141425364154969
+      ],
+      "steps": {
+        "dev0": 6,
+        "dev1": 4,
+        "dev2": 2
+      },
+      "iron_delta": -0.005526318853762838,
+      "time_delta": -0.014099484763157163
+    },
+    {
+      "id": "A_product_mlp",
+      "family": "smooth_attention",
+      "config": {
+        "id": "A_product_mlp",
+        "family": "smooth_attention",
+        "operator": "product",
+        "attention": false,
+        "max_steps": 420
+      },
+      "mean_delta": -1.0181171911307132,
+      "fold_deltas": [
+        -0.9541548915076845,
+        -1.1819224684288798,
+        -0.9182742134555753
+      ],
+      "steps": {
+        "dev0": 300,
+        "dev1": 260,
+        "dev2": 220
+      },
+      "iron_delta": -0.007273601861970298,
+      "time_delta": -0.013088741960643947
+    },
+    {
+      "id": "M_product",
+      "family": "smooth_program",
+      "config": {
+        "id": "M_product",
+        "family": "smooth_program",
+        "operator": "product",
+        "max_steps": 420
+      },
+      "mean_delta": -1.0386260525300866,
+      "fold_deltas": [
+        -0.9716296649484661,
+        -1.1941389118098584,
+        -0.9501095808319349
+      ],
+      "steps": {
+        "dev0": 18,
+        "dev1": 3,
+        "dev2": 2
+      },
+      "iron_delta": -0.006877509058330416,
+      "time_delta": -0.013895011992271201
+    },
+    {
+      "id": "M_main_control",
+      "family": "smooth_program",
+      "config": {
+        "id": "M_main_control",
+        "family": "smooth_program",
+        "operator": "none",
+        "max_steps": 420
+      },
+      "mean_delta": -1.597153135176266,
+      "fold_deltas": [
+        -1.6022359299973488,
+        -1.7513026831363732,
+        -1.4379207923950759
+      ],
+      "steps": {
+        "dev0": 0,
+        "dev1": 0,
+        "dev2": 0
+      },
+      "iron_delta": -0.0056045967172307365,
+      "time_delta": -0.026338465986294593
+    }
+  ],
+  "frozen_outer_candidates": [
+    {
+      "config": {
+        "id": "A_product_attention",
+        "family": "smooth_attention",
+        "operator": "product",
+        "attention": true,
+        "policy_fold": "dev0",
+        "max_steps": 420
+      },
+      "fold": "dev0",
+      "steps": 240,
+      "source_job": "inner_A_product_attention_dev0",
+      "inner_delta": -0.7175700760262202
+    },
+    {
+      "config": {
+        "id": "M_product",
+        "family": "smooth_program",
+        "operator": "product",
+        "max_steps": 420
+      },
+      "fold": "dev0",
+      "steps": 18,
+      "source_job": "inner_M_product_dev0",
+      "inner_delta": -0.9716296649484661
+    },
+    {
+      "config": {
+        "id": "A_ratio_attention",
+        "family": "smooth_attention",
+        "operator": "ratio",
+        "attention": true,
+        "policy_fold": "dev1",
+        "max_steps": 420
+      },
+      "fold": "dev1",
+      "steps": 300,
+      "source_job": "inner_A_ratio_attention_dev1",
+      "inner_delta": -0.6705598666921588
+    },
+    {
+      "config": {
+        "id": "M_ratio",
+        "family": "smooth_program",
+        "operator": "ratio",
+        "max_steps": 420
+      },
+      "fold": "dev1",
+      "steps": 4,
+      "source_job": "inner_M_ratio_dev1",
+      "inner_delta": -1.0161996711405834
+    },
+    {
+      "config": {
+        "id": "A_product_attention",
+        "family": "smooth_attention",
+        "operator": "product",
+        "attention": true,
+        "policy_fold": "dev2",
+        "max_steps": 420
+      },
+      "fold": "dev2",
+      "steps": 300,
+      "source_job": "inner_A_product_attention_dev2",
+      "inner_delta": -0.6938784809228906
+    },
+    {
+      "config": {
+        "id": "M_ratio",
+        "family": "smooth_program",
+        "operator": "ratio",
+        "max_steps": 420
+      },
+      "fold": "dev2",
+      "steps": 2,
+      "source_job": "inner_M_ratio_dev2",
+      "inner_delta": -0.9141425364154969
+    }
+  ],
+  "historically_reused": true,
+  "outer_reward_used": false,
+  "family_diversity_preserved": true
+}

@@ -1,0 +1,185 @@
+{
+  "all_configs": [
+    {
+      "id": "J_learned",
+      "family": "joint_kernel",
+      "config": {
+        "id": "J_learned",
+        "family": "joint_kernel",
+        "order": 2,
+        "kernel": "imq",
+        "log_link": true,
+        "coupling": "learned",
+        "max_steps": 420
+      },
+      "mean_delta": -0.03844498050849173,
+      "fold_deltas": [
+        -0.154804643275952,
+        0.05426114298794005,
+        -0.014791441237463232
+      ],
+      "steps": {
+        "dev0": 100,
+        "dev1": 50,
+        "dev2": 100
+      },
+      "iron_delta": 0.00022385075979524752,
+      "time_delta": -0.0009927503699650477
+    },
+    {
+      "id": "J_fixed_control",
+      "family": "joint_kernel",
+      "config": {
+        "id": "J_fixed_control",
+        "family": "joint_kernel",
+        "order": 2,
+        "kernel": "imq",
+        "log_link": true,
+        "coupling": "fixed",
+        "max_steps": 420
+      },
+      "mean_delta": -0.043673600379738296,
+      "fold_deltas": [
+        -0.15974341531347136,
+        0.04557749992854099,
+        -0.01685488575428451
+      ],
+      "steps": {
+        "dev0": 100,
+        "dev1": 50,
+        "dev2": 100
+      },
+      "iron_delta": 0.00011927836237033557,
+      "time_delta": -0.0009927503699650477
+    },
+    {
+      "id": "J_RBF_learned",
+      "family": "joint_kernel",
+      "config": {
+        "id": "J_RBF_learned",
+        "family": "joint_kernel",
+        "order": 2,
+        "kernel": "rbf",
+        "log_link": true,
+        "coupling": "learned",
+        "policy_fold": "dev0",
+        "max_steps": 420
+      },
+      "mean_delta": -0.09757761933722502,
+      "fold_deltas": [
+        -0.24231686353088833,
+        -0.0062264497740471825,
+        -0.044189544706739525
+      ],
+      "steps": {
+        "dev0": 100,
+        "dev1": 100,
+        "dev2": 100
+      },
+      "iron_delta": -0.00011939760561306921,
+      "time_delta": -0.0018321547811314676
+    },
+    {
+      "id": "J_conditional",
+      "family": "joint_kernel",
+      "config": {
+        "id": "J_conditional",
+        "family": "joint_kernel",
+        "order": 2,
+        "kernel": "imq",
+        "log_link": true,
+        "coupling": "conditional",
+        "policy_fold": "dev0",
+        "max_steps": 420
+      },
+      "mean_delta": -0.18152372472552258,
+      "fold_deltas": [
+        -0.3873928006332221,
+        -0.08059933457909096,
+        -0.07657903896425466
+      ],
+      "steps": {
+        "dev0": 20,
+        "dev1": 20,
+        "dev2": 50
+      },
+      "iron_delta": -0.0015601591864126292,
+      "time_delta": -0.0020703153080977935
+    },
+    {
+      "id": "J_independent_control",
+      "family": "joint_kernel",
+      "config": {
+        "id": "J_independent_control",
+        "family": "joint_kernel",
+        "order": 2,
+        "kernel": "imq",
+        "log_link": true,
+        "max_steps": 420
+      },
+      "mean_delta": -0.31184098262917814,
+      "fold_deltas": [
+        -0.45922602050058003,
+        -0.26570598963242276,
+        -0.21059093775453164
+      ],
+      "steps": {
+        "dev0": 100,
+        "dev1": 50,
+        "dev2": 100
+      },
+      "iron_delta": -0.005337101061709292,
+      "time_delta": -0.0008997185908742067
+    }
+  ],
+  "frozen_outer_candidates": [
+    {
+      "config": {
+        "id": "J_learned",
+        "family": "joint_kernel",
+        "order": 2,
+        "kernel": "imq",
+        "log_link": true,
+        "coupling": "learned",
+        "max_steps": 420
+      },
+      "fold": "dev0",
+      "steps": 100,
+      "source_job": "inner_J_learned_dev0",
+      "inner_delta": -0.154804643275952
+    },
+    {
+      "config": {
+        "id": "J_learned",
+        "family": "joint_kernel",
+        "order": 2,
+        "kernel": "imq",
+        "log_link": true,
+        "coupling": "learned",
+        "max_steps": 420
+      },
+      "fold": "dev1",
+      "steps": 50,
+      "source_job": "inner_J_learned_dev1",
+      "inner_delta": 0.05426114298794005
+    },
+    {
+      "config": {
+        "id": "J_learned",
+        "family": "joint_kernel",
+        "order": 2,
+        "kernel": "imq",
+        "log_link": true,
+        "coupling": "learned",
+        "max_steps": 420
+      },
+      "fold": "dev2",
+      "steps": 100,
+      "source_job": "inner_J_learned_dev2",
+      "inner_delta": -0.014791441237463232
+    }
+  ],
+  "historically_reused": true,
+  "outer_reward_used": false,
+  "family_diversity_preserved": true
+}
