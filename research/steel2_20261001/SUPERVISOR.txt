@@ -44,3 +44,7 @@ Codex亲自读反馈并写新proposal/source/tests，然后独立冻结snapshot�
 21:03 LP两种几何已完成且DONE存在，容量匹配后六fold仍selection回退，B20_PARTIAL_LAD_FEEDBACK_REVIEW已读权重与选择误差。C086 Attention联合PC尚在运行，不能推断其失败；下次只读新增曲线，几何线不再扫系数/seed。
 
 21:09 C086已完成，两回退一微负，K3降能量却同权重K1误差更好。B20_ATTENTION_PC_FEEDBACK_REVIEW已读。B21改变监督：C087移除未部署Iron辅助误差仅监督Time终点；C088/C089分别Attention/独立PC监督全部三个中间Time步骤，并惩罚目标误差沿推理变差。不是步数/epoch扫描，K3部署固定。3测试通过，总61。冻结排队三线；候选未知。
+
+21:11 C087 Time-only终点控制完成，两回退一−.0001496845，无收益；亲读曲线发现训练下降但selection随epoch变差，B21_FINAL_ONLY_CONTROL_REVIEW已保存。不追加seed/步数扫，C088/C089不同的全过程方向监督还在跑（PID24412/14152），可用内存约6.5GB，不再挤占资源或等待。下次读取两臂完整反馈，未完成fold不能作为整臂失败。
+
+21:37 B21两anytime线已审阅：Attention均值+.0000725仅微弱local，独立PC均值−.0015236；训练后期过拟合，没有新增可靠候选。B22换学习起点：当前fit-local已训练专家的物理head导数、训练SVD固定8维、精确LAD，身体不变，比较最终组合目标与专家目标。3新测试+5原warm回归通过，总64独立测试。冻结排两线，22点之后不新开；未在训snapshot不改。

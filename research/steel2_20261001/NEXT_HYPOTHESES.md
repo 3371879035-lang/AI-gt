@@ -1,5 +1,5 @@
-# Current structural hypothesis
+# Last new origin before delivery
 
-B20 capacity-matched function learning produced no gain. Attention jointPC can descend energy while K3 has worse physical prediction than K1 at the same checkpoint. Its previous training also optimized an Iron auxiliary error even though final Iron output is frozen. B21 isolates final-only Time supervision, then compares anytime Time supervision with a directional regret penalty against that control. Both Attention and independentPC retain a chance under the changed learning mechanism.
+B21 energy-target alignment yields only tiny early Attention signal and a negative independentPC aggregate; long training remains overfit. B22 changes the learned starting representation to the actualfit-local trained expert head derivative, freezes the body, fits eight train-only dominant tangent directions by physicalLAD, and contrasts expert versus finalcomposition targets. This is a new readout origin and optimizer, not an epoch/seed sweep. No outcome claim.
 
-No extra seed/coefficient/depth scan of failed LAD or capacity matching. K3 inference is fixed before evaluation. Allfit feedback remains withintraining; reused dev data is not a freshholdout. Official96.513 remains archiveonly. Three earlier weak tickets stay ready; no new efficacy candidate established.
+Do not turn energy descent into score evidence, or an early dev improvement into organizer performance. Keep three already prepared weak tickets unchanged.22is a delivery checkpoint; complete started tasks only afterward, no newtraining.

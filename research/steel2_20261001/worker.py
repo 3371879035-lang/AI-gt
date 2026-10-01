@@ -14,7 +14,8 @@ MODEL_FILES={'joint_pc':'joint_pc.py','conditional_density':'density_models.py',
     'direct_spline_factors':'direct_spline_factors.py','joint_density_coding':'joint_density_coding.py',
     'unrolled_target_pc':'unrolled_target_pc.py','ordinal_residual_distribution':'ordinal_residual_distribution.py',
     'expert_target_pc':'expert_target_pc.py','warm_channel_coupling':'warm_channel_coupling.py',
-    'functional_mixture_lad':'functional_mixture_lad.py','trajectory_energy_pc':'trajectory_energy_pc.py'}
+    'functional_mixture_lad':'functional_mixture_lad.py','trajectory_energy_pc':'trajectory_energy_pc.py',
+    'warm_tangent_lad':'warm_tangent_lad.py'}
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,v):
@@ -45,7 +46,7 @@ def feature_inputs(fold,x,names,a,b,tr,va):
 
 def stage_config(job,fold,stage,fit,query):
     config=dict(job['config'])
-    if config['family']!='warm_channel_coupling':return config
+    if config['family'] not in ('warm_channel_coupling','warm_tangent_lad'):return config
     path=Path(fold['warm_manifest_path'])
     if sha(path)!=fold['warm_manifest_sha256']:raise ValueError('Warm manifest changed')
     entry=json.loads(path.read_text('utf-8'))[stage]
