@@ -1,0 +1,86 @@
+{
+  "generation": 1,
+  "status": "completed_positive_proxy_requires_new_seed_confirmation",
+  "evidence": {
+    "run_id": 36753227390,
+    "executed_commit": "317050533b555a646d8f9fa8353d9278660e6a44",
+    "summary_artifact_id": 11116325720,
+    "summary_zip_sha256": "69befad6768c7a717b89616e03e37ff02dd5517aec81b7b015c3a4706f88c0a0",
+    "completed_reports": 10,
+    "workflow_conclusion": "success"
+  },
+  "pooled": {
+    "parent_score": 96.2962431190403,
+    "direct": {
+      "delta": 0.0009768103056018163,
+      "folds": {
+        "dev0": 0,
+        "dev1": 0.001971127018293828
+      },
+      "paired_seed_gate": false
+    },
+    "pc0": {
+      "delta": 0.00023749319821320114,
+      "folds": {
+        "dev0": 0.00023029176269062646,
+        "dev1": 0.00024482369795464365
+      },
+      "paired_seed_gate": true
+    },
+    "pc3": {
+      "delta": 0.0002731264868174321,
+      "folds": {
+        "dev0": 0.00013320030787156156,
+        "dev1": 0.00041556042458523734
+      },
+      "paired_seed_gate": true
+    },
+    "apc0": {
+      "delta": 0.00023749319821320114,
+      "folds": {
+        "dev0": 0.00023029176269062646,
+        "dev1": 0.00024482369795464365
+      },
+      "paired_seed_gate": true
+    },
+    "apc3": {
+      "delta": 0.00027994449591517423,
+      "folds": {
+        "dev0": 0.00011911960609722883,
+        "dev1": 0.0004436516915120592
+      },
+      "paired_seed_gate": false
+    }
+  },
+  "interpretation": {
+    "main_signal": "Conditional redistribution among the exact W07b B/base7/top16 component families produced cross-fold positive development deltas for pc0, pc3 and apc0.",
+    "pc_increment": "pc3 exceeded pc0 in pooled score, but the incremental effect was not direction-consistent by fold; PC iteration is therefore not yet isolated as the causal source.",
+    "attention": "apc0 equaled pc0, so Attention has no zero-step contribution. apc3 was slightly best pooled but failed the all-paired-seed gate due to one negative dev0 worker.",
+    "direct": "Direct routing had the largest pooled delta but zero movement on dev0, so it is a fold-specific diagnostic rather than a promoted candidate."
+  },
+  "decision": {
+    "next_generation": "g02_confirmation",
+    "candidate_seeds": [
+      26100103,
+      26100104
+    ],
+    "parent_run_reuse": 36745057534,
+    "confirmation_of_run": 36753227390,
+    "arms": [
+      "direct",
+      "pc0",
+      "pc3",
+      "apc0",
+      "apc3"
+    ],
+    "gate": "Require both folds positive and both new seeds nonnegative for promotion; compare pc3-pc0 and apc3-pc3 before attributing gain to PC iteration or Attention.",
+    "after_confirmation": "Only after reading g02 may a new structural child be authored; no seed cherry-picking and no official-score optimisation."
+  },
+  "scope": {
+    "official_w07b_user_receipt": 96.513,
+    "official_score_used_for_fit": false,
+    "test_labels_read": false,
+    "submission_created": false,
+    "independent_confirmation": false
+  }
+}
