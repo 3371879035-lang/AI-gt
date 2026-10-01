@@ -1,0 +1,73 @@
+[
+  {
+    "id": "I_actual_T2",
+    "method": "t2_control",
+    "line": "t2_conditional",
+    "max_steps": 60
+  },
+  {
+    "id": "I_raw",
+    "method": "imq_function",
+    "line": "t2_conditional",
+    "max_steps": 60,
+    "conditioning": "raw"
+  },
+  {
+    "id": "I_mean",
+    "method": "imq_function",
+    "line": "t2_conditional",
+    "max_steps": 60,
+    "conditioning": "mean"
+  },
+  {
+    "id": "I_factor",
+    "method": "imq_function",
+    "line": "t2_conditional",
+    "max_steps": 60,
+    "conditioning": "factor"
+  },
+  {
+    "id": "L_actual_T2",
+    "method": "baseline",
+    "mechanism": "baseline",
+    "max_steps": 0,
+    "line": "t2_l1"
+  },
+  {
+    "id": "L_independent",
+    "method": "independent",
+    "mechanism": "independent",
+    "objective": "original_l1",
+    "max_steps": 80,
+    "line": "t2_l1"
+  },
+  {
+    "id": "L_coupled",
+    "method": "rate_time",
+    "mechanism": "rate_time",
+    "objective": "original_l1",
+    "max_steps": 80,
+    "line": "t2_l1"
+  },
+  {
+    "id": "H_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "t2_honest"
+  },
+  {
+    "id": "H_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "t2_honest"
+  },
+  {
+    "id": "H_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "t2_honest"
+  }
+]

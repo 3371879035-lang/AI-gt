@@ -1,0 +1,89 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_H_actual_T2_dev1",
+    "inner_H_time_dev1",
+    "inner_I_actual_T2_dev1",
+    "inner_I_raw_dev1",
+    "inner_L_actual_T2_dev1",
+    "inner_L_independent_dev1"
+  ],
+  "posterior": [
+    0.00013946580558388304,
+    -0.00012775493641271996,
+    -0.00012775493641271971,
+    0.0003949756784093113,
+    -1.0646244701059867e-05,
+    0.0,
+    0.0,
+    0.0,
+    -1.0646244701059867e-05,
+    0.005739390518341243,
+    0.0,
+    0.0
+  ],
+  "ranking": [
+    {
+      "config": {
+        "id": "I_mean",
+        "method": "imq_function",
+        "line": "t2_conditional",
+        "max_steps": 60,
+        "conditioning": "mean"
+      },
+      "expected": 1.1710869171163084e-05,
+      "uncertainty": 1.04204158041173,
+      "ucb": 1.042053291280901
+    },
+    {
+      "config": {
+        "id": "I_factor",
+        "method": "imq_function",
+        "line": "t2_conditional",
+        "max_steps": 60,
+        "conditioning": "factor"
+      },
+      "expected": 1.1710869171163084e-05,
+      "uncertainty": 1.04204158041173,
+      "ucb": 1.042053291280901
+    },
+    {
+      "config": {
+        "id": "L_coupled",
+        "method": "rate_time",
+        "mechanism": "rate_time",
+        "objective": "original_l1",
+        "max_steps": 80,
+        "line": "t2_l1"
+      },
+      "expected": 0.0057511013875124065,
+      "uncertainty": 1.1154776358951681,
+      "ucb": 1.1212287372826806
+    },
+    {
+      "config": {
+        "id": "H_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "t2_honest"
+      },
+      "expected": 0.0005344414839931943,
+      "uncertainty": 1.04204158041173,
+      "ucb": 1.0425760218957232
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "I_mean",
+      "I_factor",
+      "L_coupled",
+      "H_dual"
+    ],
+    "batch_width": 4,
+    "stop_after_feedback_wave": 2,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
