@@ -11,3 +11,5 @@
 检查入口：`research/20261001_until20/SNAPSHOT.json`、`LOCAL_SUMMARY.json`、`SUPERVISOR_STATE.json`；最终报告将保存在 `research/20261001_until20/FINAL_REPORT.md`。没有新成绩时不会把训练日志或源码测试当作效果提升。
 
 `baseline_96p513`为冻结部署版本、实际提交件和审查证据备份；验证训练不读取其全量拟合模型。
+
+本次18点监督已审阅31配置93fold与六项准备；B12三条专家函数表示学习均无稳定实际父收益。已改为B13实际fit-local专家内部通道耦合，37项工程测试通过，效果待实际训练。详见research/20261001_until20/B12_FEEDBACK_REVIEW.json和NEXT_HYPOTHESES.md。

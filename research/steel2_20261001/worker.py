@@ -13,7 +13,7 @@ MODEL_FILES={'joint_pc':'joint_pc.py','conditional_density':'density_models.py',
     'center_scale_residual':'center_scale_residual.py','crossfit_sensitivity':'crossfit_sensitivity.py',
     'direct_spline_factors':'direct_spline_factors.py','joint_density_coding':'joint_density_coding.py',
     'unrolled_target_pc':'unrolled_target_pc.py','ordinal_residual_distribution':'ordinal_residual_distribution.py',
-    'expert_target_pc':'expert_target_pc.py'}
+    'expert_target_pc':'expert_target_pc.py','warm_channel_coupling':'warm_channel_coupling.py'}
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,v):
@@ -41,6 +41,25 @@ def feature_inputs(fold,x,names,a,b,tr,va):
     for features,rows in zip(extra,(a,b,tr,va)):
         if features.shape!=(len(rows),20) or not np.isfinite(features).all():raise ValueError('Invalid function features')
     return *(np.column_stack([x[rows],features]) for rows,features in zip((a,b,tr,va),extra)),names+added
+
+def stage_config(job,fold,stage,fit,query):
+    config=dict(job['config'])
+    if config['family']!='warm_channel_coupling':return config
+    path=Path(fold['warm_manifest_path'])
+    if sha(path)!=fold['warm_manifest_sha256']:raise ValueError('Warm manifest changed')
+    entry=json.loads(path.read_text('utf-8'))[stage]
+    weight=Path(entry['checkpoint_path']);meta=Path(entry['metadata_path'])
+    root=Path(job['root']).resolve()
+    if not weight.resolve().is_relative_to(root) or not meta.resolve().is_relative_to(root):raise ValueError('Warm initialization outside isolation')
+    if sha(weight)!=entry['checkpoint_sha256'] or sha(meta)!=entry['metadata_sha256']:raise ValueError('Warm initialization changed')
+    provenance=json.loads(meta.read_text('utf-8'))
+    if not np.array_equal(provenance['fit_idx'],fit) or np.intersect1d(provenance['fit_idx'],query).size:raise ValueError('Warm initialization contains query or wrong fit')
+    if provenance.get('evaluation_labels_used') is not False:raise ValueError('Warm initialization label scope unknown')
+    source_key='parent_engine/w07/source/distribution.py'
+    if provenance['source_sha256']!=job['source_files'][source_key]:raise ValueError('Warm original source differs')
+    config.update(warm_checkpoint_path=str(weight),warm_checkpoint_sha256=sha(weight),
+        warm_source_path=str(Path(job['source_dir'])/source_key),warm_source_sha256=job['source_files'][source_key])
+    return config
 def run(path):
     job=json.loads(Path(path).read_text('utf-8'));root=Path(job['root']);source=Path(job['source_dir']);start=time.monotonic()
     if sha(root/'data/dataset.npz')!=job['dataset_hash'] or sha(root/'data/protocol.json')!=job['protocol_hash']:raise ValueError('Frozen training data changed')
@@ -70,10 +89,12 @@ def run(path):
         if np.intersect1d(a,b).size or np.intersect1d(tr,va).size or not np.array_equal(np.sort(np.r_[a,b]),np.sort(tr)):raise ValueError('Training/selection/query overlap')
         xa,xb,xt,xv,model_names=feature_inputs(fold,x,names,a,b,tr,va)
         cb=lambda:check_time(root)
-        selected=mod.fit_predict(job['config'],xa,y[a],pa,xb,pb,model_names,job['seed'],selection_y=y[b],callback=cb)
+        selection_config=stage_config(job,fold,'selection',a,b)
+        refit_config=stage_config(job,fold,'refit',tr,va)
+        selected=mod.fit_predict(selection_config,xa,y[a],pa,xb,pb,model_names,job['seed'],selection_y=y[b],callback=cb)
         fixed=selected['selected_settings']
         # No outer-query targets are passed to refitting or prediction.
-        final=mod.fit_predict(job['config'],xt,y[tr],pt,xv,pv,model_names,job['seed'],selected_settings=fixed,callback=cb)
+        final=mod.fit_predict(refit_config,xt,y[tr],pt,xv,pv,model_names,job['seed'],selected_settings=fixed,callback=cb)
         pred=final['prediction'];trainpred=final['train_prediction'];selpred=selected['prediction']
         if not np.isfinite(pred).all() or (pred<=0).any():raise FloatingPointError('Nonpositive/nonfinite candidate')
         modelpath=artifact/f"{fold['id']}_model.pt";final['model'].save(modelpath)
@@ -103,7 +124,8 @@ def run(path):
             curves_path=str(cp),prediction_hash=sha(npz),predictions_path=str(npz),model_path=str(modelpath),
             same_weights_step_ablation=ablation,compute_cost={'wall_seconds':time.monotonic()-tick},created_at=job['created_at'],finished_at=datetime.now(timezone.utc).isoformat(),
             task_weights=weights.tolist(),local_only=True,outer_labels_used_for_selection=False,official_scores_used_for_fitting=False,historical_development_partitions_reused=True,
-            feature_bundle_sha256=fold.get('feature_hash'),feature_metadata_sha256=fold.get('feature_metadata_hash'))
+            feature_bundle_sha256=fold.get('feature_hash'),feature_metadata_sha256=fold.get('feature_metadata_hash'),
+            warm_manifest_sha256=fold.get('warm_manifest_sha256'),warm_fit_query_disjoint=True if 'warm_manifest_path' in fold else None)
         save(root/'results'/f"{job['job_id']}__{fold['id']}.json",row);rows.append(row)
         print(json.dumps({'job':job['job_id'],'fold':fold['id'],'selected_settings':fixed,'delta':test['score']-par['score']},ensure_ascii=False),flush=True)
     save(artifact/'DONE.json',{'job_id':job['job_id'],'status':'completed','folds':[r['split'] for r in rows],'wall_seconds':time.monotonic()-start})

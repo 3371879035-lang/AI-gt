@@ -1,7 +1,7 @@
 本次研究仅写入 D:\AI+钢铁2。用户允许推进到2026年10月1日北京时间20:00，晚上检查。研究目录 D:\AI+钢铁2\research\20261001_until20，解释器 D:\python\python.exe。已启动的旧目录研究属于其他进度，绝不修改其文件、暂停其自动化、关闭其daemon或worker。新目录只使用已复制的官方训练数据、折内父预测和源码；旧路径在manifest中仅作历史来源记录。
 
 每半小时先绝对路径 runner.py snapshot，核对daemon.json的PID、创建时间、exe和cmdline；不重复启动。读新增results、curves、同checkpoint K0/K1/K3，更新SUPERVISOR_STATE.json的reviewed_jobs和实际因果REVIEW。没有新结果不能当失败；没有新证据或资源满时安静结束短检查，不循环等待。
-当前已实际完成并审阅28模型配置84fold，以及三项W07嵌套教师/三项20维函数表示准备。B09/B10均无可靠同W07父增益。B12真正改为从19专家+actual baseline的合法OOF函数差异学习：各专家单独token，Attention/独立联合PC及直接读出控制，原始数值字段不输入，名义铁口保留。34项测试通过仅工程意义，新效果未知。下轮读C059–C061曲线与K0/K1/K3及匹配C050–C052前驱，不把T2正差归为W07子模型收益。具体完成/运行状态以snapshot为准。监督状态AWAITING_NEXT_STRUCTURAL_PROPOSAL代表等待Codex读新反馈写新结构，不代表用户授权结束。优先读NEXT_HYPOTHESES.md以及latest_review，不能重复已审阅失败配方。B07是训练内joint density noise contrast监督与latent/target PC或边缘中位数推理控制；参考噪声不是外部数据、真实新样本或虚构时间。不能把旧部署函数当作折内teacher，不能从预测数组捏造导数。
+当前完成并审阅31模型配置93fold、六项父教师/函数表示准备。B12实际专家函数差异学习三配置平均相对W07父皆负，训练-选择差距仍在。B13已通过37项工程测试并冻结排队三条：C062真实fit-local专家内部Attention通道耦合；C063低秩双线性耦合；C064Attention+联合latent/target PC。与旧后处理残差的关键区别是继承当前fit子集实际训练的专家通道函数、冻结原专家、零初始化新输出、以完整专家物理LAD训练。selection/refit初始化各自精确匹配A/Tr，query排除且权重源码哈希绑定；训练初始专家是普通fit-local函数，不冒称训练行OOFteacher。成员系数来自W07原角色公式，校准沿用相同训练子集的父校准，官方成绩不使用。下一轮优先读C062–C064新results/curves与K诊断，比较实际W07父；未知效果不能称收益。若失败需要重新选择学习机制，不追加此配方seed/深度。具体状态以snapshot为准。
 
 第一批是四个冻结参数边界的Attention/独立预测编码模型，以及LAD加性样条残差与训练内正交交互残差两个起点。必须把对应历史C019/C020的同fold、同父recipe本地结果作为实际前驱，另同fold比较T2与重建W07b。本地父产物来自严格嵌套训练：inner train OOF/selection predictor/outer train OOF/query predictor分离。官方96.513仅归档，不能进入fit、early stop、policy reward、校准；部署模型不能成为验证教师。未重新完整匹配的旧证据不能宣称T2增益。
 
@@ -14,3 +14,5 @@ Codex亲自读反馈并写新proposal/source/tests，然后独立冻结snapshot�
 动态CPU/RAM并行，不固定3/4进程；每worker线程1，为机器其他进度保留至少5GB可用内存。空闲算力可以加入有依据的新方向；内存不足时排队，不能关闭其他进度抢资源。19:00优先冻结候选，19:30不新开训练，20:00本会话结束并只停止本目录进程。生成自足FINAL_REPORT、完整研究账本和适当候选，只有本地证据时如实说明，无收益不能伪造候选。源码与精简聚合证据按已授权推送GitHub的独立codex/steel2-20261001分支，禁止发布原始数据、行级标签/预测或模型大包，保护其他目录及Git索引。暂停本次dream-rsi-2监督，不延长到第二天。
 
 后续新子代理如确有用户授权只能gpt-6.1-sol，fork_turns=none或短上下文，不能派Astra。不开Dots。仅在有价值结果、故障、需用户操作或收尾时通知用户。
+
+18:19补充：C062/C063已完成审阅，C063三fold均微正但仅均值+0.001100分，未建立可靠收益。冻结同结构增加一次adapter seed261002确认；这不是新结构或独立留出。C064仍在运行，先读完整结果及确认曲线。latest_review B13_INITIAL_FEEDBACK_REVIEW.json。

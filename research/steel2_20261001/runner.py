@@ -58,6 +58,7 @@ def queue(path):
     if 'unrolled_target_pc' in families:files.add('unrolled_target_pc.py')
     if 'ordinal_residual_distribution' in families:files.add('ordinal_residual_distribution.py')
     if 'expert_target_pc' in families:files.update({'expert_target_pc.py','unrolled_target_pc.py'})
+    if 'warm_channel_coupling' in families:files.update({'warm_channel_coupling.py','parent_engine/w07/source/distribution.py'})
     if 'w07_nested_parent' in families or 'nested_functional_features' in families:
         files.update({'nested_w07_worker.py','baseline_protocol.py','runner.py'})
         files.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'parent_engine').rglob('*') if p.suffix in ('.py','.json'))
@@ -78,6 +79,16 @@ def queue(path):
             pp=parent_dir/fold/'predictions.npz';mp=pp.with_name('metadata.json');m=read(mp)
             if m['prediction_sha256']!=sha(pp) or m['contract']['dataset_sha256']!=sha(dataset) or m['contract']['protocol_sha256']!=sha(protocol):raise ValueError('Parent/data/protocol changed')
             folds.append({'id':fold,'parent_path':str(pp),'parent_hash':sha(pp),'metadata_path':str(mp),'metadata_hash':sha(mp),'parent_recipe_hash':m['parent_recipe_hash']})
+            if exp.get('warm_initial_directory'):
+                wp=ROOT/exp['warm_initial_directory']/fold/'manifest.json'
+                if not wp.resolve().is_relative_to(ROOT.resolve()):raise ValueError('Warm manifest outside isolation')
+                warm=read(wp)
+                for stage in ('selection','refit'):
+                    entry=warm[stage]
+                    for pk,hk in [('checkpoint_path','checkpoint_sha256'),('metadata_path','metadata_sha256')]:
+                        p=Path(entry[pk])
+                        if not p.resolve().is_relative_to(ROOT.resolve()) or sha(p)!=entry[hk]:raise ValueError('Warm initial artifact mismatch')
+                folds[-1].update(warm_manifest_path=str(wp),warm_manifest_sha256=sha(wp))
             if exp.get('feature_bundle_directory'):
                 fd=ROOT/exp['feature_bundle_directory']/fold
                 if not fd.resolve().is_relative_to(ROOT.resolve()):raise ValueError('Functional features must be isolated')

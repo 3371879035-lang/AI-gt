@@ -26,6 +26,7 @@ lines.extend(['', '真实队列状态：' + json.dumps(snapshot['counts'], ensur
               'B09已完成三配置九fold，真实K3物理反馈仍未解决训练/选择差距，三个同W07父平均均为负；停止该配方。B10改为训练残差符号/幅度的类别分布、有序累计阈值和联合Iron/Time类别边缘化，再按中位数读出。新机制效果未知，真实状态以队列为准。C052的K诊断是同权重替代推理控制，实际性能仍按amortized读出评分。', '',
               'B10三个残差分布配置九fold也已完成并审阅，同W07父平均均负。B11改变信息表示，逐个重放19个合法折内专家和actual baseline形成20维函数差异；只用本目录已缓存拟合子集权重，build=False禁止静默补训。三个任务是表示准备，不是新模型收益。原因和下一步契约见B10_FEEDBACK_REVIEW.json及NEXT_HYPOTHESES.md。', '',
               'B11三个表示准备已完成并审计，20维专家函数差异来源与每个嵌套teacher的缓存identity相符。B12的Attention/独立联合PC及直接读出控制改为从真实函数差异学习，原始数值字段不输入模型，仅保留名义铁口。这是新表示上的学习机会，尚无新性能结论；完整原因见B11_FUNCTIONAL_REPRESENTATION_REVIEW.json。', '',
+              'B12三个函数差异学习配置九fold已审阅，同W07父平均分差分别为−0.000475、−0.000278、−0.000682；训练误差下降但选择恶化，不能称收益。B13转为在当前fit子集实际训练过的专家内部增加跨通道Attention、双线性交互，以及Attention联合PC。原专家冻结，新增读出零初始化，成员系数由原W07角色公式确定；每个selection/refit初始权重均逐一验证query排除。37项测试仅工程检查，新机制性能未知。', '',
               '候选尚需冻结配置后额外确认和全量合法重训，不能把折模型直接用于竞赛测试。没有新验证候选时保留96.513部署包，不伪造新提交件。'])
 path = ROOT / ('FINAL_REPORT.md' if is_closed else 'PROGRESS.md')
 path.write_text('\n'.join(lines) + '\n', 'utf-8')

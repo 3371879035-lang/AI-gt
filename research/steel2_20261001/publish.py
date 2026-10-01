@@ -57,7 +57,7 @@ def collect():
     # Only source manifests and fixed hyperparameter recipes; no caches or fitted files.
     paths += list((ROOT / 'parent_engine').rglob('*.json'))
     paths += [p for p in (ROOT / 'snapshots').rglob('*.json') if 'parent_engine' in p.parts]
-    for name in ('SUPERVISOR.txt', 'SETTINGS.json', 'FIRST_FEEDBACK_REVIEW.json', 'B03_FEEDBACK_REVIEW.json', 'B04_FEEDBACK_REVIEW.json', 'B05_FEEDBACK_REVIEW.json', 'B06_FEEDBACK_REVIEW.json', 'B07_FEEDBACK_REVIEW.json', 'B08_PARENT_PREPARATION_REVIEW.json', 'B09_FEEDBACK_REVIEW.json', 'B10_FEEDBACK_REVIEW.json', 'B11_FUNCTIONAL_REPRESENTATION_REVIEW.json', 'PARENT_ENGINE_IMPORT.json',
+    for name in ('SUPERVISOR.txt', 'SETTINGS.json', 'FIRST_FEEDBACK_REVIEW.json', 'B03_FEEDBACK_REVIEW.json', 'B04_FEEDBACK_REVIEW.json', 'B05_FEEDBACK_REVIEW.json', 'B06_FEEDBACK_REVIEW.json', 'B07_FEEDBACK_REVIEW.json', 'B08_PARENT_PREPARATION_REVIEW.json', 'B09_FEEDBACK_REVIEW.json', 'B10_FEEDBACK_REVIEW.json', 'B11_FUNCTIONAL_REPRESENTATION_REVIEW.json', 'B12_FEEDBACK_REVIEW.json', 'B13_INITIAL_FEEDBACK_REVIEW.json', 'PARENT_ENGINE_IMPORT.json',
                  'LOCAL_SUMMARY.json', 'SUPERVISOR_STATE.json', 'exploration_feedback.json',
                  'deployed_policy.json', 'policy_history.jsonl', 'FINAL_REPORT.md', 'FINAL_STATE.json',
                  'PROGRESS.md', 'NEXT_HYPOTHESES.md', 'RUNTIME_RECOVERY.json', 'TEST_REPORT.json'):
