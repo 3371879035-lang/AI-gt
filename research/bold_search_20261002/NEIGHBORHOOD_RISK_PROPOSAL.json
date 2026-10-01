@@ -1,0 +1,89 @@
+{
+  "schema": "neighborhood_risk_causal_proposal_v1",
+  "created": "2026-10-02T05:59:22.829564+08:00",
+  "status": "proposed_not_implemented_or_trained",
+  "implemented": false,
+  "queued": false,
+  "training_started": false,
+  "actual_feedback_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\function_origin_v12\\FEEDBACK_REVIEW.json",
+  "actual_feedback_sha256": "4f23f67c3fe128bbc477b02742ad86017a6e37b3ed17604779f74b9a965d2987",
+  "FIT_neighborhood_diagnostic": "D:\\AI+钢铁\\research\\bold_search_20261002\\FINITE_FIT_NEIGHBOR_DIAGNOSTIC.json",
+  "diagnostic_sha256": "f67f455a9b31533b4aded69b00d4899e7aabbe56a8dcb5763b4539c3a6099380",
+  "source_primary": [
+    {
+      "title": "Sharpness-Aware Minimization for Efficiently Improving Generalization",
+      "url": "https://arxiv.org/abs/2010.01412"
+    },
+    {
+      "title": "ASAM: Adaptive Sharpness-Aware Minimization for Scale-Invariant Learning",
+      "url": "https://proceedings.mlr.press/v139/kwon21b.html"
+    }
+  ],
+  "actual_negative_findings": [
+    {
+      "fold": "dev0",
+      "expand_vs_same_optimization_continuation": 2.715014323939613e-05,
+      "hidden_block_vs_same_optimization_continuation": -0.007260530350961858,
+      "expand_vs_actual_strong_parent": -0.002104991550609725,
+      "hidden_block_vs_actual_strong_parent": -0.009392672044810979,
+      "continuation_vs_actual_strong_parent": -0.002132141693849121,
+      "selected_epochs": {
+        "N_continue": 8,
+        "N_field_expand": 8,
+        "N_hidden_block": 4
+      }
+    },
+    {
+      "fold": "dev1",
+      "expand_vs_same_optimization_continuation": -0.0017586481543787613,
+      "hidden_block_vs_same_optimization_continuation": 0.0012103718805036578,
+      "expand_vs_actual_strong_parent": -0.010976091595409798,
+      "hidden_block_vs_actual_strong_parent": -0.008007071560527379,
+      "continuation_vs_actual_strong_parent": -0.009217443441031037,
+      "selected_epochs": {
+        "N_continue": 16,
+        "N_field_expand": 16,
+        "N_hidden_block": 12
+      }
+    },
+    {
+      "fold": "dev2",
+      "expand_vs_same_optimization_continuation": 0.0,
+      "hidden_block_vs_same_optimization_continuation": 0.0,
+      "expand_vs_actual_strong_parent": 0.0,
+      "hidden_block_vs_actual_strong_parent": 0.0,
+      "continuation_vs_actual_strong_parent": 0.0,
+      "selected_epochs": {
+        "N_continue": 0,
+        "N_field_expand": 0,
+        "N_hidden_block": 0
+      }
+    }
+  ],
+  "hypothesis": "New hidden states actually learn, but ordinary pointwise FIT risk has not improved matched strong outer parents. Test fixed-neighborhood risk as a different training mechanism; cause and benefit are unproven.",
+  "finite_arms": [
+    "Actual immutable V12 continuation and expansion controls with exact predictions, epochs and full curves",
+    "Original topology with fixed-radius SAM",
+    "Expanded topology with the same fixed-radius SAM",
+    "Ordinary-risk two-pass FIT exposure control for extra computation",
+    "Optional ASAM only after checking and testing the primary equation; no radius sweep"
+  ],
+  "required_checks": [
+    "Read the primary SAM method before implementing; first FIT gradient, fixed perturbation, second FIT gradient, exact tensor restoration before optimizer update",
+    "Restore parameters even on exception; never perturb frozen references, preprocessing or fixed T2 terms",
+    "Analytic tiny quadratic verifies perturbation norm, direction and second-point gradient",
+    "Unused gradients are excluded; zero perturbation reproduces the specified ordinary-risk control",
+    "Same FIT batches, lawful own-FIT capsules, optimizer constants and finite checkpoint opportunities",
+    "Own inner selects completed checkpoint; freeze before label-blind outer refit; preserve old Iron",
+    "Immutable historical controls and artifact hashes pass before outer truth is read"
+  ],
+  "limitations": [
+    "A single FIT-gradient neighbor is not a true maximum neighborhood loss or a proven generalization cause",
+    "Parameter radius depends on topology and scaling; raw sharpness is not a topology-independent ranking",
+    "Development folds reused, related history worlds, controller noise floor uncalibrated",
+    "Two-pass control exposes compute differences; do not claim equal compute without measuring it",
+    "No official scores, original689 or query labels used for training, checkpoint choice or policy reward"
+  ],
+  "historical_homology_scope": "Narrow search in this workspace research only found no SAM/ASAM implementation; not a claim of global novelty",
+  "new_submission_created": false
+}
