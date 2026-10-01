@@ -19,6 +19,13 @@ def save(p,v):
     tmp.write_text(json.dumps(v,ensure_ascii=False,indent=2,allow_nan=False)+'\n','utf-8');os.replace(tmp,p)
 def log(event,**v):
     with (ROOT/'events.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps({'time':now().isoformat(),'event':event,**v},ensure_ascii=False)+'\n')
+
+def prerequisites_ready(job):
+    dependency=job.get('parent_preparation_job')
+    if not dependency:return True
+    if Path(dependency).name!=dependency:raise ValueError('Invalid parent preparation identity')
+    done=read(ROOT/'artifacts'/dependency/'DONE.json',{})
+    return done.get('status')=='completed' and done.get('historical_confirmation_preparation_only') is True
 def alive(identity):
     if not identity:return False
     try:
@@ -59,6 +66,7 @@ def queue(path):
     if 'ordinal_residual_distribution' in families:files.add('ordinal_residual_distribution.py')
     if 'expert_target_pc' in families:files.update({'expert_target_pc.py','unrolled_target_pc.py'})
     if 'warm_channel_coupling' in families:files.update({'warm_channel_coupling.py','parent_engine/w07/source/distribution.py'})
+    if any(e.get('parent_preparation_job') for e in proposal['experiments']):files.update({'nested_w07_worker.py','runner.py'})
     if 'w07_nested_parent' in families or 'nested_functional_features' in families:
         files.update({'nested_w07_worker.py','baseline_protocol.py','runner.py'})
         files.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'parent_engine').rglob('*') if p.suffix in ('.py','.json'))
@@ -74,6 +82,16 @@ def queue(path):
     for exp in proposal['experiments']:
         folds=[]
         for fold in exp.get('folds',['dev0','dev1','dev2']):
+            if exp.get('parent_preparation_job'):
+                prep=read(ROOT/'jobs'/(exp['parent_preparation_job']+'.json'))
+                if not prep or prep.get('kind')!='matched_confirmation_preparation' or prep['folds'][0]['id']!=fold:raise ValueError('Wrong pending parent contract')
+                if prep['dataset_hash']!=sha(dataset) or prep['protocol_hash']!=sha(protocol):raise ValueError('Pending data contract differs')
+                recipe=read(ROOT/'parent_engine/w07/W07_RECIPE.json')
+                # The prediction hashes are bound and audited before any fitting,
+                # after the explicitly named preparation job completes.
+                import baseline_protocol
+                folds.append({'id':fold,'parent_recipe_hash':baseline_protocol.recipe_hash('w07b'),'pending_parent_preparation':exp['parent_preparation_job']})
+                continue
             if exp.get('kind')=='matched_confirmation_preparation':
                 if read(protocol)['splits'].get(fold,{}).get('role')!='confirmation':raise ValueError('Expected declared historical confirmation partition')
                 folds.append({'id':fold,'parent_recipe_hash':'matched_confirmation_preparation_not_performance'})
@@ -165,6 +183,7 @@ def daemon():
             budget=resources(active);save(ROOT/'RESOURCE_STATE.json',budget)
             if now()<datetime.fromisoformat(settings['no_new_training_after']) and budget['free_gb']>float(settings.get('reserve_ram_gb',5.))+.5:
                 jobs=[p for p in (ROOT/'jobs').glob('*.json') if not (ROOT/'status'/p.name).exists()]
+                jobs=[p for p in jobs if prerequisites_ready(read(p))]
                 policy=read(ROOT/'deployed_policy.json',{})
                 # Ranking only uses already-observed history and proposal fields.
                 if jobs and policy:

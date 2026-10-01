@@ -2,6 +2,7 @@ import sys,unittest,copy,json,tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import exploration
+import runner
 ROOT=Path(__file__).resolve().parents[1]
 
 def record(seed,split,history,gain,created):
@@ -35,5 +36,16 @@ class ConfirmationEventTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ROOT) as d:
             path=Path(d)/'job.json';path.write_text(json.dumps(dict(experiment_id='prepare',family='parent_build',observed_history_ids=['C'],mechanism_parent_experiment='C',parent_id='P',parent_recipe_hash='parent',protocol_hash='protocol',mechanism_id='prepare',config={},component_edits=['contract'],estimated_cost_seconds=10)),'utf-8')
             self.assertEqual(exploration.rank_pending([path],exploration.default_policy(),rows),[path])
+
+    def test_preparation_completion_required_without_waiting(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir=ROOT) as d,patch.object(runner,'ROOT',Path(d)):
+            job={'parent_preparation_job':'prepare'}
+            self.assertFalse(runner.prerequisites_ready(job))
+            path=Path(d)/'artifacts/prepare/DONE.json';runner.save(path,dict(status='completed'))
+            self.assertFalse(runner.prerequisites_ready(job))
+            runner.save(path,dict(status='completed',historical_confirmation_preparation_only=True))
+            self.assertTrue(runner.prerequisites_ready(job))
+            with self.assertRaises(ValueError):runner.prerequisites_ready({'parent_preparation_job':'../other'})
 
 if __name__=='__main__':unittest.main()

@@ -60,6 +60,35 @@ def stage_config(job,fold,stage,fit,query):
     config.update(warm_checkpoint_path=str(weight),warm_checkpoint_sha256=sha(weight),
         warm_source_path=str(Path(job['source_dir'])/source_key),warm_source_sha256=job['source_files'][source_key])
     return config
+
+def bind_prepared_fold(job,fold,artifact):
+    if 'pending_parent_preparation' not in fold:return fold
+    root=Path(job['root']);dependency=fold['pending_parent_preparation']
+    if dependency!=job.get('parent_preparation_job') or Path(dependency).name!=dependency:raise ValueError('Wrong deferred dependency')
+    donepath=root/'artifacts'/dependency/'DONE.json';done=json.loads(donepath.read_text('utf-8'))
+    if done.get('status')!='completed' or not done.get('historical_confirmation_preparation_only'):raise ValueError('Preparation not completed')
+    pp=root/'data/parents_w07'/fold['id']/'predictions.npz';mp=pp.with_name('metadata.json');meta=json.loads(mp.read_text('utf-8'))
+    if sha(pp)!=done['prediction_sha256'] or sha(pp)!=meta['prediction_sha256'] or meta['parent_recipe_hash']!=fold['parent_recipe_hash']:raise ValueError('Prepared parent identity differs')
+    if meta['contract']['dataset_sha256']!=job['dataset_hash'] or meta['contract']['protocol_sha256']!=job['protocol_hash']:raise ValueError('Prepared data identity differs')
+    with np.load(pp,allow_pickle=False) as z:arrays={k:z[k].copy() for k in z.files}
+    import nested_w07_worker
+    audit=nested_w07_worker.validate_trace(meta,arrays)
+    contract=json.loads((root/'data/protocol.json').read_text('utf-8'))['splits'][fold['id']]
+    if contract['role']!='confirmation':raise ValueError('Expected frozen historical confirmation')
+    if not np.array_equal(arrays['train_idx'],contract['train']) or not np.array_equal(arrays['valid_idx'],contract['valid']):raise ValueError('Prepared partition differs from frozen protocol')
+    entries={}
+    for trace in meta['fit_trace']:
+        stage={'selection_valid':'selection','outer_valid':'refit'}.get(trace['stage'])
+        if not stage:continue
+        member=next(m for m in trace['detail']['outer_fit']['members'] if m.get('job',{}).get('id')=='pool_base_260975')
+        directory=root/'cache/w07_members'/member['identity'][:24];weight=directory/'weights.pt';m=directory/'MODEL.json'
+        if sha(weight)!=member['weights_sha256']:raise ValueError('Prepared expert weights differ')
+        entries[stage]=dict(checkpoint_path=str(weight),checkpoint_sha256=sha(weight),metadata_path=str(m),metadata_sha256=sha(m))
+    if set(entries)!={'selection','refit'}:raise ValueError('Incomplete initial experts')
+    manifest=artifact/(fold['id']+'_warm_manifest.json');save(manifest,entries)
+    bound={**fold,'parent_path':str(pp),'parent_hash':sha(pp),'metadata_path':str(mp),'metadata_hash':sha(mp),'warm_manifest_path':str(manifest),'warm_manifest_sha256':sha(manifest)}
+    save(artifact/(fold['id']+'_INPUT_BINDINGS.json'),dict(bound_fold=bound,preparation_done_sha256=sha(donepath),audit=audit,bound_before_learning=True,query_labels_used=False))
+    return bound
 def run(path):
     job=json.loads(Path(path).read_text('utf-8'));root=Path(job['root']);source=Path(job['source_dir']);start=time.monotonic()
     if sha(root/'data/dataset.npz')!=job['dataset_hash'] or sha(root/'data/protocol.json')!=job['protocol_hash']:raise ValueError('Frozen training data changed')
@@ -79,6 +108,7 @@ def run(path):
     with np.load(root/'data/dataset.npz',allow_pickle=False) as data:x,y,names=data['X'].astype(float),data['y'].astype(float),data['names'].tolist()
     artifact=root/'artifacts'/job['job_id'];artifact.mkdir(parents=True,exist_ok=True);rows=[]
     for fold in job['folds']:
+        fold=bind_prepared_fold(job,fold,artifact)
         check_time(root);tick=time.monotonic();pp=Path(fold['parent_path']);mp=Path(fold['metadata_path'])
         if sha(pp)!=fold['parent_hash'] or sha(mp)!=fold['metadata_hash']:raise ValueError('Frozen local parent changed')
         m=json.loads(mp.read_text('utf-8'))

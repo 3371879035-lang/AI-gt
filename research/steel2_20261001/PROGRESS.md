@@ -38,10 +38,10 @@
 |S2_C060_FunctionalIndependentJointPC|是|+0.007244|-0.000278|
 |S2_C061_FunctionalAmortizedControl|是|+0.006840|-0.000682|
 |S2_C062_WarmChannelAttention|是|+0.007704|+0.000182|
-|S2_C063_WarmChannelBilinear|是|+0.008623|+0.001100|
-|S2_C064_WarmChannelAttentionPC|否|+0.010002|+0.000148|
+|S2_C063_WarmChannelBilinear|是|+0.008510|+0.000988|
+|S2_C064_WarmChannelAttentionPC|是|+0.007681|+0.000159|
 
-真实队列状态：{"queued": 0, "running": 1, "completed": 39, "failed": 0, "cancelled": 0}
+真实队列状态：{"queued": 2, "running": 1, "completed": 41, "failed": 0, "cancelled": 0}
 
 首轮发现：冻结后K3相对同权重K0有局部收益，但完整函数压缩仍有较大的父模型差距；因此转为保留父预测起点、从官方训练输入重建中学习特征，再进行残差PC。加性/少量正交交互残差没有可靠收益，转为联合邻域及名义铁口条件函数。
 
@@ -62,5 +62,7 @@ B10三个残差分布配置九fold也已完成并审阅，同W07父平均均负�
 B11三个表示准备已完成并审计，20维专家函数差异来源与每个嵌套teacher的缓存identity相符。B12的Attention/独立联合PC及直接读出控制改为从真实函数差异学习，原始数值字段不输入模型，仅保留名义铁口。这是新表示上的学习机会，尚无新性能结论；完整原因见B11_FUNCTIONAL_REPRESENTATION_REVIEW.json。
 
 B12三个函数差异学习配置九fold已审阅，同W07父平均分差分别为−0.000475、−0.000278、−0.000682；训练误差下降但选择恶化，不能称收益。B13转为在当前fit子集实际训练过的专家内部增加跨通道Attention、双线性交互，以及Attention联合PC。原专家冻结，新增读出零初始化，成员系数由原W07角色公式确定；每个selection/refit初始权重均逐一验证query排除。37项测试仅工程检查，新机制性能未知。
+
+B13已完成并审阅：真实fit-local专家通道内Attention平均+0.000182、双线性两adapter seed六fold平均+0.000988、Attention联合PC平均+0.000159，均相对各自同W07本地父。双线性六fold均微正，但量级非常小、dev反复使用，不能称可靠官方增益。C063结构已冻结，正在为历史confirmation真实重建T2/W07嵌套父；该分区以前使用过，不能叫未触碰留出。待指定准备完成后执行已冻结的两seed确认，开始前绑定教师哈希并审计训练/query边界，不延长19:30新训练窗口。41项测试只证明工程边界。
 
 候选尚需冻结配置后额外确认和全量合法重训，不能把折模型直接用于竞赛测试。没有新验证候选时保留96.513部署包，不伪造新提交件。
