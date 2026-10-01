@@ -1,0 +1,137 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 4,
+    "mean": -0.08230047851948705,
+    "coefficients": [
+      0.022514355094469675,
+      0.0,
+      -0.009832930635360757,
+      0.03209809973904808,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.009832930635360762,
+      0.0,
+      0.0,
+      0.0,
+      -0.010236810573165365,
+      -0.022265169103687324,
+      -0.022359661147447453,
+      0.0,
+      0.0,
+      0.0,
+      0.00998762458238299,
+      0.020069741208526122,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.03234728572983044,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.010082116626143126,
+      -0.02211047515666509,
+      0.00998762458238299
+    ],
+    "sigma": 0.045719393693877425
+  },
+  "candidate_count": 4,
+  "proposals": [
+    {
+      "id": "b5b2841639f872d2",
+      "graph": {
+        "family": "meta_attention",
+        "target": "residual",
+        "adaptation": "fixed"
+      },
+      "parent": null,
+      "edits": [
+        "adaptation:gradient->fixed",
+        "family:meta_product->meta_attention"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "a91c2ad6c17d48d9",
+      "graph": {
+        "family": "meta_product",
+        "target": "time",
+        "adaptation": "fixed"
+      },
+      "parent": "e677a9e96335a5c6",
+      "edits": [
+        "family:meta_attention->meta_product",
+        "target:residual->time",
+        "adaptation:gradient->fixed"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "cd19ad93b85735ad",
+      "graph": {
+        "family": "meta_attention",
+        "target": "time",
+        "adaptation": "fixed"
+      },
+      "parent": null,
+      "edits": [
+        "adaptation:gradient->fixed",
+        "target:residual->time",
+        "family:meta_product->meta_attention"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "316560f1f0a06f0d",
+      "graph": {
+        "family": "meta_attention",
+        "target": "time",
+        "adaptation": "gradient"
+      },
+      "parent": null,
+      "edits": [
+        "family:meta_product->meta_attention",
+        "target:residual->time"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

@@ -1,0 +1,137 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 4,
+    "mean": -0.03693388299814259,
+    "coefficients": [
+      0.0009757449162945362,
+      0.0,
+      -0.00036687140412801854,
+      0.005127890008596368,
+      0.0,
+      -0.0009757449162945361,
+      0.0,
+      0.004761018604468347,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.005038996042110691,
+      -0.004761018604468349,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.006103634924890901,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.005405867446238711,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.004063251125816156,
+      0.0,
+      0.0,
+      0.0009757449162945358,
+      0.0,
+      0.0,
+      -0.005405867446238711,
+      0.0,
+      -0.0006448488417703643,
+      -0.0006977674786521914,
+      0.0
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 4,
+  "proposals": [
+    {
+      "id": "19ae400e44c31ab8",
+      "graph": {
+        "family": "table_attention",
+        "target": "residual",
+        "view": "raw"
+      },
+      "parent": null,
+      "edits": [
+        "view:signature->raw",
+        "family:table_product->table_attention"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "b59eb7219d429643",
+      "graph": {
+        "family": "table_product",
+        "target": "time",
+        "view": "raw"
+      },
+      "parent": "893afed1d8370ce1",
+      "edits": [
+        "family:table_attention->table_product",
+        "target:residual->time",
+        "view:signature->raw"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "98c06a3c3a73d94a",
+      "graph": {
+        "family": "table_attention",
+        "target": "time",
+        "view": "raw"
+      },
+      "parent": null,
+      "edits": [
+        "view:signature->raw",
+        "target:residual->time",
+        "family:table_product->table_attention"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "e44c1a6e33598f82",
+      "graph": {
+        "family": "table_attention",
+        "target": "time",
+        "view": "signature"
+      },
+      "parent": null,
+      "edits": [
+        "family:table_product->table_attention",
+        "target:residual->time"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

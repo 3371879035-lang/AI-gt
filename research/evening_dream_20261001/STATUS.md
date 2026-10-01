@@ -19,3 +19,6 @@ Named-channel line is now implemented and independently frozen. At21:47 actual m
 
 
 22-point update: all24v15 inner and21outer are complete, no positive promotion. See CHECKPOINT_2200.md. New gauge-function representation cache is running, NN source prepared but not yet frozen/trained; one finite local handoff will independently test/freeze/run. No artificial extension of completed experiments.
+
+
+22:14 supervision: v16 inner24 complete, all12 raw controls exact and no stronger positive. New lawful gauge outer cache60 complete and21 frozen-refits launched (7384). Separate v17 nonlinear FIT-support gradient adaptation independently tested6 checks and frozen actual inner search launched (13572),8 structural graphs/24 evaluations maximum. No new qualified ZIP, no local-vs-official comparison.
