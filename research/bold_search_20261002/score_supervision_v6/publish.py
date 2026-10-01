@@ -48,10 +48,10 @@ def main():
         if not changes<=set(names):raise ValueError('Unexpected commit changes')
         finished=(ROOT/'REPORT.json').exists()
         message=('Change forest partition supervision to Time and joint absolute-loss signs\n\n'
-                 'Add shallow functional growth, full corrective optimization, held-support gradient metric learning, and original-unit supervision. '
-                 'Freeze own-fold feedback choices before blind outer refits, preserve exact historical Gaussian controls, '
+                 'Record Time and joint error-sign partitions with separate residual-distribution estimation samples. '
+                 'Freeze own-fold feedback choices before blind outer refits, preserve six exact historical magnitude controls, '
                  'and leave CPU/RAM headroom for other AI workloads. Scope: code and aggregate evidence only. '
-                 +('Finite first phase completed; local diagnostics are not official results.\n' if finished else 'First phase is running; no result or candidate completion is claimed.\n'))
+                 +('Finite phase completed with no transferable sign improvement; local diagnostics are not official results.\n' if finished else 'Phase is running; no result or candidate completion is claimed.\n'))
         commit=git('commit-tree',tree,'-p',parent,body=message.encode('utf-8'))
         git('push','origin',commit+':refs/heads/'+BRANCH)
         if git('ls-remote','--heads','origin','refs/heads/'+BRANCH).split()[0]!=commit:
