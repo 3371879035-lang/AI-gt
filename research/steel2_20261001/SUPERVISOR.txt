@@ -1,6 +1,7 @@
 本次研究仅写入 D:\AI+钢铁2。用户允许推进到2026年10月1日北京时间20:00，晚上检查。研究目录 D:\AI+钢铁2\research\20261001_until20，解释器 D:\python\python.exe。已启动的旧目录研究属于其他进度，绝不修改其文件、暂停其自动化、关闭其daemon或worker。新目录只使用已复制的官方训练数据、折内父预测和源码；旧路径在manifest中仅作历史来源记录。
 
 每半小时先绝对路径 runner.py snapshot，核对daemon.json的PID、创建时间、exe和cmdline；不重复启动。读新增results、curves、同checkpoint K0/K1/K3，更新SUPERVISOR_STATE.json的reviewed_jobs和实际因果REVIEW。没有新结果不能当失败；没有新证据或资源满时安静结束短检查，不循环等待。
+当前已实际完成C025–C036共12配置、36fold。监督状态可能是AWAITING_NEXT_STRUCTURAL_PROPOSAL：这代表等待Codex读新反馈写新结构，不代表用户授权已经结束。优先读NEXT_HYPOTHESES.md，审查新完成C035/C036，必要时重建合法折内教师导数或实现新的条件中心/尺度监督。不能把旧部署函数当作折内teacher，不能从预测数组捏造导数。
 
 第一批是四个冻结参数边界的Attention/独立预测编码模型，以及LAD加性样条残差与训练内正交交互残差两个起点。必须把对应历史C019/C020的同fold、同父recipe本地结果作为实际前驱，另同fold比较T2与重建W07b。本地父产物来自严格嵌套训练：inner train OOF/selection predictor/outer train OOF/query predictor分离。官方96.513仅归档，不能进入fit、early stop、policy reward、校准；部署模型不能成为验证教师。未重新完整匹配的旧证据不能宣称T2增益。
 

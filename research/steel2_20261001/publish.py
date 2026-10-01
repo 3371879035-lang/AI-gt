@@ -56,7 +56,7 @@ def collect():
     for name in ('SUPERVISOR.txt', 'SETTINGS.json', 'FIRST_FEEDBACK_REVIEW.json', 'B03_FEEDBACK_REVIEW.json',
                  'LOCAL_SUMMARY.json', 'SUPERVISOR_STATE.json', 'exploration_feedback.json',
                  'deployed_policy.json', 'policy_history.jsonl', 'FINAL_REPORT.md', 'FINAL_STATE.json',
-                 'PROGRESS.md', 'RUNTIME_RECOVERY.json', 'TEST_REPORT.json'):
+                 'PROGRESS.md', 'NEXT_HYPOTHESES.md', 'RUNTIME_RECOVERY.json', 'TEST_REPORT.json'):
         if (ROOT / name).is_file(): paths.append(ROOT / name)
     paths.append(ROOT.parent.parent / 'README.md')
     entries = []

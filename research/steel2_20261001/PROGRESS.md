@@ -16,8 +16,10 @@
 |S2_C032_NominalSpoutNeighborhoodResidual|是|-0.001743|-0.009265|
 |S2_C033_DenoisedAttentionAnchorPC|是|-0.002366|-0.009889|
 |S2_C034_DenoisedIndependentAnchorPC|是|+0.000000|-0.007522|
+|S2_C035_SharedJointResidualFactor|是|+0.000137|-0.007385|
+|S2_C036_CommonPlusContrastResidual|是|+0.000254|-0.007268|
 
-真实队列状态：{"queued": 0, "running": 0, "completed": 10, "failed": 0, "cancelled": 0}
+真实队列状态：{"queued": 0, "running": 0, "completed": 12, "failed": 0, "cancelled": 0}
 
 首轮发现：冻结后K3相对同权重K0有局部收益，但完整函数压缩仍有较大的父模型差距；因此转为保留父预测起点、从官方训练输入重建中学习特征，再进行残差PC。加性/少量正交交互残差没有可靠收益，转为联合邻域及名义铁口条件函数。
 
