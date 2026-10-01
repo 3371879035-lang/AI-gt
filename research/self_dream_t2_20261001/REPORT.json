@@ -1,0 +1,141 @@
+{
+  "status": "NESTED_T2_RESIDUAL_SEARCH_COMPLETED",
+  "local_only": true,
+  "folds": {
+    "dev0": {
+      "id": "120d87b21c57f971",
+      "parent": null,
+      "graph": {
+        "family": "attention",
+        "input": "expert_contrast",
+        "head": "residual",
+        "pc": true
+      },
+      "edits": [],
+      "round": 0,
+      "status": "completed",
+      "utility": 0.006314752378897351,
+      "actual_selected_delta": 0.006314752378897351,
+      "mix": 1.0,
+      "seconds": 5.209283399992273,
+      "selected_steps": 50,
+      "job_id": "dev0_R0_120d87b21c57f971",
+      "regularization": {
+        "gain_vs_local_parent": 0.006314752378897351,
+        "paired_bootstrap_interval": [
+          0.00039992826034633094,
+          0.012321618964133507
+        ],
+        "sampling_band_halfwidth": 0.005960845351893588,
+        "evaluator_run_noise_calibrated": false,
+        "relative_training_cost": 0.05709022695975796,
+        "within_noise_and_cost_admissible": true,
+        "ineffective_component_pruned": false,
+        "deployment_adoption": false,
+        "scope": "diagnostic regularized choice; hidden-confirmation promotion not performed"
+      }
+    },
+    "dev1": {
+      "id": "14a7f6fc673ec400",
+      "parent": null,
+      "graph": {
+        "family": "kernel",
+        "input": "expert_contrast",
+        "head": "residual",
+        "pc": false
+      },
+      "edits": [],
+      "round": 0,
+      "status": "completed",
+      "utility": 0.005105123864727196,
+      "actual_selected_delta": 0.005105123864727196,
+      "mix": 0.5,
+      "seconds": 0.35493090000818484,
+      "selected_steps": 1,
+      "job_id": "dev1_R0_14a7f6fc673ec400",
+      "regularization": {
+        "gain_vs_local_parent": 0.005105123864727196,
+        "paired_bootstrap_interval": [
+          -0.00949288747711137,
+          0.02237492101617774
+        ],
+        "sampling_band_halfwidth": 0.015933904246644554,
+        "evaluator_run_noise_calibrated": false,
+        "relative_training_cost": 0.003938809602273219,
+        "within_noise_and_cost_admissible": true,
+        "ineffective_component_pruned": false,
+        "deployment_adoption": false,
+        "scope": "diagnostic regularized choice; hidden-confirmation promotion not performed"
+      }
+    },
+    "dev2": {
+      "id": "e7d15f9f718355b4",
+      "parent": "120d87b21c57f971",
+      "graph": {
+        "family": "product",
+        "input": "expert_contrast",
+        "head": "sign_magnitude",
+        "pc": true
+      },
+      "edits": [
+        "head:residual->sign_magnitude",
+        "family:attention->product"
+      ],
+      "round": 1,
+      "status": "completed",
+      "utility": 0.0005506181361875778,
+      "actual_selected_delta": 0.0005506181361875778,
+      "mix": 0.25,
+      "seconds": 3.0541940000111936,
+      "selected_steps": 150,
+      "job_id": "dev2_R1_e7d15f9f718355b4",
+      "regularization": {
+        "gain_vs_local_parent": 0.001332376696630208,
+        "paired_bootstrap_interval": [
+          -0.005642553567766795,
+          0.006311819206727685
+        ],
+        "sampling_band_halfwidth": 0.00597718638724724,
+        "evaluator_run_noise_calibrated": false,
+        "relative_training_cost": -0.008921109317347131,
+        "within_noise_and_cost_admissible": true,
+        "ineffective_component_pruned": false,
+        "deployment_adoption": false,
+        "scope": "diagnostic regularized choice; hidden-confirmation promotion not performed"
+      }
+    }
+  },
+  "search_jobs": 36,
+  "search_batches": [
+    {
+      "peak_parallel": 8,
+      "jobs": 12,
+      "seconds": 15.671805899997707
+    },
+    {
+      "peak_parallel": 7,
+      "jobs": 12,
+      "seconds": 16.383354699995834
+    },
+    {
+      "peak_parallel": 9,
+      "jobs": 12,
+      "seconds": 15.684343400003854
+    }
+  ],
+  "cold_teacher_jobs": 12,
+  "autonomous_structural_selection_after_seed": true,
+  "evolved_control_flow": true,
+  "outer_or_confirmation_evaluations": 0,
+  "reused_development_partitions": true,
+  "fresh_holdout_claim": false,
+  "official_score_used": false,
+  "submission_created": false,
+  "deployment_parent_changed": false,
+  "scope": "bounded model-generated structure + branching/batching/stopping DSL; not full open-edit paper system",
+  "history_noise_floor_calibrated": false,
+  "elapsed_seconds": 49.18286790000275,
+  "inner_gain_mean": 0.003990164793270708,
+  "nonzero_winners": 3,
+  "next_gate": "freeze candidate and evaluate against matched local T2 on original selection/outer boundaries; not leaderboard"
+}

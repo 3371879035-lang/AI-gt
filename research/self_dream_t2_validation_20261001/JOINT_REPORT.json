@@ -1,0 +1,309 @@
+{
+  "status": "COMPLETED_RESEARCH_ONLY",
+  "source_readback": {
+    "Dream_RSI": "https://arxiv.org/html/2609.14858v1",
+    "Dream_RSI_repository": "https://github.com/zhengkid/Dream-RSI",
+    "RRSI": "https://github.com/google-research/rrsi",
+    "TabPFN_2_5": "https://priorlabs.ai/technical-reports/tabpfn-2-5-model-report",
+    "Dream_full_author_code_available_at_read": false
+  },
+  "counts": {
+    "cold_T2_teacher_fits": 24,
+    "inner_search_evaluations": 36,
+    "unique_inner_graphs_global": 14,
+    "frozen_outer_fits": 3,
+    "new_coherence_fits": 5,
+    "new_seed_confirmation_fits": 6,
+    "total_new_worker_jobs": 74,
+    "reused_aggregate_evidence_counted_as_new_fits": false,
+    "peak_parallel_workers": 12,
+    "passed_engineering_tests": 14
+  },
+  "inner_best_mean_delta_vs_same_T2": 0.003990164793270708,
+  "initial_frozen_outer_mean_delta_vs_historical_T2": 0.0009223667431475004,
+  "initial_outer_results": [
+    {
+      "fold": "dev0",
+      "graph": {
+        "family": "attention",
+        "input": "expert_contrast",
+        "head": "residual",
+        "pc": true
+      },
+      "steps": 50,
+      "mix": 1.0,
+      "local_parent_score": 96.23492233305498,
+      "local_score": 96.2318925968255,
+      "delta_total_vs_matched_T2": -0.0030297362294845476,
+      "paired_sampling_interval_95": [
+        -0.005353369426824425,
+        -0.0005332681815717804
+      ],
+      "wmape_time": 0.03766203788271935,
+      "parent_wmape_time": 0.03760144315812966,
+      "exact_model_replay": true,
+      "old_development_outer_reused": true,
+      "outer_not_used_by_current_controller_or_refit": true
+    },
+    {
+      "fold": "dev1",
+      "graph": {
+        "family": "kernel",
+        "input": "expert_contrast",
+        "head": "residual",
+        "pc": false
+      },
+      "steps": 1,
+      "mix": 0.5,
+      "local_parent_score": 96.34121135866692,
+      "local_score": 96.33883072796687,
+      "delta_total_vs_matched_T2": -0.0023806307000637933,
+      "paired_sampling_interval_95": [
+        -0.01794926586200674,
+        0.012357630076152211
+      ],
+      "wmape_time": 0.03579803467946489,
+      "parent_wmape_time": 0.03575042206546361,
+      "exact_model_replay": true,
+      "old_development_outer_reused": true,
+      "outer_not_used_by_current_controller_or_refit": true
+    },
+    {
+      "fold": "dev2",
+      "graph": {
+        "family": "product",
+        "input": "expert_contrast",
+        "head": "sign_magnitude",
+        "pc": true
+      },
+      "steps": 150,
+      "mix": 0.25,
+      "local_parent_score": 96.3112804206814,
+      "local_score": 96.3194578878404,
+      "delta_total_vs_matched_T2": 0.008177467158990842,
+      "paired_sampling_interval_95": [
+        0.0016898894688897183,
+        0.01495031332201203
+      ],
+      "wmape_time": 0.036576073905246545,
+      "parent_wmape_time": 0.03673962324842636,
+      "exact_model_replay": true,
+      "old_development_outer_reused": true,
+      "outer_not_used_by_current_controller_or_refit": true
+    }
+  ],
+  "coherent_product_pc_mean_delta": 0.00541783661974024,
+  "same_setting_pc_off_mean_delta": 0.004653346215540863,
+  "paired_pc_effect_mean": 0.0007644904041993758,
+  "seed_confirmation_all_seed_mean_delta": 0.006261323083154775,
+  "seed_confirmation_by_fold": [
+    {
+      "fold": "dev0",
+      "mean": -0.00019242161176668323,
+      "std": 0.0027636551219321777,
+      "min": -0.0026875412729246806,
+      "max": 0.002778092960051638
+    },
+    {
+      "fold": "dev1",
+      "mean": 0.011845191937594798,
+      "std": 0.0033738542300927586,
+      "min": 0.00874385922265774,
+      "max": 0.01543771869904805
+    },
+    {
+      "fold": "dev2",
+      "mean": 0.00713119892363621,
+      "std": 0.0011362638041157063,
+      "min": 0.0059224355203313156,
+      "max": 0.008177467158989983
+    }
+  ],
+  "positive_seed_fits": 7,
+  "total_seed_fits": 9,
+  "local_only": true,
+  "matched_cold_T2_equals_historical_parent_all_three_folds": true,
+  "outer_feedback_used_for_coherent_followup_hypothesis": true,
+  "no_outer_hyperparameter_selection": true,
+  "old_development_data_reused": true,
+  "pristine_confirmation_opened": false,
+  "no_cherry_picked_seed": true,
+  "official_reward_or_test_targets_used": false,
+  "external_weights_data_RL_or_paid_API": false,
+  "deployment_parent_changed": false,
+  "submission_created": false,
+  "local_model_owns_post_seed_structural_choices": true,
+  "policy_control_flow_is_mutable": true,
+  "open_edit_source_writing_model": false,
+  "policy_replay_controls": [
+    {
+      "record": "dev0_LEGACY_PROGRAM_DREAM.json",
+      "winner": 2,
+      "program": {
+        "ranker": "optimistic",
+        "branch": "best",
+        "batch": "balanced",
+        "stop": "budget",
+        "root_fraction": 0.35,
+        "explore": 0.8,
+        "novelty": 0.12,
+        "cost": 0.002,
+        "stall_limit": 4
+      },
+      "suffix_replay_objective": 95.01096806207575,
+      "static_suffix_objective": 95.01096806207575,
+      "random_suffix_mean": 94.996079100913
+    },
+    {
+      "record": "dev0_R1_PROGRAM_DREAM.json",
+      "winner": 0,
+      "program": {
+        "ranker": "optimistic",
+        "branch": "best",
+        "batch": "balanced",
+        "stop": "budget",
+        "root_fraction": 0.35,
+        "explore": 0.8,
+        "novelty": 0.12,
+        "cost": 0.002,
+        "stall_limit": 4
+      },
+      "suffix_replay_objective": -0.014103814421087196,
+      "static_suffix_objective": -0.014103814421087196,
+      "random_suffix_mean": -0.014103814421087192
+    },
+    {
+      "record": "dev0_R2_PROGRAM_DREAM.json",
+      "winner": 0,
+      "program": {
+        "ranker": "optimistic",
+        "branch": "best",
+        "batch": "balanced",
+        "stop": "budget",
+        "root_fraction": 0.35,
+        "explore": 0.8,
+        "novelty": 0.12,
+        "cost": 0.002,
+        "stall_limit": 4
+      },
+      "suffix_replay_objective": -0.019900268221110497,
+      "static_suffix_objective": -0.019900268221110497,
+      "random_suffix_mean": -0.019900268221110493
+    },
+    {
+      "record": "dev1_LEGACY_PROGRAM_DREAM.json",
+      "winner": 0,
+      "program": {
+        "ranker": "optimistic",
+        "branch": "diverse",
+        "batch": "balanced",
+        "stop": "budget",
+        "root_fraction": 0.35,
+        "explore": 0.8,
+        "novelty": 0.12,
+        "cost": 0.002,
+        "stall_limit": 3
+      },
+      "suffix_replay_objective": 94.57727112035703,
+      "static_suffix_objective": 94.57727112035703,
+      "random_suffix_mean": 94.54440463791276
+    },
+    {
+      "record": "dev1_R1_PROGRAM_DREAM.json",
+      "winner": 0,
+      "program": {
+        "ranker": "optimistic",
+        "branch": "diverse",
+        "batch": "balanced",
+        "stop": "budget",
+        "root_fraction": 0.35,
+        "explore": 0.8,
+        "novelty": 0.12,
+        "cost": 0.002,
+        "stall_limit": 3
+      },
+      "suffix_replay_objective": -0.014632439135275215,
+      "static_suffix_objective": -0.014632439135275215,
+      "random_suffix_mean": -0.014632439135275212
+    },
+    {
+      "record": "dev1_R2_PROGRAM_DREAM.json",
+      "winner": 0,
+      "program": {
+        "ranker": "optimistic",
+        "branch": "diverse",
+        "batch": "balanced",
+        "stop": "budget",
+        "root_fraction": 0.35,
+        "explore": 0.8,
+        "novelty": 0.12,
+        "cost": 0.002,
+        "stall_limit": 3
+      },
+      "suffix_replay_objective": -0.02436741533528375,
+      "static_suffix_objective": -0.02436741533528375,
+      "random_suffix_mean": -0.02436741533528375
+    },
+    {
+      "record": "dev2_LEGACY_PROGRAM_DREAM.json",
+      "winner": 0,
+      "program": {
+        "ranker": "optimistic",
+        "branch": "diverse",
+        "batch": "balanced",
+        "stop": "budget",
+        "root_fraction": 0.35,
+        "explore": 0.8,
+        "novelty": 0.12,
+        "cost": 0.002,
+        "stall_limit": 3
+      },
+      "suffix_replay_objective": 94.62737075819653,
+      "static_suffix_objective": 94.62737075819653,
+      "random_suffix_mean": 94.62730147875578
+    },
+    {
+      "record": "dev2_R1_PROGRAM_DREAM.json",
+      "winner": 0,
+      "program": {
+        "ranker": "optimistic",
+        "branch": "diverse",
+        "batch": "balanced",
+        "stop": "budget",
+        "root_fraction": 0.35,
+        "explore": 0.8,
+        "novelty": 0.12,
+        "cost": 0.002,
+        "stall_limit": 3
+      },
+      "suffix_replay_objective": -0.017959757695120607,
+      "static_suffix_objective": -0.017959757695120607,
+      "random_suffix_mean": -0.017959757695120603
+    },
+    {
+      "record": "dev2_R2_PROGRAM_DREAM.json",
+      "winner": 0,
+      "program": {
+        "ranker": "optimistic",
+        "branch": "diverse",
+        "batch": "balanced",
+        "stop": "budget",
+        "root_fraction": 0.35,
+        "explore": 0.8,
+        "novelty": 0.12,
+        "cost": 0.002,
+        "stall_limit": 3
+      },
+      "suffix_replay_objective": -0.02777297246383151,
+      "static_suffix_objective": -0.02777297246383151,
+      "random_suffix_mean": -0.02777297246383152
+    }
+  ],
+  "interpretation": "T2 error-context sign/magnitude Product residual transfers positively in two reused development folds; the first fold is effectively flat. PC adds only a small ablation effect. No broad gain or new official score established.",
+  "next_hypotheses_not_run": [
+    "Support/query teacher sample-size reliability alignment, using only multiple FIT-local teachers",
+    "Cross-row residual-context adaptation with expert-contrast queries, distinct from whole-target context training"
+  ],
+  "next_hypotheses_are_not_queued_or_running": true,
+  "all_this_task_processes_finished": true
+}
