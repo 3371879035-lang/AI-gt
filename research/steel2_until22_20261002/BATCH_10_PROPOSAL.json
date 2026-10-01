@@ -1,0 +1,39 @@
+{
+  "time": "2026-10-01T20:45:04.513863+00:00",
+  "jobs": 15,
+  "configurations_and_controls": 5,
+  "feedback_sha256": "8f2694aaa1d08d0d33b84ff49eea542731452e441c3a7c3fda05c466552c185a",
+  "policy_sha256": "4bbe5e77fc5fb0e8100eff2c1ea04f15470058474577503aab3392a3d32d6865",
+  "sources": {
+    "partition_attention.py": "52b8933d55262e418bb1f62b9aa4d44ce1d6e080347f2e133f3653b7eb3502fc"
+  },
+  "mechanism": "Fit-trained sparse oblique oblivious partitions create higher-order interaction tokens. Attention operates over partition states rather than individual affine fields. Explicit joint latent/target PC tests inference correction; absolute-target and legal OOF-residual origins test representation vs weak residual learning.",
+  "rationale": "SAM fails to rescue direct field Attention across folds; ARD global quadratic interactions improve their additive control but both direct fit and query remain poor. Change representation instead of further radius/seed/degree sweeps. Keep tiny positive warm-SAM evidence as an unconfirmed later candidate.",
+  "paired_controls": [
+    "E239/E240 isolate learned routing versus fixed random routing with trainable leaves and identical head/budget.",
+    "E239/E241 compare partition embedding MLP and within-row Attention over the same partition budget.",
+    "E241/E242 isolate added decoder, joint PC states and intermediate/energy training losses; not merely K tuning.",
+    "E242/E243 compare absolute-target and fold-local parent-residual learning origins.",
+    "For PC jobs K0/K1/K3 evaluate one checkpoint diagnostically; outer outcomes never choose K/epoch."
+  ],
+  "architecture_only": true,
+  "not_exact_NODE_reproduction": true,
+  "differences_from_paper": [
+    "Original sparsemax instead of entmax feature selector; sigmoid split probabilities instead of entmoid.",
+    "One CPU-scaled partition bank plus learned leaf embeddings; optional explicit within-row Attention and joint PC, not the paper full multi-layer ensemble."
+  ],
+  "primary_sources": [
+    "https://arxiv.org/abs/1909.06312",
+    "https://github.com/Qwicen/node"
+  ],
+  "no_external_data_or_weights": true,
+  "engineering_tests": 11,
+  "supervision": "All preprocessing, thresholds, routing, leaves and targets fit on current fit only. Inner selection chooses epochs; fixed refit reconstructs from its own fit. No label context, query-label teacher or selection-dependent preprocessing.",
+  "policy_change": "Replace formerly constant policy winner with actual chronological-prefix ordering and observed-suffix serial-budget replay selection. Latest observed mutation stall_escape wins area .0042086 vs exploitation .0039438 and protected .0007022. This is finite handwritten policy search over reused nodes, not autonomous arbitrary code or new worlds.",
+  "allocation": "All five configurations are protected new representation/control work; one fifth of jobs tests a separate residual origin. No rejected historical recipe is rerun just to fill a seed budget.",
+  "status": "tested and frozen; accuracy unknown",
+  "official_scores_used": false,
+  "reused_dev": true,
+  "complete_paper_dream_system": false,
+  "arbitrary_model_self_code": false
+}

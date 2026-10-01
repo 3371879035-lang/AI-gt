@@ -1,5 +1,4 @@
 {
-  "time": "2026-10-01T20:11:25.993795+00:00",
   "prefix_job_ids": [
     "E205_FixedNeighborhoodControl__dev0",
     "E205_FixedNeighborhoodControl__dev1",
@@ -48,9 +47,7 @@
     "E215_IndividualExpertSupervision__dev1",
     "E216_BootstrapExpertSupervision__dev1",
     "E215_IndividualExpertSupervision__dev2",
-    "E217_CorrectedPooledControl__dev0"
-  ],
-  "suffix_job_ids": [
+    "E217_CorrectedPooledControl__dev0",
     "E216_BootstrapExpertSupervision__dev2",
     "E217_CorrectedPooledControl__dev1",
     "E217_CorrectedPooledControl__dev2",
@@ -59,7 +56,9 @@
     "E218_RelationContextAttention__dev2",
     "E219_RelationContextAttentionJointPC__dev0",
     "E220_ContextWeightedMeanControl__dev0",
-    "E220_ContextWeightedMeanControl__dev1",
+    "E220_ContextWeightedMeanControl__dev1"
+  ],
+  "suffix_job_ids": [
     "E219_RelationContextAttentionJointPC__dev1",
     "E219_RelationContextAttentionJointPC__dev2",
     "E220_ContextWeightedMeanControl__dev2",
@@ -98,769 +97,514 @@
     "E231_ResidualPointFieldAttentionControl__dev0",
     "E232_DirectCDFFieldAttention__dev2",
     "E232_DirectCDFFieldAttention__dev0",
-    "E232_DirectCDFFieldAttention__dev1"
+    "E232_DirectCDFFieldAttention__dev1",
+    "E233_DirectFieldAttentionSAM__dev2",
+    "E233_DirectFieldAttentionSAM__dev0",
+    "E233_DirectFieldAttentionSAM__dev1",
+    "E234_DirectFieldAttentionAdamControl__dev0",
+    "E234_DirectFieldAttentionAdamControl__dev1",
+    "E234_DirectFieldAttentionAdamControl__dev2",
+    "E235_WarmExpertSharpness__dev0",
+    "E236_DirectSparseEvidenceInteractions__dev0",
+    "E235_WarmExpertSharpness__dev1",
+    "E236_DirectSparseEvidenceInteractions__dev1",
+    "E236_DirectSparseEvidenceInteractions__dev2",
+    "E237_DirectSparseEvidenceAdditiveControl__dev0",
+    "E237_DirectSparseEvidenceAdditiveControl__dev2",
+    "E237_DirectSparseEvidenceAdditiveControl__dev1",
+    "E238_ResidualSparseEvidenceInteractions__dev1",
+    "E238_ResidualSparseEvidenceInteractions__dev0",
+    "E238_ResidualSparseEvidenceInteractions__dev2",
+    "E235_WarmExpertSharpness__dev2"
   ],
-  "prefix_mean_parent_delta": {
-    "E205_FixedNeighborhoodControl": -9.057463324002745,
-    "E202_SingleMLPControl": -0.9856514105306928,
-    "E206_RetrievedOOFResidual": -0.025025745872080545,
-    "E201_SharedEnsemble": -0.5693683640416936,
-    "E204_LearnedNeighborhood": -0.8236747039787767,
-    "E203_SharedEnsembleJointPC": -0.5961805315966586,
-    "E207_LocalTaylorLAD": -2.733641435674438,
-    "E208_LocalQuadraticLAD": -2.248499445576286,
-    "E209_LocalMeanControl": -5.852713012521089,
-    "E210_ComposedEdgeFunctions": -0.8504795789934955,
-    "E212_AdditiveEdgeControl": -2.201038136971718,
-    "E211_ComposedEdgeJointPC": -0.7731686666300845,
-    "E213_SharedARDGaussianProcess": -0.9312845206061885,
-    "E214_IndependentARDGaussianProcesses": -0.6885351164836635,
-    "E215_IndividualExpertSupervision": 0.0009825676573929816,
-    "E216_BootstrapExpertSupervision": 0.0007195398457184865,
-    "E217_CorrectedPooledControl": 0.00164522636698905
+  "prefix_family_statistics": {
+    "retrieval_models": {
+      "mean": -3.302054591284534,
+      "best": 0.002013783661553248,
+      "observed": 9,
+      "all_nonpositive": false,
+      "fold_spread_not_standard_error": 4.093891726985116
+    },
+    "ensemble_models": {
+      "mean": -0.717066768723015,
+      "best": -0.5413362711457239,
+      "observed": 9,
+      "all_nonpositive": true,
+      "fold_spread_not_standard_error": 0.20463931630915083
+    },
+    "local_polynomial": {
+      "mean": -3.611617964590604,
+      "best": -2.190691360435352,
+      "observed": 9,
+      "all_nonpositive": true,
+      "fold_spread_not_standard_error": 1.6203845171304345
+    },
+    "edge_function_models": {
+      "mean": -1.2748954608650993,
+      "best": -0.6735169591722894,
+      "observed": 9,
+      "all_nonpositive": true,
+      "fold_spread_not_standard_error": 0.659943193300335
+    },
+    "gaussian_models": {
+      "mean": -0.8099098185449259,
+      "best": -0.6626172353925313,
+      "observed": 6,
+      "all_nonpositive": true,
+      "fold_spread_not_standard_error": 0.12560137635777527
+    },
+    "warm_expert_learning": {
+      "mean": 0.00110793819677863,
+      "best": 0.003939434740402703,
+      "observed": 9,
+      "all_nonpositive": false,
+      "fold_spread_not_standard_error": 0.0019268938819603976
+    },
+    "fit_context_learning": {
+      "mean": -0.06202655761099626,
+      "best": -0.05008199550249515,
+      "observed": 6,
+      "all_nonpositive": true,
+      "fold_spread_not_standard_error": 0.010347046940941983
+    }
   },
   "policy_mutation_replays": [
     {
-      "policy": "observed_exploitation",
+      "policy": "prefix_exploitation",
+      "normalized_positive_best_area": 0.003943815015878596,
+      "best_completed_parent_delta": 0.00446049284187211,
+      "budget_worker_seconds": 1056.866104250017,
       "trace": [
         {
-          "job_id": "E217_CorrectedPooledControl__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 48.67100760000176
+          "job_id": "E235_WarmExpertSharpness__dev0",
+          "matched_local_best": 0.0018031361507411248,
+          "worker_seconds": 50.662141799984965
         },
         {
-          "job_id": "E217_CorrectedPooledControl__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 100.49432040000102
+          "job_id": "E235_WarmExpertSharpness__dev1",
+          "matched_local_best": 0.0018031361507411248,
+          "worker_seconds": 111.42623369998182
         },
         {
-          "job_id": "E216_BootstrapExpertSupervision__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 165.25193749999744
-        },
-        {
-          "job_id": "E218_RelationContextAttention__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 178.42421369999647
-        },
-        {
-          "job_id": "E218_RelationContextAttention__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 191.8922096999886
-        },
-        {
-          "job_id": "E218_RelationContextAttention__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 205.37062949998653
-        },
-        {
-          "job_id": "E219_RelationContextAttentionJointPC__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 218.98876469998504
-        },
-        {
-          "job_id": "E220_ContextWeightedMeanControl__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 226.40579029999208
-        },
-        {
-          "job_id": "E220_ContextWeightedMeanControl__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 233.80198779999046
+          "job_id": "E235_WarmExpertSharpness__dev2",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 171.11310019998928
         },
         {
           "job_id": "E219_RelationContextAttentionJointPC__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 244.706534500001
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 182.01764689999982
         },
         {
           "job_id": "E219_RelationContextAttentionJointPC__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 258.0133142999839
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 195.32442669998272
         },
         {
           "job_id": "E220_ContextWeightedMeanControl__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 267.48772669996833
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 204.79883909996715
         },
         {
           "job_id": "E222_MaskedAdaptedContextAttentionJointPC__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 287.23616079997737
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 224.5472731999762
         },
         {
           "job_id": "E221_MaskedFrozenContextAttention__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 315.8011576999852
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 253.11227009998402
         },
         {
           "job_id": "E221_MaskedFrozenContextAttention__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 344.65773959999206
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 281.9688519999909
         },
         {
           "job_id": "E221_MaskedFrozenContextAttention__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 380.594386199984
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 317.9054985999828
         },
         {
           "job_id": "E222_MaskedAdaptedContextAttentionJointPC__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 400.5798169999907
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 337.89092939998955
         },
         {
           "job_id": "E223_RandomFrozenContextControl__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 413.71605960000306
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 351.0271720000019
         },
         {
           "job_id": "E222_MaskedAdaptedContextAttentionJointPC__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 432.9041339000105
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 370.2152463000093
         },
         {
           "job_id": "E223_RandomFrozenContextControl__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 444.1836341000162
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 381.494746500015
         },
         {
           "job_id": "E223_RandomFrozenContextControl__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 459.7789178000239
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 397.09003020002274
         },
         {
           "job_id": "E224_MaskedAdaptedContextControl__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 476.61127260004287
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 413.9223850000417
         },
         {
           "job_id": "E224_MaskedAdaptedContextControl__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 493.3532064000319
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 430.66431880003074
         },
         {
           "job_id": "E224_MaskedAdaptedContextControl__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 510.4122665000323
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 447.7233789000311
         },
         {
           "job_id": "E225_DirectPairSupervisedAttention__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 571.6596344000427
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 508.9707468000415
         },
         {
           "job_id": "E225_DirectPairSupervisedAttention__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 639.5702610000444
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 576.8813734000432
         },
         {
           "job_id": "E225_DirectPairSupervisedAttention__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 707.9260495000635
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 645.2371619000623
         },
         {
           "job_id": "E226_DirectPairAttentionJointPC__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 798.5920896000462
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 735.903202000045
         },
         {
           "job_id": "E227_DirectContextMeanLossControl__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 863.3187512000441
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 800.6298636000429
         },
         {
           "job_id": "E226_DirectPairAttentionJointPC__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 951.3447566000395
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 888.6558690000384
         },
         {
           "job_id": "E226_DirectPairAttentionJointPC__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 1039.9053296000347
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 977.2164420000336
         },
         {
           "job_id": "E227_DirectContextMeanLossControl__dev1",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 1103.6665906000417
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 1040.9777030000405
         },
         {
           "job_id": "E228_ResidualPairSupervisedAttention__dev0",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 1115.4787131000485
-        },
-        {
-          "job_id": "E228_ResidualPairSupervisedAttention__dev2",
-          "observed_best_parent_delta": 0.003939434740402703,
-          "cumulative_recorded_worker_seconds": 1133.647665000055
-        },
-        {
-          "job_id": "E228_ResidualPairSupervisedAttention__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1152.3976526000479
-        },
-        {
-          "job_id": "E227_DirectContextMeanLossControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1209.8705415000732
-        },
-        {
-          "job_id": "E230_ResidualCDFMLPControl__dev0",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1214.046350800083
-        },
-        {
-          "job_id": "E230_ResidualCDFMLPControl__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1217.0978285000892
-        },
-        {
-          "job_id": "E229_ResidualCDFFieldAttention__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1235.4639851000975
-        },
-        {
-          "job_id": "E230_ResidualCDFMLPControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1239.4416199000843
-        },
-        {
-          "job_id": "E229_ResidualCDFFieldAttention__dev0",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1261.2488286001026
-        },
-        {
-          "job_id": "E229_ResidualCDFFieldAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1286.067847300088
-        },
-        {
-          "job_id": "E231_ResidualPointFieldAttentionControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1301.8691412000917
-        },
-        {
-          "job_id": "E231_ResidualPointFieldAttentionControl__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1318.7067320000788
-        },
-        {
-          "job_id": "E231_ResidualPointFieldAttentionControl__dev0",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1338.647725500079
-        },
-        {
-          "job_id": "E232_DirectCDFFieldAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1415.8000979000644
-        },
-        {
-          "job_id": "E232_DirectCDFFieldAttention__dev0",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1516.1265844000736
-        },
-        {
-          "job_id": "E232_DirectCDFFieldAttention__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1623.011607200082
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 1052.7898255000473
         }
       ],
-      "observed_node_replay_only": true
+      "serial_cost_proxy_only": true
     },
     {
-      "policy": "protected_unseen_then_learning",
+      "policy": "protected_unseen",
+      "normalized_positive_best_area": 0.0007022287569164255,
+      "best_completed_parent_delta": 0.00446049284187211,
+      "budget_worker_seconds": 1056.866104250017,
       "trace": [
         {
-          "job_id": "E218_RelationContextAttention__dev1",
-          "observed_best_parent_delta": -0.05008199550249515,
-          "cumulative_recorded_worker_seconds": 13.172276199999033
-        },
-        {
-          "job_id": "E218_RelationContextAttention__dev0",
-          "observed_best_parent_delta": -0.05008199550249515,
-          "cumulative_recorded_worker_seconds": 26.64027219999116
-        },
-        {
-          "job_id": "E218_RelationContextAttention__dev2",
-          "observed_best_parent_delta": -0.05008199550249515,
-          "cumulative_recorded_worker_seconds": 40.118691999989096
-        },
-        {
-          "job_id": "E219_RelationContextAttentionJointPC__dev0",
-          "observed_best_parent_delta": -0.05008199550249515,
-          "cumulative_recorded_worker_seconds": 53.7368271999876
-        },
-        {
-          "job_id": "E220_ContextWeightedMeanControl__dev0",
-          "observed_best_parent_delta": -0.05008199550249515,
-          "cumulative_recorded_worker_seconds": 61.15385279999464
-        },
-        {
-          "job_id": "E220_ContextWeightedMeanControl__dev1",
-          "observed_best_parent_delta": -0.05008199550249515,
-          "cumulative_recorded_worker_seconds": 68.55005029999302
-        },
-        {
-          "job_id": "E219_RelationContextAttentionJointPC__dev1",
-          "observed_best_parent_delta": -0.04773966246006012,
-          "cumulative_recorded_worker_seconds": 79.45459700000356
-        },
-        {
-          "job_id": "E219_RelationContextAttentionJointPC__dev2",
-          "observed_best_parent_delta": -0.04773966246006012,
-          "cumulative_recorded_worker_seconds": 92.76137679998646
-        },
-        {
-          "job_id": "E220_ContextWeightedMeanControl__dev2",
-          "observed_best_parent_delta": -0.04773966246006012,
-          "cumulative_recorded_worker_seconds": 102.2357891999709
-        },
-        {
-          "job_id": "E222_MaskedAdaptedContextAttentionJointPC__dev0",
-          "observed_best_parent_delta": -0.04773966246006012,
-          "cumulative_recorded_worker_seconds": 121.98422329997993
-        },
-        {
-          "job_id": "E221_MaskedFrozenContextAttention__dev0",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 150.54922019998776
-        },
-        {
-          "job_id": "E221_MaskedFrozenContextAttention__dev1",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 179.40580209999462
-        },
-        {
-          "job_id": "E221_MaskedFrozenContextAttention__dev2",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 215.34244869998656
-        },
-        {
-          "job_id": "E222_MaskedAdaptedContextAttentionJointPC__dev1",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 235.3278794999933
-        },
-        {
-          "job_id": "E223_RandomFrozenContextControl__dev0",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 248.46412210000562
-        },
-        {
-          "job_id": "E222_MaskedAdaptedContextAttentionJointPC__dev2",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 267.65219640001305
-        },
-        {
-          "job_id": "E223_RandomFrozenContextControl__dev1",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 278.93169660001877
-        },
-        {
-          "job_id": "E223_RandomFrozenContextControl__dev2",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 294.5269803000265
-        },
-        {
-          "job_id": "E224_MaskedAdaptedContextControl__dev0",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 311.3593351000454
-        },
-        {
-          "job_id": "E224_MaskedAdaptedContextControl__dev2",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 328.1012689000345
-        },
-        {
-          "job_id": "E224_MaskedAdaptedContextControl__dev1",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 345.16032900003484
-        },
-        {
-          "job_id": "E225_DirectPairSupervisedAttention__dev0",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 406.40769690004527
-        },
-        {
-          "job_id": "E225_DirectPairSupervisedAttention__dev2",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 474.318323500047
-        },
-        {
-          "job_id": "E225_DirectPairSupervisedAttention__dev1",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 542.6741120000661
-        },
-        {
-          "job_id": "E226_DirectPairAttentionJointPC__dev0",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 633.3401521000487
-        },
-        {
-          "job_id": "E227_DirectContextMeanLossControl__dev0",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 698.0668137000466
-        },
-        {
-          "job_id": "E226_DirectPairAttentionJointPC__dev1",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 786.0928191000421
-        },
-        {
-          "job_id": "E226_DirectPairAttentionJointPC__dev2",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 874.6533921000373
-        },
-        {
-          "job_id": "E227_DirectContextMeanLossControl__dev1",
-          "observed_best_parent_delta": -0.015402916588016069,
-          "cumulative_recorded_worker_seconds": 938.4146531000442
-        },
-        {
-          "job_id": "E228_ResidualPairSupervisedAttention__dev0",
-          "observed_best_parent_delta": -0.007029221466254398,
-          "cumulative_recorded_worker_seconds": 950.226775600051
-        },
-        {
-          "job_id": "E228_ResidualPairSupervisedAttention__dev2",
-          "observed_best_parent_delta": -0.007029221466254398,
-          "cumulative_recorded_worker_seconds": 968.3957275000575
-        },
-        {
-          "job_id": "E228_ResidualPairSupervisedAttention__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 987.1457151000504
-        },
-        {
-          "job_id": "E227_DirectContextMeanLossControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1044.6186040000757
-        },
-        {
-          "job_id": "E230_ResidualCDFMLPControl__dev0",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1048.7944133000856
-        },
-        {
-          "job_id": "E230_ResidualCDFMLPControl__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1051.8458910000918
-        },
-        {
-          "job_id": "E229_ResidualCDFFieldAttention__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1070.2120476001
-        },
-        {
           "job_id": "E230_ResidualCDFMLPControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1074.189682400087
-        },
-        {
-          "job_id": "E229_ResidualCDFFieldAttention__dev0",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1095.9968911001051
+          "matched_local_best": 0.0,
+          "worker_seconds": 3.977634799986845
         },
         {
           "job_id": "E229_ResidualCDFFieldAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1120.8159098000906
+          "matched_local_best": 0.0,
+          "worker_seconds": 28.796653499972308
         },
         {
           "job_id": "E231_ResidualPointFieldAttentionControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1136.6172037000943
-        },
-        {
-          "job_id": "E231_ResidualPointFieldAttentionControl__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1153.4547945000813
-        },
-        {
-          "job_id": "E231_ResidualPointFieldAttentionControl__dev0",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1173.3957880000817
+          "matched_local_best": 0.0,
+          "worker_seconds": 44.597947399975965
         },
         {
           "job_id": "E232_DirectCDFFieldAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1250.548160400067
+          "matched_local_best": 0.0,
+          "worker_seconds": 121.75031979996129
         },
         {
-          "job_id": "E232_DirectCDFFieldAttention__dev0",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1350.8746469000762
+          "job_id": "E233_DirectFieldAttentionSAM__dev2",
+          "matched_local_best": 0.0,
+          "worker_seconds": 223.25102049997076
+        },
+        {
+          "job_id": "E234_DirectFieldAttentionAdamControl__dev2",
+          "matched_local_best": 0.0,
+          "worker_seconds": 282.3613554999756
+        },
+        {
+          "job_id": "E236_DirectSparseEvidenceInteractions__dev2",
+          "matched_local_best": 0.0,
+          "worker_seconds": 286.52150799997617
+        },
+        {
+          "job_id": "E237_DirectSparseEvidenceAdditiveControl__dev2",
+          "matched_local_best": 0.0,
+          "worker_seconds": 290.3522420999652
+        },
+        {
+          "job_id": "E238_ResidualSparseEvidenceInteractions__dev2",
+          "matched_local_best": 0.0,
+          "worker_seconds": 295.15115499994135
+        },
+        {
+          "job_id": "E230_ResidualCDFMLPControl__dev1",
+          "matched_local_best": 0.0,
+          "worker_seconds": 298.20263269994757
+        },
+        {
+          "job_id": "E229_ResidualCDFFieldAttention__dev1",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 316.5687892999558
+        },
+        {
+          "job_id": "E231_ResidualPointFieldAttentionControl__dev1",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 333.4063800999429
         },
         {
           "job_id": "E232_DirectCDFFieldAttention__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1457.7596697000845
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 440.2914028999512
         },
         {
-          "job_id": "E217_CorrectedPooledControl__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1506.4306773000862
+          "job_id": "E233_DirectFieldAttentionSAM__dev1",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 574.5341598999512
         },
         {
-          "job_id": "E217_CorrectedPooledControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1558.2539901000855
+          "job_id": "E234_DirectFieldAttentionAdamControl__dev1",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 614.8696718999417
         },
         {
-          "job_id": "E216_BootstrapExpertSupervision__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1623.011607200082
+          "job_id": "E236_DirectSparseEvidenceInteractions__dev1",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 619.0085168999212
+        },
+        {
+          "job_id": "E237_DirectSparseEvidenceAdditiveControl__dev1",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 622.9018184999295
+        },
+        {
+          "job_id": "E238_ResidualSparseEvidenceInteractions__dev1",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 627.6863641999371
+        },
+        {
+          "job_id": "E230_ResidualCDFMLPControl__dev0",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 631.862173499947
+        },
+        {
+          "job_id": "E229_ResidualCDFFieldAttention__dev0",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 653.6693821999652
+        },
+        {
+          "job_id": "E231_ResidualPointFieldAttentionControl__dev0",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 673.6103756999655
+        },
+        {
+          "job_id": "E232_DirectCDFFieldAttention__dev0",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 773.9368621999747
+        },
+        {
+          "job_id": "E233_DirectFieldAttentionSAM__dev0",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 906.0517635999713
+        },
+        {
+          "job_id": "E234_DirectFieldAttentionAdamControl__dev0",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 953.7583889999951
+        },
+        {
+          "job_id": "E236_DirectSparseEvidenceInteractions__dev0",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 957.9717564999883
+        },
+        {
+          "job_id": "E237_DirectSparseEvidenceAdditiveControl__dev0",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 961.7391544999846
+        },
+        {
+          "job_id": "E238_ResidualSparseEvidenceInteractions__dev0",
+          "matched_local_best": 0.0008532753478647237,
+          "worker_seconds": 966.5505545999622
+        },
+        {
+          "job_id": "E235_WarmExpertSharpness__dev2",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 1026.2374210999697
         }
       ],
-      "observed_node_replay_only": true
+      "serial_cost_proxy_only": true
     },
     {
-      "policy": "observed_round_robin",
+      "policy": "stall_escape",
+      "normalized_positive_best_area": 0.0042085850176865796,
+      "best_completed_parent_delta": 0.00446049284187211,
+      "budget_worker_seconds": 1056.866104250017,
       "trace": [
         {
-          "job_id": "E218_RelationContextAttention__dev0",
-          "observed_best_parent_delta": -0.05533076306078044,
-          "cumulative_recorded_worker_seconds": 13.467995999992127
+          "job_id": "E235_WarmExpertSharpness__dev2",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 59.686866500007454
         },
         {
-          "job_id": "E219_RelationContextAttentionJointPC__dev0",
-          "observed_best_parent_delta": -0.05533076306078044,
-          "cumulative_recorded_worker_seconds": 27.086131199990632
+          "job_id": "E235_WarmExpertSharpness__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 120.45095840000431
         },
         {
-          "job_id": "E220_ContextWeightedMeanControl__dev0",
-          "observed_best_parent_delta": -0.05533076306078044,
-          "cumulative_recorded_worker_seconds": 34.50315679999767
-        },
-        {
-          "job_id": "E221_MaskedFrozenContextAttention__dev0",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 63.068153700005496
-        },
-        {
-          "job_id": "E222_MaskedAdaptedContextAttentionJointPC__dev0",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 82.81658780001453
-        },
-        {
-          "job_id": "E223_RandomFrozenContextControl__dev0",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 95.95283040002687
-        },
-        {
-          "job_id": "E224_MaskedAdaptedContextControl__dev0",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 112.78518520004582
-        },
-        {
-          "job_id": "E225_DirectPairSupervisedAttention__dev0",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 174.03255310005625
-        },
-        {
-          "job_id": "E226_DirectPairAttentionJointPC__dev0",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 264.6985932000389
-        },
-        {
-          "job_id": "E227_DirectContextMeanLossControl__dev0",
-          "observed_best_parent_delta": -0.016222760625211663,
-          "cumulative_recorded_worker_seconds": 329.4252548000368
-        },
-        {
-          "job_id": "E228_ResidualPairSupervisedAttention__dev0",
-          "observed_best_parent_delta": -0.007029221466254398,
-          "cumulative_recorded_worker_seconds": 341.2373773000436
-        },
-        {
-          "job_id": "E229_ResidualCDFFieldAttention__dev0",
-          "observed_best_parent_delta": -0.007029221466254398,
-          "cumulative_recorded_worker_seconds": 363.0445860000618
-        },
-        {
-          "job_id": "E230_ResidualCDFMLPControl__dev0",
-          "observed_best_parent_delta": -0.00467892989118468,
-          "cumulative_recorded_worker_seconds": 367.2203953000717
-        },
-        {
-          "job_id": "E231_ResidualPointFieldAttentionControl__dev0",
-          "observed_best_parent_delta": -0.00467892989118468,
-          "cumulative_recorded_worker_seconds": 387.161388800072
-        },
-        {
-          "job_id": "E232_DirectCDFFieldAttention__dev0",
-          "observed_best_parent_delta": -0.00467892989118468,
-          "cumulative_recorded_worker_seconds": 487.4878753000812
-        },
-        {
-          "job_id": "E217_CorrectedPooledControl__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 536.158882900083
-        },
-        {
-          "job_id": "E218_RelationContextAttention__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 549.331159100082
-        },
-        {
-          "job_id": "E219_RelationContextAttentionJointPC__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 560.2357058000925
-        },
-        {
-          "job_id": "E220_ContextWeightedMeanControl__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 567.6319033000909
-        },
-        {
-          "job_id": "E221_MaskedFrozenContextAttention__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 596.4884852000978
-        },
-        {
-          "job_id": "E222_MaskedAdaptedContextAttentionJointPC__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 616.4739160001045
-        },
-        {
-          "job_id": "E223_RandomFrozenContextControl__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 627.7534162001102
-        },
-        {
-          "job_id": "E224_MaskedAdaptedContextControl__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 644.8124763001106
-        },
-        {
-          "job_id": "E225_DirectPairSupervisedAttention__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 713.1682648001297
-        },
-        {
-          "job_id": "E226_DirectPairAttentionJointPC__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 801.1942702001252
-        },
-        {
-          "job_id": "E227_DirectContextMeanLossControl__dev1",
-          "observed_best_parent_delta": 0.0,
-          "cumulative_recorded_worker_seconds": 864.9555312001321
-        },
-        {
-          "job_id": "E228_ResidualPairSupervisedAttention__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 883.705518800125
-        },
-        {
-          "job_id": "E229_ResidualCDFFieldAttention__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 902.0716754001332
-        },
-        {
-          "job_id": "E230_ResidualCDFMLPControl__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 905.1231531001395
-        },
-        {
-          "job_id": "E231_ResidualPointFieldAttentionControl__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 921.9607439001265
-        },
-        {
-          "job_id": "E232_DirectCDFFieldAttention__dev1",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1028.8457667001348
-        },
-        {
-          "job_id": "E216_BootstrapExpertSupervision__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1093.6033838001313
-        },
-        {
-          "job_id": "E217_CorrectedPooledControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1145.4266966001305
-        },
-        {
-          "job_id": "E218_RelationContextAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1158.9051164001285
-        },
-        {
-          "job_id": "E219_RelationContextAttentionJointPC__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1172.2118962001114
-        },
-        {
-          "job_id": "E220_ContextWeightedMeanControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1181.6863086000958
-        },
-        {
-          "job_id": "E221_MaskedFrozenContextAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1217.6229552000877
-        },
-        {
-          "job_id": "E222_MaskedAdaptedContextAttentionJointPC__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1236.8110295000952
-        },
-        {
-          "job_id": "E223_RandomFrozenContextControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1252.4063132001029
-        },
-        {
-          "job_id": "E224_MaskedAdaptedContextControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1269.148247000092
-        },
-        {
-          "job_id": "E225_DirectPairSupervisedAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1337.0588736000936
-        },
-        {
-          "job_id": "E226_DirectPairAttentionJointPC__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1425.6194466000888
-        },
-        {
-          "job_id": "E227_DirectContextMeanLossControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1483.0923355001141
-        },
-        {
-          "job_id": "E228_ResidualPairSupervisedAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1501.2612874001206
-        },
-        {
-          "job_id": "E229_ResidualCDFFieldAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1526.080306100106
+          "job_id": "E235_WarmExpertSharpness__dev0",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 171.11310019998928
         },
         {
           "job_id": "E230_ResidualCDFMLPControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1530.057940900093
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 175.09073499997612
+        },
+        {
+          "job_id": "E229_ResidualCDFFieldAttention__dev2",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 199.90975369996158
         },
         {
           "job_id": "E231_ResidualPointFieldAttentionControl__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1545.8592348000966
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 215.71104759996524
         },
         {
           "job_id": "E232_DirectCDFFieldAttention__dev2",
-          "observed_best_parent_delta": 0.005502866233157988,
-          "cumulative_recorded_worker_seconds": 1623.011607200082
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 292.86341999995057
+        },
+        {
+          "job_id": "E233_DirectFieldAttentionSAM__dev2",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 394.36412069996004
+        },
+        {
+          "job_id": "E234_DirectFieldAttentionAdamControl__dev2",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 453.4744556999649
+        },
+        {
+          "job_id": "E236_DirectSparseEvidenceInteractions__dev2",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 457.63460819996544
+        },
+        {
+          "job_id": "E237_DirectSparseEvidenceAdditiveControl__dev2",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 461.4653422999545
+        },
+        {
+          "job_id": "E238_ResidualSparseEvidenceInteractions__dev2",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 466.26425519993063
+        },
+        {
+          "job_id": "E230_ResidualCDFMLPControl__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 469.31573289993685
+        },
+        {
+          "job_id": "E229_ResidualCDFFieldAttention__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 487.6818894999451
+        },
+        {
+          "job_id": "E231_ResidualPointFieldAttentionControl__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 504.5194802999322
+        },
+        {
+          "job_id": "E232_DirectCDFFieldAttention__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 611.4045030999405
+        },
+        {
+          "job_id": "E233_DirectFieldAttentionSAM__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 745.6472600999405
+        },
+        {
+          "job_id": "E234_DirectFieldAttentionAdamControl__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 785.982772099931
+        },
+        {
+          "job_id": "E236_DirectSparseEvidenceInteractions__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 790.1216170999105
+        },
+        {
+          "job_id": "E237_DirectSparseEvidenceAdditiveControl__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 794.0149186999188
+        },
+        {
+          "job_id": "E238_ResidualSparseEvidenceInteractions__dev1",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 798.7994643999264
+        },
+        {
+          "job_id": "E230_ResidualCDFMLPControl__dev0",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 802.9752736999362
+        },
+        {
+          "job_id": "E229_ResidualCDFFieldAttention__dev0",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 824.7824823999545
+        },
+        {
+          "job_id": "E231_ResidualPointFieldAttentionControl__dev0",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 844.7234758999548
+        },
+        {
+          "job_id": "E232_DirectCDFFieldAttention__dev0",
+          "matched_local_best": 0.00446049284187211,
+          "worker_seconds": 945.049962399964
         }
       ],
-      "observed_node_replay_only": true
+      "serial_cost_proxy_only": true
     }
   ],
-  "selected_policy": "protected_unseen_then_learning",
-  "selection_reason": "Retain genuinely new structural budget after all completed initial families are negative; no requirement for a champion-compatible prediction",
+  "selected_policy": "stall_escape",
+  "selection_reason": "Observed suffix positive-gain area within half recorded serial worker budget; ordering only uses chronological prefix family feedback. Exact ties protect unseen mechanisms.",
+  "protected_novel_mechanism_budget_fraction": 0.4,
+  "planned_branch_budgets": {
+    "new_structural_mechanisms": 0.4,
+    "local_positive_mechanism_deepening": 0.4,
+    "independent_modeling_origin": 0.2
+  },
   "constraints": {
     "no_official_rewards": true,
     "no_unknown_node_scores": true,
@@ -868,5 +612,7 @@
     "reused_historical_dev_not_independent_holdout": true,
     "source_edits_by_Codex_not_executor": true
   },
-  "full_paper_implementation": false
+  "full_paper_implementation": false,
+  "finite_handwritten_policy_space": true,
+  "time": "2026-10-01T20:43:20.767531+00:00"
 }

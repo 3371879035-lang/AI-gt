@@ -1,12 +1,61 @@
 {
-  "time": "2026-10-01T20:14:49.944800+00:00",
+  "time": "2026-10-01T20:45:05.975561+00:00",
   "LOCAL_ONLY": true,
-  "configuration_by_fold_runs": 96,
+  "configuration_by_fold_runs": 114,
   "initial42_completed": true,
   "initial42_all_below_matched_W07": false,
   "official_score_used": false,
   "independent_final_holdout": false,
   "summaries": [
+    {
+      "experiment_id": "E235_WarmExpertSharpness",
+      "completed_folds": 3,
+      "mean_score_delta_vs_matched_local_W07": 0.002209223355440789,
+      "fold_deltas": [
+        {
+          "fold": "dev0",
+          "score_delta": 0.0018031361507411248,
+          "iron_delta": 0.0,
+          "time_delta": 0.001803136150745066,
+          "selected_settings": {
+            "epochs": 1,
+            "optimizer": "sam",
+            "sharp_radius": 0.05,
+            "freeze_bodies": false,
+            "experts": 13,
+            "objective": "pooled"
+          }
+        },
+        {
+          "fold": "dev1",
+          "score_delta": 0.0003640410737091315,
+          "iron_delta": 0.0,
+          "time_delta": 0.0003640410737061617,
+          "selected_settings": {
+            "epochs": 16,
+            "optimizer": "sam",
+            "sharp_radius": 0.05,
+            "freeze_bodies": false,
+            "experts": 13,
+            "objective": "pooled"
+          }
+        },
+        {
+          "fold": "dev2",
+          "score_delta": 0.00446049284187211,
+          "iron_delta": 0.0,
+          "time_delta": 0.004460492841866157,
+          "selected_settings": {
+            "epochs": 11,
+            "optimizer": "sam",
+            "sharp_radius": 0.05,
+            "freeze_bodies": false,
+            "experts": 13,
+            "objective": "pooled"
+          }
+        }
+      ]
+    },
     {
       "experiment_id": "E217_CorrectedPooledControl",
       "completed_folds": 3,
@@ -876,6 +925,76 @@
       ]
     },
     {
+      "experiment_id": "E238_ResidualSparseEvidenceInteractions",
+      "completed_folds": 3,
+      "mean_score_delta_vs_matched_local_W07": -0.05470930678293939,
+      "fold_deltas": [
+        {
+          "fold": "dev0",
+          "score_delta": -0.0350323385598017,
+          "iron_delta": -0.0052895651743132405,
+          "time_delta": -0.029742773385480273,
+          "selected_settings": {
+            "interactions": true,
+            "target_mode": "parent_residual",
+            "max_iter": 200,
+            "epochs": 1,
+            "fit_local_preprocessing": true,
+            "parent_used": true,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "query_or_selection_used_for_evidence": false,
+            "posterior_rebuilt_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true
+          }
+        },
+        {
+          "fold": "dev1",
+          "score_delta": -0.06966123882398279,
+          "iron_delta": -0.039806922061635594,
+          "time_delta": -0.029854316762344818,
+          "selected_settings": {
+            "interactions": true,
+            "target_mode": "parent_residual",
+            "max_iter": 200,
+            "epochs": 1,
+            "fit_local_preprocessing": true,
+            "parent_used": true,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "query_or_selection_used_for_evidence": false,
+            "posterior_rebuilt_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true
+          }
+        },
+        {
+          "fold": "dev2",
+          "score_delta": -0.05943434296503369,
+          "iron_delta": -0.06125179369169641,
+          "time_delta": 0.001817450726657871,
+          "selected_settings": {
+            "interactions": true,
+            "target_mode": "parent_residual",
+            "max_iter": 200,
+            "epochs": 1,
+            "fit_local_preprocessing": true,
+            "parent_used": true,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "query_or_selection_used_for_evidence": false,
+            "posterior_rebuilt_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true
+          }
+        }
+      ]
+    },
+    {
       "experiment_id": "E218_RelationContextAttention",
       "completed_folds": 3,
       "mean_score_delta_vs_matched_local_W07": -0.06268187776755478,
@@ -1685,6 +1804,115 @@
       ]
     },
     {
+      "experiment_id": "E234_DirectFieldAttentionAdamControl",
+      "completed_folds": 3,
+      "mean_score_delta_vs_matched_local_W07": -0.7202458338242034,
+      "fold_deltas": [
+        {
+          "fold": "dev0",
+          "score_delta": -0.7888050280634644,
+          "iron_delta": -0.2512576283418413,
+          "time_delta": -0.537547399721626,
+          "selected_settings": {
+            "optimizer": "adam",
+            "sharp_radius": 0.05,
+            "backbone": "field_attention",
+            "objective": "point",
+            "target_mode": "direct",
+            "width": 32,
+            "layers": 2,
+            "heads": 2,
+            "n_bins": 4,
+            "target_bins": 32,
+            "dropout": 0.05,
+            "lr": 0.001,
+            "weight_decay": 0.001,
+            "batch_size": 128,
+            "max_epochs": 180,
+            "patience": 25,
+            "epochs": 75,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "parent_used": false,
+            "fit_local_preprocessing": true,
+            "support_and_prior_rebuilt_on_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true,
+            "output_statistic": "point L1 prediction"
+          }
+        },
+        {
+          "fold": "dev1",
+          "score_delta": -0.6205932851960227,
+          "iron_delta": -0.2518101422146809,
+          "time_delta": -0.3687831429813385,
+          "selected_settings": {
+            "optimizer": "adam",
+            "sharp_radius": 0.05,
+            "backbone": "field_attention",
+            "objective": "point",
+            "target_mode": "direct",
+            "width": 32,
+            "layers": 2,
+            "heads": 2,
+            "n_bins": 4,
+            "target_bins": 32,
+            "dropout": 0.05,
+            "lr": 0.001,
+            "weight_decay": 0.001,
+            "batch_size": 128,
+            "max_epochs": 180,
+            "patience": 25,
+            "epochs": 62,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "parent_used": false,
+            "fit_local_preprocessing": true,
+            "support_and_prior_rebuilt_on_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true,
+            "output_statistic": "point L1 prediction"
+          }
+        },
+        {
+          "fold": "dev2",
+          "score_delta": -0.7513391882131231,
+          "iron_delta": -0.33701177992605214,
+          "time_delta": -0.4143274082870685,
+          "selected_settings": {
+            "optimizer": "adam",
+            "sharp_radius": 0.05,
+            "backbone": "field_attention",
+            "objective": "point",
+            "target_mode": "direct",
+            "width": 32,
+            "layers": 2,
+            "heads": 2,
+            "n_bins": 4,
+            "target_bins": 32,
+            "dropout": 0.05,
+            "lr": 0.001,
+            "weight_decay": 0.001,
+            "batch_size": 128,
+            "max_epochs": 180,
+            "patience": 25,
+            "epochs": 91,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "parent_used": false,
+            "fit_local_preprocessing": true,
+            "support_and_prior_rebuilt_on_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true,
+            "output_statistic": "point L1 prediction"
+          }
+        }
+      ]
+    },
+    {
       "experiment_id": "E211_ComposedEdgeJointPC",
       "completed_folds": 3,
       "mean_score_delta_vs_matched_local_W07": -0.7731686666300845,
@@ -1865,6 +2093,115 @@
             "parent_used": false,
             "architecture_inspired_not_exact_paper_reproduction": true,
             "fit_local_preprocessing": true
+          }
+        }
+      ]
+    },
+    {
+      "experiment_id": "E233_DirectFieldAttentionSAM",
+      "completed_folds": 3,
+      "mean_score_delta_vs_matched_local_W07": -0.8482800296787332,
+      "fold_deltas": [
+        {
+          "fold": "dev0",
+          "score_delta": -0.5535140367515083,
+          "iron_delta": -0.25210897177128067,
+          "time_delta": -0.30140506498022995,
+          "selected_settings": {
+            "optimizer": "sam",
+            "sharp_radius": 0.05,
+            "backbone": "field_attention",
+            "objective": "point",
+            "target_mode": "direct",
+            "width": 32,
+            "layers": 2,
+            "heads": 2,
+            "n_bins": 4,
+            "target_bins": 32,
+            "dropout": 0.05,
+            "lr": 0.001,
+            "weight_decay": 0.001,
+            "batch_size": 128,
+            "max_epochs": 180,
+            "patience": 25,
+            "epochs": 129,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "parent_used": false,
+            "fit_local_preprocessing": true,
+            "support_and_prior_rebuilt_on_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true,
+            "output_statistic": "point L1 prediction"
+          }
+        },
+        {
+          "fold": "dev1",
+          "score_delta": -0.8665205287344833,
+          "iron_delta": -0.3252828885412482,
+          "time_delta": -0.5412376401932244,
+          "selected_settings": {
+            "optimizer": "sam",
+            "sharp_radius": 0.05,
+            "backbone": "field_attention",
+            "objective": "point",
+            "target_mode": "direct",
+            "width": 32,
+            "layers": 2,
+            "heads": 2,
+            "n_bins": 4,
+            "target_bins": 32,
+            "dropout": 0.05,
+            "lr": 0.001,
+            "weight_decay": 0.001,
+            "batch_size": 128,
+            "max_epochs": 180,
+            "patience": 25,
+            "epochs": 131,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "parent_used": false,
+            "fit_local_preprocessing": true,
+            "support_and_prior_rebuilt_on_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true,
+            "output_statistic": "point L1 prediction"
+          }
+        },
+        {
+          "fold": "dev2",
+          "score_delta": -1.124805523550208,
+          "iron_delta": -0.3722790032433438,
+          "time_delta": -0.7525265203068614,
+          "selected_settings": {
+            "optimizer": "sam",
+            "sharp_radius": 0.05,
+            "backbone": "field_attention",
+            "objective": "point",
+            "target_mode": "direct",
+            "width": 32,
+            "layers": 2,
+            "heads": 2,
+            "n_bins": 4,
+            "target_bins": 32,
+            "dropout": 0.05,
+            "lr": 0.001,
+            "weight_decay": 0.001,
+            "batch_size": 128,
+            "max_epochs": 180,
+            "patience": 25,
+            "epochs": 97,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "parent_used": false,
+            "fit_local_preprocessing": true,
+            "support_and_prior_rebuilt_on_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true,
+            "output_statistic": "point L1 prediction"
           }
         }
       ]
@@ -2737,6 +3074,76 @@
       ]
     },
     {
+      "experiment_id": "E236_DirectSparseEvidenceInteractions",
+      "completed_folds": 3,
+      "mean_score_delta_vs_matched_local_W07": -2.2573667509641524,
+      "fold_deltas": [
+        {
+          "fold": "dev0",
+          "score_delta": -2.0955993656417036,
+          "iron_delta": -0.7689716998381484,
+          "time_delta": -1.3266276658035536,
+          "selected_settings": {
+            "interactions": true,
+            "target_mode": "direct",
+            "max_iter": 200,
+            "epochs": 1,
+            "fit_local_preprocessing": true,
+            "parent_used": false,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "query_or_selection_used_for_evidence": false,
+            "posterior_rebuilt_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true
+          }
+        },
+        {
+          "fold": "dev1",
+          "score_delta": -2.1434077255398023,
+          "iron_delta": -0.6800685836171789,
+          "time_delta": -1.4633391419226163,
+          "selected_settings": {
+            "interactions": true,
+            "target_mode": "direct",
+            "max_iter": 200,
+            "epochs": 1,
+            "fit_local_preprocessing": true,
+            "parent_used": false,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "query_or_selection_used_for_evidence": false,
+            "posterior_rebuilt_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true
+          }
+        },
+        {
+          "fold": "dev2",
+          "score_delta": -2.5330931617109513,
+          "iron_delta": -0.8436089567384859,
+          "time_delta": -1.6894842049724623,
+          "selected_settings": {
+            "interactions": true,
+            "target_mode": "direct",
+            "max_iter": 200,
+            "epochs": 1,
+            "fit_local_preprocessing": true,
+            "parent_used": false,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "query_or_selection_used_for_evidence": false,
+            "posterior_rebuilt_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true
+          }
+        }
+      ]
+    },
+    {
       "experiment_id": "E207_LocalTaylorLAD",
       "completed_folds": 3,
       "mean_score_delta_vs_matched_local_W07": -2.733641435674438,
@@ -2805,6 +3212,76 @@
               "Iron",
               "Time"
             ]
+          }
+        }
+      ]
+    },
+    {
+      "experiment_id": "E237_DirectSparseEvidenceAdditiveControl",
+      "completed_folds": 3,
+      "mean_score_delta_vs_matched_local_W07": -3.0255744832551223,
+      "fold_deltas": [
+        {
+          "fold": "dev0",
+          "score_delta": -2.906705836946628,
+          "iron_delta": -0.9193022934522878,
+          "time_delta": -1.9874035434943462,
+          "selected_settings": {
+            "interactions": false,
+            "target_mode": "direct",
+            "max_iter": 200,
+            "epochs": 1,
+            "fit_local_preprocessing": true,
+            "parent_used": false,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "query_or_selection_used_for_evidence": false,
+            "posterior_rebuilt_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true
+          }
+        },
+        {
+          "fold": "dev1",
+          "score_delta": -2.914774144821891,
+          "iron_delta": -0.8183606627581986,
+          "time_delta": -2.0964134820636944,
+          "selected_settings": {
+            "interactions": false,
+            "target_mode": "direct",
+            "max_iter": 200,
+            "epochs": 1,
+            "fit_local_preprocessing": true,
+            "parent_used": false,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "query_or_selection_used_for_evidence": false,
+            "posterior_rebuilt_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true
+          }
+        },
+        {
+          "fold": "dev2",
+          "score_delta": -3.2552434679968485,
+          "iron_delta": -1.0707492158615814,
+          "time_delta": -2.1844942521352686,
+          "selected_settings": {
+            "interactions": false,
+            "target_mode": "direct",
+            "max_iter": 200,
+            "epochs": 1,
+            "fit_local_preprocessing": true,
+            "parent_used": false,
+            "target_order": [
+              "Iron",
+              "Time"
+            ],
+            "query_or_selection_used_for_evidence": false,
+            "posterior_rebuilt_current_fit": true,
+            "architecture_inspired_not_exact_paper_reproduction": true
           }
         }
       ]
