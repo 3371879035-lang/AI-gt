@@ -9,7 +9,8 @@ BRANCH='codex/bold-search-20261002'
 BASE='codex/aggressive-origin-20261002'
 AGG={'GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.json',
      'OUTER_REVIEW.json','REPORT.json','reviewed_jobs.json','FEEDBACK_REVIEW.json',
-     'REPRESENTATIVE_CURVES_REVIEW.json','POLICY_REPLAY.json','T2_BASE_AUDIT.json','V4_PREPARE_SCHEMA_REPAIR.json'}
+     'REPRESENTATIVE_CURVES_REVIEW.json','POLICY_REPLAY.json','T2_BASE_AUDIT.json','V4_PREPARE_SCHEMA_REPAIR.json',
+     'V5_PREPARE_IMPORT_REPAIR.json','C063_CONTROL_AVAILABILITY.json'}
 
 
 def git(*args,env=None,body=None):
@@ -28,7 +29,7 @@ def main():
     paths += [ROOT/name for name in AGG if (ROOT/name).exists()]
     paths += [ROOT/'SUPERVISOR.txt']
     paths += list((ROOT/'policy').glob('*.json'))
-    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4'):
+    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4','honest_residual_v5','residual_loss_v5','score_partition_v6'):
         folder=ROOT/directory
         paths += list(folder.glob('*.py'))+list(folder.glob('*.md'))
     names=sorted({path.relative_to(REPO).as_posix() for path in paths})
@@ -50,11 +51,11 @@ def main():
             print('No new scoped source/aggregate changes');return
         if not changes<=set(names):raise ValueError('Unexpected commit changes')
         finished=(ROOT/'REPORT.json').exists()
-        message=('Record three from-scratch structural research lines for October 2\n\n'
-                 'Add shared-member TabM-inspired learning, gradient-metric RFM, and robust joint functional kernels. '
-                 'Freeze own-fold feedback choices before blind outer refits, preserve exact historical Gaussian controls, '
-                 'and leave CPU/RAM headroom for other AI workloads. Scope: code and aggregate evidence only. '
-                 +('Finite first phase completed; local diagnostics are not official results.\n' if finished else 'First phase is running; no result or candidate completion is claimed.\n'))
+        message=('Record feedback-driven structural research and exact T2 provenance\n\n'
+                 'Add lawful T2 residual functions, honest conditional distributions and original-unit loss mechanisms. '
+                 'Document matched local controls, protected unseen branches and source-bound engineering checks. '
+                 'Scope: task-owned code and aggregate evidence only; no row-level data, labels or model weights. '
+                 'Local diagnostics do not establish an official score or a full submission candidate.\n')
         commit=git('commit-tree',tree,'-p',parent,body=message.encode('utf-8'))
         git('push','origin',commit+':refs/heads/'+BRANCH)
         if git('ls-remote','--heads','origin','refs/heads/'+BRANCH).split()[0]!=commit:
