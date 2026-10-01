@@ -1,0 +1,29 @@
+{
+  "time": "2026-10-01T19:42:36.001904+00:00",
+  "jobs": 12,
+  "configurations_and_controls": 4,
+  "source_hash": "9f11e302936e226d22dba6ec3a04afcbf97870fc37cd2355063957307e297de1",
+  "feedback_sha256": "4e8f20911092d3db6f020b7cc023a33d1343c9ae80e54a440262ddb96d200b6c",
+  "policy_sha256": "61745eb954e097104cbd01af0618ffdd7b1ebfae3e2bcf43a1c796ca5e8343e0",
+  "mechanism": "Learn a conditional target histogram by exact integrated CRPS, read out its continuous median, and learn typed field interactions within each row instead of labeled neighbor transfer.",
+  "paired_controls": [
+    "E229 vs E231 isolates distributional supervision/readout with the same field Attention backbone",
+    "E229 vs E230 compares field Attention to an MLP under the same histogram objective",
+    "E229 vs E232 compares legal OOF-parent residual origin with independent absolute targets"
+  ],
+  "rationale": "Direct pair loss is worse than pooled control on3/3 folds; train as well as query is far below W07. Residual pair loss has only1/3 W07 wins. Do not repeat the failed row-context/frozen-encoder recipe or tune its seeds.",
+  "supervision": "Only current fit labels set histogram support/prior and loss; supports are rebuilt on refit. Internal selection chooses epochs by competition WMAPE. Query has no label-bearing context or cross-query attention.",
+  "primary_sources": [
+    "https://github.com/yandex-research/rtdl-revisiting-models",
+    "https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf"
+  ],
+  "source_scope": "Architecture and proper-scoring ideas only; original small implementation, no source package, weights or external dataset downloaded.",
+  "no_joint_pc_in_this_batch": true,
+  "retain_pc_opportunity": true,
+  "engineering_tests": 7,
+  "status": "tested and frozen; accuracy unknown",
+  "official_scores_used": false,
+  "reused_dev": true,
+  "complete_paper_system": false,
+  "arbitrary_model_self_code": false
+}
