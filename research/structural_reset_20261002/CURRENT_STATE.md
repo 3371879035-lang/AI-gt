@@ -1,18 +1,31 @@
-# Current state of the structural reset
+# Structural reset: actual completed first batch
 
-2026-10-02 Beijing: four structural research directions and four mechanism
-controls implemented. Seventeen engineering/isolation tests passed. The finite
-first batch contains24 jobs (8 mechanisms x3 reused historical development
-folds), and has started real training. No efficacy result or new competition
-candidate has been established at launch. Match actual local W07 parents.
+First batch:8 mechanism arms x3 matched historical development folds =24
+completed,0 failed,0 running. It naturally drained and the controller exited.
+All four research mechanisms are negative against their matched local W07
+parents. No candidate was promoted. These are LOCAL ONLY, reused development
+partitions, and do not replace the official best.
 
-All13 warm pool expert bodies and median heads are eligible for joint updates.
-The quantile expert auxiliary heads are explicitly frozen; its body and median
-head learn. From-scratch Attention-PC, independent-PC and masked interactions
-learn both physical targets without champion shrinkage or fallback. Final
-predictions and parameter counts do not prove a competitive improvement.
+Attention-PC has mixed improvement relative to same-origin direct Attention
+(+.1289666/-.0574308/+.0698070 score points on dev0/1/2), still behind W07.
+This is a development clue, not an established competitive improvement.
+Representative train/selection curves and same-checkpoint steps were read by
+Codex. The low-order main-effect / nominal-category / sparse-interaction
+followup is being implemented in new files rather than rotating old seeds or
+parameters. FIRST_FEEDBACK_REVIEW.json binds the next proposal's causal basis.
 
-The previous session and its deleted automation have not been restarted.
-This finite controller drains the first batch and exits; new hypotheses need
-Codex to read its feedback. Training does not constitute a complete autonomous
-Dream-RSI/RRSI implementation. Official scores are archive-only.
+All13 actual fit-local expert bodies were allowed to learn; the quantile
+member's auxiliary heads were explicitly frozen.17 initial engineering tests
+passed. Engineering success does not prove efficacy. Official scores remain
+archive-only and no public test labels/data are fitting inputs. All writes
+remain in this directory; other research processes were not stopped.
+
+## Actual followup launch
+
+New typed-additive PC and its same-origin direct control passed3 new tests;
+all20 combined tests passed. Two frozen mechanisms x3 historical dev folds
+(six jobs) are now executing in batch2_typed_additive. This followup changes
+learning representation based on FIRST_FEEDBACK_REVIEW, not seed rotation.
+Its performance is unknown at launch. The new finite controller was verified
+by PID33304, creation time, executable and own command marker, and exits when
+these six jobs drain. There is no continuous automation or next-night restart.

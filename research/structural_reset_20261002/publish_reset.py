@@ -51,8 +51,10 @@ def api(endpoint, payload=None, method=None, missing_ok=False):
 
 def collect():
     paths=list(ROOT.glob('*.py'))+list((ROOT/'snapshots').rglob('*.py'))
+    paths+=list((ROOT/'batch2_typed_additive').glob('*.py'))+list((ROOT/'batch2_typed_additive'/'snapshots').rglob('*.py'))
+    if (ROOT/'batch2_typed_additive'/'PROPOSAL.json').is_file():paths.append(ROOT/'batch2_typed_additive'/'PROPOSAL.json')
     paths.append(ROOT/'data/warm_experts/source/distribution.py')
-    for name in ('RESEARCH_OBJECTIVE.md','STRATEGY_RESET.md','FIRST_BATCH.json','INPUT_AUDIT.json','TEST_REPORT.json','CURRENT_STATE.md','LOCAL_RESULTS_SUMMARY.json'):
+    for name in ('RESEARCH_OBJECTIVE.md','STRATEGY_RESET.md','FIRST_BATCH.json','INPUT_AUDIT.json','TEST_REPORT.json','CURRENT_STATE.md','LOCAL_RESULTS_SUMMARY.json','FIRST_FEEDBACK_REVIEW.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
     for path in sorted(set(paths)):
