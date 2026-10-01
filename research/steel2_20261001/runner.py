@@ -51,6 +51,9 @@ def queue(path):
     if 'kernel_residual' in families:files.update({'kernel_residual.py','orthogonal_residual.py'})
     if 'denoised_anchor_pc' in families:files.add('denoised_anchor_pc.py')
     if 'joint_factor_residual' in families:files.update({'joint_factor_residual.py','kernel_residual.py','orthogonal_residual.py'})
+    if 'center_scale_residual' in families:files.add('center_scale_residual.py')
+    if 'crossfit_sensitivity' in families:files.add('crossfit_sensitivity.py')
+    if 'direct_spline_factors' in families:files.add('direct_spline_factors.py')
     hashes={n:sha(ROOT/n) for n in sorted(files)}
     digest=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
     source=ROOT/'snapshots'/digest[:20];source.mkdir(parents=True,exist_ok=True)

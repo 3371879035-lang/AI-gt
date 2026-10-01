@@ -1,0 +1,221 @@
+{
+  "batch": "S2_B05",
+  "created_at": "2026-10-01T08:23:00.160391+00:00",
+  "experiments": [
+    {
+      "experiment_id": "S2_C037_ConditionalStudentTResidual",
+      "mechanism_id": "S2_C037_ConditionalStudentTResidual",
+      "family": "center_scale_residual",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C036_CommonPlusContrastResidual",
+      "config": {
+        "family": "center_scale_residual",
+        "objective": "student_t",
+        "task_weights": [
+          0,
+          1
+        ],
+        "max_epochs": 160
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Separately learn conditional error center and scale with heavy-tail supervision; select only by actual Time WMAPE.",
+      "structural_edit": "objective/heteroscedastic_student_t; head/conditional_center_scale",
+      "component_edits": [
+        "objective/heteroscedastic_student_t",
+        "head/conditional_center_scale"
+      ],
+      "tags": [
+        "changed_supervision"
+      ],
+      "priority": 0,
+      "experiment_order": 37,
+      "estimated_cost_seconds": 180,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual"
+      ],
+      "external_evidence_refs": [
+        "B04_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused development partitions; actual auxiliary derivatives, not deployed/canonical teacher derivatives; no independent-world claim"
+    },
+    {
+      "experiment_id": "S2_C038_PhysicalLADNeuralControl",
+      "mechanism_id": "S2_C038_PhysicalLADNeuralControl",
+      "family": "center_scale_residual",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C036_CommonPlusContrastResidual",
+      "config": {
+        "family": "center_scale_residual",
+        "objective": "lad",
+        "task_weights": [
+          0,
+          1
+        ],
+        "max_epochs": 160
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Same neural residual origin and readout, actual physical LAD supervision instead of likelihood.",
+      "structural_edit": "objective/physical_LAD_control",
+      "component_edits": [
+        "objective/physical_LAD_control"
+      ],
+      "tags": [
+        "changed_supervision"
+      ],
+      "priority": 1,
+      "experiment_order": 38,
+      "estimated_cost_seconds": 180,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual"
+      ],
+      "external_evidence_refs": [
+        "B04_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused development partitions; actual auxiliary derivatives, not deployed/canonical teacher derivatives; no independent-world claim"
+    },
+    {
+      "experiment_id": "S2_C039_CrossfitFieldSensitivity",
+      "mechanism_id": "S2_C039_CrossfitFieldSensitivity",
+      "family": "crossfit_sensitivity",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C036_CommonPlusContrastResidual",
+      "config": {
+        "family": "crossfit_sensitivity",
+        "use_sensitivity": true,
+        "teacher_epochs": 120,
+        "max_iterations": 400,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Field-coordinate sensitivity of row-excluding auxiliary models can expose missing nonlinear error direction without compressing T2.",
+      "structural_edit": "representation/actual_field_jacobian; teacher/row_excluding_auxiliary",
+      "component_edits": [
+        "representation/actual_field_jacobian",
+        "teacher/row_excluding_auxiliary"
+      ],
+      "tags": [
+        "changed_representation"
+      ],
+      "priority": 2,
+      "experiment_order": 39,
+      "estimated_cost_seconds": 600,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual"
+      ],
+      "external_evidence_refs": [
+        "B04_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused development partitions; actual auxiliary derivatives, not deployed/canonical teacher derivatives; no independent-world claim"
+    },
+    {
+      "experiment_id": "S2_C040_RawResidualTreeControl",
+      "mechanism_id": "S2_C040_RawResidualTreeControl",
+      "family": "crossfit_sensitivity",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C036_CommonPlusContrastResidual",
+      "config": {
+        "family": "crossfit_sensitivity",
+        "use_sensitivity": false,
+        "max_iterations": 400,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Same residual tree with raw fields only isolates the sensitivity representation effect.",
+      "structural_edit": "representation/raw_field_tree_control",
+      "component_edits": [
+        "representation/raw_field_tree_control"
+      ],
+      "tags": [
+        "changed_representation"
+      ],
+      "priority": 3,
+      "experiment_order": 40,
+      "estimated_cost_seconds": 180,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual"
+      ],
+      "external_evidence_refs": [
+        "B04_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused development partitions; actual auxiliary derivatives, not deployed/canonical teacher derivatives; no independent-world claim"
+    }
+  ]
+}

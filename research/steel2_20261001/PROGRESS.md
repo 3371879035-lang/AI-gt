@@ -18,11 +18,20 @@
 |S2_C034_DenoisedIndependentAnchorPC|是|+0.000000|-0.007522|
 |S2_C035_SharedJointResidualFactor|是|+0.000137|-0.007385|
 |S2_C036_CommonPlusContrastResidual|是|+0.000254|-0.007268|
+|S2_C037_ConditionalStudentTResidual|是|-0.001788|-0.009310|
+|S2_C038_PhysicalLADNeuralControl|是|-0.002521|-0.010044|
+|S2_C039_CrossfitFieldSensitivity|是|+0.000000|-0.007522|
+|S2_C040_RawResidualTreeControl|是|+0.000000|-0.007522|
+|S2_C041_DirectAdditiveSplineControl|是|+0.000000|-0.007522|
+|S2_C042_DirectLowRankSplinePairs|是|+0.000337|-0.007185|
+|S2_C043_AttentionGatedSplinePairs|是|-0.007318|-0.014840|
 
-真实队列状态：{"queued": 0, "running": 0, "completed": 12, "failed": 0, "cancelled": 0}
+真实队列状态：{"queued": 0, "running": 1, "completed": 18, "failed": 0, "cancelled": 0}
 
 首轮发现：冻结后K3相对同权重K0有局部收益，但完整函数压缩仍有较大的父模型差距；因此转为保留父预测起点、从官方训练输入重建中学习特征，再进行残差PC。加性/少量正交交互残差没有可靠收益，转为联合邻域及名义铁口条件函数。
 
 本地验证使用复制后的嵌套父产物；全部改动、模型与曲线保存在本目录。测试通过只证明工程边界，不代表科学增益或官方认可。
+
+B05进一步显示条件中心/尺度监督的训练-选择差距，以及真实辅助函数敏感度未被残差树利用。已据此切换B06直接平滑时长函数、所有字段低秩交互和Attention门控交互，不继续已失败配方参数轮换。最新因果记录见B05_FEEDBACK_REVIEW.json，实际训练状态见SNAPSHOT.json。
 
 候选尚需冻结配置后额外确认和全量合法重训，不能把折模型直接用于竞赛测试。没有新验证候选时保留96.513部署包，不伪造新提交件。

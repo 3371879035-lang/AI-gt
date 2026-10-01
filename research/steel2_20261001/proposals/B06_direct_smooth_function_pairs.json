@@ -1,0 +1,186 @@
+{
+  "batch": "S2_B06",
+  "created_at": "2026-10-01T08:31:13.995523+00:00",
+  "experiments": [
+    {
+      "experiment_id": "S2_C041_DirectAdditiveSplineControl",
+      "mechanism_id": "S2_C041_DirectAdditiveSplineControl",
+      "family": "direct_spline_factors",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C038_PhysicalLADNeuralControl",
+      "config": {
+        "family": "direct_spline_factors",
+        "rank": 0,
+        "attention": false,
+        "max_epochs": 1200,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Smooth direct duration learning with low-rank learned cross-field functions can retain global signal without fitting independent T2 residual noise.",
+      "structural_edit": "origin/direct_duration_function; representation/train_fitted_field_splines",
+      "component_edits": [
+        "origin/direct_duration_function",
+        "representation/train_fitted_field_splines"
+      ],
+      "tags": [
+        "direct_function",
+        "structural_new_origin"
+      ],
+      "priority": 0,
+      "experiment_order": 41,
+      "estimated_cost_seconds": 400,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl"
+      ],
+      "external_evidence_refs": [
+        "B05_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused dev; changed function class and origin, not a proven performance improvement or full Dream-RSI implementation"
+    },
+    {
+      "experiment_id": "S2_C042_DirectLowRankSplinePairs",
+      "mechanism_id": "S2_C042_DirectLowRankSplinePairs",
+      "family": "direct_spline_factors",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C038_PhysicalLADNeuralControl",
+      "config": {
+        "family": "direct_spline_factors",
+        "rank": 3,
+        "attention": false,
+        "max_epochs": 1200,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Smooth direct duration learning with low-rank learned cross-field functions can retain global signal without fitting independent T2 residual noise.",
+      "structural_edit": "origin/direct_duration_function; interactions/all_field_low_rank_pairs",
+      "component_edits": [
+        "origin/direct_duration_function",
+        "interactions/all_field_low_rank_pairs"
+      ],
+      "tags": [
+        "direct_function",
+        "structural_new_origin"
+      ],
+      "priority": 1,
+      "experiment_order": 42,
+      "estimated_cost_seconds": 400,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl"
+      ],
+      "external_evidence_refs": [
+        "B05_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused dev; changed function class and origin, not a proven performance improvement or full Dream-RSI implementation"
+    },
+    {
+      "experiment_id": "S2_C043_AttentionGatedSplinePairs",
+      "mechanism_id": "S2_C043_AttentionGatedSplinePairs",
+      "family": "direct_spline_factors",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C038_PhysicalLADNeuralControl",
+      "config": {
+        "family": "direct_spline_factors",
+        "rank": 3,
+        "attention": true,
+        "max_epochs": 1200,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Smooth direct duration learning with low-rank learned cross-field functions can retain global signal without fitting independent T2 residual noise.",
+      "structural_edit": "origin/direct_duration_function; interactions/all_field_low_rank_pairs_attention_gated",
+      "component_edits": [
+        "origin/direct_duration_function",
+        "interactions/all_field_low_rank_pairs_attention_gated"
+      ],
+      "tags": [
+        "attention",
+        "structural_new_origin"
+      ],
+      "priority": 2,
+      "experiment_order": 43,
+      "estimated_cost_seconds": 400,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl"
+      ],
+      "external_evidence_refs": [
+        "B05_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused dev; changed function class and origin, not a proven performance improvement or full Dream-RSI implementation"
+    }
+  ]
+}
