@@ -1,7 +1,7 @@
 本次研究仅写入 D:\AI+钢铁2。用户允许推进到2026年10月1日北京时间20:00，晚上检查。研究目录 D:\AI+钢铁2\research\20261001_until20，解释器 D:\python\python.exe。已启动的旧目录研究属于其他进度，绝不修改其文件、暂停其自动化、关闭其daemon或worker。新目录只使用已复制的官方训练数据、折内父预测和源码；旧路径在manifest中仅作历史来源记录。
 
 每半小时先绝对路径 runner.py snapshot，核对daemon.json的PID、创建时间、exe和cmdline；不重复启动。读新增results、curves、同checkpoint K0/K1/K3，更新SUPERVISOR_STATE.json的reviewed_jobs和实际因果REVIEW。没有新结果不能当失败；没有新证据或资源满时安静结束短检查，不循环等待。
-当前完成并审阅31模型配置93fold、六项父教师/函数表示准备。B12实际专家函数差异学习三配置平均相对W07父皆负，训练-选择差距仍在。B13已通过37项工程测试并冻结排队三条：C062真实fit-local专家内部Attention通道耦合；C063低秩双线性耦合；C064Attention+联合latent/target PC。与旧后处理残差的关键区别是继承当前fit子集实际训练的专家通道函数、冻结原专家、零初始化新输出、以完整专家物理LAD训练。selection/refit初始化各自精确匹配A/Tr，query排除且权重源码哈希绑定；训练初始专家是普通fit-local函数，不冒称训练行OOFteacher。成员系数来自W07原角色公式，校准沿用相同训练子集的父校准，官方成绩不使用。下一轮优先读C062–C064新results/curves与K诊断，比较实际W07父；未知效果不能称收益。若失败需要重新选择学习机制，不追加此配方seed/深度。具体状态以snapshot为准。
+当前完成并审阅34唯一模型配置、35模型seed任务共105fold，以及六项父教师/函数表示准备。B12三个函数差异学习同W07父均负；B13改为当前fit-local专家通道内Attention、双线性耦合、Attention联合PC，均已完成。C063双线性两adapter seed六fold微正，均值+0.000988分；C062/C064仅约+0.00018/+0.00016。这是很小的重复开发集效应，尚不能称可靠官方增益。C063结构已冻结；P065正在真实重建历史confirmation的T2/W07当前子集嵌套父教师，准备不是成绩、该分区历史使用过也不是未触碰留出。下一次先检查准备进度，完成后审计fit_trace再用其selection/refit精确初始权重完成冻结C063确认。warm专家训练是普通fit-local函数，不冒称OOF训练teacher。40项工程测试通过。18:34已修调度确认事件：额外seed吸收新反馈后应作为独立确认节点，不能删掉原discovery或将后来结果追溯平均到历史前缀；未改原始结果。已核验身份后只重载本会话空闲daemon，P065真正运行，未停止其它目录进度。
 
 第一批是四个冻结参数边界的Attention/独立预测编码模型，以及LAD加性样条残差与训练内正交交互残差两个起点。必须把对应历史C019/C020的同fold、同父recipe本地结果作为实际前驱，另同fold比较T2与重建W07b。本地父产物来自严格嵌套训练：inner train OOF/selection predictor/outer train OOF/query predictor分离。官方96.513仅归档，不能进入fit、early stop、policy reward、校准；部署模型不能成为验证教师。未重新完整匹配的旧证据不能宣称T2增益。
 

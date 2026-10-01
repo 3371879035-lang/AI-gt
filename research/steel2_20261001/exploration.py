@@ -303,12 +303,28 @@ def make_nodes(records):
     for seed in seeds:
         r = seed["record"]
         candidates[(r["experiment_id"], r["source_hash"], _context(r))].append(seed)
-    nodes = []
-    for seed_runs in candidates.values():
-        r = seed_runs[0]["record"]
-        if len({canonical([s["record"].get(k) for k in ("observed_history_ids", "experiment_order", "mechanism_id", "recipe_hash")]) for s in seed_runs}) > 1:
-            excluded.append({"experiment_id": r["experiment_id"], "reasons": ["seed_metadata_conflict"]})
+    # A seed confirmation after new feedback has a different visible prefix.
+    # Preserve the original discovery and represent the later confirmation as
+    # a separate event; neither erase it nor retroactively average its outcome.
+    discovery_groups=[]
+    for candidate_runs in candidates.values():
+        immutable=('experiment_order','mechanism_id','recipe_hash','structural_edit','family','hypothesis')
+        if len({canonical([run['record'].get(k) for k in immutable]) for run in candidate_runs})!=1:
+            excluded.append({'experiment_id':candidate_runs[0]['record']['experiment_id'],'reasons':['seed_metadata_conflict']})
             continue
+        prefixes=defaultdict(list)
+        for run in candidate_runs:
+            record=run['record']
+            key=canonical([record.get(k) for k in ('observed_history_ids','experiment_order','mechanism_id','recipe_hash')])
+            prefixes[key].append(run)
+        ordered=sorted(prefixes.values(),key=lambda runs:min((s['record'].get('created_at',''),s['record']['seed']) for s in runs))
+        for index,runs in enumerate(ordered):
+            original=runs[0]['record']['experiment_id']
+            identity=original if index==0 else original+'::confirmation_'+digest([s['record']['seed'] for s in runs])[:12]
+            discovery_groups.append((identity,runs))
+    nodes = []
+    for node_id,seed_runs in discovery_groups:
+        r = seed_runs[0]["record"]
         gain = statistics.mean(s["gain"] for s in seed_runs)
         parent_m = statistics.mean(s["parent_metric"] for s in seed_runs)
         tags = set(r.get("tags", []))
@@ -319,7 +335,7 @@ def make_nodes(records):
         score_gains = [g for s in seed_runs for g in s["score_gains"]]
         score_gain = statistics.mean(score_gains) if all(finite(g) for g in score_gains) else None
         nodes.append({
-            "node_id": r["experiment_id"], "source_hash": r["source_hash"],
+            "node_id": node_id, "experiment_id": r['experiment_id'], "confirmation_of": r['experiment_id'] if node_id!=r['experiment_id'] else None, "source_hash": r["source_hash"],
             "recipe_hash": r.get("recipe_hash", digest(r["structural_edit"])),
             "context_id": digest(_context(r)), "context": list(_context(r)),
             "objective_weights": r.get("objective_weights"),
@@ -664,7 +680,7 @@ def update(root):
         p = root / name
         return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
     previous = read("exploration_feedback.json", {})
-    record_hash = digest(records)
+    record_hash = digest({'records':records,'policy_engine_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()})
     if previous.get("input_record_hash") == record_hash:
         return {**previous, "unchanged_no_new_records": True}
     incumbent = read("deployed_policy.json", default_policy())

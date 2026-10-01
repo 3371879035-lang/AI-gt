@@ -13,3 +13,5 @@ B13三条已冻结排队：实际fit-local专家通道内Attention、低秩双�
 18:21额外seed已完成，三fold均微正，均值+0.000875；C064也完成，原始curves/K诊断已读取保存到B13_INITIAL_FEEDBACK_REVIEW。41任务已审阅（35个模型seed任务105fold+6准备，34个唯一配置）。下次优先准备冻结C063的匹配历史confirmation：不能叫未触碰留出；缺T2/W07当前子集父/初始权重必须真实重建，不能直接移用dev产物。效果很小，不靠官方回执调整放大系数。已有function原点改变产生微弱稳定dev证据，先确认再部署，不伪造ZIP。
 
 B14 P065已冻结排队：构建历史confirmation分区真实T2及完整嵌套W07父合同，先准备不是性能。完成后审计fit_trace，再将C063固定结构/两adapter seed用于此分区；warm初始必须在该分区A/Tr实际训练，不能从dev复制。准备失败先修协议，不能移用全量部署。
+
+18:34调度问题已修：C063额外确认seed有新的observed_history_ids，旧policy将其标成seed_metadata_conflict，导致原节点消失、P065依赖无法满足。新实现保留原发现，后续seed作为带历史前缀的单独confirmation事件；不追溯平均、不改raw。40测试通过后只重载本会话闲置daemon，37108已真实运行准备。无重复训练或其它进度中断。
