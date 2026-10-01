@@ -1,0 +1,177 @@
+{
+  "status": "source_ready_engineering_checks_passed",
+  "created_utc": "2026-10-01T20:23:16.230001+00:00",
+  "real_data_training_started": false,
+  "efficacy_score_claim": false,
+  "submission_candidate_claim": false,
+  "sources": {
+    "model.py": "d01a369c79dffc2b735b275df7fd311979688383233ff794ab93ccb321fa3d75",
+    "test_model.py": "928130108734b0a384b30634d3162b451866131fe77854a289cf267284a6ef7e",
+    "METHOD.md": "62c0794503dcc273fc290e815b4d53a97954b2fb78aaee4e0d46a747f6d893ab"
+  },
+  "actual_legacy_control_source": {
+    "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\tensor_origin_v7\\snapshot\\tensor_model.py",
+    "sha256": "d8f9c2f9762dcb35295cecae8cb8f86b13c3f2fdabd9e737688805ec91315a9a",
+    "implementation_self_contained_copy": true,
+    "tiny_numerical_prediction_and_curves_exact": true,
+    "tiny_control_seed": 20261002,
+    "real_fold_control_still_required": true
+  },
+  "tests": {
+    "command": "D:\\python\\python.exe -X utf8 -B -m unittest test_model -v",
+    "passed": 12,
+    "failed": 0,
+    "unittest_elapsed_seconds": 1.888,
+    "scope": "Synthetic engineering only; fixture baseline is not real OOF evidence"
+  },
+  "api": {
+    "create": "create(cfg)",
+    "fit": "fit(x,y,selection=None,fixed=None,seed=0)",
+    "predict": "positive numpy[n,2]",
+    "fit_return_keys": [
+      "steps",
+      "curves",
+      "parameters"
+    ],
+    "pickle_predictions_exact": true,
+    "config_keys": [
+      "id",
+      "method",
+      "rank",
+      "max_steps"
+    ]
+  },
+  "recommended_configs": [
+    {
+      "rank": 3,
+      "max_steps": 180,
+      "id": "O_TT_original_direct",
+      "method": "tt_direct_control"
+    },
+    {
+      "rank": 3,
+      "max_steps": 180,
+      "id": "O_TT_orthogonal_direct",
+      "method": "orth_tt_direct"
+    },
+    {
+      "rank": 3,
+      "max_steps": 180,
+      "id": "O_TT_orthogonal_residual",
+      "method": "orth_tt_residual"
+    },
+    {
+      "id": "O_Additive_profile_direct",
+      "method": "orth_additive_direct",
+      "rank": 0,
+      "max_steps": 1
+    },
+    {
+      "id": "O_Additive_profile_residual",
+      "method": "orth_additive_residual",
+      "rank": 0,
+      "max_steps": 1
+    }
+  ],
+  "runtime": {
+    "python": "D:\\python\\python.exe",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.4.2",
+    "torch_threads_after_model_import": 1,
+    "dtype": "float64"
+  },
+  "mechanism": {
+    "representation": "FIT frozen additive-span orthogonalization of learned functional TT contractions",
+    "decoder": "profiled original-unit two-target linear heads with fixed positive floor",
+    "IRLS_reweightings": 3,
+    "head_initial_unit_weight_solve": true,
+    "ridge": 0.001,
+    "Charbonnier_epsilon": 0.001,
+    "FIT_pseudoinverse_relative_cutoff": 1e-10,
+    "gradient_through_profile_solves": true,
+    "fixed_additive_basis_columns": 111,
+    "query_reprojection_or_statistics_refit": false,
+    "exact_L1_optimum_claim": false,
+    "stationarity_and_clipping_logged": true,
+    "removes_all_possible_additive_functions": false,
+    "additive_only_control": {
+      "methods": [
+        "orth_additive_direct",
+        "orth_additive_residual"
+      ],
+      "net": null,
+      "TT_states_cores_or_optimizer_used": false,
+      "head_same_FIT_basis_IRLS_ridge_units_floor": true,
+      "one_atomic_profile_solve": true,
+      "legal_fixed_steps": [
+        0,
+        1
+      ],
+      "rank": 0,
+      "max_steps": 1,
+      "seed_independent": true
+    }
+  },
+  "boundaries": {
+    "input_columns": 24,
+    "function_fields": 22,
+    "direct_ignores_final_two_slots": true,
+    "residual_T2_only_output_offset": true,
+    "fixed_discards_malformed_selection_before_unpacking": true,
+    "selection_only_checkpoint": true,
+    "caller_audits_T2_OOF_provenance": true,
+    "model_cannot_verify_baseline_provenance": true,
+    "external_data_weights_network": false,
+    "official_score_used": false,
+    "no_data_file_IO": true,
+    "hard_budget": 200,
+    "hard_rank": 4,
+    "fit_metadata_reports_baseline_slot_read_truthfully": true
+  },
+  "historical_homology_search": {
+    "scope": "research model/METHOD sources excluding snapshot/jobs/results",
+    "actual_same_mechanism_located": false,
+    "global_novelty_claim": false
+  },
+  "source_only_limitations": [
+    "No real local training result is supplied.",
+    "Finite IRLS is approximate; the last solved normal-equation residual is not the final robust-head stationarity.",
+    "Fixed positive floor changes the profiled linear objective if active; report clipping fractions.",
+    "Projection removes the declared frozen additive span, not all possible univariate functions.",
+    "Historical development folds are reused; actual stronger local controls and blind refits remain required.",
+    "Additive-only controls isolate the profiled output head from TT contributions; no real-data efficacy has been measured."
+  ],
+  "updated_utc": "2026-10-01T20:37:26.442723+00:00",
+  "prior_V8_three_methods_preserved": [
+    {
+      "method": "tt_direct_control",
+      "fixed_steps": 2,
+      "seed": 20261002,
+      "predictions_bit_exact": true,
+      "training_curves_exact": true
+    },
+    {
+      "method": "orth_tt_direct",
+      "fixed_steps": 2,
+      "seed": 20261002,
+      "predictions_bit_exact": true,
+      "training_curves_exact": true
+    },
+    {
+      "method": "orth_tt_residual",
+      "fixed_steps": 2,
+      "seed": 20261002,
+      "predictions_bit_exact": true,
+      "training_curves_exact": true
+    }
+  ],
+  "root_independent_checks": {
+    "passed": true,
+    "tests": 12,
+    "errors": 0,
+    "failures": 0,
+    "actual_unittest_seconds": 1.868,
+    "command": "D:\\python\\python.exe -X utf8 -B -m unittest test_model -v",
+    "scope": "independently executed synthetic isolation/numerical checks only"
+  }
+}

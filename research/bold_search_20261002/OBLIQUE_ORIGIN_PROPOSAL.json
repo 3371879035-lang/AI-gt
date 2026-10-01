@@ -1,0 +1,585 @@
+{
+  "schema": "bounded-oblique-origin-proposal-v1",
+  "created_at": "2026-10-02T04:38:40.639554+08:00",
+  "status": "PROPOSAL_ONLY_NOT_IMPLEMENTED_OR_TRAINED",
+  "workspace": "D:\\AI+钢铁",
+  "changed_paths": [
+    "D:\\AI+钢铁\\research\\bold_search_20261002\\OBLIQUE_ORIGIN_PROPOSAL.json"
+  ],
+  "new_training_started": false,
+  "process_inventory_or_interference": false,
+  "git_access_or_mutation": false,
+  "other_AI_workspaces_accessed": false,
+  "proposal_title": "FIT-loss-driven oblique ridge pursuit with coefficient elimination and global backfitting",
+  "decision": {
+    "reject": "Re-running residual PCA / sliced-moment projection plus a fixed additive spline; increasing rank, slices, knots or epochs of B013 is not this proposal.",
+    "accept_for_finite_next_line": "Learn a small number of unit directions jointly with their one-dimensional functions, driven by FIT original-unit residual objective, with actual global corrective direction/function re-optimization.",
+    "novelty_scope": "Mechanism differs from accessible B013 source and V8 axis-aligned MARS source. Broad learned projection is already historical. A 2026-09-24 report records 51 learned-projection configurations without accessible implementation in that directory, so whole-history absence of PPR cannot be proved.",
+    "novelty_gate_before_implementation": "If the missing 2026-09-24 implementation is later found to do full loss-driven joint direction/function pursuit and backfitting, do not repeat this proposal as a new mechanism. Compare its exact supervision and coefficient elimination first.",
+    "performance_promise": null,
+    "reason_to_test": "Axis-aligned products and fixed supervised directions can miss a smooth nonlinear response along a mixed physical-field direction. This is a hypothesis, not a diagnosis established by the current failures."
+  },
+  "primary_sources": [
+    {
+      "title": "Projection Pursuit Regression",
+      "authors": "J. H. Friedman and W. Stuetzle",
+      "year": 1981,
+      "url": "https://sites.stat.washington.edu/wxs/Learning-papers/projection-pursuit-regression.pdf",
+      "doi": "10.1080/01621459.1981.10477729",
+      "author_publication_index": "https://sites.stat.washington.edu/wxs/supervised-learning.htm",
+      "read_scope": "Author-hosted publication entry and paper cover verified; scanned original body was not text-readable in the web tool, so mechanism below is separately verified by the authors of the newer PPR paper and R official implementation documentation."
+    },
+    {
+      "title": "Bayesian Projection Pursuit Regression",
+      "authors": "Gavin Collins, Devin Francom, Kellin Rumsey",
+      "year": 2022,
+      "url": "https://arxiv.org/html/2210.09181v1",
+      "read_scope": "Sections 2.1, 2.2 and ridge-function part of 2.3 read as primary full text.",
+      "supports": "PPR is a sum of one-dimensional functions of unit projection directions; nonlinear ridge functions induce field interactions; sequential backfitting changes direction and function together. Natural splines are linear beyond boundary knots.",
+      "not_claimed": "No BayesPPR package, posterior uncertainty, RJMCMC, prior calibration or complete BPPR reproduction is proposed."
+    },
+    {
+      "title": "Data-driven polynomial ridge approximation using variable projection",
+      "authors": "Jeffrey M. Hokanson and Paul G. Constantine",
+      "year": 2018,
+      "url": "https://arxiv.org/abs/1702.05859",
+      "doi": "10.1137/17M1117690",
+      "read_scope": "Primary author abstract read.",
+      "supports": "With a fixed subspace, coefficient fitting is linear; eliminating those coefficients permits optimization over directions/subspace.",
+      "not_claimed": "The proposed finite IRLS plus safeguarded sphere search is not the paper Grassmann Gauss-Newton algorithm and does not inherit its theoretical guarantees."
+    },
+    {
+      "title": "R stats ppr official implementation documentation",
+      "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/ppr.html",
+      "read_scope": "Details and optlevel definitions read.",
+      "supports": "Adding/removing ridge terms and optimizing existing directions/functions are different mechanisms. optlevel 1 leaves directions fixed; optlevels 2/3 refit all terms.",
+      "not_claimed": "No installation, foreign runtime, or call to R is necessary; this is architecture evidence."
+    }
+  ],
+  "actual_history_homology": [
+    {
+      "source": "D:\\AI+钢铁\\research\\overnight_20260930\\projection.py",
+      "implementation_read": true,
+      "mechanism": "One-shot FIT covariance PCA or target-sliced first/second residual-moment eigenvectors; at most four directions; whitening and projected scaling fit inside FIT. Directions never change after fit.",
+      "homology": "Same broad low-dimensional coordinate idea, different fitting mechanism from loss-driven alternating projection pursuit."
+    },
+    {
+      "source": "D:\\AI+钢铁\\research\\overnight_20260930\\structural_alternatives.py",
+      "implementation_read": true,
+      "symbol": "ProjectionResidual",
+      "mechanism": "FIT log(target / lawful parent) -> frozen projected coordinates -> degree3 five-quantile-knot SplineTransformer -> independent median QuantileRegressor.",
+      "homology": "Fixed projected additive residual function already tested; cannot relabel as fresh PPR."
+    },
+    {
+      "source": "D:\\AI+钢铁\\research\\overnight_20260930\\propose_b013.py",
+      "implementation_read": true,
+      "mechanism": "Four FIT residual-sliced directions versus PCA; projected PC/Attention heads retain that frozen view.",
+      "homology": "Changing only the downstream head on fixed directions was already attempted."
+    },
+    {
+      "source": "D:\\AI+钢铁\\work\\mechanism_grammar_replay_20260924\\REPORT.md",
+      "implementation_read": false,
+      "document_read": true,
+      "mechanism_reported": "51 learned-projection recipes and 20 fixed-projection ensemble recipes; full source archive is not present in this directory.",
+      "reported_critic_total_score_mean_delta": {
+        "all_fields_projection_time25": -0.009756,
+        "fuel_projection_time_propagated25": 0.002307
+      },
+      "recorded_external_attachment_sha256": "28a9c88df83fa12494e0e86a8cdbafc874459d8db859014ea657fb1e3553f0b0",
+      "homology": "Cannot exclude an undocumented equivalent PPR from these titles. Do not claim all-history novel."
+    },
+    {
+      "source": "D:\\AI+钢铁\\work\\post_v17_parallel_probe_20260925\\REPORT.md",
+      "document_read": true,
+      "mechanism": "Fixed selected Time spline structure with named interactions and a modest spline-knot change; no loss-driven oblique ridge backfitting described.",
+      "homology": "Documentation does not establish an equivalent PPR but the archived full implementation was not audited."
+    },
+    {
+      "source": "D:\\AI+钢铁\\research\\bold_search_20261002\\hinge_origin_v8\\FEEDBACK_REVIEW.json",
+      "review_read": true,
+      "mechanism": "FIT axis-aligned hinge graph growth, global coefficient refit and backward deletion.",
+      "homology": "Genuine adaptive function topology was tested; changing coordinate directions to supervised oblique functions is a different hypothesis, not just another knot count."
+    }
+  ],
+  "history_search_scope": {
+    "searched_roots": [
+      "work",
+      "research",
+      "docs"
+    ],
+    "targeted_terms": [
+      "projection pursuit",
+      "PPR",
+      "ridge additive",
+      "ridge function",
+      "learned projection",
+      "oblique",
+      "PLSRegression"
+    ],
+    "narrow_followups": [
+      "work/structural_depth_20260926",
+      "work/post_v17_parallel_probe_20260925",
+      "work/heterogeneous_risk_islands_20260925",
+      "research/overnight_20260930/projection.py"
+    ],
+    "excluded_roots": [
+      "gpt_repo",
+      "snapshot/freeze",
+      "data/models/results",
+      "c063_remote_audit.git"
+    ],
+    "limitation": "No broad data scan; text search and relevant actual code/document inspection do not prove absent undisclosed archive implementations."
+  },
+  "measured_negative_inputs": {
+    "B013_review_status": "Already recorded historical measurements read; not rerun in this proposal task.",
+    "B013_all_nine_aggregates": [
+      {
+        "experiment_id": "B013_projected_time_pca",
+        "mean_fold_gain": -8.07872914754144e-05,
+        "mean_fold_metrics": {
+          "train": 0.037456750685478206,
+          "select": 0.037635935263022946,
+          "test": 0.036816996942605096,
+          "parent_test": 0.036736209651129684
+        },
+        "source_hash": "f88c8aee299dbdc3325be4e2771050d5fcd11d97469a4f175ebc15997e1a797b"
+      },
+      {
+        "experiment_id": "B013_projected_time_sliced_moments",
+        "mean_fold_gain": -0.00028770879441349556,
+        "mean_fold_metrics": {
+          "train": 0.03746455062168515,
+          "select": 0.03761638800095727,
+          "test": 0.037023918445543175,
+          "parent_test": 0.036736209651129684
+        },
+        "source_hash": "f88c8aee299dbdc3325be4e2771050d5fcd11d97469a4f175ebc15997e1a797b"
+      },
+      {
+        "experiment_id": "B013_pca_pc3",
+        "mean_fold_gain": -2.6652759998300097e-05,
+        "mean_fold_metrics": {
+          "train": 0.03752320589127221,
+          "select": 0.037605516232289735,
+          "test": 0.036762862411127986,
+          "parent_test": 0.036736209651129684
+        },
+        "source_hash": "f88c8aee299dbdc3325be4e2771050d5fcd11d97469a4f175ebc15997e1a797b"
+      },
+      {
+        "experiment_id": "B013_moments_pc0",
+        "mean_fold_gain": -5.414739998431395e-05,
+        "mean_fold_metrics": {
+          "train": 0.03751658775379145,
+          "select": 0.03761685150516078,
+          "test": 0.036790357051114,
+          "parent_test": 0.036736209651129684
+        },
+        "source_hash": "f88c8aee299dbdc3325be4e2771050d5fcd11d97469a4f175ebc15997e1a797b"
+      },
+      {
+        "experiment_id": "B013_moments_pc3",
+        "mean_fold_gain": -1.973287315784958e-05,
+        "mean_fold_metrics": {
+          "train": 0.03753912509583024,
+          "select": 0.037618997067903476,
+          "test": 0.03675594252428753,
+          "parent_test": 0.036736209651129684
+        },
+        "source_hash": "f88c8aee299dbdc3325be4e2771050d5fcd11d97469a4f175ebc15997e1a797b"
+      },
+      {
+        "experiment_id": "B013_moments_att0",
+        "mean_fold_gain": -0.0001158219324311679,
+        "mean_fold_metrics": {
+          "train": 0.03747063443319196,
+          "select": 0.03761517970621364,
+          "test": 0.036852031583560846,
+          "parent_test": 0.036736209651129684
+        },
+        "source_hash": "f88c8aee299dbdc3325be4e2771050d5fcd11d97469a4f175ebc15997e1a797b"
+      },
+      {
+        "experiment_id": "B013_moments_att3",
+        "mean_fold_gain": -0.00010836017284075392,
+        "mean_fold_metrics": {
+          "train": 0.03747259727697688,
+          "select": 0.037614402296044874,
+          "test": 0.036844569823970434,
+          "parent_test": 0.036736209651129684
+        },
+        "source_hash": "f88c8aee299dbdc3325be4e2771050d5fcd11d97469a4f175ebc15997e1a797b"
+      },
+      {
+        "experiment_id": "B013_projected_iron_pca",
+        "mean_fold_gain": -7.717197464484025e-05,
+        "mean_fold_metrics": {
+          "train": 0.038128269074531616,
+          "select": 0.037805107472372146,
+          "test": 0.037524318812434995,
+          "parent_test": 0.03744714683779016
+        },
+        "source_hash": "f88c8aee299dbdc3325be4e2771050d5fcd11d97469a4f175ebc15997e1a797b"
+      },
+      {
+        "experiment_id": "B013_projected_iron_sliced_moments",
+        "mean_fold_gain": 0.0,
+        "mean_fold_metrics": {
+          "train": 0.038320625923602095,
+          "select": 0.03791570266044923,
+          "test": 0.03744714683779016,
+          "parent_test": 0.03744714683779016
+        },
+        "source_hash": "f88c8aee299dbdc3325be4e2771050d5fcd11d97469a4f175ebc15997e1a797b"
+      }
+    ],
+    "B013_gain_semantics": "mean_fold_gain is historical Time-only or Iron-only WMAPE improvement versus the matching parent; it is not official score and not dual total-score points.",
+    "B013_findings": [
+      "None of the nine projected recipes improves the matching local parent in aggregate.",
+      "PCA PC3 has one tiny positive seed and one negative seed; its mean is negative. Do not promote by choosing the lucky seed.",
+      "Supervised residual directions do not beat the PCA control; no evidence to expand projection rank or slice count.",
+      "Most neural dev0 selection paths choose exact-parent epoch zero while training absolute error decreases. Learned residual geometry alone does not fix this failure.",
+      "Iron supervised projection is rejected on every fold and equals its parent. This is a measured zero, not an unknown or a gain."
+    ],
+    "B013_decision": "Retire residual-projection magnitude regression. Change supervision to fit a conditional ordered error distribution and decode its median, with proper CDF score/categorical controls and neural/tree origins.",
+    "V8_complete_status": "finite_wave_completed",
+    "V8_actual_strong_controls_byte_exact": true,
+    "V8_role_per_fold_actual_results": {
+      "A_linear_direct": [
+        {
+          "fold": "dev0",
+          "source_job": "inner_A_linear_direct_dev0",
+          "outer_job": "outer_A_linear_direct_dev0",
+          "own_inner_selected_steps": 0,
+          "score": 92.21434242982765,
+          "matched_T2_score": 96.23492233305498,
+          "local_delta_vs_T2": -4.020579903227329
+        },
+        {
+          "fold": "dev1",
+          "source_job": "inner_A_linear_direct_dev1",
+          "outer_job": "outer_A_linear_direct_dev1",
+          "own_inner_selected_steps": 0,
+          "score": 92.2588740834247,
+          "matched_T2_score": 96.34121135866692,
+          "local_delta_vs_T2": -4.0823372752422245
+        },
+        {
+          "fold": "dev2",
+          "source_job": "inner_A_linear_direct_dev2",
+          "outer_job": "outer_A_linear_direct_dev2",
+          "own_inner_selected_steps": 0,
+          "score": 92.00564299380392,
+          "matched_T2_score": 96.3112804206814,
+          "local_delta_vs_T2": -4.305637426877482
+        }
+      ],
+      "A_shared_direct": [
+        {
+          "fold": "dev0",
+          "source_job": "inner_A_shared_direct_dev0",
+          "outer_job": "outer_A_shared_direct_dev0",
+          "own_inner_selected_steps": 12,
+          "score": 95.21062629206645,
+          "matched_T2_score": 96.23492233305498,
+          "local_delta_vs_T2": -1.0242960409885313
+        },
+        {
+          "fold": "dev1",
+          "source_job": "inner_A_shared_direct_dev1",
+          "outer_job": "outer_A_shared_direct_dev1",
+          "own_inner_selected_steps": 12,
+          "score": 94.82808270522874,
+          "matched_T2_score": 96.34121135866692,
+          "local_delta_vs_T2": -1.5131286534381871
+        },
+        {
+          "fold": "dev2",
+          "source_job": "inner_A_shared_direct_dev2",
+          "outer_job": "outer_A_shared_direct_dev2",
+          "own_inner_selected_steps": 12,
+          "score": 95.04003704418996,
+          "matched_T2_score": 96.3112804206814,
+          "local_delta_vs_T2": -1.2712433764914408
+        }
+      ],
+      "A_task_direct": [
+        {
+          "fold": "dev0",
+          "source_job": "inner_A_task_direct_dev0",
+          "outer_job": "outer_A_task_direct_dev0",
+          "own_inner_selected_steps": 12,
+          "score": 95.11486268776319,
+          "matched_T2_score": 96.23492233305498,
+          "local_delta_vs_T2": -1.1200596452917893
+        },
+        {
+          "fold": "dev1",
+          "source_job": "inner_A_task_direct_dev1",
+          "outer_job": "outer_A_task_direct_dev1",
+          "own_inner_selected_steps": 11,
+          "score": 95.25724687075123,
+          "matched_T2_score": 96.34121135866692,
+          "local_delta_vs_T2": -1.0839644879156936
+        },
+        {
+          "fold": "dev2",
+          "source_job": "inner_A_task_direct_dev2",
+          "outer_job": "outer_A_task_direct_dev2",
+          "own_inner_selected_steps": 12,
+          "score": 94.74745021756058,
+          "matched_T2_score": 96.3112804206814,
+          "local_delta_vs_T2": -1.5638302031208156
+        }
+      ],
+      "A_rate_time": [
+        {
+          "fold": "dev0",
+          "source_job": "inner_A_rate_time_dev0",
+          "outer_job": "outer_A_rate_time_dev0",
+          "own_inner_selected_steps": 12,
+          "score": 94.77853194929611,
+          "matched_T2_score": 96.23492233305498,
+          "local_delta_vs_T2": -1.4563903837588725
+        },
+        {
+          "fold": "dev1",
+          "source_job": "inner_A_rate_time_dev1",
+          "outer_job": "outer_A_rate_time_dev1",
+          "own_inner_selected_steps": 11,
+          "score": 94.73260085565546,
+          "matched_T2_score": 96.34121135866692,
+          "local_delta_vs_T2": -1.6086105030114624
+        },
+        {
+          "fold": "dev2",
+          "source_job": "inner_A_rate_time_dev2",
+          "outer_job": "outer_A_rate_time_dev2",
+          "own_inner_selected_steps": 12,
+          "score": 94.43391113390398,
+          "matched_T2_score": 96.3112804206814,
+          "local_delta_vs_T2": -1.877369286777423
+        }
+      ],
+      "A_residual": [
+        {
+          "fold": "dev0",
+          "source_job": "inner_A_residual_dev0",
+          "outer_job": "outer_A_residual_dev0",
+          "own_inner_selected_steps": 1,
+          "score": 96.2223884834522,
+          "matched_T2_score": 96.23492233305498,
+          "local_delta_vs_T2": -0.012533849602775149
+        },
+        {
+          "fold": "dev1",
+          "source_job": "inner_A_residual_dev1",
+          "outer_job": "outer_A_residual_dev1",
+          "own_inner_selected_steps": 0,
+          "score": 96.34121135866692,
+          "matched_T2_score": 96.34121135866692,
+          "local_delta_vs_T2": 0.0
+        },
+        {
+          "fold": "dev2",
+          "source_job": "inner_A_residual_dev2",
+          "outer_job": "outer_A_residual_dev2",
+          "own_inner_selected_steps": 1,
+          "score": 96.2681211150858,
+          "matched_T2_score": 96.3112804206814,
+          "local_delta_vs_T2": -0.04315930559559433
+        }
+      ]
+    },
+    "V8_interpretation": "Direct hinge graphs substantially beat weak affine origin but remain behind actual matching T2. Residual dev2 inner +0.005864925 selects step1 with zero active hinges; outer -0.0431593056 is an affine correction false-positive. dev0/dev1 retained previous forests and are not new V8 improvements."
+  },
+  "proposed_model": {
+    "origin": "Independent full signal from raw22 official FIT fields. No T2 input/output dependence in the direct branch.",
+    "form": "normalized_original_target_q = intercept_q + linear_q(z) + sum_m beta_mq.T * centered_1D_spline(z.T * theta_m), with unit theta_m. Shared directions/two heads or distinct per-head directions are separate structural variants.",
+    "supervision": "Official FIT Iron and Time scaled by their FIT means; optimize a finite smooth absolute-loss / IRLS approximation to summed original-unit normalized absolute error plus spline roughness and coefficient penalties. Log-loss is not the main objective here, unlike V8. Approximate finite IRLS is not claimed to be exact official WMAPE optimization.",
+    "preprocessing": "FIT-only feature medians/scale and target scale; all projected knot locations, centering and spline normalizers recomputed only from current FIT projections. Constant columns safe. Query rows never used to choose directions or knots.",
+    "ridge_function": "At most four natural spline basis functions per direction; continuous one-dimensional nonlinear shape, linear boundary extrapolation; bounded positive final output guard. Actual functions and direction coefficients retained for explanation.",
+    "birth": "Add one direction at a time to explain FIT residuals. Finite deterministic FIT candidates include axis and top FIT PCA/response cross-covariance directions; no query criterion selects a birth or an update.",
+    "direction_update": "For each currently active direction, propose a sphere-tangent update driven by current FIT residual and spline derivative. Accept only after recomputing lawful FIT knots and globally refitting all linear/spline coefficients and observing lower actual FIT penalized objective. Record theta before/after, angle, objective before/after, actual global-refit count.",
+    "corrective": "After each birth, re-optimize previous directions and all ridge functions as well as coefficients. Compare to a stagewise mode freezing previous directions with identical initialization/function capacity. This explicit mechanism is the difference from one-shot PCA/sliced directions.",
+    "pruning": "Remove a ridge term only after a true coefficient refit and improved FIT penalized objective; no outer-driven deletion. Record removed term identity and objective.",
+    "finite_budget": {
+      "max_ridge_terms": 4,
+      "basis_per_direction": 4,
+      "corrective_sweeps_per_birth": 3,
+      "direction_trials_per_sweep": 8,
+      "IRLS_passes_per_refit": 4,
+      "workers_threads_each": 1,
+      "epoch_step_semantics": "Completed full birth/corrective checkpoint, not individual arbitrary optimizer epoch."
+    },
+    "parameter_budget": "Shared4 directions have at most88 direction coordinates and a few dozen spline/linear coefficients per head; separate-head variant doubles direction capacity and must be reported. No dense universal deep hidden stack or N-squared query context.",
+    "CPU_feasibility": "NumPy n-by-small-basis matrix products and small linear solves, with bounded sphere-direction trials. Feasibility is a complexity argument; wall-clock on actual2754 FIT rows is unmeasured until a bounded actual smoke run. No performance or timing guarantee.",
+    "implementation_identity": "An engineering PPR-inspired model with finite coefficient elimination/backfitting. Not complete BPPR, R SMART, neural autonomous arbitrary-source exploration or the cited variable-projection optimizer."
+  },
+  "minimal_recipe_grammar": [
+    {
+      "id": "P_actual_T2",
+      "role": "strong matching baseline only",
+      "model": "existing actual lawful samefold T2 control; no refit change in this subtask"
+    },
+    {
+      "id": "P_axis_spline",
+      "role": "axis-aligned function-capacity control",
+      "model": "Four FIT-selected coordinate axes with same spline/global coefficient solver; never optimize directions"
+    },
+    {
+      "id": "P_fixed_pca",
+      "role": "fixed mixed-direction control",
+      "model": "Four FIT PCA directions with same spline/global coefficient solver; directions frozen"
+    },
+    {
+      "id": "P_pursuit_stagewise",
+      "role": "learned direction origin",
+      "model": "FIT optimize each new direction and spline; freeze preceding directions after birth; globally refit coefficients"
+    },
+    {
+      "id": "P_pursuit_corrective",
+      "role": "target proposed mechanism",
+      "model": "Same starting candidates and spline capacity as stagewise; joint backfitting updates older directions/functions after each birth"
+    },
+    {
+      "id": "P_pursuit_task_heads",
+      "role": "different target factorization",
+      "model": "Independent FIT oblique direction sets for Iron and Time, identical finite basis/search limits per head; explicit larger parameter count"
+    }
+  ],
+  "why_controls_answer_the_question": [
+    "Learned vs fixed PCA tests loss-adaptive directions with matched one-dimensional spline capacity and coefficient objective.",
+    "Learned vs axis spline tests mixing fields before the nonlinearity rather than merely adding a few ordinary additive terms.",
+    "Global corrective vs stagewise tests whether revisiting previously learned coordinates helps; both get identical maximum checkpoint/structural budget, actual trial counts must be reported.",
+    "Shared vs separate-head pursuit tests whether forced shared directions discard target-specific relationships; this comparison also changes parameter count and is not a pure equal-capacity claim.",
+    "Every result must also beat actual strong samefold T2 / actual previous local winner to be called an improvement. Beating the weak direct controls alone is insufficient."
+  ],
+  "evaluation_and_overfit_boundary": {
+    "FIT_process": "Selection arrays never enter coefficient solve, direction birth/search, knots, pruning, normalization or optimizer. Save the whole completed FIT trajectory.",
+    "inner_selection": "Only own-fold inner score chooses a completed term-count/checkpoint; no selection labels in the trained model. The finite grammar controller may use lawful samefold completed inner feedback; not outer/official reward.",
+    "fixed_refit": "Freeze source/config/checkpoint before new-source outer refit. fixed ignores malformed selection physically. Relearn FIT directions/knots with the fixed procedure, not query-dependent parameters; selected checkpoint algorithm and pass budgets must be identical to training.",
+    "outer": "Outer metrics are read by a separate evaluator only after all candidate predictions and matched baseline hashes are frozen. Keep original689 confirmation sealed until an independently frozen promotion check.",
+    "historical_parent": "Use existing T2_BASE_AUDIT canonical source/data/recipe provenance and actual samefold strong parents; verify raw22/y/row ID arrays exact in caller before fitting. Do not invent C063 recipe or compare local minus official.",
+    "curve_diagnostics": [
+      "FIT physical normalized MAE and summed dual score",
+      "own-inner physical metrics for completed checkpoints",
+      "FIT penalized objective before/after every accepted direction",
+      "angle and sparse/dense direction support changes",
+      "ridge smoothness/coefficients and boundary query extrapolation fractions",
+      "selection-best-to-final train divergence and improvement transfer per fold"
+    ],
+    "failure_action": "If learned directions cannot beat fixed/PCA/axis on matching inner feedback or the frozen outer gain does not transfer to strong T2, retire the bounded hypothesis. Do not fill another batch by changing basis count, rank, seeds or trial budget.",
+    "development_reuse": "Current development folds have been reused repeatedly; inner and outer diagnosis is local adaptive evidence, not independent generalization certification. Finite capacity/penalty is not proof of no overfit.",
+    "receipt_rules": "Official values recorded only; no fit/epoch/birth/checkpoint/reward/calibration from official scores. No claiming a local combined score unless both lawful target predictions and matched parents are actually present."
+  },
+  "required_engineering_checks_before_real_training": [
+    "Selection labels/features perturbation leaves full FIT directions, knots, coefficients and trajectory identical before checkpoint selection.",
+    "fixed physically ignores malformed or hostile selection arguments.",
+    "Projection directions change under FIT supervision; freeze mode leaves them exact. Nonlinear synthetic oblique response is only a capability check, not a competition guarantee.",
+    "Global corrective revisits earlier directions; accepted steps lower the actual penalized FIT objective after full coefficient re-solve.",
+    "All query predictions are finite positive; save/load is byte-exact; row reordering and single-row inference agree within declared tolerance.",
+    "Natural boundary continuation and constant/duplicate feature columns are numerically safe.",
+    "All shared/task parameter and trial counts recorded; one numerical thread per worker.",
+    "Actual matching T2 controls reproduce existing predictions before metric reading; direct model cannot access T2 input extra columns.",
+    "No external pretrained weights/data, RL, anonymous-ID false chronology, official-score optimization or test-label reverse inference."
+  ],
+  "causal_links": [
+    {
+      "source_jobs": [
+        "inner_A_residual_dev2",
+        "outer_A_residual_dev2"
+      ],
+      "source_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\hinge_origin_v8\\FEEDBACK_REVIEW.json",
+      "observation": "An affine residual correction selected inside reused inner fold did not transfer; no accepted hinge graph caused it.",
+      "next_change": "Fit full target signal under original-unit criterion with learned oblique coordinates; do not amplify that correction or alter its seed."
+    },
+    {
+      "source_jobs": [
+        "inner_A_shared_direct_dev0",
+        "inner_A_shared_direct_dev1",
+        "inner_A_shared_direct_dev2",
+        "inner_A_task_direct_dev0",
+        "inner_A_task_direct_dev1",
+        "inner_A_task_direct_dev2"
+      ],
+      "source_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\hinge_origin_v8\\OUTER_REVIEW.json",
+      "observation": "Genuine order3 axis-aligned fullsignal structure still remains below strong matching T2.",
+      "next_change": "Mix features before the nonlinear function and test with exact function-capacity fixed-coordinate controls."
+    },
+    {
+      "source_jobs": [
+        "B013_projected_time_pca",
+        "B013_projected_time_sliced_moments",
+        "B013_pca_pc3",
+        "B013_moments_pc0",
+        "B013_moments_pc3",
+        "B013_moments_att0",
+        "B013_moments_att3",
+        "B013_projected_iron_pca",
+        "B013_projected_iron_sliced_moments"
+      ],
+      "source_review": "D:\\AI+钢铁\\research\\overnight_20260930\\REVIEW_B013.json",
+      "observation": "Fixed PCA and supervised residual-moment projection plus spline/PC/Attention had no parent aggregate gain.",
+      "next_change": "Require explicit loss-driven direction updates, not a renamed fixed projected downstream head."
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "D:\\AI+钢铁\\research\\overnight_20260930\\projection.py",
+      "sha256": "f1851e7061597ff42370e6635e0e4e900a82a40be1fcd9fbfa8de45f98a72a81",
+      "bytes": 2893
+    },
+    {
+      "path": "D:\\AI+钢铁\\research\\overnight_20260930\\structural_alternatives.py",
+      "sha256": "c7c961364b4d44a64e17cf7da5624648c7602b30f543e3bc5172be7955ddebe6",
+      "bytes": 11833
+    },
+    {
+      "path": "D:\\AI+钢铁\\research\\overnight_20260930\\propose_b013.py",
+      "sha256": "129e11f841c6190f5d241a359b8d0f98265c796c0037fec5ed6c4bd373582b8a",
+      "bytes": 9813
+    },
+    {
+      "path": "D:\\AI+钢铁\\research\\overnight_20260930\\REVIEW_B013.json",
+      "sha256": "ab6efb457aed84b8a2d067e34c2a9369b7df6b2b49078e9d097cd1f171897275",
+      "bytes": 25836
+    },
+    {
+      "path": "D:\\AI+钢铁\\work\\mechanism_grammar_replay_20260924\\REPORT.md",
+      "sha256": "11cbca87537e55b67d07c0ba6a42a604a5993c0e465cfe09a552fbb6fb74afc7",
+      "bytes": 6298
+    },
+    {
+      "path": "D:\\AI+钢铁\\work\\post_v17_parallel_probe_20260925\\REPORT.md",
+      "sha256": "5890850794f253633d3952b589247708400e616e05ad2806583650c7eaffaf6f",
+      "bytes": 8354
+    },
+    {
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\hinge_origin_v8\\REPORT.json",
+      "sha256": "6ef9dc650069d666055e803fae32d2e2d6fa857bc2fe25a2cf3342f86a7208f0",
+      "bytes": 1398
+    },
+    {
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\hinge_origin_v8\\OUTER_REVIEW.json",
+      "sha256": "38cc4b21894b6cbba4ae82c4e3de8d16041afddf881e0ac6f1870ac6b96af6d6",
+      "bytes": 25596
+    },
+    {
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\hinge_origin_v8\\FEEDBACK_REVIEW.json",
+      "sha256": "797dd70fae2034de173a01cba6c9708f1253614ae6adf02b7f9430b250170088",
+      "bytes": 46799
+    },
+    {
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\hinge_origin_v8\\REPRESENTATIVE_CURVES_REVIEW.json",
+      "sha256": "50f531069961f601b00175756d86cc81a6fe16465ead259d36729b82c5db4807",
+      "bytes": 77717
+    },
+    {
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\T2_BASE_AUDIT.json",
+      "sha256": "e53dedb6936bef171243deae252969e219b8383840426fa8f140c4dc3c48b36f",
+      "bytes": 144464
+    }
+  ],
+  "output_scope": "This JSON only. No model implementation, training, pipeline launch, model/data export, Git mutation or submission produced in this task."
+}

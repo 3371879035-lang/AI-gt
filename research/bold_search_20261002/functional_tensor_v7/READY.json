@@ -1,0 +1,87 @@
+{
+  "stage": "source_preparation_ready",
+  "created_utc": "2026-10-01T19:44:25.312464+00:00",
+  "actual_real_data_training_started": false,
+  "tiny_tests": {
+    "command": "D:\\python\\python.exe -X utf8 -B -m unittest test_model -v",
+    "passed": 9,
+    "failed": 0,
+    "unittest_elapsed_seconds": 4.034,
+    "test_scope": "synthetic engineering checks only"
+  },
+  "sources": {
+    "model.py": "d8f9c2f9762dcb35295cecae8cb8f86b13c3f2fdabd9e737688805ec91315a9a",
+    "test_model.py": "b2d5af1a6f75093578fd562a4469621c2f311dc4dca1a0f1912086baf2a9c005",
+    "METHOD.md": "16a59e49411e8d387dae8f2e1768a7ea03d9b3a4d7ae6801ccf4e2c60b11b9dd"
+  },
+  "runtime": {
+    "python": "D:\\python\\python.exe",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.4.2",
+    "torch_threads": 1,
+    "dtype": "float64",
+    "thread_count_verified_after_model_import": true
+  },
+  "api": {
+    "create": "create(cfg)",
+    "fit": "fit(x,y,selection=None,fixed=None,seed=0)",
+    "predict": "positive numpy[n,2]",
+    "pickle_exact": true,
+    "return_keys": [
+      "steps",
+      "curves",
+      "parameters"
+    ],
+    "config_keys": [
+      "id",
+      "method",
+      "rank",
+      "max_steps"
+    ]
+  },
+  "methods": [
+    "t2_control",
+    "cp_direct",
+    "tt_direct",
+    "cp_residual",
+    "tt_residual"
+  ],
+  "recommended_ids": [
+    "T_actual_T2",
+    "T_CP_direct",
+    "T_TT_direct",
+    "T_CP_residual",
+    "T_TT_residual"
+  ],
+  "input_columns": 24,
+  "official_function_fields": 22,
+  "recommended_rank": 3,
+  "hard_rank_max": 4,
+  "recommended_steps": 180,
+  "hard_steps_max": 200,
+  "checkpoint_every": 10,
+  "direct_models_ignore_last_two_slots": true,
+  "residual_baseline_only_output_offset": true,
+  "fixed_physically_discards_selection": true,
+  "selection_only_selects_checkpoint": true,
+  "model_verifies_baseline_provenance": false,
+  "caller_audit_required_for_control_and_residual": true,
+  "homology_search": {
+    "scope": "research model Python and METHOD/DESIGN/PROPOSAL documents; snapshot/jobs/results excluded",
+    "terms": [
+      "functional tensor",
+      "tensor-train",
+      "TensorTrain",
+      "hierarchical Tucker",
+      "Tucker"
+    ],
+    "prior_actual_implementation_located": false,
+    "global_novelty_claim": false
+  },
+  "external_weights_data_or_network": false,
+  "contest_score_or_candidate_claim": false,
+  "primary_sources": [
+    "https://arxiv.org/abs/1801.00885",
+    "https://www.jmlr.org/papers/v23/21-0225.html"
+  ]
+}

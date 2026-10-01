@@ -1,0 +1,61 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_O_Additive_profile_direct_dev1",
+    "inner_O_TT_original_direct_dev1",
+    "inner_O_TT_orthogonal_direct_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.06626365822795992,
+    -0.06626365822796092,
+    -0.06626365822796562,
+    0.16706846004755851,
+    -1.0528564269324827,
+    -0.885787966884917,
+    0.0,
+    0.12912891019655787,
+    0.12290366378367765
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origins_and_additive_mechanism_control_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "rank": 3,
+        "max_steps": 180,
+        "id": "O_TT_orthogonal_residual",
+        "method": "orth_tt_residual",
+        "line": "orthogonal_tensor"
+      },
+      "expected": -0.03172251463632794,
+      "uncertainty": 1.204396943212793,
+      "ucb": 1.172674428576465
+    },
+    {
+      "config": {
+        "id": "O_Additive_profile_residual",
+        "method": "orth_additive_residual",
+        "rank": 0,
+        "max_steps": 1,
+        "line": "orthogonal_tensor"
+      },
+      "expected": -1.2516474016163692,
+      "uncertainty": 1.2122886595712805,
+      "ucb": -0.03935874204508871
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "O_TT_orthogonal_residual"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

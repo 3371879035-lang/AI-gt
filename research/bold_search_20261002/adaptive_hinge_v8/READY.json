@@ -1,0 +1,120 @@
+{
+  "schema": "adaptive_hinge_source_ready_v1",
+  "status": "SOURCE_READY_SYNTHETIC_ENGINEERING_CHECKS_PASSED_NO_REAL_TRAINING",
+  "created_at_utc": "2026-10-01T20:11:13.463201+00:00",
+  "sources": {
+    "model.py": {
+      "sha256": "19aaa2036ebcb52e3c937e3b4744a89ccd9531a36e7fcc715d492ae3b730425e",
+      "bytes": 14923
+    },
+    "test_model.py": {
+      "sha256": "836f7706bf2df5fe15fe5f7c3fbb3f20ca306cff8d0443c3368351a741c693b5",
+      "bytes": 7555
+    },
+    "METHOD.md": {
+      "sha256": "8dd098f6bf501c574751114e28e96f059f24da3e1431d53e089e8418e0cf154d",
+      "bytes": 6526
+    }
+  },
+  "checks": {
+    "test_count": 12,
+    "returncode": 0,
+    "output": "test_01_knots_and_multifield_are_fit_discovered (__main__.Checks.test_01_knots_and_multifield_are_fit_discovered) ... ok\ntest_02_selection_never_changes_whole_fit_trajectory (__main__.Checks.test_02_selection_never_changes_whole_fit_trajectory) ... ok\ntest_03_fixed_physically_ignores_malformed_selection (__main__.Checks.test_03_fixed_physically_ignores_malformed_selection) ... ok\ntest_04_direct_ignores_nan_and_changed_t2_slots (__main__.Checks.test_04_direct_ignores_nan_and_changed_t2_slots) ... ok\ntest_05_real_deletion_improves_fit_penalized_objective (__main__.Checks.test_05_real_deletion_improves_fit_penalized_objective) ... ok\ntest_06_parent_deletion_closes_descendants (__main__.Checks.test_06_parent_deletion_closes_descendants) ... ok\ntest_07_pickle_predictions_exact_and_no_fit_rows_retained (__main__.Checks.test_07_pickle_predictions_exact_and_no_fit_rows_retained) ... ok\ntest_08_positive_finite_extreme_query (__main__.Checks.test_08_positive_finite_extreme_query) ... ok\ntest_09_fit_only_preprocessing_query_perturbation (__main__.Checks.test_09_fit_only_preprocessing_query_perturbation) ... ok\ntest_10_one_thread_and_hard_budgets (__main__.Checks.test_10_one_thread_and_hard_budgets) ... ok\ntest_11_zero_residual_exact_t2_checkpoint (__main__.Checks.test_11_zero_residual_exact_t2_checkpoint) ... ok\ntest_12_independent_heads_and_recommended_api (__main__.Checks.test_12_independent_heads_and_recommended_api) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.478s\n\nOK\n",
+    "seconds": 1.038050100003602
+  },
+  "synthetic_compute_probe": {
+    "rows": 192,
+    "raw_fields": 22,
+    "growth_rounds": 2,
+    "kind": "shared_direct",
+    "seconds": 0.047106799989705905,
+    "active_hinges": [
+      0
+    ],
+    "global_refits": 7,
+    "scope": "Synthetic computation only, no competition accuracy or official runtime guarantee"
+  },
+  "recommended_configs": [
+    {
+      "max_steps": 12,
+      "max_order": 3,
+      "knot_candidates": 7,
+      "parent_cap": 6,
+      "global_shortlist": 3,
+      "prune_shortlist": 6,
+      "prune_rounds": 3,
+      "ridge": 1e-05,
+      "term_penalty": 1e-05,
+      "id": "A_linear_direct",
+      "kind": "linear_direct"
+    },
+    {
+      "max_steps": 12,
+      "max_order": 3,
+      "knot_candidates": 7,
+      "parent_cap": 6,
+      "global_shortlist": 3,
+      "prune_shortlist": 6,
+      "prune_rounds": 3,
+      "ridge": 1e-05,
+      "term_penalty": 1e-05,
+      "id": "A_shared_direct",
+      "kind": "shared_direct"
+    },
+    {
+      "max_steps": 12,
+      "max_order": 3,
+      "knot_candidates": 7,
+      "parent_cap": 6,
+      "global_shortlist": 3,
+      "prune_shortlist": 6,
+      "prune_rounds": 3,
+      "ridge": 1e-05,
+      "term_penalty": 1e-05,
+      "id": "A_task_direct",
+      "kind": "task_direct"
+    },
+    {
+      "max_steps": 12,
+      "max_order": 3,
+      "knot_candidates": 7,
+      "parent_cap": 6,
+      "global_shortlist": 3,
+      "prune_shortlist": 6,
+      "prune_rounds": 3,
+      "ridge": 1e-05,
+      "term_penalty": 1e-05,
+      "id": "A_rate_time",
+      "kind": "rate_time"
+    },
+    {
+      "max_steps": 12,
+      "max_order": 3,
+      "knot_candidates": 7,
+      "parent_cap": 6,
+      "global_shortlist": 3,
+      "prune_shortlist": 6,
+      "prune_rounds": 3,
+      "ridge": 1e-05,
+      "term_penalty": 1e-05,
+      "id": "A_residual",
+      "kind": "residual"
+    }
+  ],
+  "API": "create(cfg)->fit(x24,y2,selection=None,fixed=None,seed=0) / predict(x24); steps=count completed growth/prune rounds; fixed0 residual exactT2",
+  "limitations": [
+    "Limited screened MARS-inspired search, not exhaustive original MARS/GCV",
+    "FIT objective is log squared loss; original-unit WMAPE only diagnostic",
+    "Direct origin learns fullsignal and ignores T2 slots; residual requires caller-audited actual row-excluded means",
+    "Repeated development folds and future matched frozen outer confirmation are caller responsibilities"
+  ],
+  "real_training_run": false,
+  "new_submission_created": false,
+  "other_workspace_or_process_access": false,
+  "author_initial_model_sha256": "b1c72c129e1c49aee29d67a0bb5cdb0c5173de38749f5e7b4dbe4b4d377ffb4a",
+  "root_independent_tests": {
+    "passed": 12,
+    "failed": 0,
+    "additional_change": "Return direct baseline isolation and fixed/optimizer metadata for lawful production plugin; numerical model unchanged"
+  }
+}

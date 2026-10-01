@@ -1,0 +1,76 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_A_linear_direct_dev1",
+    "inner_A_rate_time_dev1",
+    "inner_A_shared_direct_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.041279751648955386,
+    -0.04127975164896098,
+    0.4806939713875437,
+    0.0,
+    -0.8424075829634345,
+    -1.5721038153680347,
+    0.0,
+    -2.052797786755579
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_shared_direct_origin_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "max_steps": 12,
+        "max_order": 3,
+        "knot_candidates": 7,
+        "parent_cap": 6,
+        "global_shortlist": 3,
+        "prune_shortlist": 6,
+        "prune_rounds": 3,
+        "ridge": 1e-05,
+        "term_penalty": 1e-05,
+        "id": "A_residual",
+        "kind": "residual",
+        "line": "adaptive_hinge",
+        "method": "adaptive_hinge"
+      },
+      "expected": -0.08255950329791636,
+      "uncertainty": 1.0154787585207812,
+      "ucb": 0.9329192552228648
+    },
+    {
+      "config": {
+        "max_steps": 12,
+        "max_order": 3,
+        "knot_candidates": 7,
+        "parent_cap": 6,
+        "global_shortlist": 3,
+        "prune_shortlist": 6,
+        "prune_rounds": 3,
+        "ridge": 1e-05,
+        "term_penalty": 1e-05,
+        "id": "A_task_direct",
+        "kind": "task_direct",
+        "line": "adaptive_hinge",
+        "method": "adaptive_hinge"
+      },
+      "expected": -1.654663318665951,
+      "uncertainty": 1.1656615090065527,
+      "ucb": -0.4890018096593982
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "A_residual"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
