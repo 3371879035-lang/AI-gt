@@ -1,0 +1,109 @@
+[
+  {
+    "line": "grownet",
+    "base": "gp",
+    "width": 32,
+    "weak_epochs": 35,
+    "corrective_epochs": 12,
+    "max_stages": 0,
+    "batch_size": 128,
+    "base_steps": 100,
+    "shrinkage": 0.35,
+    "corrective": false,
+    "id": "G_gp_base"
+  },
+  {
+    "line": "grownet",
+    "base": "gp",
+    "width": 32,
+    "weak_epochs": 35,
+    "corrective_epochs": 12,
+    "max_stages": 5,
+    "batch_size": 128,
+    "base_steps": 100,
+    "shrinkage": 0.35,
+    "id": "G_gp_stagewise",
+    "corrective": false
+  },
+  {
+    "line": "grownet",
+    "base": "gp",
+    "width": 32,
+    "weak_epochs": 35,
+    "corrective_epochs": 12,
+    "max_stages": 5,
+    "batch_size": 128,
+    "base_steps": 100,
+    "shrinkage": 0.35,
+    "id": "G_gp_corrective",
+    "corrective": true,
+    "corrective_loss": "latent_mse"
+  },
+  {
+    "line": "grownet",
+    "base": "gp",
+    "width": 32,
+    "weak_epochs": 35,
+    "corrective_epochs": 12,
+    "max_stages": 5,
+    "batch_size": 128,
+    "base_steps": 100,
+    "shrinkage": 0.35,
+    "id": "G_gp_corrective_wmape",
+    "corrective": true,
+    "corrective_loss": "wmape"
+  },
+  {
+    "line": "rfm_crossfit",
+    "kernel": "laplace",
+    "iterations": 5,
+    "id": "C_diagonal_old",
+    "mode": "diagonal",
+    "crossfit": false
+  },
+  {
+    "line": "rfm_crossfit",
+    "kernel": "laplace",
+    "iterations": 5,
+    "id": "C_crossfit_diagonal",
+    "mode": "diagonal",
+    "crossfit": true,
+    "metric_scope": "shared"
+  },
+  {
+    "line": "rfm_crossfit",
+    "kernel": "laplace",
+    "iterations": 5,
+    "id": "C_crossfit_full",
+    "mode": "full",
+    "crossfit": true,
+    "metric_scope": "shared"
+  },
+  {
+    "line": "rfm_crossfit",
+    "kernel": "laplace",
+    "iterations": 5,
+    "id": "C_crossfit_taskwise",
+    "mode": "full",
+    "crossfit": true,
+    "metric_scope": "per_target"
+  },
+  {
+    "line": "decoded_kernel",
+    "kernel": "imq",
+    "order": 2,
+    "coupling": "learned",
+    "max_steps": 100,
+    "id": "K_gaussian",
+    "method": "gaussian_control"
+  },
+  {
+    "line": "decoded_kernel",
+    "kernel": "imq",
+    "order": 2,
+    "coupling": "learned",
+    "max_steps": 100,
+    "id": "K_wmape",
+    "method": "wmape_decode"
+  }
+]

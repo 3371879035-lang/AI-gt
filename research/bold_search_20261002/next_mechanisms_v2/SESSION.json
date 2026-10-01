@@ -1,0 +1,185 @@
+{
+  "created": "2026-10-02T02:01:52.560682+08:00",
+  "sources": {
+    "common.py": "84a5a1465ea8c0dcc952e9a44494b6ef04a8ee4e7db6983ec559388382d25755",
+    "router.py": "35ae3f787971680f9f57c8ec0d13428eb9c7e2bef80cb98f1b5cd9fb0036199b",
+    "worker.py": "47b4af1cd7dea55209ef02f66afd770d962d953ed9e497a98b0fccb2aba5e25b",
+    "legacy_kernel.py": "d6e42f27eb3e26a3559bc16b84222eb21f5c9cb90fc4ae0e2528dbe11548c496",
+    "grownet_model.py": "b4176281930351718caab6ab7923587456616d370720c7c74c8d3e0c133e5a9f",
+    "rfm_model.py": "4d39d7d51d00f08c5a4b7005931ba1c0cf530d78874a42e5448cc058bc8cc69b",
+    "robust_kernel_model.py": "24f0d5a52af37b0ebed653d6cfb915d6e3a849cf5540364cff9f8f29e6c3735c"
+  },
+  "snapshot": "D:\\AI+钢铁\\research\\bold_search_20261002\\next_mechanisms_v2\\snapshot",
+  "plans": {
+    "dev0": {
+      "inner": "D:\\AI+钢铁\\research\\aggressive_origin_20261002\\joint_kernel_v5\\data\\dev0_inner.npz",
+      "outer": "D:\\AI+钢铁\\research\\aggressive_origin_20261002\\joint_kernel_v5\\data\\dev0_outer_blind.npz",
+      "inner_sha256": "00a45e432969cd65bf6068c6b65b0a3f098ec5cd983ea6ff566fe5c1d64edda2",
+      "outer_sha256": "6276c27c81b760be9acd1a436a205969f1f33fa2bf2f467b296ea09bae09d3d3"
+    },
+    "dev1": {
+      "inner": "D:\\AI+钢铁\\research\\aggressive_origin_20261002\\joint_kernel_v5\\data\\dev1_inner.npz",
+      "outer": "D:\\AI+钢铁\\research\\aggressive_origin_20261002\\joint_kernel_v5\\data\\dev1_outer_blind.npz",
+      "inner_sha256": "2de1366df5f1ee0832687453eaced0532149e819d08d022707358b056e9d038d",
+      "outer_sha256": "52893d58a7bea8ec5dca846d9e2f3cdf4e39a9977565e941f2309e982da02c8a"
+    },
+    "dev2": {
+      "inner": "D:\\AI+钢铁\\research\\aggressive_origin_20261002\\joint_kernel_v5\\data\\dev2_inner.npz",
+      "outer": "D:\\AI+钢铁\\research\\aggressive_origin_20261002\\joint_kernel_v5\\data\\dev2_outer_blind.npz",
+      "inner_sha256": "d9910b5ffd63e29c29ab0ec6f5bf2bc31781218158c6d9e9ba8cd339e0757836",
+      "outer_sha256": "7f5f6653262ef8d42991ffc15ff09c245be0c0dec2a586dc6548889b342fcc39"
+    }
+  },
+  "lineage": {
+    "dev0": {
+      "parent_sha256": "0a4b8179d874c1d84ef3b9d005fba8853f843ac416509cc1a46d1abf8512be2b",
+      "metadata_sha256": "ae4a5825cb713f8bf8027fbb01c4b7f07a22afe8d2b0e5b5bdd07affe7a4b3ff",
+      "recipe_hash": "3af40decab2050a53f414769f26083950c56a7864912455f4cd801ab0cf8199d",
+      "role": "actual canonical local T2, not W07 or C063",
+      "outer_labels_physically_absent_from_worker": true
+    },
+    "dev1": {
+      "parent_sha256": "3595ced3890e4d62f533aff9079217b24c08f58544721b3f057aaa05c9ca5b1d",
+      "metadata_sha256": "2d83a4b2443037d500e7d9731f250afbfd85a82a16e6c63fa8efe74911b9ca05",
+      "recipe_hash": "3af40decab2050a53f414769f26083950c56a7864912455f4cd801ab0cf8199d",
+      "role": "actual canonical local T2, not W07 or C063",
+      "outer_labels_physically_absent_from_worker": true
+    },
+    "dev2": {
+      "parent_sha256": "09a1e43ba0b1bae2029cbb5acf331bb4801943c799c85f97fb68a84900b82b18",
+      "metadata_sha256": "1d916e8d7766749377a620760b63dbcb2d1e1c647366853f33bbfb54df284684",
+      "recipe_hash": "3af40decab2050a53f414769f26083950c56a7864912455f4cd801ab0cf8199d",
+      "role": "actual canonical local T2, not W07 or C063",
+      "outer_labels_physically_absent_from_worker": true
+    }
+  },
+  "grammar": [
+    {
+      "line": "grownet",
+      "base": "gp",
+      "width": 32,
+      "weak_epochs": 35,
+      "corrective_epochs": 12,
+      "max_stages": 0,
+      "batch_size": 128,
+      "base_steps": 100,
+      "shrinkage": 0.35,
+      "corrective": false,
+      "id": "G_gp_base"
+    },
+    {
+      "line": "grownet",
+      "base": "gp",
+      "width": 32,
+      "weak_epochs": 35,
+      "corrective_epochs": 12,
+      "max_stages": 5,
+      "batch_size": 128,
+      "base_steps": 100,
+      "shrinkage": 0.35,
+      "id": "G_gp_stagewise",
+      "corrective": false
+    },
+    {
+      "line": "grownet",
+      "base": "gp",
+      "width": 32,
+      "weak_epochs": 35,
+      "corrective_epochs": 12,
+      "max_stages": 5,
+      "batch_size": 128,
+      "base_steps": 100,
+      "shrinkage": 0.35,
+      "id": "G_gp_corrective",
+      "corrective": true,
+      "corrective_loss": "latent_mse"
+    },
+    {
+      "line": "grownet",
+      "base": "gp",
+      "width": 32,
+      "weak_epochs": 35,
+      "corrective_epochs": 12,
+      "max_stages": 5,
+      "batch_size": 128,
+      "base_steps": 100,
+      "shrinkage": 0.35,
+      "id": "G_gp_corrective_wmape",
+      "corrective": true,
+      "corrective_loss": "wmape"
+    },
+    {
+      "line": "rfm_crossfit",
+      "kernel": "laplace",
+      "iterations": 5,
+      "id": "C_diagonal_old",
+      "mode": "diagonal",
+      "crossfit": false
+    },
+    {
+      "line": "rfm_crossfit",
+      "kernel": "laplace",
+      "iterations": 5,
+      "id": "C_crossfit_diagonal",
+      "mode": "diagonal",
+      "crossfit": true,
+      "metric_scope": "shared"
+    },
+    {
+      "line": "rfm_crossfit",
+      "kernel": "laplace",
+      "iterations": 5,
+      "id": "C_crossfit_full",
+      "mode": "full",
+      "crossfit": true,
+      "metric_scope": "shared"
+    },
+    {
+      "line": "rfm_crossfit",
+      "kernel": "laplace",
+      "iterations": 5,
+      "id": "C_crossfit_taskwise",
+      "mode": "full",
+      "crossfit": true,
+      "metric_scope": "per_target"
+    },
+    {
+      "line": "decoded_kernel",
+      "kernel": "imq",
+      "order": 2,
+      "coupling": "learned",
+      "max_steps": 100,
+      "id": "K_gaussian",
+      "method": "gaussian_control"
+    },
+    {
+      "line": "decoded_kernel",
+      "kernel": "imq",
+      "order": 2,
+      "coupling": "learned",
+      "max_steps": 100,
+      "id": "K_wmape",
+      "method": "wmape_decode"
+    }
+  ],
+  "initial": [
+    "G_gp_base",
+    "G_gp_stagewise",
+    "C_diagonal_old",
+    "C_crossfit_diagonal",
+    "K_gaussian",
+    "K_wmape"
+  ],
+  "seed": 20261002,
+  "outer_score_reward": false,
+  "development_folds_reused": true,
+  "original_confirmation_used": false,
+  "finite_grammar": true,
+  "noise_floor_calibrated": false,
+  "metrics_only_sha256": {
+    "dev0": "a6a4eebc052da6d86c2e1cfd1939a41ef82a6c070372ca5429441aa947b45fdb",
+    "dev1": "111aae1eb51878b4ad09e8f670624841f628ddea615d7d3bbd0b04dffcdf2dc9",
+    "dev2": "dd18a64d05475ca9ff151de2a685c0b4e3e6a6658d8285680c26eb87a0a8b008"
+  },
+  "controller_sha256": "2538ad9ddb35aca01982e8c3728a9d8acf2fb026f8499a2d851754bded5564fa"
+}

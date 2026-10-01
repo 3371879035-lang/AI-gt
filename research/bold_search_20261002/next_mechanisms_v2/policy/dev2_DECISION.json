@@ -1,0 +1,103 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_C_crossfit_diagonal_dev2",
+    "inner_C_diagonal_old_dev2",
+    "inner_G_gp_base_dev2",
+    "inner_G_gp_stagewise_dev2",
+    "inner_K_gaussian_dev2",
+    "inner_K_wmape_dev2"
+  ],
+  "posterior": [
+    -0.21152900489802118,
+    0.06450411923296777,
+    -0.4406439915035118,
+    0.16461086737251157,
+    0.06450411923296895,
+    -0.1566560955079531,
+    -0.44064399150350125,
+    0.0,
+    -0.4406439915035064,
+    0.0,
+    0.06450411923297009
+  ],
+  "ranking": [
+    {
+      "config": {
+        "line": "grownet",
+        "base": "gp",
+        "width": 32,
+        "weak_epochs": 35,
+        "corrective_epochs": 12,
+        "max_stages": 5,
+        "batch_size": 128,
+        "base_steps": 100,
+        "shrinkage": 0.35,
+        "id": "G_gp_corrective_wmape",
+        "corrective": true,
+        "corrective_loss": "wmape"
+      },
+      "expected": -0.17467274270706745,
+      "uncertainty": 0.4592197750122149,
+      "ucb": 0.28454703230514744
+    },
+    {
+      "config": {
+        "line": "grownet",
+        "base": "gp",
+        "width": 32,
+        "weak_epochs": 35,
+        "corrective_epochs": 12,
+        "max_stages": 5,
+        "batch_size": 128,
+        "base_steps": 100,
+        "shrinkage": 0.35,
+        "id": "G_gp_corrective",
+        "corrective": true,
+        "corrective_loss": "latent_mse"
+      },
+      "expected": -0.01801664719911436,
+      "uncertainty": 0.22200186034055353,
+      "ucb": 0.20398521314143916
+    },
+    {
+      "config": {
+        "line": "rfm_crossfit",
+        "kernel": "laplace",
+        "iterations": 5,
+        "id": "C_crossfit_taskwise",
+        "mode": "full",
+        "crossfit": true,
+        "metric_scope": "per_target"
+      },
+      "expected": -1.0928169879050342,
+      "uncertainty": 1.6536651002086167,
+      "ucb": 0.5608481123035824
+    },
+    {
+      "config": {
+        "line": "rfm_crossfit",
+        "kernel": "laplace",
+        "iterations": 5,
+        "id": "C_crossfit_full",
+        "mode": "full",
+        "crossfit": true,
+        "metric_scope": "shared"
+      },
+      "expected": -1.0928169879050342,
+      "uncertainty": 1.3170452777516704,
+      "ucb": 0.22422828984663612
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "G_gp_corrective_wmape",
+      "C_crossfit_taskwise"
+    ],
+    "batch_width": 2,
+    "stop_after_feedback_wave": 2,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
