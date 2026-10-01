@@ -1,0 +1,226 @@
+{
+  "batch": "S2_B03",
+  "created_at": "2026-10-01T07:46:06.151433+00:00",
+  "experiments": [
+    {
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual"
+      ],
+      "claims_scope": "LOCAL ONLY; feedback-driven structural pivot; reused development partitions, not independent worlds",
+      "external_evidence_refs": [
+        "FIRST_FEEDBACK_REVIEW.json"
+      ],
+      "estimated_cost_seconds": 300.0,
+      "experiment_id": "S2_C031_JointNeighborhoodResidual",
+      "mechanism_id": "S2_C031_JointNeighborhoodResidual",
+      "family": "kernel_residual",
+      "mechanism_parent_experiment": "S2_C030_OrthogonalCrossResidual",
+      "config": {
+        "family": "kernel_residual",
+        "nominal_experts": false,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "tags": [
+        "joint_functions",
+        "time_residual"
+      ],
+      "component_edits": [
+        "representation/train_only_joint_landmarks"
+      ],
+      "hypothesis": "Additive and a few orthogonal chemical crosses have no residual signal. Joint neighborhoods express interactions without prespecified pairs; nominal-spout components test a conditional rather than scalar geometry.",
+      "structural_edit": "Train-only joint-feature kernel dictionary, optionally global plus nominal-spout residual functions",
+      "priority": 0,
+      "experiment_order": 30
+    },
+    {
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual"
+      ],
+      "claims_scope": "LOCAL ONLY; feedback-driven structural pivot; reused development partitions, not independent worlds",
+      "external_evidence_refs": [
+        "FIRST_FEEDBACK_REVIEW.json"
+      ],
+      "estimated_cost_seconds": 300.0,
+      "experiment_id": "S2_C032_NominalSpoutNeighborhoodResidual",
+      "mechanism_id": "S2_C032_NominalSpoutNeighborhoodResidual",
+      "family": "kernel_residual",
+      "mechanism_parent_experiment": "S2_C030_OrthogonalCrossResidual",
+      "config": {
+        "family": "kernel_residual",
+        "nominal_experts": true,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "tags": [
+        "joint_functions",
+        "time_residual"
+      ],
+      "component_edits": [
+        "representation/train_only_joint_landmarks"
+      ],
+      "hypothesis": "Additive and a few orthogonal chemical crosses have no residual signal. Joint neighborhoods express interactions without prespecified pairs; nominal-spout components test a conditional rather than scalar geometry.",
+      "structural_edit": "Train-only joint-feature kernel dictionary, optionally global plus nominal-spout residual functions",
+      "priority": 1,
+      "experiment_order": 31
+    },
+    {
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual"
+      ],
+      "claims_scope": "LOCAL ONLY; feedback-driven structural pivot; reused development partitions, not independent worlds",
+      "external_evidence_refs": [
+        "FIRST_FEEDBACK_REVIEW.json"
+      ],
+      "estimated_cost_seconds": 300.0,
+      "experiment_id": "S2_C033_DenoisedAttentionAnchorPC",
+      "mechanism_id": "S2_C033_DenoisedAttentionAnchorPC",
+      "family": "denoised_anchor_pc",
+      "mechanism_parent_experiment": "S2_C025_AttentionFreezeEnergyReadout",
+      "config": {
+        "family": "denoised_anchor_pc",
+        "origin": "parent",
+        "parent_context": false,
+        "attention": true,
+        "heads": 2,
+        "dim": 12,
+        "target_steps": 3,
+        "task_weights": [
+          0,
+          1
+        ],
+        "pretrain_epochs": 20,
+        "max_epochs": 80,
+        "min_epochs": 15,
+        "eval_every": 5,
+        "patience": 25,
+        "batch_size": 128,
+        "lr": 0.002,
+        "weight_decay": 0.01
+      },
+      "tags": [
+        "attention",
+        "predictive_coding",
+        "masked_reconstruction"
+      ],
+      "component_edits": [
+        "supervision/train_input_reconstruction",
+        "representation/frozen_encoder",
+        "origin/exact_parent_residual"
+      ],
+      "hypothesis": "Useful K3 corrections coexist with a large teacher-compression deficit. Preserve the exact parent origin; learn feature structure from unlabeled training inputs before adapting target/group heads on actual OOF residuals.",
+      "structural_edit": "Train-only masked feature reconstruction, freeze encoder/decoder, parent-centered PC physical adaptation; no full-teacher distillation",
+      "priority": 2,
+      "experiment_order": 32
+    },
+    {
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual"
+      ],
+      "claims_scope": "LOCAL ONLY; feedback-driven structural pivot; reused development partitions, not independent worlds",
+      "external_evidence_refs": [
+        "FIRST_FEEDBACK_REVIEW.json"
+      ],
+      "estimated_cost_seconds": 300.0,
+      "experiment_id": "S2_C034_DenoisedIndependentAnchorPC",
+      "mechanism_id": "S2_C034_DenoisedIndependentAnchorPC",
+      "family": "denoised_anchor_pc",
+      "mechanism_parent_experiment": "S2_C026_PCFreezeEnergyReadout",
+      "config": {
+        "family": "denoised_anchor_pc",
+        "origin": "parent",
+        "parent_context": false,
+        "attention": false,
+        "heads": 2,
+        "dim": 12,
+        "target_steps": 3,
+        "task_weights": [
+          0,
+          1
+        ],
+        "pretrain_epochs": 20,
+        "max_epochs": 80,
+        "min_epochs": 15,
+        "eval_every": 5,
+        "patience": 25,
+        "batch_size": 128,
+        "lr": 0.002,
+        "weight_decay": 0.01
+      },
+      "tags": [
+        "independent_origin",
+        "predictive_coding",
+        "masked_reconstruction"
+      ],
+      "component_edits": [
+        "supervision/train_input_reconstruction",
+        "representation/frozen_encoder",
+        "origin/exact_parent_residual"
+      ],
+      "hypothesis": "Useful K3 corrections coexist with a large teacher-compression deficit. Preserve the exact parent origin; learn feature structure from unlabeled training inputs before adapting target/group heads on actual OOF residuals.",
+      "structural_edit": "Train-only masked feature reconstruction, freeze encoder/decoder, parent-centered PC physical adaptation; no full-teacher distillation",
+      "priority": 3,
+      "experiment_order": 33
+    }
+  ]
+}

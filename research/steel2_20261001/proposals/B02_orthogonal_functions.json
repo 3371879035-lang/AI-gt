@@ -1,0 +1,88 @@
+{
+  "batch": "S2_B02",
+  "created_at": "2026-10-01T07:19:54.974443+00:00",
+  "experiments": [
+    {
+      "family": "orthogonal_residual",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "orthogonal_functions",
+        "time_residual"
+      ],
+      "hypothesis": "Independent high capacity networks lose conditional teacher structure during physical refinement. Train LAD functions directly on fold-local OOF teacher residuals; separately test orthogonal cross-functions beyond additive spline control.",
+      "observed_history_ids": [
+        "C019_PCSharedInputReliability",
+        "C020_AttentionSharedInputReliability"
+      ],
+      "estimated_cost_seconds": 180.0,
+      "claims_scope": "LOCAL ONLY; reused historical development folds; no official-score reward; spline vs orthogonal-cross is a structural control, not independent worlds",
+      "experiment_id": "S2_C029_SplineResidualControl",
+      "mechanism_id": "S2_C029_SplineResidualControl",
+      "mechanism_parent_experiment": null,
+      "config": {
+        "family": "orthogonal_residual",
+        "interactions": false,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "experiment_order": 28,
+      "priority": 4,
+      "component_edits": [
+        "representation/train_orthogonal_functions",
+        "objective/LAD_OOF_residual"
+      ],
+      "structural_edit": "Train-only additive spline residual control"
+    },
+    {
+      "family": "orthogonal_residual",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "orthogonal_functions",
+        "time_residual"
+      ],
+      "hypothesis": "Independent high capacity networks lose conditional teacher structure during physical refinement. Train LAD functions directly on fold-local OOF teacher residuals; separately test orthogonal cross-functions beyond additive spline control.",
+      "observed_history_ids": [
+        "C019_PCSharedInputReliability",
+        "C020_AttentionSharedInputReliability"
+      ],
+      "estimated_cost_seconds": 180.0,
+      "claims_scope": "LOCAL ONLY; reused historical development folds; no official-score reward; spline vs orthogonal-cross is a structural control, not independent worlds",
+      "experiment_id": "S2_C030_OrthogonalCrossResidual",
+      "mechanism_id": "S2_C030_OrthogonalCrossResidual",
+      "mechanism_parent_experiment": null,
+      "config": {
+        "family": "orthogonal_residual",
+        "interactions": true,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "experiment_order": 29,
+      "priority": 5,
+      "component_edits": [
+        "representation/train_orthogonal_functions",
+        "objective/LAD_OOF_residual"
+      ],
+      "structural_edit": "Remove train main-effect projections from physical cross-functions before fitting residuals"
+    }
+  ]
+}

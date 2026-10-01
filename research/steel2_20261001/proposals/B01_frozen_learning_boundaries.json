@@ -1,0 +1,510 @@
+{
+  "batch": "S2_B01",
+  "created_at": "2026-10-01T03:37:50.642240+00:00",
+  "experiments": [
+    {
+      "experiment_id": "S2_C025_AttentionFreezeEnergyReadout",
+      "mechanism_id": "S2_C025_AttentionFreezeEnergyReadout",
+      "family": "frozen_energy",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C020_AttentionSharedInputReliability",
+      "config": {
+        "family": "frozen_energy",
+        "dim": 12,
+        "max_epochs": 60,
+        "eval_every": 5,
+        "patience": 25,
+        "min_epochs": 10,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": true,
+        "heads": 2,
+        "parent_context": false,
+        "max_distill_epochs": 100,
+        "max_energy_epochs": 80,
+        "weight_decay": 0.01,
+        "candidate_perturbation": 0.5,
+        "direct_loss_weight": 0.25,
+        "force_retention_weight": 0.01,
+        "target_step_size": 0.2,
+        "latent_step_size": 0.2,
+        "teacher_mode": "force",
+        "learn_reliability": true,
+        "physical_parameter_scope": "readout"
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "attention",
+        "predictive_coding"
+      ],
+      "component_edits": [
+        "learning/physical_parameter_boundary"
+      ],
+      "structural_edit": "Physical adaptation restricted to readout; preserve the other learned-energy parameters exactly",
+      "hypothesis": "Joint physical-label refinement improves training fit but degrades internal selection. Restrict the learner to initial candidate readout, or readout plus energy target-location heads, instead of moving the complete teacher-transferred conditional function.",
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0",
+        "C018_PCSharedInputUniform",
+        "C019_PCSharedInputReliability",
+        "C020_AttentionSharedInputReliability",
+        "C021_RationalParentTime",
+        "C022_RationalIndependent",
+        "C023_PolynomialParentControl",
+        "C024_PolynomialIndependentControl"
+      ],
+      "experiment_order": 24,
+      "priority": 0,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C005_STRUCTURES_REVIEW.json",
+        "FROZEN_PHYSICAL_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused dev folds; no official score inputs; four configurations test two learning boundaries at Attention and independent origins, not four independent worlds"
+    },
+    {
+      "experiment_id": "S2_C026_PCFreezeEnergyReadout",
+      "mechanism_id": "S2_C026_PCFreezeEnergyReadout",
+      "family": "frozen_energy",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C019_PCSharedInputReliability",
+      "config": {
+        "family": "frozen_energy",
+        "dim": 12,
+        "max_epochs": 60,
+        "eval_every": 5,
+        "patience": 25,
+        "min_epochs": 10,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": false,
+        "heads": 2,
+        "parent_context": false,
+        "max_distill_epochs": 100,
+        "max_energy_epochs": 80,
+        "weight_decay": 0.01,
+        "candidate_perturbation": 0.5,
+        "direct_loss_weight": 0.25,
+        "force_retention_weight": 0.01,
+        "target_step_size": 0.2,
+        "latent_step_size": 0.2,
+        "teacher_mode": "force",
+        "learn_reliability": true,
+        "physical_parameter_scope": "readout"
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "independent_origin",
+        "predictive_coding"
+      ],
+      "component_edits": [
+        "learning/physical_parameter_boundary"
+      ],
+      "structural_edit": "Physical adaptation restricted to readout; preserve the other learned-energy parameters exactly",
+      "hypothesis": "Joint physical-label refinement improves training fit but degrades internal selection. Restrict the learner to initial candidate readout, or readout plus energy target-location heads, instead of moving the complete teacher-transferred conditional function.",
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0",
+        "C018_PCSharedInputUniform",
+        "C019_PCSharedInputReliability",
+        "C020_AttentionSharedInputReliability",
+        "C021_RationalParentTime",
+        "C022_RationalIndependent",
+        "C023_PolynomialParentControl",
+        "C024_PolynomialIndependentControl"
+      ],
+      "experiment_order": 25,
+      "priority": 1,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C005_STRUCTURES_REVIEW.json",
+        "FROZEN_PHYSICAL_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused dev folds; no official score inputs; four configurations test two learning boundaries at Attention and independent origins, not four independent worlds"
+    },
+    {
+      "experiment_id": "S2_C027_AttentionFreezeEncoderTargetHeads",
+      "mechanism_id": "S2_C027_AttentionFreezeEncoderTargetHeads",
+      "family": "frozen_energy",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C020_AttentionSharedInputReliability",
+      "config": {
+        "family": "frozen_energy",
+        "dim": 12,
+        "max_epochs": 60,
+        "eval_every": 5,
+        "patience": 25,
+        "min_epochs": 10,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": true,
+        "heads": 2,
+        "parent_context": false,
+        "max_distill_epochs": 100,
+        "max_energy_epochs": 80,
+        "weight_decay": 0.01,
+        "candidate_perturbation": 0.5,
+        "direct_loss_weight": 0.25,
+        "force_retention_weight": 0.01,
+        "target_step_size": 0.2,
+        "latent_step_size": 0.2,
+        "teacher_mode": "force",
+        "learn_reliability": true,
+        "physical_parameter_scope": "target_heads"
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "attention",
+        "predictive_coding",
+        "control"
+      ],
+      "component_edits": [
+        "learning/physical_parameter_boundary"
+      ],
+      "structural_edit": "Physical adaptation restricted to target_heads; preserve the other learned-energy parameters exactly",
+      "hypothesis": "Joint physical-label refinement improves training fit but degrades internal selection. Restrict the learner to initial candidate readout, or readout plus energy target-location heads, instead of moving the complete teacher-transferred conditional function.",
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0",
+        "C018_PCSharedInputUniform",
+        "C019_PCSharedInputReliability",
+        "C020_AttentionSharedInputReliability",
+        "C021_RationalParentTime",
+        "C022_RationalIndependent",
+        "C023_PolynomialParentControl",
+        "C024_PolynomialIndependentControl"
+      ],
+      "experiment_order": 26,
+      "priority": 2,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C005_STRUCTURES_REVIEW.json",
+        "FROZEN_PHYSICAL_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused dev folds; no official score inputs; four configurations test two learning boundaries at Attention and independent origins, not four independent worlds"
+    },
+    {
+      "experiment_id": "S2_C028_PCFreezeEncoderTargetHeads",
+      "mechanism_id": "S2_C028_PCFreezeEncoderTargetHeads",
+      "family": "frozen_energy",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "C019_PCSharedInputReliability",
+      "config": {
+        "family": "frozen_energy",
+        "dim": 12,
+        "max_epochs": 60,
+        "eval_every": 5,
+        "patience": 25,
+        "min_epochs": 10,
+        "batch_size": 128,
+        "lr": 0.002,
+        "feature_groups": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            7,
+            18,
+            19,
+            20
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            13,
+            15
+          ],
+          [
+            16,
+            17,
+            21
+          ]
+        ],
+        "task_weights": [
+          1,
+          1
+        ],
+        "origin": "independent",
+        "target_steps": 3,
+        "attention": false,
+        "heads": 2,
+        "parent_context": false,
+        "max_distill_epochs": 100,
+        "max_energy_epochs": 80,
+        "weight_decay": 0.01,
+        "candidate_perturbation": 0.5,
+        "direct_loss_weight": 0.25,
+        "force_retention_weight": 0.01,
+        "target_step_size": 0.2,
+        "latent_step_size": 0.2,
+        "teacher_mode": "force",
+        "learn_reliability": true,
+        "physical_parameter_scope": "target_heads"
+      },
+      "seeds": [
+        261001
+      ],
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "tags": [
+        "independent_origin",
+        "predictive_coding",
+        "control"
+      ],
+      "component_edits": [
+        "learning/physical_parameter_boundary"
+      ],
+      "structural_edit": "Physical adaptation restricted to target_heads; preserve the other learned-energy parameters exactly",
+      "hypothesis": "Joint physical-label refinement improves training fit but degrades internal selection. Restrict the learner to initial candidate readout, or readout plus energy target-location heads, instead of moving the complete teacher-transferred conditional function.",
+      "observed_history_ids": [
+        "C001_AttentionJointPC",
+        "C002_IndependentJointPC",
+        "C003_IndependentK0Control",
+        "C004_AttentionParentTime",
+        "C005_ConditionalDensityParent",
+        "C006_ConditionalDensityIndependent",
+        "C007_ThirdOrderParentTime",
+        "C008_ThirdOrderIndependent",
+        "C009_AdditiveParentControl",
+        "C010_AttentionFactorBalanced",
+        "C011_AttentionRotationControl",
+        "C012_AttentionFactorParentTime",
+        "C013_AttentionTeacherForceK3",
+        "C014_AttentionDistillK0",
+        "C015_AttentionTeacherForceK0",
+        "C016_IndependentTeacherForceK3",
+        "C017_IndependentDistillK0",
+        "C018_PCSharedInputUniform",
+        "C019_PCSharedInputReliability",
+        "C020_AttentionSharedInputReliability",
+        "C021_RationalParentTime",
+        "C022_RationalIndependent",
+        "C023_PolynomialParentControl",
+        "C024_PolynomialIndependentControl"
+      ],
+      "experiment_order": 27,
+      "priority": 3,
+      "estimated_cost_seconds": 600.0,
+      "external_evidence_refs": [
+        "C005_STRUCTURES_REVIEW.json",
+        "FROZEN_PHYSICAL_CHECK.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused dev folds; no official score inputs; four configurations test two learning boundaries at Attention and independent origins, not four independent worlds"
+    }
+  ],
+  "review_sha256": "3989bb95340deb69ecc122d9ce66d9a2b96dc0c9c44b74e51e6df5005019f4cb",
+  "source_sha256": {
+    "frozen_energy.py": "ffa84358743449a21b318841c9c0d7a7396c459c8f31dfcd97352be29e875551",
+    "teacher_energy.py": "23161d86230fd7f5aee41f8060b46cd1b81c7b59e371ecf65e14e4cf7bd9f481",
+    "reliable_energy.py": "691b7981a1664a07fe622bdc7fad1d6f2a2686591070b5eb3261cfe2df97ddc9",
+    "joint_pc.py": "00deb65136db65e1c9b1f99507e2194e78349184d0c4843a8dbad12355e2f3e6"
+  },
+  "retired_unchanged_recipes": [
+    "C021_RationalParentTime",
+    "C022_RationalIndependent",
+    "C023_PolynomialParentControl",
+    "C024_PolynomialIndependentControl"
+  ],
+  "not_seed_or_epoch_sweep": true,
+  "unchanged_prior_snapshot_hashes": true,
+  "review_diagnosis_is_hypothesis_not_proven_cause": true,
+  "next_independent_direction_unimplemented": "A different nonlinear edge-function backbone can be considered after these controls; do not rename the previously failed fixed spline/rational recipes.",
+  "status": "PREPARED_NOT_QUEUED_AFTER_INTERRUPTION",
+  "closed_session_training_authorized": false,
+  "scientific_results": null,
+  "notice": "Source and tests were prepared before interruption. This proposal was saved during closeout, and has no jobs, learned checkpoints or scientific results.",
+  "source": "Previously prepared but never queued; activation now separately authorized."
+}
