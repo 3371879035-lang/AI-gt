@@ -1,0 +1,108 @@
+{
+  "status": "causal_proposal_not_implemented",
+  "implemented": false,
+  "engineering_checked": false,
+  "independently_frozen": false,
+  "training_started": false,
+  "created": "2026-10-02T06:55:27.536929+08:00",
+  "mechanism": "FIT-trained conditional rational-quadratic spline density with median decoding",
+  "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\oblivious_origin_v15\\FEEDBACK_REVIEW.json",
+  "actual_source_sha256": "d8e8d34f5f6e7aef2734f8f9ba8c2751b14e45874ae98d803453b5a422a6ee56",
+  "actual_curve_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\oblivious_origin_v15\\REPRESENTATIVE_CURVES_REVIEW.json",
+  "evidence": [
+    "Paired direct tables start with exactly the same functions; learned routing improves outer by 5.0703/5.3058/5.4659 over fixed routing.",
+    "Actual routing gradients, selector/threshold motion and normalized choice mass are recorded, not inferred from a changed output alone.",
+    "Learned direct still loses 0.5457/0.4975/0.5919 to actual matched strong T2/forest parents; hierarchy also loses in all folds.",
+    "Time residual selected epochs are 0/0/4; its nonzero third-fold inner gain fails outer by 0.00360304 to the matched parent.",
+    "Later residual checkpoints improve FIT but degrade inner selection. This is a valid negative recipe result, not proof of an irreducible noise floor.",
+    "Winner mean against strongest historical controls is -0.00120101335, with two inherited forest controls, not a newly improved routing model.",
+    "All static/learned terminal replay best values match; do not claim policy performance gain."
+  ],
+  "change": "Change supervision from point-MAE correction to a proper conditional density. Compare symmetric affine noise with shared and feature-conditioned asymmetric shape; decode a deterministic conditional median.",
+  "primary_sources": [
+    {
+      "title": "Neural Spline Flows",
+      "url": "https://arxiv.org/abs/1906.04032"
+    },
+    {
+      "url": "https://arxiv.org/html/1906.04032",
+      "inspected_sections": [
+        "3.1",
+        "A.1",
+        "A.3"
+      ],
+      "complete_numerical_equation_review_before_implementation_required": true
+    },
+    {
+      "url": "https://github.com/bayesiains/nsf",
+      "role": "author equations/implementation reference, no pretrained weights"
+    }
+  ],
+  "hypothesis_not_established": "A density model may represent asymmetric residual variation without treating every FIT discrepancy as a point correction. It can still overfit; a better NLL is not a WMAPE improvement.",
+  "finite_branches": [
+    "Actual matched T2/honest forest controls, unchanged.",
+    "Time residual affine conditional Gaussian location/scale control.",
+    "Time residual shared global spline shape plus conditional affine location/scale.",
+    "Time residual fully conditional spline shape, location and scale.",
+    "Raw22 independent direct dual affine Gaussian control.",
+    "Raw22 independent direct dual conditional spline densities."
+  ],
+  "representation": {
+    "residual_coordinate": "log(FIT true Time / lawful row-excluded FIT parent Time)",
+    "residual_decode": "parent Time * exp(mu(x)+sigma(x)*spline_x(0)) for standard-normal base median zero",
+    "preserve_residual_Iron": true,
+    "direct_coordinate": "FIT-normalized log target with raw22 features only, no parent inputs",
+    "density": "Use inverse transform plus analytic log Jacobian; target-to-log Jacobian must be handled/documented.",
+    "spline": "Monotone rational-quadratic widths/heights/positive derivatives; identity linear tails and endpoint derivative one.",
+    "initialization": "FIT-only units/scales and identity spline; residual median starts exactly at T2.",
+    "no_test_prediction_editing": true
+  },
+  "historical_homology": {
+    "scope": "Only D:/AI+钢铁/research files, no protected other workspace access",
+    "rejected_duplicate_proposals": [
+      {
+        "mechanism": "ordinary TabM/BatchEnsemble shared-member learning",
+        "existing_source": "research/bold_search_20261002/snapshot/tabm_model.py",
+        "source_sha256": "c4c03ce1bb8ec291d015ad966c2409342ec6c2657745f331f8d5640af61d7a3c",
+        "actual_negative_review": "research/bold_search_20261002/FEEDBACK_REVIEW.json",
+        "decision": "Already completed; do not reopen the same membership/seed recipe"
+      },
+      {
+        "mechanism": "generic Gaussian marginal-evidence learning",
+        "existing_source": "research/bold_search_20261002/legacy_kernel.py",
+        "source_sha256": "d6e42f27eb3e26a3559bc16b84222eb21f5c9cb90fc4ae0e2528dbe11548c496",
+        "actual_other_source": "research/bold_search_20261002/anova_kernel_v3/model.py",
+        "decision": "Already implemented including finite ANOVA/tangent marginal evidence; no rebranding"
+      }
+    ],
+    "new_scoped_query": "normalizing.flow|neural.spline|rational.quadratic|conditional.flow|nflows|spline.flow",
+    "new_scoped_matches_found": false,
+    "global_novelty_claim": false,
+    "distinction": "Earlier Student-t/Gaussian kernel likelihoods are symmetric. Learn an invertible conditional distribution shape and decode its median, with affine and shared-shape controls."
+  },
+  "necessary_engineering_checks": [
+    "Identity spline exactly/numerically verified; forward-inverse and endpoint/tail derivatives.",
+    "Analytic log Jacobian against autodiff/finite differences and inverse gradient.",
+    "Strict positive bin widths/heights/derivatives and finite gradients near knots.",
+    "Density numerical normalization on a declared test distribution; median equals conditional CDF 0.5.",
+    "Affine zero-shape limit and paired Gaussian likelihood consistency.",
+    "FIT-only preprocessing/init, query-label perturbation and fixed-mode selection exclusion.",
+    "Direct ignores NaN parent slots; Time residual Iron exact; source-bound saved inference."
+  ],
+  "diagnostics": [
+    "FIT/selection NLL and WMAPE separately",
+    "Median/location/scale/shape motion",
+    "Minimum scale/bin/derivative saturation and tail fraction",
+    "PIT calibration is diagnostic only, never outer reward or post-hoc calibration"
+  ],
+  "anti_overfit_protocol": "Only own-inner chooses completed checkpoint. Freeze graph/config/epoch before label-blind outer refit. Do not select flow complexity from outer; repeated development folds disclosed.",
+  "no_seed_width_bin_count_epoch_grid": true,
+  "external_weights_or_data": false,
+  "original689_not_exploration_reward": true,
+  "official_score_used": false,
+  "source_tests_freeze_and_training_not_yet_done": true,
+  "noise_floor_calibrated": false,
+  "scientific_promotion": false,
+  "new_submission_created": false,
+  "next_action": "Implement the finite affine/shared-shape/conditional-shape controls after exact primary equation review; test and independently freeze, then resource-aware parallel execution."
+}

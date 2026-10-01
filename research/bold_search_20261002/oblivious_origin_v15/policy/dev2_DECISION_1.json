@@ -1,0 +1,65 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_O_fixed_direct_dev2",
+    "inner_O_fixed_time_dev2",
+    "inner_O_learned_direct_dev2",
+    "inner_O_learned_time_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.06363070664131978,
+    -0.06363070664131901,
+    -2.2741015019018467,
+    0.8166553164506404,
+    -1.9522433097575913,
+    0.49479712430638906,
+    0.0,
+    0.1212013459834679
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_and_paired_fixed_learned_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "oblivious_tables",
+        "max_steps": 64,
+        "id": "O_hier_time",
+        "origin": "residual",
+        "routing": "learned",
+        "hierarchical": true,
+        "line": "oblivious_routing"
+      },
+      "expected": 1.1841910274743908,
+      "uncertainty": 1.0354019306470903,
+      "ucb": 2.2195929581214813
+    },
+    {
+      "config": {
+        "method": "oblivious_tables",
+        "max_steps": 64,
+        "id": "O_hier_direct",
+        "origin": "direct",
+        "routing": "learned",
+        "hierarchical": true,
+        "line": "oblivious_routing"
+      },
+      "expected": -1.9065657908780962,
+      "uncertainty": 1.0354019306470903,
+      "ucb": -0.8711638602310059
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "O_hier_time"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
