@@ -1,0 +1,144 @@
+{
+  "status": "causal_proposal_not_implemented",
+  "implemented": false,
+  "engineering_checked": false,
+  "independently_frozen": false,
+  "training_started": false,
+  "created": "2026-10-02T06:30:17.653511+08:00",
+  "mechanism": "from-scratch differentiable oblivious decision tables",
+  "actual_negative_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\adaptive_origin_v14\\FEEDBACK_REVIEW.json",
+  "actual_negative_source_sha256": "f7082fdf297bbd9980392a596963b8b2a27ad778067e700804cce802733aff02",
+  "paired_comparisons": [
+    {
+      "fold": "dev0",
+      "adaptive_continue_vs_actual_SAM": 0.004505044314811357,
+      "adaptive_expand_vs_actual_SAM": 0.006448866948261411,
+      "adaptive_continue_vs_actual_ordinary": -0.0005370827240511744,
+      "adaptive_expand_vs_actual_ordinary": -0.0008344249256850844,
+      "adaptive_continue_vs_actual_strong_parent": -0.0026692244179002955,
+      "adaptive_expand_vs_actual_strong_parent": -0.0029394164762948094,
+      "adaptive_hidden_vs_actual_strong_parent": -0.0064647096050549635,
+      "selected_epochs": {
+        "N_continue": 8,
+        "N_field_expand": 8,
+        "S_continue": 4,
+        "S_field_expand": 4,
+        "A_continue": 8,
+        "A_field_expand": 8,
+        "A_hidden_block": 8
+      }
+    },
+    {
+      "fold": "dev1",
+      "adaptive_continue_vs_actual_SAM": -0.005304422445036039,
+      "adaptive_expand_vs_actual_SAM": -0.00849146355233188,
+      "adaptive_continue_vs_actual_ordinary": -0.00041563701931579544,
+      "adaptive_expand_vs_actual_ordinary": -0.00037545249895742927,
+      "adaptive_continue_vs_actual_strong_parent": -0.009633080460346832,
+      "adaptive_expand_vs_actual_strong_parent": -0.011351544094367227,
+      "adaptive_hidden_vs_actual_strong_parent": -0.008103797832220039,
+      "selected_epochs": {
+        "N_continue": 16,
+        "N_field_expand": 16,
+        "S_continue": 8,
+        "S_field_expand": 8,
+        "A_continue": 16,
+        "A_field_expand": 16,
+        "A_hidden_block": 4
+      }
+    },
+    {
+      "fold": "dev2",
+      "adaptive_continue_vs_actual_SAM": 0.00011930999654907737,
+      "adaptive_expand_vs_actual_SAM": 0.0030074967275766085,
+      "adaptive_continue_vs_actual_ordinary": 0.0,
+      "adaptive_expand_vs_actual_ordinary": 0.0,
+      "adaptive_continue_vs_actual_strong_parent": 0.0,
+      "adaptive_expand_vs_actual_strong_parent": 0.0,
+      "adaptive_hidden_vs_actual_strong_parent": 0.0,
+      "selected_epochs": {
+        "N_continue": 0,
+        "N_field_expand": 0,
+        "S_continue": 16,
+        "S_field_expand": 12,
+        "A_continue": 0,
+        "A_field_expand": 0,
+        "A_hidden_block": 0
+      }
+    }
+  ],
+  "evidence": [
+    "All three adaptive branches genuinely updated trainable state; ordinary and SAM historical controls reproduced.",
+    "ASAM reduced the measured neighborhood loss increase without stable gain over actual strong matched local parents.",
+    "Third development fold selected step zero for every adaptive branch; no new gain there.",
+    "This rejects promotion of this recipe, not every flatness method or every neural architecture."
+  ],
+  "change": "Learn conditional partitions, sparse feature routing and leaf responses instead of further modifying the old GELU optimizer geometry.",
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/abs/1909.06312",
+      "title": "Neural Oblivious Decision Ensembles for Deep Learning on Tabular Data"
+    },
+    {
+      "url": "https://arxiv.org/html/1909.06312",
+      "read_sections": [
+        "3.1",
+        "3.2",
+        "3.3"
+      ]
+    },
+    {
+      "url": "https://github.com/Qwicen/node",
+      "role": "author implementation reference; no pretrained weights"
+    }
+  ],
+  "literature_derived_design": [
+    "One feature selector and threshold per tree depth, shared across nodes at that depth.",
+    "Entmax-1.5 feature selector and two-class comparison; Cartesian choice probabilities weight trainable leaf responses.",
+    "FIT-only preprocessing and threshold/scale initialization. A hierarchical table consumes raw inputs and preceding table outputs."
+  ],
+  "finite_branches": [
+    "Actual T2 and honest forest matched controls, unchanged.",
+    "Paired fixed routing with trainable leaves versus learned routing/thresholds/leaves.",
+    "Raw22 independent direct Time and direct dual targets; physically ignore T2 input slots.",
+    "Legal T2 Time residual offset using row-excluded FIT predictions and same-FIT query teacher; old Iron unchanged.",
+    "A finite hierarchical routing branch after actual inner feedback; do not sweep width/depth/seeds."
+  ],
+  "implementation_choices_not_yet_frozen": {
+    "table_count_and_depth": "Cost-derived single fixed setting, not a parameter grid",
+    "objective": "Original-unit target MAE with FIT-only normalization",
+    "optimization": "Document differences from full author NODE training; do not claim exact paper reproduction",
+    "residual_start": "Zero response yields exact T2, but routing movement must be measured after leaf updates"
+  },
+  "necessary_engineering_checks": [
+    "Entmax simplex/sparsity/finite-difference gradients; binary comparison complement.",
+    "Choice mass sums to one and matches explicit decision-table enumeration.",
+    "Routing gradient and actual threshold/selector motion after leaf updates.",
+    "Fixed-routing control has no trainable routing state.",
+    "FIT initialization/normalization unchanged under query-feature or query-label perturbation.",
+    "Direct ignores NaN T2 sentinels; residual preserves Iron and starts exactly at parent.",
+    "Save/load exact prediction, true FIT/query ID exclusions and blind-refit source binding."
+  ],
+  "historical_homology": {
+    "scope": "Only D:/AI+钢铁/research source/proposal files; no protected other directory access",
+    "query": "oblivious|entmax|entmoid|neural decision ensemble|soft decision tree|differentiable tree",
+    "scoped_matches_found": false,
+    "prior_nonhomologous": "CatBoost and honest forests already exist; they are not this end-to-end learned sparse routing experiment.",
+    "global_novelty_claim": false
+  },
+  "boundaries": {
+    "official_train_only": true,
+    "external_weights_or_data": false,
+    "query_truth_in_fit": false,
+    "original689_in_exploration": false,
+    "official_score_reward": false,
+    "reused_development_folds": true,
+    "noise_floor_calibrated": false,
+    "own_inner_freeze_before_blind_outer": true,
+    "full_deployment_teacher_in_fold": false,
+    "fixed_grammar_not_full_Dream_RSI_or_RRSI": true
+  },
+  "next_action": "Implement, inspect primary equations, test, independently freeze, then finite resource-aware parallel training. No training has started for this origin.",
+  "scientific_promotion": false,
+  "new_submission_created": false
+}
