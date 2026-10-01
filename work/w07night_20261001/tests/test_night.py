@@ -7,11 +7,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 def test_time_contract_single_source():
     from night import allowed
-    d='2026-10-01T10:00:00+08:00'
-    assert allowed(d,'2026-10-01T09:59:59+08:00')
+    d='2026-10-02T10:00:00+08:00'
+    assert allowed(d,'2026-10-02T09:59:59+08:00')
     assert not allowed(d,d)
-    assert not allowed(d,'2026-10-01T02:00:00+00:00')
-    with pytest.raises(ValueError):allowed(d,'2026-10-01T01:00:00')
+    assert not allowed(d,'2026-10-02T02:00:00+00:00')
+    with pytest.raises(ValueError):allowed(d,'2026-10-02T01:00:00')
 
 
 def test_w07_index_formula_and_baseline_lineage():
@@ -101,3 +101,39 @@ def test_actual_fit_roundtrip(tmp_path):
     torch.save({'weights':m.state_dict(),'state':s},tmp_path/'m.pt')
     m2,s2=load(tmp_path/'m.pt');q2,_=evaluate(m2,s2,x[40:],p[40:],c[40:])
     assert np.array_equal(q,q2) and np.isfinite(q).all()
+
+
+def test_target_risk_pc_moves_toward_lower_predicted_risk_without_targets():
+    import torch,inspect
+    from model import ConditionalMixerPC
+    torch.set_num_threads(1);torch.manual_seed(19)
+    m=ConditionalMixerPC(8,[[0,1],[2,3],[4,5],[6,7]],attention=False,risk_pc=True).double().eval()
+    assert 'target' not in inspect.signature(ConditionalMixerPC.forward).parameters
+    # Force a deterministic risk ordering; free inference still receives only x/components/parent.
+    with torch.no_grad():
+        m.risk_head.weight.zero_()
+        m.risk_head.bias.copy_(torch.tensor([-2.0,0.0,2.0],dtype=torch.double))
+    x=torch.randn(9,8,dtype=torch.double);p=torch.ones(9,dtype=torch.double)*100
+    c=torch.tensor(_components(p.numpy(),x.numpy()),dtype=torch.double)
+    before={k:v.clone() for k,v in m.state_dict().items()}
+    _,a0=m(x,c,p,steps=0);_,a3=m(x,c,p,steps=3)
+    assert torch.all(a3['energy'][:,-1] <= a3['energy'][:,0] + 1e-12)
+    # Lower predicted risk for component 0 must attract mass relative to component 2.
+    assert float((a3['weights'][:,0]-a0['weights'][:,0]).mean()) > 0
+    assert float((a3['weights'][:,2]-a0['weights'][:,2]).mean()) < 0
+    assert all(torch.equal(v,m.state_dict()[k]) for k,v in before.items())
+
+
+def test_target_risk_fit_checkpoint_roundtrip(tmp_path):
+    import torch
+    from model import fit,evaluate,load
+    rng=np.random.default_rng(17);x=rng.normal(size=(64,8));p=np.ones(64)*100;c=_components(p,x)
+    y=np.where(x[:,0]>0,c[:,0],c[:,2])
+    groups=[[0,1],[2,3],[4,5],[6,7]]
+    cfg={'attention':False,'steps':3,'aux':.01,'risk_pc':True,'risk_aux':.01}
+    m,state=fit(x[:48],y[:48],p[:48],c[:48],groups,cfg,91,epochs=2)
+    q,a=evaluate(m,state,x[48:],p[48:],c[48:])
+    assert 'risk' in a and a['risk'].shape==(16,3)
+    path=tmp_path/'risk.pt';torch.save({'weights':m.state_dict(),'state':state},path)
+    m2,s2=load(path);q2,a2=evaluate(m2,s2,x[48:],p[48:],c[48:])
+    assert np.array_equal(q,q2) and np.array_equal(a['risk'],a2['risk'])
