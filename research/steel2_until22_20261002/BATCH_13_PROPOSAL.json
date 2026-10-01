@@ -1,0 +1,37 @@
+{
+  "time": "2026-10-01T22:10:57.234018+00:00",
+  "jobs": 12,
+  "configurations_and_controls": 4,
+  "source_hash": "7a23506a396148fa1101ad1984dc9621a014c90a02a2b614b950b191f1bf1bbf",
+  "feedback_sha256": "b9affcad4cff602036109dac5bd0be81d33a19f7f9bd57edc4fd17e6db3968c9",
+  "policy_sha256": "7eb8920dec292b4c4f15c31e9e3683ef668a5dd70e1252139afdcf17957ad31b",
+  "mechanism": "Replace finite learned neural tensor factors with a Gaussian-process prior over sums of smooth one/two/three-field interactions. Fit-only marginal likelihood jointly learns each field scale, each interaction-order variance and observation noise. Compare additive covariance, all-field covariance and a monotone log-target generative link.",
+  "causal_rationale": "Tensor interactions beat additive-only by1.35-1.69 local points and the canonical Time schema beats unrestricted fields across3 folds, but neural factors still overfit and lose W07. Preserve this evidenced low-dimensional structure while changing function estimation, uncertainty and target link, not just tensor rank or seed. Warm SAM confirmation is mixed and should not be promoted by selecting its original seed.",
+  "controls": [
+    "E255/E256 differ only the presence of pair/triple covariance terms with independently learned order variances. Each smooth univariate covariance and linear mean is otherwise the same.",
+    "E255/E257 differ the declared historical Time schema; Iron remains all numeric fields plus one nominal spout field. All categories use equality, not ordinal distance.",
+    "E258 uses the same covariance and fields but models log-positive targets; monotone exp(mean log latent) is a conditional median under the assumed Gaussian latent model, not an empirical guarantee of WMAPE optimality.",
+    "Earlier E213/E214 used full-vector ARD Matern covariance, not low-order sums of distinct-coordinate kernels; those negatives remain valid and are not rerun."
+  ],
+  "estimator": "Constant center and ridge linear mean fitted on the current fit rows, then GP residual posterior with learned WhiteKernel observation noise. Exact Gaussian marginal likelihood optimizes only fit labels. No query labels in kernel, mean, transform, refit, noise estimation or step selection; each outer refit rebuilds all parameters and statistics.",
+  "computation": "Single-start L-BFGS-B capped45 iterations, no restart/length-scale grid, callback for own session stop. Record objective trace and optimizer success/termination without claiming global convergence. At least5GB free reserve and conservative2.8GB per-worker peak admission.",
+  "categorical_definition": "spout represented by a single nominal equality kernel; ridge mean uses fit-bound one-hot categories. Arbitrary category renaming leaves kernel unchanged.",
+  "new_implementation_tests": 7,
+  "pre_freeze_issue": "sklearn converts one-element hyperparameters to scalars; additive-control test caught this before queueing. Normalized scalar/vector handling fixed and all7 tests pass. This is not a failed scientific run.",
+  "primary_sources": [
+    "https://arxiv.org/abs/1112.4394",
+    "https://papers.neurips.cc/paper/4221-additive-gaussian-processes"
+  ],
+  "limitations": [
+    "Architecture-only original implementation, not the complete paper or full Bayesian structure search.",
+    "Repeated development folds are not independent worlds; no untouched final confirmation.",
+    "No new Attention/PC batch is forced onto a previously failed energy objective. Those research directions remain available.",
+    "Effectiveness unknown; engineering gates and lower uncertainty do not prove official gains."
+  ],
+  "status": "tested and frozen; effectiveness unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "official_scores_used": false,
+  "complete_paper_Dream_RSI_RRSI": false,
+  "arbitrary_model_self_code": false
+}
