@@ -1,0 +1,28 @@
+{
+  "time": "2026-10-01T21:15:31.817726+00:00",
+  "jobs": 18,
+  "configurations_and_controls": 6,
+  "source_hash": "96e28ea6ac1106a75283c0f33700221a871fb507fd1a25dcfbcd0b9d842d3c2d",
+  "feedback_sha256": "8ea016c7168a82abbb150a58d27159b88765c7ac92dec1a3f9817445c7157b72",
+  "policy_sha256": "70de460acb71d45b8c3698b5a354bb8d12f1e715852f2e1bca79ff08c45faa49",
+  "mechanism": "Fit-label-clamped latent inference and energy ranking of correct vs within-minibatch mismatched fit-label pairs, in addition to physical-target L1 supervision. Free query inference remains label-free joint latent/target updates. Frozen fit-bound expert hidden activations provide a different representation for Time-only OOF residual correction.",
+  "causal_rationale": "Previous partitionPC reduced energy on every fold but K3 only beat K0 on1/3 direct and1/3 residual folds. Its agreement energy is not calibrated to true targets. Train the energy landscape on fit-label pairings rather than extending K or tuning the same architecture. Partition Attention also lost the simpler partition model across3 folds.",
+  "controls": [
+    "E244/E245 share field-token Attention, decoder, free inference, seed and budget; only fit label-clamped/ranking energy vs free consistency objective differs.",
+    "E246/E247 share independent MLP origin and exact same learning contrast.",
+    "E248/E249 share all13 of19 W07 fit-bound hidden expert tensors, frozen expert bodies, fit-only feature moments, Time OOF residual origin and epoch0 parent identity; only energy supervision differs.",
+    "K0/K1/K3 uses a single checkpoint diagnostically. Query outcomes never select steps, epochs or label pairings."
+  ],
+  "controls_limit": "Clamped energy changes the training objective and label-pair latent phases, not solely network width or inference K. Direct vs warm origins also differ representation/target scope, so they are not an isolated backbone comparison.",
+  "supervision": "Correct and permuted targets belong only to current fit minibatches; label states are fixed while latent states update. Both phases use same step count. Query targets are evaluation-only; inner selection chooses epoch; fixed refit rebuilds warm feature statistics and uses its explicitly fit-bound weights. Iron remains the exact parent column for Time-only branches.",
+  "energy_definition": "Squared decoder residual plus latent-anchor penalty. Clamped-positive minus detached-free energy and softplus(correct-minus-wrong pairing energy) are original auxiliary objectives, not a proved likelihood or organizer scoring model.",
+  "warm_scope": "13 of19 W07 pool, no deployed full-data teacher, no seven-network T2 equivalence claim. Per-field hidden tensor activations and median values are derived from fit-only weights, not query labels.",
+  "new_implementation_tests": 9,
+  "status": "tested and frozen; effectiveness unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "official_scores_used": false,
+  "complete_paper_Dream_RSI_RRSI": false,
+  "arbitrary_model_self_code": false,
+  "no_external_weights_or_data": true
+}
