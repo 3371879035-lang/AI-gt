@@ -1,0 +1,211 @@
+{
+  "status": "COMPLETED_NO_T2_REPLACEMENT",
+  "created_at": "2026-10-01T12:57:45.313604+08:00",
+  "proposal_owners": [
+    "local learned policy",
+    "Codex"
+  ],
+  "self_research": "real trained surrogate, structural graph mutation, observed-tree policy replay, feedback update and redeployment",
+  "cooperation": "Codex tests independent-function primitive; next model policy composes and schedules it using nested feedback",
+  "search_evaluations": 60,
+  "outer_evaluations_including_controls": 18,
+  "warm_history_not_counted_again": 36,
+  "autonomous_v1_T2_delta": -0.5522481771569977,
+  "autonomous_v2_T2_delta": -0.5274381858605794,
+  "v2_gain_over_own_starting_product": 0.06916188683138735,
+  "Codex_independent_product_T2_delta": -0.5482300377581621,
+  "Codex_independent_attention_T2_delta": -0.5167346655116455,
+  "per_fold": [
+    {
+      "fold": "dev0",
+      "graph": {
+        "trunk": "mlp",
+        "anchor": "spline",
+        "interaction": "pair",
+        "pc": true,
+        "context": "linear",
+        "target": "log",
+        "function_bank": "shared"
+      },
+      "local_T2_delta": -0.4276356115503449,
+      "own_starting_product_delta": 0.06470954346000923,
+      "selected_steps": 400
+    },
+    {
+      "fold": "dev1",
+      "graph": {
+        "trunk": "mlp",
+        "anchor": "spline",
+        "interaction": "none",
+        "pc": false,
+        "context": "library",
+        "target": "log",
+        "function_bank": "independent"
+      },
+      "local_T2_delta": -0.510731989638457,
+      "own_starting_product_delta": 0.10668869471984643,
+      "selected_steps": 350
+    },
+    {
+      "fold": "dev2",
+      "graph": {
+        "trunk": "attention",
+        "anchor": "spline",
+        "interaction": "pair",
+        "pc": false,
+        "context": "none",
+        "target": "log",
+        "function_bank": "shared"
+      },
+      "local_T2_delta": -0.6439469563929365,
+      "own_starting_product_delta": 0.03608742231430628,
+      "selected_steps": 400
+    }
+  ],
+  "policy_events": [
+    {
+      "version": "self_dream_20261001",
+      "fold": "dev0",
+      "round": 1,
+      "learned_observations": 4,
+      "pool": 91,
+      "winner": 1,
+      "retrospective_replay_gain": 0.007870112000034624
+    },
+    {
+      "version": "self_dream_20261001",
+      "fold": "dev0",
+      "round": 2,
+      "learned_observations": 8,
+      "pool": 8,
+      "winner": 0,
+      "retrospective_replay_gain": 0.0
+    },
+    {
+      "version": "self_dream_20261001",
+      "fold": "dev1",
+      "round": 1,
+      "learned_observations": 4,
+      "pool": 86,
+      "winner": 1,
+      "retrospective_replay_gain": 0.006694703800022239
+    },
+    {
+      "version": "self_dream_20261001",
+      "fold": "dev1",
+      "round": 2,
+      "learned_observations": 8,
+      "pool": 46,
+      "winner": 4,
+      "retrospective_replay_gain": 0.0013913294909997376
+    },
+    {
+      "version": "self_dream_20261001",
+      "fold": "dev2",
+      "round": 1,
+      "learned_observations": 4,
+      "pool": 85,
+      "winner": 7,
+      "retrospective_replay_gain": 0.12241390794171991
+    },
+    {
+      "version": "self_dream_20261001",
+      "fold": "dev2",
+      "round": 2,
+      "learned_observations": 8,
+      "pool": 46,
+      "winner": 12,
+      "retrospective_replay_gain": 0.01759838401770253
+    },
+    {
+      "version": "self_dream_v2_20261001",
+      "fold": "dev0",
+      "round": 0,
+      "learned_observations": 12,
+      "pool": 147,
+      "winner": 0,
+      "retrospective_replay_gain": 0.0
+    },
+    {
+      "version": "self_dream_v2_20261001",
+      "fold": "dev0",
+      "round": 1,
+      "learned_observations": 16,
+      "pool": 129,
+      "winner": 0,
+      "retrospective_replay_gain": 0.0
+    },
+    {
+      "version": "self_dream_v2_20261001",
+      "fold": "dev1",
+      "round": 0,
+      "learned_observations": 12,
+      "pool": 134,
+      "winner": 0,
+      "retrospective_replay_gain": 0.0
+    },
+    {
+      "version": "self_dream_v2_20261001",
+      "fold": "dev1",
+      "round": 1,
+      "learned_observations": 16,
+      "pool": 124,
+      "winner": 25,
+      "retrospective_replay_gain": 0.007421653452254873
+    },
+    {
+      "version": "self_dream_v2_20261001",
+      "fold": "dev2",
+      "round": 0,
+      "learned_observations": 12,
+      "pool": 131,
+      "winner": 55,
+      "retrospective_replay_gain": 0.003219630499984305
+    },
+    {
+      "version": "self_dream_v2_20261001",
+      "fold": "dev2",
+      "round": 1,
+      "learned_observations": 16,
+      "pool": 112,
+      "winner": 2,
+      "retrospective_replay_gain": 0.0015357251000125416
+    }
+  ],
+  "search_details": [
+    {
+      "fold": "dev0",
+      "new_independent_function_trials": 2,
+      "warm_observed_nodes": 12,
+      "new_observed_nodes": 8
+    },
+    {
+      "fold": "dev1",
+      "new_independent_function_trials": 2,
+      "warm_observed_nodes": 12,
+      "new_observed_nodes": 8
+    },
+    {
+      "fold": "dev2",
+      "new_independent_function_trials": 2,
+      "warm_observed_nodes": 12,
+      "new_observed_nodes": 8
+    }
+  ],
+  "peak_parallel_workers": 12,
+  "source_snapshot_integrity_verified": true,
+  "model_replays_exact": true,
+  "no_external_weights_data_API_RL_or_test": true,
+  "submission_created": false,
+  "T2_untouched": true,
+  "tasks_running": false,
+  "limitations": [
+    "All outer folds are historically reused development rows; no pristine confirmation or extra-seed confirmation.",
+    "No equal-budget random/static-policy control, so policy efficiency improvement is not established.",
+    "Prefix replay views are correlated views of a realized tree, not independent new worlds.",
+    "The local model can compose a finite grammar; Codex supplies new primitives and code edits. It is not an open-edit source-authoring LLM.",
+    "Noise/cost diagnostics and parent-specific failure memory are implemented; full paper selection/calibration/pruner is not reproduced.",
+    "R1 global edit blacklist narrowed valid exploration; actual model scores remain valid, but its search restriction was corrected in v2."
+  ],
+  "next_hypothesis_not_run": "Use a genuinely FIT-local T2 recipe as an anchor inside nested search, then test conditional function residuals. Never use a full-data checkpoint or parent predictions trained on nested queries."
+}
