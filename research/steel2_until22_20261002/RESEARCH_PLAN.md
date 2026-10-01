@@ -88,3 +88,7 @@ REVIEW_03 motivates per-expert physical Time supervision on13 actual fit-local w
 ## Fifth batch: labeled relation Attention
 
 Fourth-batch results are tiny/mixed; corrected pooled control is slightly positive on two folds and epoch0 on the third, not enough to support a breakthrough. REVIEW_04 changes the learned representation to fit-only labeled row context with nonlinear query-to-neighbor value transfer, rather than just geometric label averaging or warm-member fine-tuning. Attention+jointPC and a weighted-mean control receive matched budget. The label context is fit-only OOF residual data; own-row residuals are masked in training. This builds on primary TabR context ideas, but is a new self-written experiment with no external weights or data. No accuracy claim is made before its real outputs.
+
+## Sixth batch: new fit-input learning signal
+
+Codex implemented the proposal after reviewing all60 completed runs. Before fitting OOF residuals, the new encoder learns whole-field masked reconstruction using only its current fit inputs. The12 frozen runs isolate masked representation learning, encoder adaptation and jointPC; a frozen random-encoder control provides the origin comparison. Fixed100-epoch pretraining uses no query features or labels and is repeated on outer refit fit inputs. Separate reconstruction curves and initializer hashes are retained. Six mechanism/scope/reload tests passed; accuracy unknown. This is feedback-driven structural/supervision work, not a claim of a full autonomous paper system.

@@ -23,7 +23,7 @@ def collect():
     paths.append(transport_copy)
     for name in ('RESEARCH_PLAN.md','NEXT_PROPOSAL.md','SUPERVISOR.txt','SETTINGS.json','HISTORY_REVIEW.json','REVIEW_01.json','REVIEW_02.json','REVIEW_03.json','REVIEW_04.json','REVIEW_05.json',
                  'LOCAL_RESULTS_SUMMARY.json','BATCH_01_PROPOSAL.json','BATCH_02_PROPOSAL.json','BATCH_03_PROPOSAL.json',
-                 'BATCH_04_PROPOSAL.json','BATCH_05_PROPOSAL.json','POLICY_STATE.json','CURRENT_STATE.md','TEST_REPORT.json','INPUT_AUDIT.json'):
+                 'BATCH_04_PROPOSAL.json','BATCH_05_PROPOSAL.json','BATCH_06_PROPOSAL.json','POLICY_STATE.json','CURRENT_STATE.md','TEST_REPORT.json','INPUT_AUDIT.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
     for path in sorted(set(paths)):
