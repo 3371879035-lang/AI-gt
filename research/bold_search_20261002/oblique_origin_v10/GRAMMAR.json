@@ -1,0 +1,103 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "oblique_pursuit"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "oblique_pursuit"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "oblique_pursuit"
+  },
+  {
+    "max_steps": 4,
+    "irls_passes": 4,
+    "corrective_sweeps": 2,
+    "initial_direction_cap": 4,
+    "smooth_absolute_tau": 0.02,
+    "ridge": 0.0002,
+    "roughness": 0.0001,
+    "term_penalty": 0.0002,
+    "id": "P_axis_direct",
+    "kind": "direct",
+    "mode": "axis",
+    "mechanism": "FIT-selected axes; identical natural spline and coefficient solver",
+    "line": "oblique_pursuit",
+    "method": "oblique_pursuit"
+  },
+  {
+    "max_steps": 4,
+    "irls_passes": 4,
+    "corrective_sweeps": 2,
+    "initial_direction_cap": 4,
+    "smooth_absolute_tau": 0.02,
+    "ridge": 0.0002,
+    "roughness": 0.0001,
+    "term_penalty": 0.0002,
+    "id": "P_fixed_pca_direct",
+    "kind": "direct",
+    "mode": "fixed_pca",
+    "mechanism": "FIT PCA directions fixed; identical spline capacity",
+    "line": "oblique_pursuit",
+    "method": "oblique_pursuit"
+  },
+  {
+    "max_steps": 4,
+    "irls_passes": 4,
+    "corrective_sweeps": 2,
+    "initial_direction_cap": 4,
+    "smooth_absolute_tau": 0.02,
+    "ridge": 0.0002,
+    "roughness": 0.0001,
+    "term_penalty": 0.0002,
+    "id": "P_learned_stagewise",
+    "kind": "direct",
+    "mode": "stagewise",
+    "mechanism": "New oblique ridge optimized; previous directions frozen",
+    "line": "oblique_pursuit",
+    "method": "oblique_pursuit"
+  },
+  {
+    "max_steps": 4,
+    "irls_passes": 4,
+    "corrective_sweeps": 2,
+    "initial_direction_cap": 4,
+    "smooth_absolute_tau": 0.02,
+    "ridge": 0.0002,
+    "roughness": 0.0001,
+    "term_penalty": 0.0002,
+    "id": "P_learned_corrective",
+    "kind": "direct",
+    "mode": "corrective",
+    "mechanism": "Previous/new oblique directions and all coefficients revisited",
+    "line": "oblique_pursuit",
+    "method": "oblique_pursuit"
+  },
+  {
+    "max_steps": 4,
+    "irls_passes": 4,
+    "corrective_sweeps": 2,
+    "initial_direction_cap": 4,
+    "smooth_absolute_tau": 0.02,
+    "ridge": 0.0002,
+    "roughness": 0.0001,
+    "term_penalty": 0.0002,
+    "id": "P_T2_residual",
+    "kind": "residual",
+    "mode": "corrective",
+    "mechanism": "Lawful T2 original-unit offset with genuine learned oblique ridges",
+    "line": "oblique_pursuit",
+    "method": "oblique_pursuit"
+  }
+]

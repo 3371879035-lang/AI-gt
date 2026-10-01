@@ -1,0 +1,144 @@
+{
+  "schema": "source-ready-engineering-only-v1",
+  "created_at": "2026-10-02T04:49:35.610142+08:00",
+  "status": "READY_FOR_ROOT_REVIEW_NOT_FROZEN_NOT_REAL_TRAINED",
+  "test_command": "D:\\python\\python.exe -X utf8 -B D:\\AI+钢铁\\research\\bold_search_20261002\\oblique_pursuit_v10\\test_model.py",
+  "tests_passed": 13,
+  "synthetic_test_elapsed_seconds": 0.669,
+  "official_data_read": false,
+  "official_training_started": false,
+  "matched_local_control_run": false,
+  "full_export_created": false,
+  "query_labels_in_optimizer": false,
+  "external_weights_or_data": false,
+  "files": {
+    "model.py": {
+      "sha256": "2dc6cf94ad2f5b02a9e49ab92400d5541d71e341ac1242148bfccc8e29863ab2",
+      "bytes": 18143
+    },
+    "test_model.py": {
+      "sha256": "91227b7ebcb532b0b8f163c32c2ea5a1f28c7feb22f91cf0d6a1a99c06efe36c",
+      "bytes": 8211
+    },
+    "METHOD.md": {
+      "sha256": "3e920d99f0a292c2ee44d552ecc6a1271c4529196a63a373e733fdba19b94a7d",
+      "bytes": 10613
+    }
+  },
+  "recommended_configs": [
+    {
+      "max_steps": 4,
+      "irls_passes": 4,
+      "corrective_sweeps": 2,
+      "initial_direction_cap": 4,
+      "smooth_absolute_tau": 0.02,
+      "ridge": 0.0002,
+      "roughness": 0.0001,
+      "term_penalty": 0.0002,
+      "id": "P_axis_direct",
+      "kind": "direct",
+      "mode": "axis",
+      "mechanism": "FIT-selected axes; identical natural spline and coefficient solver"
+    },
+    {
+      "max_steps": 4,
+      "irls_passes": 4,
+      "corrective_sweeps": 2,
+      "initial_direction_cap": 4,
+      "smooth_absolute_tau": 0.02,
+      "ridge": 0.0002,
+      "roughness": 0.0001,
+      "term_penalty": 0.0002,
+      "id": "P_fixed_pca_direct",
+      "kind": "direct",
+      "mode": "fixed_pca",
+      "mechanism": "FIT PCA directions fixed; identical spline capacity"
+    },
+    {
+      "max_steps": 4,
+      "irls_passes": 4,
+      "corrective_sweeps": 2,
+      "initial_direction_cap": 4,
+      "smooth_absolute_tau": 0.02,
+      "ridge": 0.0002,
+      "roughness": 0.0001,
+      "term_penalty": 0.0002,
+      "id": "P_learned_stagewise",
+      "kind": "direct",
+      "mode": "stagewise",
+      "mechanism": "New oblique ridge optimized; previous directions frozen"
+    },
+    {
+      "max_steps": 4,
+      "irls_passes": 4,
+      "corrective_sweeps": 2,
+      "initial_direction_cap": 4,
+      "smooth_absolute_tau": 0.02,
+      "ridge": 0.0002,
+      "roughness": 0.0001,
+      "term_penalty": 0.0002,
+      "id": "P_learned_corrective",
+      "kind": "direct",
+      "mode": "corrective",
+      "mechanism": "Previous/new oblique directions and all coefficients revisited"
+    },
+    {
+      "max_steps": 4,
+      "irls_passes": 4,
+      "corrective_sweeps": 2,
+      "initial_direction_cap": 4,
+      "smooth_absolute_tau": 0.02,
+      "ridge": 0.0002,
+      "roughness": 0.0001,
+      "term_penalty": 0.0002,
+      "id": "P_T2_residual",
+      "kind": "residual",
+      "mode": "corrective",
+      "mechanism": "Lawful T2 original-unit offset with genuine learned oblique ridges"
+    }
+  ],
+  "api": {
+    "create": "create(cfg)",
+    "fit": "fit(x,y,selection=None,fixed=None,seed=0) -> steps:int,curves:list,parameters:dict",
+    "predict": "predict(x) -> positive finite n-by2 numpy",
+    "direct_input": "raw22; extra T2 slots are physically ignored",
+    "residual_input": "raw22 plus caller-proven lawful row-excluded T2 Iron and Time in columns22/23",
+    "fixed": "integer completed pursuit checkpoint; malformed selection physically ignored",
+    "runtime_dependencies": [
+      "numpy",
+      "threadpoolctl"
+    ],
+    "threads_per_fit": 1
+  },
+  "limits": [
+    "Source ready is not trained or confirmed performance.",
+    "Whole-history PPR homology unresolved for missing 2026-09-24 archive source.",
+    "Curve objective is smoothed original-unit normalized absolute error plus penalties, not exact official WMAPE.",
+    "No complete BPPR or variable-projection algorithm/theory claim.",
+    "Root must audit and freeze source before official-data refit.",
+    "Saved model removes raw FIT rows/labels; no query labels held."
+  ],
+  "metadata_flags": {
+    "direct_origin_reads_baseline_slots": "false for direct / true for residual",
+    "fixed_ignores_selection": true,
+    "selection_labels_in_optimizer": false,
+    "fitted_parameters_private": true
+  },
+  "objective_coefficients": {
+    "outputs_Q": 2,
+    "data": "mean(sqrt(error**2+tau**2))",
+    "coefficient_penalty": "sum(C*(R@C))/(2*Q)",
+    "IRLS_normal": "A.T@(W*A)/n + R",
+    "stationarity_test": "Converged tiny80passes + hand gradient and finite difference; actual recommended4passes remains approximate"
+  },
+  "required_next_step": "Root source review, actual samefold controls and independent freeze before any official-data training; do not publish trained directions/knots/coefficients.",
+  "root_independent_checks": {
+    "passed": true,
+    "tests": 13,
+    "errors": 0,
+    "failures": 0,
+    "actual_unittest_seconds": 0.624,
+    "command": "D:\\python\\python.exe -X utf8 -B -m unittest test_model -v",
+    "scope": "actual independently executed synthetic isolation/numerical checks; no efficacy claim"
+  }
+}

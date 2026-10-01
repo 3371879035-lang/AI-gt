@@ -1,10 +1,14 @@
 {
   "schema": "bounded-oblique-origin-proposal-v1",
   "created_at": "2026-10-02T04:38:40.639554+08:00",
-  "status": "PROPOSAL_ONLY_NOT_IMPLEMENTED_OR_TRAINED",
+  "status": "IMPLEMENTED_SOURCE_ONLY_NOT_FROZEN_NOT_REAL_TRAINED",
   "workspace": "D:\\AI+钢铁",
   "changed_paths": [
-    "D:\\AI+钢铁\\research\\bold_search_20261002\\OBLIQUE_ORIGIN_PROPOSAL.json"
+    "D:\\AI+钢铁\\research\\bold_search_20261002\\OBLIQUE_ORIGIN_PROPOSAL.json",
+    "D:\\AI+钢铁\\research\\bold_search_20261002\\oblique_pursuit_v10\\model.py",
+    "D:\\AI+钢铁\\research\\bold_search_20261002\\oblique_pursuit_v10\\test_model.py",
+    "D:\\AI+钢铁\\research\\bold_search_20261002\\oblique_pursuit_v10\\METHOD.md",
+    "D:\\AI+钢铁\\research\\bold_search_20261002\\oblique_pursuit_v10\\READY.json"
   ],
   "new_training_started": false,
   "process_inventory_or_interference": false,
@@ -406,11 +410,11 @@
     "finite_budget": {
       "max_ridge_terms": 4,
       "basis_per_direction": 4,
-      "corrective_sweeps_per_birth": 3,
-      "direction_trials_per_sweep": 8,
+      "corrective_sweeps_per_birth": 2,
+      "direction_trials_per_visited_term_per_sweep": 4,
       "IRLS_passes_per_refit": 4,
       "workers_threads_each": 1,
-      "epoch_step_semantics": "Completed full birth/corrective checkpoint, not individual arbitrary optimizer epoch."
+      "epoch_step_semantics": "Completed birth/corrective/prune checkpoint."
     },
     "parameter_budget": "Shared4 directions have at most88 direction coordinates and a few dozen spline/linear coefficients per head; separate-head variant doubles direction capacity and must be reported. No dense universal deep hidden stack or N-squared query context.",
     "CPU_feasibility": "NumPy n-by-small-basis matrix products and small linear solves, with bounded sphere-direction trials. Feasibility is a complexity argument; wall-clock on actual2754 FIT rows is unmeasured until a bounded actual smoke run. No performance or timing guarantee.",
@@ -419,33 +423,33 @@
   "minimal_recipe_grammar": [
     {
       "id": "P_actual_T2",
-      "role": "strong matching baseline only",
-      "model": "existing actual lawful samefold T2 control; no refit change in this subtask"
+      "role": "External strong control; root integrates existing lawful exact predictions",
+      "implemented_in_this_module": false
     },
     {
-      "id": "P_axis_spline",
-      "role": "axis-aligned function-capacity control",
-      "model": "Four FIT-selected coordinate axes with same spline/global coefficient solver; never optimize directions"
+      "id": "P_axis_direct",
+      "role": "FIT-selected axes; identical natural spline and coefficient solver",
+      "implemented_in_this_module": true
     },
     {
-      "id": "P_fixed_pca",
-      "role": "fixed mixed-direction control",
-      "model": "Four FIT PCA directions with same spline/global coefficient solver; directions frozen"
+      "id": "P_fixed_pca_direct",
+      "role": "FIT PCA directions fixed; identical spline capacity",
+      "implemented_in_this_module": true
     },
     {
-      "id": "P_pursuit_stagewise",
-      "role": "learned direction origin",
-      "model": "FIT optimize each new direction and spline; freeze preceding directions after birth; globally refit coefficients"
+      "id": "P_learned_stagewise",
+      "role": "New oblique ridge optimized; previous directions frozen",
+      "implemented_in_this_module": true
     },
     {
-      "id": "P_pursuit_corrective",
-      "role": "target proposed mechanism",
-      "model": "Same starting candidates and spline capacity as stagewise; joint backfitting updates older directions/functions after each birth"
+      "id": "P_learned_corrective",
+      "role": "Previous/new oblique directions and all coefficients revisited",
+      "implemented_in_this_module": true
     },
     {
-      "id": "P_pursuit_task_heads",
-      "role": "different target factorization",
-      "model": "Independent FIT oblique direction sets for Iron and Time, identical finite basis/search limits per head; explicit larger parameter count"
+      "id": "P_T2_residual",
+      "role": "Lawful T2 original-unit offset with genuine learned oblique ridges",
+      "implemented_in_this_module": true
     }
   ],
   "why_controls_answer_the_question": [
@@ -581,5 +585,153 @@
       "bytes": 144464
     }
   ],
-  "output_scope": "This JSON only. No model implementation, training, pipeline launch, model/data export, Git mutation or submission produced in this task."
+  "output_scope": "Only this proposal plus oblique_pursuit_v10/{model.py,test_model.py,METHOD.md,READY.json} updated under root authorization. No official data training, root pipeline/process/Git modifications or submission.",
+  "implementation_update_at": "2026-10-02T04:49:35.610142+08:00",
+  "initial_proposal_status": "Original version was proposal-only before root separately authorized source preparation.",
+  "actual_implemented_grammar": [
+    {
+      "id": "P_axis_direct",
+      "kind": "direct",
+      "mode": "axis",
+      "mechanism": "FIT-selected axes; identical natural spline and coefficient solver",
+      "config": {
+        "max_steps": 4,
+        "irls_passes": 4,
+        "corrective_sweeps": 2,
+        "initial_direction_cap": 4,
+        "smooth_absolute_tau": 0.02,
+        "ridge": 0.0002,
+        "roughness": 0.0001,
+        "term_penalty": 0.0002,
+        "id": "P_axis_direct",
+        "kind": "direct",
+        "mode": "axis",
+        "mechanism": "FIT-selected axes; identical natural spline and coefficient solver"
+      }
+    },
+    {
+      "id": "P_fixed_pca_direct",
+      "kind": "direct",
+      "mode": "fixed_pca",
+      "mechanism": "FIT PCA directions fixed; identical spline capacity",
+      "config": {
+        "max_steps": 4,
+        "irls_passes": 4,
+        "corrective_sweeps": 2,
+        "initial_direction_cap": 4,
+        "smooth_absolute_tau": 0.02,
+        "ridge": 0.0002,
+        "roughness": 0.0001,
+        "term_penalty": 0.0002,
+        "id": "P_fixed_pca_direct",
+        "kind": "direct",
+        "mode": "fixed_pca",
+        "mechanism": "FIT PCA directions fixed; identical spline capacity"
+      }
+    },
+    {
+      "id": "P_learned_stagewise",
+      "kind": "direct",
+      "mode": "stagewise",
+      "mechanism": "New oblique ridge optimized; previous directions frozen",
+      "config": {
+        "max_steps": 4,
+        "irls_passes": 4,
+        "corrective_sweeps": 2,
+        "initial_direction_cap": 4,
+        "smooth_absolute_tau": 0.02,
+        "ridge": 0.0002,
+        "roughness": 0.0001,
+        "term_penalty": 0.0002,
+        "id": "P_learned_stagewise",
+        "kind": "direct",
+        "mode": "stagewise",
+        "mechanism": "New oblique ridge optimized; previous directions frozen"
+      }
+    },
+    {
+      "id": "P_learned_corrective",
+      "kind": "direct",
+      "mode": "corrective",
+      "mechanism": "Previous/new oblique directions and all coefficients revisited",
+      "config": {
+        "max_steps": 4,
+        "irls_passes": 4,
+        "corrective_sweeps": 2,
+        "initial_direction_cap": 4,
+        "smooth_absolute_tau": 0.02,
+        "ridge": 0.0002,
+        "roughness": 0.0001,
+        "term_penalty": 0.0002,
+        "id": "P_learned_corrective",
+        "kind": "direct",
+        "mode": "corrective",
+        "mechanism": "Previous/new oblique directions and all coefficients revisited"
+      }
+    },
+    {
+      "id": "P_T2_residual",
+      "kind": "residual",
+      "mode": "corrective",
+      "mechanism": "Lawful T2 original-unit offset with genuine learned oblique ridges",
+      "config": {
+        "max_steps": 4,
+        "irls_passes": 4,
+        "corrective_sweeps": 2,
+        "initial_direction_cap": 4,
+        "smooth_absolute_tau": 0.02,
+        "ridge": 0.0002,
+        "roughness": 0.0001,
+        "term_penalty": 0.0002,
+        "id": "P_T2_residual",
+        "kind": "residual",
+        "mode": "corrective",
+        "mechanism": "Lawful T2 original-unit offset with genuine learned oblique ridges"
+      }
+    }
+  ],
+  "deferred_not_implemented": [
+    "P_pursuit_task_heads: independent direction sets per target are proposed only; current all5 configurations use shared directions with separate output coefficients.",
+    "Bayesian posterior/MCMC, R SMART, complete Grassmann variable projection are not implemented."
+  ],
+  "implementation_files": {
+    "model.py": {
+      "sha256": "2dc6cf94ad2f5b02a9e49ab92400d5541d71e341ac1242148bfccc8e29863ab2",
+      "bytes": 18143
+    },
+    "test_model.py": {
+      "sha256": "91227b7ebcb532b0b8f163c32c2ea5a1f28c7feb22f91cf0d6a1a99c06efe36c",
+      "bytes": 8211
+    },
+    "METHOD.md": {
+      "sha256": "3e920d99f0a292c2ee44d552ecc6a1271c4529196a63a373e733fdba19b94a7d",
+      "bytes": 10613
+    }
+  },
+  "source_ready_manifest": {
+    "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\oblique_pursuit_v10\\READY.json",
+    "sha256": "36511d12fb902db0019b2bcd3fc87b8f44cad909781d31180d8097d94cfdd4d8"
+  },
+  "tests_actual": {
+    "passed": 13,
+    "data": "Tiny generated synthetic arrays; no official raw rows read",
+    "seconds": 0.669,
+    "objective_stationarity": "Penalty factor corrected to 1/(2*Q), converged synthetic normal-equation hand-gradient/finite-difference test passed. Actual4-pass IRLS remains approximate.",
+    "accepted_objective_monotonic": "All recorded born/update/prune accepted steps on tiny capability check decrease actual penalized FIT objective."
+  },
+  "V9_parent_handoff_not_independently_reviewed": {
+    "status": "Parent reports completed24inner+20blind0failed with6oldTT controls exact; no independent representative-curve audit in this subtask.",
+    "orthogonal_direct_outer_delta_vs_old_TT": [
+      0.908,
+      0.04,
+      1.06977
+    ],
+    "outer_deficits_vs_stronger_matching_ancestors": [
+      -0.73396,
+      -0.77098,
+      -0.84052
+    ],
+    "residual_inner": "All selected step0",
+    "interpretation": "New function coordinates may beat weak tensor ancestor while still failing strong controls; not evidence that more rank/epochs fix it."
+  }
 }

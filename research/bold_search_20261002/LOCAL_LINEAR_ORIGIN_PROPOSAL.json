@@ -1,0 +1,97 @@
+{
+  "schema": "local_linear_origin_proposal_v1",
+  "created": "2026-10-02T05:05:23.201590+08:00",
+  "status": "proposed_next_structure_not_trained",
+  "actual_parent_feedback_sha256": "821de9fa41df1a1c1d8dd1763554adfe25d80fec7e98903413b41f971a7bf0b9",
+  "actual_curves_sha256": "7f2254cadb774c6428789afcf9dc3f87454322bc5012605e708eff85eb69b090",
+  "actual_negative_evidence": {
+    "all44_reviewed": true,
+    "failed": 0,
+    "winner_vs_strong_parent": 0,
+    "corrective_vs_strong_parent": [
+      -2.4617362001387164,
+      -2.8182927443555172,
+      -2.558005118215277
+    ],
+    "residual_selected_steps": [
+      0,
+      0,
+      0
+    ],
+    "corrective_vs_axis": [
+      1.039794086137249,
+      0.8426956346167458,
+      1.83695208193447
+    ],
+    "causal_limit": "Directions do change and beat fixed axes/PCA. FIT and selection both remain well below strong parent; this is not a diagnosis that overfitting alone or low direction count explains everything. All residual paths have no born terms."
+  },
+  "primary_sources": [
+    {
+      "title": "Local Linear Forests",
+      "url": "https://arxiv.org/abs/1807.11408",
+      "read_scope": "Primary abstract retrieved; adaptive forest weights paired with local linear adjustments. No theorem transfer to this adaptation."
+    },
+    {
+      "title": "grf official local-linear prediction documentation",
+      "url": "https://grf-labs.github.io/grf/reference/predict.ll_regression_forest.html",
+      "read_scope": "Official local weighted linear prediction and regularization documentation; no R runtime or pretrained component required."
+    }
+  ],
+  "historical_homology": {
+    "scope": "D:/AI+钢铁/research .py, METHOD.md, PROPOSAL/REVIEW text only; no Steel1/2",
+    "patterns": [
+      "LocalLinearForest",
+      "local.linear.forest",
+      "local linear forest",
+      "ll_regression_forest",
+      "局部线性森林",
+      "局部线性校正"
+    ],
+    "rg_exit1_no_matches": true,
+    "old_actual_source": "honest_residual_v5/model.py",
+    "old_mechanism": "Honest tree weights + empirical conditional median; all actual estimation samples contribute leaf mass. No slopes or centered local linear solve.",
+    "global_novelty_claim": false
+  },
+  "new_mechanism": {
+    "neighborhood": "Reuse audited source grow_tree with FIT-only partition/estimation split and feature-coverage backoff; same actual tree seeds for paired constant-mean vs linear residual controls.",
+    "prediction": "Query-centered weighted ridge fit from FIT estimation supports; solve local intercept and slopes, compare original-unit squared and fixed finite smooth-L1 estimators.",
+    "conditioning": "Direct: raw22 only, physically ignore last2 slots. Residual: raw22 and caller-audited FIT-row-excluded T2 values; query T2 same FIT teacher.",
+    "origins": [
+      "independent direct local-linear L2 both-targets",
+      "T2 Time local-constant mean mechanism control",
+      "T2 Time local-linear L2",
+      "T2 Time local-linear smooth-L1",
+      "T2 both-targets local-linear smooth-L1"
+    ],
+    "bounds": "One fixed16-tree new-family budget, same minleaf/seeds and local-solver ridge per mechanism; no lambda/treecount/seed sweep. Own-inner selects complete0/4/8/12/16 tree checkpoints before outer.",
+    "control": "Actual T2 and actual stronger time/dual magnitude forests retain their original32-tree recipe; compare matched weighted-mean vs L2-linear within new family to isolate slope effect. Different estimator/target origins remain distinct.",
+    "original_unit_scales": "FIT target means; fixed positivity guard; local neighbor weights query-dependent, but all statistics, targets and trained forests remain FIT-only."
+  },
+  "required_checks": [
+    "Forest kernel weights sum1, nonnegative, estimation support cannot include partition index of same tree.",
+    "Query-centered ridge matches manual normal equations and reproduces an affine synthetic response with declared ridge tolerance.",
+    "Constant mean and local-linear controls have identical trees/supports/weight arrays.",
+    "Robust solver finiteIRLS matches declared manual objective/updates, never claim exact-L1.",
+    "Direct ignores NaN last2slots; residual0 exactT2; fixed physically ignores malformed selection.",
+    "Selection feature/label perturbation cannot change full FIT tree sequence or preprocessing before checkpoint selection.",
+    "Saved query predictions exact, row reorder/single-query predict consistent, all outputs finitepositive.",
+    "Bounded caller provenance/source hash + actual historical controls exact before outer truth evaluation."
+  ],
+  "evaluation": {
+    "own_fold_inner_only_policy_reward": true,
+    "query_truth_absent_from_worker": true,
+    "outer_after_source_config_count_freeze": true,
+    "original689_not_exploration_reward": true,
+    "development_folds_reused": true,
+    "official_score_used": false,
+    "C063_control_source_missing": true,
+    "no_public_rows_labels_modelweights": true
+  },
+  "limitations": [
+    "New structure proposed, not already evaluated.",
+    "Honesty is conditional on upstream frozen OOF; no end-to-end GRF inference guarantees.",
+    "Public aggregate review must exclude all fitted slope matrices/neighbor labels/row data.",
+    "Smooth-L1 local forest is an adaptation, not the cited mean-estimation theorem.",
+    "If no strong-parent gain, change structure rather than sweep lambda/seeds/tree count."
+  ]
+}

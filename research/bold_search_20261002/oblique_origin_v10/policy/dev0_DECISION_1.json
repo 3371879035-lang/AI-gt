@@ -1,0 +1,80 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_P_axis_direct_dev0",
+    "inner_P_fixed_pca_direct_dev0",
+    "inner_P_learned_corrective_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.13337580526777712,
+    -0.13337580526775972,
+    -0.4257042860028371,
+    -0.8386816127461585,
+    0.0,
+    -1.232991275522651,
+    -1.2329912755226442,
+    0.0,
+    0.17221455559597107,
+    0.17025195127769657
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_corrective_direct_origin_and_fixed_direction_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "max_steps": 4,
+        "irls_passes": 4,
+        "corrective_sweeps": 2,
+        "initial_direction_cap": 4,
+        "smooth_absolute_tau": 0.02,
+        "ridge": 0.0002,
+        "roughness": 0.0001,
+        "term_penalty": 0.0002,
+        "id": "P_learned_stagewise",
+        "kind": "direct",
+        "mode": "stagewise",
+        "mechanism": "New oblique ridge optimized; previous directions frozen",
+        "line": "oblique_pursuit",
+        "method": "oblique_pursuit"
+      },
+      "expected": -2.732734161580832,
+      "uncertainty": 1.0399515817868494,
+      "ucb": -1.6927825797939826
+    },
+    {
+      "config": {
+        "max_steps": 4,
+        "irls_passes": 4,
+        "corrective_sweeps": 2,
+        "initial_direction_cap": 4,
+        "smooth_absolute_tau": 0.02,
+        "ridge": 0.0002,
+        "roughness": 0.0001,
+        "term_penalty": 0.0002,
+        "id": "P_T2_residual",
+        "kind": "residual",
+        "mode": "corrective",
+        "mechanism": "Lawful T2 original-unit offset with genuine learned oblique ridges",
+        "line": "oblique_pursuit",
+        "method": "oblique_pursuit"
+      },
+      "expected": -2.732734161580832,
+      "uncertainty": 1.0399515817868494,
+      "ucb": -1.6927825797939826
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "P_learned_stagewise"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

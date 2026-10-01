@@ -1,0 +1,60 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_P_axis_direct_dev0",
+    "inner_P_fixed_pca_direct_dev0",
+    "inner_P_learned_corrective_dev0",
+    "inner_P_learned_stagewise_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.13376545383072452,
+    -0.13376545383072397,
+    -0.4183455272186375,
+    -0.8313228539619644,
+    -0.0993215329628936,
+    -1.236648944290989,
+    -1.2366489442910096,
+    0.0,
+    0.17271732793526318,
+    0.17075472361699018
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_corrective_direct_origin_and_fixed_direction_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "max_steps": 4,
+        "irls_passes": 4,
+        "corrective_sweeps": 2,
+        "initial_direction_cap": 4,
+        "smooth_absolute_tau": 0.02,
+        "ridge": 0.0002,
+        "roughness": 0.0001,
+        "term_penalty": 0.0002,
+        "id": "P_T2_residual",
+        "kind": "residual",
+        "mode": "corrective",
+        "mechanism": "Lawful T2 original-unit offset with genuine learned oblique ridges",
+        "line": "oblique_pursuit",
+        "method": "oblique_pursuit"
+      },
+      "expected": -2.7408287962434468,
+      "uncertainty": 1.0372451531527045,
+      "ucb": -1.7035836430907423
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "P_T2_residual"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
