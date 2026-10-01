@@ -1,0 +1,14 @@
+[
+  {"id":"M_single","line":"tabm","members":1,"coords":"independent","max_steps":250,"width":96,"batch_size":128,"dropout":0.05,"check_every":5},
+  {"id":"M_shared","line":"tabm","members":8,"coords":"independent","max_steps":250,"width":96,"batch_size":128,"dropout":0.05,"check_every":5},
+  {"id":"M_piecewise","line":"tabm","members":8,"piecewise":true,"coords":"independent","max_steps":250,"width":96,"batch_size":128,"dropout":0.05,"check_every":5},
+  {"id":"M_joint","line":"tabm","members":8,"coords":"joint","max_steps":250,"width":96,"batch_size":128,"dropout":0.05,"check_every":5},
+  {"id":"F_fixed","line":"rfm","mode":"fixed","kernel":"laplace","iterations":5},
+  {"id":"F_full","line":"rfm","mode":"full","kernel":"laplace","iterations":5},
+  {"id":"F_diagonal","line":"rfm","mode":"diagonal","kernel":"laplace","iterations":5},
+  {"id":"F_coupled","line":"rfm","mode":"coupled","kernel":"laplace","iterations":5},
+  {"id":"K_gaussian","line":"robust_kernel","method":"gaussian_control","kernel":"imq","order":2,"coupling":"learned","max_steps":100},
+  {"id":"K_student","line":"robust_kernel","method":"student_joint","kernel":"imq","order":2,"coupling":"learned","max_steps":100},
+  {"id":"K_wmape","line":"robust_kernel","method":"wmape_decode","kernel":"imq","order":2,"coupling":"learned","max_steps":100},
+  {"id":"K_time_only","line":"robust_kernel","method":"time_student","kernel":"imq","order":2,"coupling":"learned","max_steps":100}
+]

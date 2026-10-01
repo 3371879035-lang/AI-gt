@@ -1,0 +1,306 @@
+{
+  "selected": [
+    {
+      "fold": "dev0",
+      "line": "tabm",
+      "role": "winner",
+      "source_job": "inner_M_piecewise_dev0",
+      "config": {
+        "id": "M_piecewise",
+        "line": "tabm",
+        "members": 8,
+        "piecewise": true,
+        "coords": "independent",
+        "max_steps": 250,
+        "width": 96,
+        "batch_size": 128,
+        "dropout": 0.05,
+        "check_every": 5
+      },
+      "steps": 45
+    },
+    {
+      "fold": "dev0",
+      "line": "tabm",
+      "role": "control",
+      "source_job": "inner_M_single_dev0",
+      "config": {
+        "id": "M_single",
+        "line": "tabm",
+        "members": 1,
+        "coords": "independent",
+        "max_steps": 250,
+        "width": 96,
+        "batch_size": 128,
+        "dropout": 0.05,
+        "check_every": 5
+      },
+      "steps": 130
+    },
+    {
+      "fold": "dev0",
+      "line": "rfm",
+      "role": "winner",
+      "source_job": "inner_F_diagonal_dev0",
+      "config": {
+        "id": "F_diagonal",
+        "line": "rfm",
+        "mode": "diagonal",
+        "kernel": "laplace",
+        "iterations": 5
+      },
+      "steps": 2
+    },
+    {
+      "fold": "dev0",
+      "line": "rfm",
+      "role": "control",
+      "source_job": "inner_F_fixed_dev0",
+      "config": {
+        "id": "F_fixed",
+        "line": "rfm",
+        "mode": "fixed",
+        "kernel": "laplace",
+        "iterations": 5
+      },
+      "steps": 1
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_kernel",
+      "role": "winner",
+      "source_job": "inner_K_gaussian_dev0",
+      "config": {
+        "id": "K_gaussian",
+        "line": "robust_kernel",
+        "method": "gaussian_control",
+        "kernel": "imq",
+        "order": 2,
+        "coupling": "learned",
+        "max_steps": 100
+      },
+      "steps": 100
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_kernel",
+      "role": "control",
+      "source_job": "inner_K_gaussian_dev0",
+      "config": {
+        "id": "K_gaussian",
+        "line": "robust_kernel",
+        "method": "gaussian_control",
+        "kernel": "imq",
+        "order": 2,
+        "coupling": "learned",
+        "max_steps": 100
+      },
+      "steps": 100
+    },
+    {
+      "fold": "dev1",
+      "line": "tabm",
+      "role": "winner",
+      "source_job": "inner_M_piecewise_dev1",
+      "config": {
+        "id": "M_piecewise",
+        "line": "tabm",
+        "members": 8,
+        "piecewise": true,
+        "coords": "independent",
+        "max_steps": 250,
+        "width": 96,
+        "batch_size": 128,
+        "dropout": 0.05,
+        "check_every": 5
+      },
+      "steps": 25
+    },
+    {
+      "fold": "dev1",
+      "line": "tabm",
+      "role": "control",
+      "source_job": "inner_M_single_dev1",
+      "config": {
+        "id": "M_single",
+        "line": "tabm",
+        "members": 1,
+        "coords": "independent",
+        "max_steps": 250,
+        "width": 96,
+        "batch_size": 128,
+        "dropout": 0.05,
+        "check_every": 5
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev1",
+      "line": "rfm",
+      "role": "winner",
+      "source_job": "inner_F_diagonal_dev1",
+      "config": {
+        "id": "F_diagonal",
+        "line": "rfm",
+        "mode": "diagonal",
+        "kernel": "laplace",
+        "iterations": 5
+      },
+      "steps": 2
+    },
+    {
+      "fold": "dev1",
+      "line": "rfm",
+      "role": "control",
+      "source_job": "inner_F_fixed_dev1",
+      "config": {
+        "id": "F_fixed",
+        "line": "rfm",
+        "mode": "fixed",
+        "kernel": "laplace",
+        "iterations": 5
+      },
+      "steps": 1
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_kernel",
+      "role": "winner",
+      "source_job": "inner_K_gaussian_dev1",
+      "config": {
+        "id": "K_gaussian",
+        "line": "robust_kernel",
+        "method": "gaussian_control",
+        "kernel": "imq",
+        "order": 2,
+        "coupling": "learned",
+        "max_steps": 100
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_kernel",
+      "role": "control",
+      "source_job": "inner_K_gaussian_dev1",
+      "config": {
+        "id": "K_gaussian",
+        "line": "robust_kernel",
+        "method": "gaussian_control",
+        "kernel": "imq",
+        "order": 2,
+        "coupling": "learned",
+        "max_steps": 100
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev2",
+      "line": "tabm",
+      "role": "winner",
+      "source_job": "inner_M_piecewise_dev2",
+      "config": {
+        "id": "M_piecewise",
+        "line": "tabm",
+        "members": 8,
+        "piecewise": true,
+        "coords": "independent",
+        "max_steps": 250,
+        "width": 96,
+        "batch_size": 128,
+        "dropout": 0.05,
+        "check_every": 5
+      },
+      "steps": 40
+    },
+    {
+      "fold": "dev2",
+      "line": "tabm",
+      "role": "control",
+      "source_job": "inner_M_single_dev2",
+      "config": {
+        "id": "M_single",
+        "line": "tabm",
+        "members": 1,
+        "coords": "independent",
+        "max_steps": 250,
+        "width": 96,
+        "batch_size": 128,
+        "dropout": 0.05,
+        "check_every": 5
+      },
+      "steps": 130
+    },
+    {
+      "fold": "dev2",
+      "line": "rfm",
+      "role": "winner",
+      "source_job": "inner_F_diagonal_dev2",
+      "config": {
+        "id": "F_diagonal",
+        "line": "rfm",
+        "mode": "diagonal",
+        "kernel": "laplace",
+        "iterations": 5
+      },
+      "steps": 2
+    },
+    {
+      "fold": "dev2",
+      "line": "rfm",
+      "role": "control",
+      "source_job": "inner_F_fixed_dev2",
+      "config": {
+        "id": "F_fixed",
+        "line": "rfm",
+        "mode": "fixed",
+        "kernel": "laplace",
+        "iterations": 5
+      },
+      "steps": 1
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_kernel",
+      "role": "winner",
+      "source_job": "inner_K_gaussian_dev2",
+      "config": {
+        "id": "K_gaussian",
+        "line": "robust_kernel",
+        "method": "gaussian_control",
+        "kernel": "imq",
+        "order": 2,
+        "coupling": "learned",
+        "max_steps": 100
+      },
+      "steps": 100
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_kernel",
+      "role": "control",
+      "source_job": "inner_K_gaussian_dev2",
+      "config": {
+        "id": "K_gaussian",
+        "line": "robust_kernel",
+        "method": "gaussian_control",
+        "kernel": "imq",
+        "order": 2,
+        "coupling": "learned",
+        "max_steps": 100
+      },
+      "steps": 100
+    }
+  ],
+  "source_hashes": {
+    "common.py": "84a5a1465ea8c0dcc952e9a44494b6ef04a8ee4e7db6983ec559388382d25755",
+    "router.py": "1988e193843ae934348ac42f933806f0a9d4c3f2191dc91f4ff078d227606dd0",
+    "worker.py": "47b4af1cd7dea55209ef02f66afd770d962d953ed9e497a98b0fccb2aba5e25b",
+    "legacy_kernel.py": "d6e42f27eb3e26a3559bc16b84222eb21f5c9cb90fc4ae0e2528dbe11548c496",
+    "tabm_model.py": "c4c03ce1bb8ec291d015ad966c2409342ec6c2657745f331f8d5640af61d7a3c",
+    "rfm_model.py": "a2e6ab9b7410684ea64f7f5cfc16030c21421d498f2ac2d3d502971dfae14882",
+    "robust_kernel_model.py": "24f0d5a52af37b0ebed653d6cfb915d6e3a849cf5540364cff9f8f29e6c3735c"
+  },
+  "graph_and_epoch_frozen_before_outer": true,
+  "outer_worker_labels_absent": true
+}

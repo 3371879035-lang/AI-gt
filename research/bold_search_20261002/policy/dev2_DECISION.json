@@ -1,0 +1,123 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_F_fixed_dev2",
+    "inner_F_full_dev2",
+    "inner_K_gaussian_dev2",
+    "inner_K_student_dev2",
+    "inner_M_shared_dev2",
+    "inner_M_single_dev2"
+  ],
+  "posterior": [
+    -0.7313983793254138,
+    -0.14931383748885252,
+    -1.2328905834225519,
+    0.650806041585986,
+    0.0,
+    -0.007202923433710692,
+    0.0,
+    -0.10274088195187894,
+    -0.007202923433710623,
+    0.0,
+    0.0
+  ],
+  "ranking": [
+    {
+      "config": {
+        "id": "M_piecewise",
+        "line": "tabm",
+        "members": 8,
+        "piecewise": true,
+        "coords": "independent",
+        "max_steps": 250,
+        "width": 96,
+        "batch_size": 128,
+        "dropout": 0.05,
+        "check_every": 5
+      },
+      "expected": -0.8807122168142664,
+      "uncertainty": 1.0238255381830341,
+      "ucb": 0.14311332136876775
+    },
+    {
+      "config": {
+        "id": "M_joint",
+        "line": "tabm",
+        "members": 8,
+        "coords": "joint",
+        "max_steps": 250,
+        "width": 96,
+        "batch_size": 128,
+        "dropout": 0.05,
+        "check_every": 5
+      },
+      "expected": -0.887915140247977,
+      "uncertainty": 0.7688936432645879,
+      "ucb": -0.11902149698338915
+    },
+    {
+      "config": {
+        "id": "F_diagonal",
+        "line": "rfm",
+        "mode": "diagonal",
+        "kernel": "laplace",
+        "iterations": 5
+      },
+      "expected": -1.9642889627479656,
+      "uncertainty": 1.0420336591197084,
+      "ucb": -0.9222553036282573
+    },
+    {
+      "config": {
+        "id": "F_coupled",
+        "line": "rfm",
+        "mode": "coupled",
+        "kernel": "laplace",
+        "iterations": 5
+      },
+      "expected": -1.9642889627479656,
+      "uncertainty": 0.292974652040767,
+      "ucb": -1.6713143107071986
+    },
+    {
+      "config": {
+        "id": "K_time_only",
+        "line": "robust_kernel",
+        "method": "time_student",
+        "kernel": "imq",
+        "order": 2,
+        "coupling": "learned",
+        "max_steps": 100
+      },
+      "expected": -0.08779526117313849,
+      "uncertainty": 1.244294496269553,
+      "ucb": 1.1564992350964145
+    },
+    {
+      "config": {
+        "id": "K_wmape",
+        "line": "robust_kernel",
+        "method": "wmape_decode",
+        "kernel": "imq",
+        "order": 2,
+        "coupling": "learned",
+        "max_steps": 100
+      },
+      "expected": -0.08059233773942787,
+      "uncertainty": 1.0436210717520598,
+      "ucb": 0.9630287340126319
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "M_piecewise",
+      "F_diagonal",
+      "K_time_only"
+    ],
+    "batch_width": 3,
+    "stop_after_feedback_wave": 2,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
