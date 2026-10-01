@@ -12,3 +12,5 @@
 01:18补充（覆盖上段当前状态）：Sol首版已收取，7项teacher/worker隔离测试和34项策略回归通过，C010-C012曲线已审阅并记入C003_FACTOR_REVIEW.json；common/contrast缩放与纯旋转未改善，退出原配方。C004_teacher_energy.json的C013-C017已冻结并由同一daemon执行（01:18为4在训1排队，无重复daemon）。新结构为教师中心能量偏导监督及有界跨目标precision，普通蒸馏和force训练K0是必要控制，不当独立新世界。下一次检查读真实新results与分阶段曲线、同checkpoint K0/K1/K3，并与对应本地T2/W07比；所有新模块效果仍未知。selected_epochs仅最后物理阶段轮数，selected_iterations为各阶段总轮数，不能把前两阶段学习过但最后epoch0记成未训练。原snapshot不可变，禁止改在训job。停止时间仍10:00。
 
 01:32检查后覆盖：C013-C017全完成，阶段曲线和同权K0/K1/K3已写C004_TEACHER_REVIEW.json、登记reviewed_jobs。独立force学生比本地C002前版本提高0.405521分，但仍低于同折T2平均0.627363分，普通蒸馏降能量仍可能使任务更差；无可晋升候选。由Codex亲自实现两条结构变化：完整输入共享目标路径+候选目标依赖的组可靠性能量（PC/Attention深挖），以及独立的二阶正分母rational函数（与多项式匹配控制）。C005_reliable_and_rational.json共C018-C024七配置、一个seed、三旧开发fold，完整62项unittest通过后冻结入队；原snapshot未改，不另开daemon。下次首先读取这些真实新增结果，分别比较机制父及匹配本地T2/W07，解析多阶段总轮数，不能将控制/折/seed当独立世界。没有新训练结果就不提前判失败。截止10:00保持。
+
+截止后覆盖状态：本会话CLOSED，runner在10:00:12自动退出；dream-rsi-2已暂停。24模型配置×3旧开发折与3基准任务已完成，全部已审阅。用户报告半夜断网；约02:15后Codex未继续反馈排队，网络断开准确时刻未从本地日志独立验证。C006只有已实现/此前测试的代码及收尾保存的提案，无jobs、训练或验证成绩。不要重启daemon或在本关闭会话排队。下一次新研究需新的时间授权及会话目录，复用可审计源码/父协议而不伪称未触碰确认集。完整收尾见FINAL_REPORT_20261001.md/FINAL_STATE_20261001.json。

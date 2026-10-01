@@ -173,7 +173,24 @@ def fit_predict(config, x, y, parent, qx, qparent, names, seed,
         # Independent RNG/optimizer per phase makes selected-epoch outer replay
         # independent of discarded extra selection epochs in earlier phases.
         generator = torch.Generator().manual_seed(int(seed)+97+phase_index*1000)
-        optimizer = torch.optim.AdamW(model.network.parameters(), lr=float(config.get("lr", .002)),
+        # Restricted physical adaptation changes the learning mechanism while
+        # preserving every unselected parameter. All requires_grad flags stay
+        # on because inverse-state derivatives still need the frozen function.
+        # Clear every gradient each batch; only selected parameters are updated.
+        scope = config.get("physical_parameter_scope", "all") if phase == "physical" else "all"
+        if scope not in ("all", "readout", "target_heads"):
+            raise ValueError("Unknown physical parameter scope")
+        if scope == "all":
+            trainable = list(model.network.parameters())
+        else:
+            prefixes = ("initial_head.",)
+            if scope == "target_heads":prefixes += ("shared_target.", "group_target_heads.")
+            trainable = [p for name,p in model.network.named_parameters() if name.startswith(prefixes)]
+        if not trainable:raise ValueError("Physical adaptation selected no parameters")
+        if refit and "physical_parameter_scope" in selected_settings:
+            if selected_settings["physical_parameter_scope"] != config.get("physical_parameter_scope", "all"):
+                raise ValueError("Frozen physical parameter scope mismatch")
+        optimizer = torch.optim.AdamW(trainable, lr=float(config.get("lr", .002)),
                                       weight_decay=float(config.get("weight_decay", .01)))
         best_state = copy.deepcopy(model.state_dict())
         best_epoch, stale = 0, 0
@@ -189,7 +206,7 @@ def fit_predict(config, x, y, parent, qx, qparent, names, seed,
             for start in range(0, len(x), batch):
                 ix = order[start:start+batch]
                 bx, bt = tx[ix], teacher[ix]
-                optimizer.zero_grad(set_to_none=True)
+                model.network.zero_grad(set_to_none=True)
                 zero = bx.new_zeros(())
                 force, task = zero, zero
                 if phase == "distill":
@@ -211,12 +228,14 @@ def fit_predict(config, x, y, parent, qx, qparent, names, seed,
                 if not torch.isfinite(loss):
                     raise FloatingPointError("Nonfinite teacher-energy objective")
                 loss.backward()
-                torch.nn.utils.clip_grad_norm_(model.network.parameters(), 5.)
+                torch.nn.utils.clip_grad_norm_(trainable, 5.)
                 optimizer.step()
                 for name, value in (("loss", loss), ("force", force), ("physical", task)):
                     totals[name] += float(value.detach())*len(ix)/len(x)
             if epoch % interval == 0 or epoch == limit:
                 row = {"phase": phase, "epoch": epoch, "train_objective": totals,
+                       "parameter_scope": scope,
+                       "optimized_parameter_count": sum(p.numel() for p in trainable),
                        "train": metric(y, model.predict(x, parent))}
                 if refit:
                     row["stage"] = "fixed_phase_epochs_no_query_labels"
@@ -238,6 +257,8 @@ def fit_predict(config, x, y, parent, qx, qparent, names, seed,
             model.network.load_state_dict(best_state)
             chosen[key] = best_epoch
     settings = dict(recipe, **chosen)
+    if "physical_parameter_scope" in config:
+        settings["physical_parameter_scope"] = config["physical_parameter_scope"]
     model.phase_settings = settings
     return {"model": model, "prediction": model.predict(qx, qparent), "train_prediction": model.predict(x, parent),
             "curves": curves, "selected_settings": settings,
