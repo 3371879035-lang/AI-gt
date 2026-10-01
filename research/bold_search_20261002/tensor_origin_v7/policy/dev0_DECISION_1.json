@@ -1,0 +1,59 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_T_actual_T2_dev0",
+    "inner_T_CP_direct_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0",
+    "inner_T_TT_direct_dev0"
+  ],
+  "posterior": [
+    -0.11329643159640967,
+    -0.11329643159642455,
+    -0.528006086176772,
+    -0.5164981655276553,
+    -1.0445042517044354,
+    0.0,
+    0.14630568634260702,
+    0.14434308202433432
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "rank": 3,
+        "max_steps": 180,
+        "id": "T_TT_residual",
+        "method": "tt_residual",
+        "line": "functional_tensor"
+      },
+      "expected": -0.7430910287204895,
+      "uncertainty": 1.212485363756913,
+      "ucb": 0.4693943350364236
+    },
+    {
+      "config": {
+        "rank": 3,
+        "max_steps": 180,
+        "id": "T_CP_residual",
+        "method": "cp_residual",
+        "line": "functional_tensor"
+      },
+      "expected": -0.7545989493696063,
+      "uncertainty": 1.212485363756913,
+      "ucb": 0.4578864143873068
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "T_TT_residual"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
