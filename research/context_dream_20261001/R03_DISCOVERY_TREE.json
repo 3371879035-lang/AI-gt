@@ -1,0 +1,134 @@
+{
+  "round": "R03",
+  "root": "fold-local T2, official training data only",
+  "branches": [
+    {
+      "id": "SplineConditionalLearnedPrior",
+      "family": "spline_global",
+      "fold_deltas": [
+        -1.4545118036381552,
+        -1.4444260784290464,
+        -1.554807533020309
+      ],
+      "mean_delta": -1.4845818050291701,
+      "worst_fold_delta": -1.554807533020309,
+      "mean_train_to_outer_wmape_gap": 0.00022069501405909409,
+      "selected_settings": [
+        {
+          "steps": 100
+        },
+        {
+          "steps": 0
+        },
+        {
+          "steps": 100
+        }
+      ],
+      "total_cpu_job_wall_seconds": 31.75184879997687,
+      "reference_shuffle_diagnostics": [
+        {
+          "reference_label_shuffle_time_wmape": 0.17096328581835388,
+          "shuffle_prediction_mean_absolute_change": 21.401853814684262,
+          "saved_parameter_replay_exact": true
+        },
+        {
+          "reference_label_shuffle_time_wmape": 0.17200977255453495,
+          "shuffle_prediction_mean_absolute_change": 20.275468406004066,
+          "saved_parameter_replay_exact": true
+        },
+        {
+          "reference_label_shuffle_time_wmape": 0.18321015425792156,
+          "shuffle_prediction_mean_absolute_change": 21.226652617177354,
+          "saved_parameter_replay_exact": true
+        }
+      ],
+      "evidence_files": [
+        "results\\R03_SplineConditionalLearnedPrior_dev0\\RESULT.json",
+        "results\\R03_SplineConditionalLearnedPrior_dev1\\RESULT.json",
+        "results\\R03_SplineConditionalLearnedPrior_dev2\\RESULT.json"
+      ],
+      "config": {
+        "id": "SplineConditionalLearnedPrior",
+        "family": "spline_global",
+        "context_size": 8000,
+        "log_target": true,
+        "max_steps": 200,
+        "batch_size": 8,
+        "learning_rate": 0.02
+      }
+    },
+    {
+      "id": "SplineConditionalFixedPrior",
+      "family": "spline_global",
+      "fold_deltas": [
+        -1.4547222850255395,
+        -1.4444260784290464,
+        -1.5540304640309017
+      ],
+      "mean_delta": -1.4843929424951625,
+      "worst_fold_delta": -1.5540304640309017,
+      "mean_train_to_outer_wmape_gap": 0.00013523556452092744,
+      "selected_settings": [
+        {
+          "steps": 0
+        },
+        {
+          "steps": 0
+        },
+        {
+          "steps": 0
+        }
+      ],
+      "total_cpu_job_wall_seconds": 12.307810199985397,
+      "reference_shuffle_diagnostics": [
+        {
+          "reference_label_shuffle_time_wmape": 0.1711443831938758,
+          "shuffle_prediction_mean_absolute_change": 21.443251358531718,
+          "saved_parameter_replay_exact": true
+        },
+        {
+          "reference_label_shuffle_time_wmape": 0.17200977255453495,
+          "shuffle_prediction_mean_absolute_change": 20.275468406004066,
+          "saved_parameter_replay_exact": true
+        },
+        {
+          "reference_label_shuffle_time_wmape": 0.1832212441296307,
+          "shuffle_prediction_mean_absolute_change": 21.235867287207675,
+          "saved_parameter_replay_exact": true
+        }
+      ],
+      "evidence_files": [
+        "results\\R03_SplineConditionalFixedPrior_dev0\\RESULT.json",
+        "results\\R03_SplineConditionalFixedPrior_dev1\\RESULT.json",
+        "results\\R03_SplineConditionalFixedPrior_dev2\\RESULT.json"
+      ],
+      "config": {
+        "id": "SplineConditionalFixedPrior",
+        "family": "spline_global",
+        "context_size": 8000,
+        "log_target": true,
+        "max_steps": 0,
+        "batch_size": 8
+      }
+    }
+  ],
+  "unknown_scores_not_fabricated": true,
+  "causal_proposal": {
+    "parent_round": "R02",
+    "observed_feedback": "R02 learned global basis improves by 1.060111 points over its fixed random-basis control, yet remains -1.415417 vs matched local T2; retrieved conditional regression has a small train-to-outer gap but still -1.207367, consistent with representation limitation in these prototypes.",
+    "structural_edit": "Replace random/learned mixed feature bases with feature-wise hinge functions at current fit-data quantiles; conditionally solve coefficients from FIT references and learn a positive diagonal prior.",
+    "control": "Identical spline-context estimator with fixed prior, zero gradient updates. This is a fitted contextual-regression control, not a new trained neural direction.",
+    "no_chronology_inferred": true,
+    "no_external_priors_or_weights": true,
+    "evidence": [
+      "R02_REVIEW.json",
+      "results/R02_ConditionalGlobal_dev0/CURVES.json"
+    ],
+    "claims_limit": "Test of a new explicit function prior; not proof of TabPFN-2.5 performance or complete Dream-RSI/RRSI reproduction."
+  },
+  "complete_families": [
+    "SplineConditionalLearnedPrior",
+    "SplineConditionalFixedPrior"
+  ],
+  "failed": []
+}

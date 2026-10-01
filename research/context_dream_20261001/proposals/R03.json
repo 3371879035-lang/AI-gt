@@ -1,0 +1,51 @@
+{
+  "round": "R03",
+  "configs": [
+    {
+      "id": "SplineConditionalLearnedPrior",
+      "family": "spline_global",
+      "context_size": 8000,
+      "log_target": true,
+      "max_steps": 200,
+      "batch_size": 8,
+      "learning_rate": 0.02
+    },
+    {
+      "id": "SplineConditionalFixedPrior",
+      "family": "spline_global",
+      "context_size": 8000,
+      "log_target": true,
+      "max_steps": 0,
+      "batch_size": 8
+    }
+  ],
+  "causal_reason": {
+    "parent_round": "R02",
+    "observed_feedback": "R02 learned global basis improves by 1.060111 points over its fixed random-basis control, yet remains -1.415417 vs matched local T2; retrieved conditional regression has a small train-to-outer gap but still -1.207367, consistent with representation limitation in these prototypes.",
+    "structural_edit": "Replace random/learned mixed feature bases with feature-wise hinge functions at current fit-data quantiles; conditionally solve coefficients from FIT references and learn a positive diagonal prior.",
+    "control": "Identical spline-context estimator with fixed prior, zero gradient updates. This is a fitted contextual-regression control, not a new trained neural direction.",
+    "no_chronology_inferred": true,
+    "no_external_priors_or_weights": true,
+    "evidence": [
+      "R02_REVIEW.json",
+      "results/R02_ConditionalGlobal_dev0/CURVES.json"
+    ],
+    "claims_limit": "Test of a new explicit function prior; not proof of TabPFN-2.5 performance or complete Dream-RSI/RRSI reproduction."
+  },
+  "source_hashes": {
+    "context_model.py": "f19ff555e28bde47757720b76dc5929642322664da4772ff05fec9e5a9dbfce5",
+    "worker.py": "81fc0abd127a61be2cf8d6f4c5f211f299e5975b74ebaa8303ad2da04ccd5928",
+    "test_context_model.py": "eaa58dd43a08799a30aad39a1403b08f24a076300e3806eb5bb10161a644dd26"
+  },
+  "policy": {
+    "order": [
+      "SplineConditionalLearnedPrior",
+      "SplineConditionalFixedPrior"
+    ],
+    "high_risk_reserved": [
+      "ICL_Global",
+      "ICL_Retrieval"
+    ],
+    "failures_require_mechanism_change": true
+  }
+}

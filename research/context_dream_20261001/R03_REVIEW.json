@@ -1,0 +1,160 @@
+{
+  "round": "R03",
+  "rows": [
+    {
+      "id": "SplineConditionalLearnedPrior",
+      "family": "spline_global",
+      "fold_deltas": [
+        -1.4545118036381552,
+        -1.4444260784290464,
+        -1.554807533020309
+      ],
+      "mean_delta": -1.4845818050291701,
+      "worst_fold_delta": -1.554807533020309,
+      "mean_train_to_outer_wmape_gap": 0.00022069501405909409,
+      "selected_settings": [
+        {
+          "steps": 100
+        },
+        {
+          "steps": 0
+        },
+        {
+          "steps": 100
+        }
+      ],
+      "total_cpu_job_wall_seconds": 31.75184879997687,
+      "reference_shuffle_diagnostics": [
+        {
+          "reference_label_shuffle_time_wmape": 0.17096328581835388,
+          "shuffle_prediction_mean_absolute_change": 21.401853814684262,
+          "saved_parameter_replay_exact": true
+        },
+        {
+          "reference_label_shuffle_time_wmape": 0.17200977255453495,
+          "shuffle_prediction_mean_absolute_change": 20.275468406004066,
+          "saved_parameter_replay_exact": true
+        },
+        {
+          "reference_label_shuffle_time_wmape": 0.18321015425792156,
+          "shuffle_prediction_mean_absolute_change": 21.226652617177354,
+          "saved_parameter_replay_exact": true
+        }
+      ],
+      "evidence_files": [
+        "results\\R03_SplineConditionalLearnedPrior_dev0\\RESULT.json",
+        "results\\R03_SplineConditionalLearnedPrior_dev1\\RESULT.json",
+        "results\\R03_SplineConditionalLearnedPrior_dev2\\RESULT.json"
+      ],
+      "config": {
+        "id": "SplineConditionalLearnedPrior",
+        "family": "spline_global",
+        "context_size": 8000,
+        "log_target": true,
+        "max_steps": 200,
+        "batch_size": 8,
+        "learning_rate": 0.02
+      }
+    },
+    {
+      "id": "SplineConditionalFixedPrior",
+      "family": "spline_global",
+      "fold_deltas": [
+        -1.4547222850255395,
+        -1.4444260784290464,
+        -1.5540304640309017
+      ],
+      "mean_delta": -1.4843929424951625,
+      "worst_fold_delta": -1.5540304640309017,
+      "mean_train_to_outer_wmape_gap": 0.00013523556452092744,
+      "selected_settings": [
+        {
+          "steps": 0
+        },
+        {
+          "steps": 0
+        },
+        {
+          "steps": 0
+        }
+      ],
+      "total_cpu_job_wall_seconds": 12.307810199985397,
+      "reference_shuffle_diagnostics": [
+        {
+          "reference_label_shuffle_time_wmape": 0.1711443831938758,
+          "shuffle_prediction_mean_absolute_change": 21.443251358531718,
+          "saved_parameter_replay_exact": true
+        },
+        {
+          "reference_label_shuffle_time_wmape": 0.17200977255453495,
+          "shuffle_prediction_mean_absolute_change": 20.275468406004066,
+          "saved_parameter_replay_exact": true
+        },
+        {
+          "reference_label_shuffle_time_wmape": 0.1832212441296307,
+          "shuffle_prediction_mean_absolute_change": 21.235867287207675,
+          "saved_parameter_replay_exact": true
+        }
+      ],
+      "evidence_files": [
+        "results\\R03_SplineConditionalFixedPrior_dev0\\RESULT.json",
+        "results\\R03_SplineConditionalFixedPrior_dev1\\RESULT.json",
+        "results\\R03_SplineConditionalFixedPrior_dev2\\RESULT.json"
+      ],
+      "config": {
+        "id": "SplineConditionalFixedPrior",
+        "family": "spline_global",
+        "context_size": 8000,
+        "log_target": true,
+        "max_steps": 0,
+        "batch_size": 8
+      }
+    }
+  ],
+  "all_expected_results": true,
+  "failed": [],
+  "policy_replays": [
+    {
+      "order": [
+        "SplineConditionalLearnedPrior",
+        "SplineConditionalFixedPrior"
+      ],
+      "trajectory": [
+        {
+          "completed": "SplineConditionalLearnedPrior",
+          "estimated_seconds": 31.75184879997687,
+          "best_mean_delta": 0.0
+        },
+        {
+          "completed": "SplineConditionalFixedPrior",
+          "estimated_seconds": 44.05965899996227,
+          "best_mean_delta": 0.0
+        }
+      ]
+    },
+    {
+      "order": [
+        "SplineConditionalFixedPrior",
+        "SplineConditionalLearnedPrior"
+      ],
+      "trajectory": [
+        {
+          "completed": "SplineConditionalFixedPrior",
+          "estimated_seconds": 12.307810199985397,
+          "best_mean_delta": 0.0
+        },
+        {
+          "completed": "SplineConditionalLearnedPrior",
+          "estimated_seconds": 44.05965899996227,
+          "best_mean_delta": 0.0
+        }
+      ]
+    }
+  ],
+  "replay_scope": "Observed branches only; measured concurrent runtime used for retrospective diagnostics, not exact novel-branch simulation.",
+  "independent_historical_worlds": 0,
+  "historically_reused_folds": true,
+  "official_scores_used_as_reward": false,
+  "next_proposal_author": "Codex after reading complete metrics and representative curves",
+  "automatic_parameter_rotation_called_self_research": false
+}

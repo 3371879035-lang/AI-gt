@@ -1,0 +1,127 @@
+{
+  "policies": [
+    {
+      "round": "R01",
+      "policy": {
+        "order": [
+          "ICL_Global",
+          "ICL_Retrieval",
+          "MLP_Control",
+          "KNN_Control"
+        ],
+        "high_risk_reserved": [
+          "ICL_Global",
+          "ICL_Retrieval"
+        ],
+        "failures_require_mechanism_change": true
+      },
+      "causal_edit": {
+        "hypothesis": "Label-bearing FIT-row context may generalize better than an input-only small network.",
+        "mechanisms": [
+          "global label context",
+          "retrieved label context",
+          "input-only control",
+          "nonlearned reference control"
+        ],
+        "external_pretraining": false,
+        "decision_after_results": "Review complete folds, curves and reference-label shuffle, then propose a different structure from evidence.",
+        "Dream_RSI_scope": "Observed discovery tree and policy objects will be recorded; unseen branches have unknown utility, not simulated invented scores.",
+        "RRSI_scope": "Edit history, source snapshots, bounded experiments and failure-based structural pivots; no fixed seed rotation labeled self research."
+      },
+      "visible_history_prefix": [],
+      "source_hashes": {
+        "context_model.py": "a25cbe815645e9f20b21dfbec827dcc6df8994ec5b119616d69b153b7a472bc5",
+        "worker.py": "81fc0abd127a61be2cf8d6f4c5f211f299e5975b74ebaa8303ad2da04ccd5928",
+        "test_context_model.py": "918b1260606f3f22496d6f382c22a69211e6e04ebc1d450f32816923c83c316e"
+      }
+    },
+    {
+      "round": "R02",
+      "policy": {
+        "order": [
+          "ConditionalGlobal",
+          "ConditionalGlobalFixedBasis",
+          "ConditionalRetrieval",
+          "MLP_LogControl"
+        ],
+        "high_risk_reserved": [
+          "ICL_Global",
+          "ICL_Retrieval"
+        ],
+        "failures_require_mechanism_change": true
+      },
+      "causal_edit": {
+        "parent_round": "R01",
+        "observed_feedback": "R01 global -1.056029, retrieved -1.101881, MLP -1.104919 mean points vs same local T2; label-shuffle changes outputs but context offers little benefit; retrieved branch has larger train-to-outer gap.",
+        "structural_edit": "Replace direct neural weighted residual averaging with differentiable regularized conditional regression. Learn feature basis and diagonal prior from official training episodes.",
+        "independent_origin": true,
+        "controls": "Fixed basis separates learned representation; log-target MLP separates target-expression effect.",
+        "no_repetition_of_failed_R01_recipe": true,
+        "expected_failure_modes": [
+          "weak global nonlinear basis",
+          "local neighbor extrapolation",
+          "meta-parameters overfit reused development data"
+        ],
+        "evidence": [
+          "R01_REVIEW.json",
+          "results/R01_ICL_Global_dev0/CURVES.json",
+          "results/R01_ICL_Retrieval_dev0/CURVES.json"
+        ],
+        "RRSI_history": "R01 context architecture retired as exact recipe; substantive conditional-solving edit, not seed/epoch rotation.",
+        "Dream_policy_mutation": "Add independent conditional regression branch after observed context failure; source frozen after isolation and finite-gradient tests."
+      },
+      "visible_history_prefix": [
+        "R01"
+      ],
+      "source_hashes": {
+        "context_model.py": "b7e44b70c93622ca2b60b156bac02eed60d3d8857741f2ebaaa09f65ff79a2d7",
+        "worker.py": "81fc0abd127a61be2cf8d6f4c5f211f299e5975b74ebaa8303ad2da04ccd5928",
+        "test_context_model.py": "5679dd2a51640900fb423246dfb7d405ef45632c12f9a02baa27505722ec4387"
+      }
+    },
+    {
+      "round": "R03",
+      "policy": {
+        "order": [
+          "SplineConditionalLearnedPrior",
+          "SplineConditionalFixedPrior"
+        ],
+        "high_risk_reserved": [
+          "ICL_Global",
+          "ICL_Retrieval"
+        ],
+        "failures_require_mechanism_change": true
+      },
+      "causal_edit": {
+        "parent_round": "R02",
+        "observed_feedback": "R02 learned global basis improves by 1.060111 points over its fixed random-basis control, yet remains -1.415417 vs matched local T2; retrieved conditional regression has a small train-to-outer gap but still -1.207367, consistent with representation limitation in these prototypes.",
+        "structural_edit": "Replace random/learned mixed feature bases with feature-wise hinge functions at current fit-data quantiles; conditionally solve coefficients from FIT references and learn a positive diagonal prior.",
+        "control": "Identical spline-context estimator with fixed prior, zero gradient updates. This is a fitted contextual-regression control, not a new trained neural direction.",
+        "no_chronology_inferred": true,
+        "no_external_priors_or_weights": true,
+        "evidence": [
+          "R02_REVIEW.json",
+          "results/R02_ConditionalGlobal_dev0/CURVES.json"
+        ],
+        "claims_limit": "Test of a new explicit function prior; not proof of TabPFN-2.5 performance or complete Dream-RSI/RRSI reproduction."
+      },
+      "visible_history_prefix": [
+        "R01",
+        "R02"
+      ],
+      "source_hashes": {
+        "context_model.py": "f19ff555e28bde47757720b76dc5929642322664da4772ff05fec9e5a9dbfce5",
+        "worker.py": "81fc0abd127a61be2cf8d6f4c5f211f299e5975b74ebaa8303ad2da04ccd5928",
+        "test_context_model.py": "eaa58dd43a08799a30aad39a1403b08f24a076300e3806eb5bb10161a644dd26"
+      }
+    }
+  ],
+  "proposal_author": "Current Codex model after reading actual feedback",
+  "local_runner_designs_code": false,
+  "novel_branch_outcomes_fabricated": false,
+  "paper_full_reproduction_claimed": false,
+  "replay": "Observed-branch retrospective schedule diagnostics only",
+  "multiple_independent_history_worlds_available": false,
+  "official_score_used_for_policy": false,
+  "local_experiment_source_snapshot_immutable": true
+}

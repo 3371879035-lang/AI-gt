@@ -1,0 +1,75 @@
+{
+  "round": "R02",
+  "configs": [
+    {
+      "id": "ConditionalGlobal",
+      "family": "bayes_global",
+      "context_size": 8000,
+      "log_target": true,
+      "max_steps": 800,
+      "batch_size": 16
+    },
+    {
+      "id": "ConditionalGlobalFixedBasis",
+      "family": "bayes_global",
+      "context_size": 8000,
+      "log_target": true,
+      "fixed_basis": true,
+      "max_steps": 800,
+      "batch_size": 16
+    },
+    {
+      "id": "ConditionalRetrieval",
+      "family": "bayes_retrieval",
+      "context_size": 128,
+      "log_target": true,
+      "max_steps": 800,
+      "batch_size": 16
+    },
+    {
+      "id": "MLP_LogControl",
+      "family": "mlp",
+      "width": 48,
+      "log_target": true,
+      "max_steps": 1200
+    }
+  ],
+  "causal_reason": {
+    "parent_round": "R01",
+    "observed_feedback": "R01 global -1.056029, retrieved -1.101881, MLP -1.104919 mean points vs same local T2; label-shuffle changes outputs but context offers little benefit; retrieved branch has larger train-to-outer gap.",
+    "structural_edit": "Replace direct neural weighted residual averaging with differentiable regularized conditional regression. Learn feature basis and diagonal prior from official training episodes.",
+    "independent_origin": true,
+    "controls": "Fixed basis separates learned representation; log-target MLP separates target-expression effect.",
+    "no_repetition_of_failed_R01_recipe": true,
+    "expected_failure_modes": [
+      "weak global nonlinear basis",
+      "local neighbor extrapolation",
+      "meta-parameters overfit reused development data"
+    ],
+    "evidence": [
+      "R01_REVIEW.json",
+      "results/R01_ICL_Global_dev0/CURVES.json",
+      "results/R01_ICL_Retrieval_dev0/CURVES.json"
+    ],
+    "RRSI_history": "R01 context architecture retired as exact recipe; substantive conditional-solving edit, not seed/epoch rotation.",
+    "Dream_policy_mutation": "Add independent conditional regression branch after observed context failure; source frozen after isolation and finite-gradient tests."
+  },
+  "source_hashes": {
+    "context_model.py": "b7e44b70c93622ca2b60b156bac02eed60d3d8857741f2ebaaa09f65ff79a2d7",
+    "worker.py": "81fc0abd127a61be2cf8d6f4c5f211f299e5975b74ebaa8303ad2da04ccd5928",
+    "test_context_model.py": "5679dd2a51640900fb423246dfb7d405ef45632c12f9a02baa27505722ec4387"
+  },
+  "policy": {
+    "order": [
+      "ConditionalGlobal",
+      "ConditionalGlobalFixedBasis",
+      "ConditionalRetrieval",
+      "MLP_LogControl"
+    ],
+    "high_risk_reserved": [
+      "ICL_Global",
+      "ICL_Retrieval"
+    ],
+    "failures_require_mechanism_change": true
+  }
+}
