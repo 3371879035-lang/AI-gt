@@ -11,3 +11,8 @@ v13是不同监督机制：官方FIT内按field身份条件化的特征补全epi
 动态CPU/RAM多个worker，每worker1线程；每半小时Codex短监督不循环等待。22点给已完成核验的结果，没有合格新包直说，有效负证据改结构，实施错误保留并修复。只隔离Git index发布源码与聚合证据，保留main及其他对话。
 
 后续更新：v13完成36inner+21冻结refits，无失败；fold-winner对actual paired mean -0.001989346048。v14完成60合法导数派生记录，所有6专家FF逐位复现；4模型工程检查通过，正在执行8结构语法的Sensitivity Context研究。新任务不等于新成绩。
+
+最新：v14已完成24inner+21冻结refit，平均仍对更强paired mean为负-0.002955825176，不能推广。v15语义通道贡献缓存派生已启动；此时尚未训练新通道模型。GitHub两次snapshot远端核对成功，最新b5020428b13daaa1c829ae8e6e7a1d7a3273fe0e。
+
+
+Named-channel line is now implemented and independently frozen. At21:47 actual model search started (driver19960); 8 structures x3 folds at most24 inner evaluations. The60 inner representation jobs were derivative/artifact evaluations, not60 model trainings. Exact raw controls and label isolation tests passed. Outer representation cache is separately underway; label-blind refit code tested, choices not frozen yet. No new submission candidate or official-score improvement claimed.22:00 is a delivery checkpoint; finite useful research can continue.
