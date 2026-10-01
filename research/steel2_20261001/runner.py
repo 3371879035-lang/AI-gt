@@ -70,6 +70,7 @@ def queue(path):
     if 'ordinal_residual_distribution' in families:files.add('ordinal_residual_distribution.py')
     if 'expert_target_pc' in families:files.update({'expert_target_pc.py','unrolled_target_pc.py'})
     if 'warm_channel_coupling' in families:files.update({'warm_channel_coupling.py','parent_engine/w07/source/distribution.py'})
+    if 'functional_mixture_lad' in families:files.add('functional_mixture_lad.py')
     if any(e.get('parent_preparation_job') for e in proposal['experiments']):files.update({'nested_w07_worker.py','runner.py'})
     if 'w07_nested_parent' in families or 'nested_functional_features' in families:
         files.update({'nested_w07_worker.py','baseline_protocol.py','runner.py'})

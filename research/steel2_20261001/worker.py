@@ -13,7 +13,8 @@ MODEL_FILES={'joint_pc':'joint_pc.py','conditional_density':'density_models.py',
     'center_scale_residual':'center_scale_residual.py','crossfit_sensitivity':'crossfit_sensitivity.py',
     'direct_spline_factors':'direct_spline_factors.py','joint_density_coding':'joint_density_coding.py',
     'unrolled_target_pc':'unrolled_target_pc.py','ordinal_residual_distribution':'ordinal_residual_distribution.py',
-    'expert_target_pc':'expert_target_pc.py','warm_channel_coupling':'warm_channel_coupling.py'}
+    'expert_target_pc':'expert_target_pc.py','warm_channel_coupling':'warm_channel_coupling.py',
+    'functional_mixture_lad':'functional_mixture_lad.py'}
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,v):
