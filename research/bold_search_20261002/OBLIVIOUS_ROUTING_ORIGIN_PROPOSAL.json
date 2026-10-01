@@ -1,9 +1,9 @@
 {
-  "status": "causal_proposal_not_implemented",
-  "implemented": false,
-  "engineering_checked": false,
-  "independently_frozen": false,
-  "training_started": false,
+  "status": "checked_actual_FIT_controls_independently_frozen_training_started",
+  "implemented": true,
+  "engineering_checked": true,
+  "independently_frozen": true,
+  "training_started": true,
   "created": "2026-10-02T06:30:17.653511+08:00",
   "mechanism": "from-scratch differentiable oblivious decision tables",
   "actual_negative_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\adaptive_origin_v14\\FEEDBACK_REVIEW.json",
@@ -140,5 +140,103 @@
   },
   "next_action": "Implement, inspect primary equations, test, independently freeze, then finite resource-aware parallel training. No training has started for this origin.",
   "scientific_promotion": false,
-  "new_submission_created": false
+  "new_submission_created": false,
+  "actual_phase": "D:\\AI+钢铁\\research\\bold_search_20261002\\oblivious_origin_v15",
+  "actual_graph_configs": [
+    {
+      "id": "T_actual_T2",
+      "method": "t2_control",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "oblivious_routing"
+    },
+    {
+      "id": "T_magnitude_time",
+      "method": "honest_forest",
+      "target_scope": "time",
+      "max_steps": 32,
+      "line": "oblivious_routing"
+    },
+    {
+      "id": "T_magnitude_dual",
+      "method": "honest_forest",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "oblivious_routing"
+    },
+    {
+      "method": "oblivious_tables",
+      "max_steps": 64,
+      "id": "O_fixed_direct",
+      "origin": "direct",
+      "routing": "fixed",
+      "line": "oblivious_routing"
+    },
+    {
+      "method": "oblivious_tables",
+      "max_steps": 64,
+      "id": "O_learned_direct",
+      "origin": "direct",
+      "routing": "learned",
+      "line": "oblivious_routing"
+    },
+    {
+      "method": "oblivious_tables",
+      "max_steps": 64,
+      "id": "O_fixed_time",
+      "origin": "residual",
+      "routing": "fixed",
+      "line": "oblivious_routing"
+    },
+    {
+      "method": "oblivious_tables",
+      "max_steps": 64,
+      "id": "O_learned_time",
+      "origin": "residual",
+      "routing": "learned",
+      "line": "oblivious_routing"
+    },
+    {
+      "method": "oblivious_tables",
+      "max_steps": 64,
+      "id": "O_hier_direct",
+      "origin": "direct",
+      "routing": "learned",
+      "hierarchical": true,
+      "line": "oblivious_routing"
+    },
+    {
+      "method": "oblivious_tables",
+      "max_steps": 64,
+      "id": "O_hier_time",
+      "origin": "residual",
+      "routing": "learned",
+      "hierarchical": true,
+      "line": "oblivious_routing"
+    }
+  ],
+  "direct_Time_scope": "Time is learned jointly with Iron in direct dual heads; no separate inherited-Iron direct model",
+  "engineering_tests": {
+    "passed": true,
+    "tests": 24,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 3.3148744000063743,
+    "scope": "tiny engineering isolation/numerical/replay checks, not competition scores"
+  },
+  "actual_control_gate_sha256": "5c61c03b52f18f03ecf69558d1635f9193693cb85bc482028c0e79b868e3821f",
+  "frozen_session_sha256": "3649db1bf0336fd6eb0b72fcac9687d24d859f036017c4a12c506b87fd15ac95",
+  "driver": {
+    "pid": 32536,
+    "created": 1790894685.1430595,
+    "exe": "D:\\python\\python.exe",
+    "cmdline": [
+      "D:\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "D:\\AI+钢铁\\research\\bold_search_20261002\\oblivious_origin_v15\\controller.py",
+      "run"
+    ]
+  }
 }
