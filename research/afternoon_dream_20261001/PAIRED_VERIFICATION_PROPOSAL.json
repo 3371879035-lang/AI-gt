@@ -1,0 +1,26 @@
+{
+  "time": "2026-10-01T16:44:06.422120+08:00",
+  "stage": "paired_verification_v2",
+  "evidence": {
+    "paired_search_report_sha256": "c099f1f7943205cd0b77932ff97420d6224f9eb641569a9224b7dfca7c7e48de",
+    "inner_review_sha256": "8d57b974201ebcbc2ebcaca8fea6a7c2f8d7bd13eef46bfa809adef770f4c214",
+    "frozen_choices_sha256": "386e8a648223a6490e95ff3639124448a43adadbf702e260754955d96ecc7f2f"
+  },
+  "decision": "Check whether genuine inner supervision changes transfer beyond exposure/input controls; no seed or epoch sweep and no repeated old teacher training",
+  "hypotheses": [
+    "Cross-teacher corrected-time consistency can transfer beyond merely pairing three view batches",
+    "Finite-size Attention may recover useful correction in dev2 where previous family collapsed to unchanged T2"
+  ],
+  "controls": "Actual same-fold local T2, previous Product-PC, multi-fit Product-PC, previous fold winner, paired-mean batch exposure and teacher-level independent labels",
+  "selection_boundary": "All graph/steps/mix frozen from inner result before outer truth is read; strict query input allowlist; original 689 confirmation remains excluded",
+  "job_count": 18,
+  "status": "launched; read snapshot for actual completion",
+  "engineering_tests_passed": 4,
+  "limitations": [
+    "inner and outer development folds reused",
+    "no calibrated noise floor",
+    "cached actual dev0 winner does not establish new structural gain",
+    "controller restricted to declared structural and policy grammar"
+  ],
+  "failure_action": "On valid negative frozen results stop this recipe and introduce a materially different supervision/representation/origin, not more of the same seed/step variations"
+}

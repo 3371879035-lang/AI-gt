@@ -1,0 +1,91 @@
+{
+  "time": "2026-10-01T16:56:53.943771+08:00",
+  "report_sha256": "24edf46eae0abd6ef56a068384fd28a9ec3b76c7a4421c1d6600d25aa5639850",
+  "completed_jobs": 18,
+  "exact_multi_fit_controls": [
+    {
+      "fold": "dev0",
+      "role": "multi_fit_control",
+      "graph": {
+        "family": "product",
+        "input": "contrast",
+        "head": "residual",
+        "supervision": "independent",
+        "pc": true
+      },
+      "steps": 300,
+      "mix": 1.0,
+      "wmape_time": 0.03743133167605713,
+      "delta_total_vs_matched_T2": 0.0085055741036279,
+      "multi_fit_control_exact_drift": 0.0,
+      "exact_model_replay": true,
+      "inner_only_epoch_mix_selection": true,
+      "delta_total_vs_matched_previous_Product_PC": 0.009173390626054906,
+      "delta_total_vs_matched_multi_fit_control": 0.0,
+      "delta_total_vs_matched_previous_fold_winner": 0.0018745108417616782
+    },
+    {
+      "fold": "dev1",
+      "role": "multi_fit_control",
+      "graph": {
+        "family": "product",
+        "input": "contrast",
+        "head": "residual",
+        "supervision": "independent",
+        "pc": true
+      },
+      "steps": 250,
+      "mix": 0.5,
+      "wmape_time": 0.0355568866571657,
+      "delta_total_vs_matched_T2": 0.009676770414895015,
+      "multi_fit_control_exact_drift": 0.0,
+      "exact_model_replay": true,
+      "inner_only_epoch_mix_selection": true,
+      "delta_total_vs_matched_previous_Product_PC": 0.000932911192237275,
+      "delta_total_vs_matched_multi_fit_control": 0.0,
+      "delta_total_vs_matched_previous_fold_winner": 0.0
+    },
+    {
+      "fold": "dev2",
+      "role": "multi_fit_control",
+      "graph": {
+        "family": "product",
+        "input": "contrast",
+        "head": "residual",
+        "supervision": "independent",
+        "pc": true
+      },
+      "steps": 0,
+      "mix": 0.0,
+      "wmape_time": 0.03673962324842636,
+      "delta_total_vs_matched_T2": 0.0,
+      "multi_fit_control_exact_drift": 0.0,
+      "exact_model_replay": true,
+      "inner_only_epoch_mix_selection": true,
+      "delta_total_vs_matched_previous_Product_PC": -0.008177467158989983,
+      "delta_total_vs_matched_multi_fit_control": 0.0,
+      "delta_total_vs_matched_previous_fold_winner": -0.00692052207744653
+    }
+  ],
+  "findings": [
+    "All 18 frozen label-blind refits completed without failure; three matched actual multi-fit control predictions exactly equal previous local artifacts",
+    "Product paired consistency mean delta against previous local fold winner -0.001775702453916377: no reliable incremental benefit; does not justify more of that formula",
+    "The coherent paired-mean exposure control beats previous local fold winner on average +0.0023151144116331534 but dev2 is negative; it is a research reference, not an already promotable result",
+    "Teacher-level independent supervision mean vs previous fold winner +0.0011112292686957842; new legal input and sampling explain gains better than blanket consistency",
+    "Finite-size Attention mean vs previous local fold winner -0.00021834130801910568; inner dev2 winner +0.00437477 transfers only +0.00268899 vs local T2 and loses -0.00423153 vs its stronger local ancestor",
+    "Inner-selected winner portfolio mean +0.0013197657617455179 over previous local portfolio: small mixed transfer, not a claim of official or fresh confirmation gain"
+  ],
+  "causal_hypothesis": "Across-view output agreement is not sufficient for sample-level expert choice. The current network emits a generic residual; preserve paired exposure while explicitly learning which lawful experts should contribute and how their conditional errors rank.",
+  "excluded_interpretations": [
+    "not caused by process failure",
+    "not permission to increase epochs with train error alone",
+    "not evidence that Attention architecture in general cannot work"
+  ],
+  "limitations": [
+    "outer development folds reused for diagnosis",
+    "original 689 confirmation untouched",
+    "no calibrated run-to-run noise floor",
+    "epoch/mix vary by inner-selected recipe; aggregate ablations not perfectly isolated epoch comparisons"
+  ],
+  "decision": "Freeze all v2 evidence, change modeling origin to typed conditional expert mixture plus FIT-only ranking supervision. Do not feed outer values into local policy reward."
+}

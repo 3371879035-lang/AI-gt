@@ -1,0 +1,141 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "gain",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "plateau",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 8,
+    "mean": -0.03448907532833355,
+    "coefficients": [
+      0.0,
+      0.0,
+      0.004164626522574676,
+      -0.0017689200302369213,
+      -0.002824483861989931,
+      0.004841154801248703,
+      -0.00196645930576647,
+      0.0,
+      -0.0029205750684275426,
+      0.0,
+      -0.005327438805362119,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0019664593057664714,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.002128710022202579,
+      0.0,
+      -0.0011037231310918683,
+      0.0014653913222788127,
+      0.0,
+      0.0,
+      -0.000679266576429962,
+      -0.0012225261666402591,
+      0.0,
+      0.0,
+      -0.0023924088077306263,
+      0.0019914508612707965,
+      0.0,
+      -0.0029914461968771813,
+      0.0,
+      0.0020166709392587727,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.003184273853955589,
+      -0.00034674899660571855,
+      0.0,
+      0.001961747687315329,
+      0.0
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 8,
+  "proposals": [
+    {
+      "id": "b57d622e3569fb44",
+      "graph": {
+        "family": "posterior_product",
+        "mode": "posterior",
+        "input": "teacher_context",
+        "pc": false
+      },
+      "parent": null,
+      "edits": [
+        "pc:True->False"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "e40954b5faf961b3",
+      "graph": {
+        "family": "posterior_attention",
+        "mode": "posterior",
+        "input": "teacher_context",
+        "pc": false
+      },
+      "parent": "27c6ca108c358b13",
+      "edits": [
+        "mode:direct->posterior",
+        "pc:True->False",
+        "family:posterior_product->posterior_attention"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "4a26efad32524663",
+      "graph": {
+        "family": "posterior_product",
+        "mode": "direct",
+        "input": "raw",
+        "pc": false
+      },
+      "parent": null,
+      "edits": [
+        "mode:posterior->direct",
+        "input:teacher_context->raw",
+        "pc:True->False"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "3975cd5ddf30e2fa",
+      "graph": {
+        "family": "posterior_attention",
+        "mode": "direct",
+        "input": "teacher_context",
+        "pc": false
+      },
+      "parent": null,
+      "edits": [
+        "pc:True->False",
+        "family:posterior_product->posterior_attention",
+        "mode:posterior->direct"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

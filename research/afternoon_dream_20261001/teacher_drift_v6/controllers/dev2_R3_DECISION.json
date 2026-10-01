@@ -1,0 +1,106 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "gain",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.8,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 0,
+  "edit_budget": 2,
+  "surrogate": {
+    "samples": 14,
+    "mean": 0.0007606406161555065,
+    "coefficients": [
+      0.0,
+      0.0,
+      0.0017096141627128477,
+      -0.0006062877927639713,
+      0.0,
+      -0.001283700987264581,
+      -0.0014812872851873563,
+      -0.0005111958693392262,
+      -0.001012157543623483,
+      0.0,
+      0.0011975072460745323,
+      0.0018405668017912136,
+      0.00023485344481668618,
+      0.0019887315419459288,
+      0.0,
+      0.0,
+      0.0010417038446579288,
+      0.0,
+      -0.001507993020940236,
+      0.0009508004078366229,
+      0.0,
+      0.0013824437491819562,
+      0.0006000427845698389,
+      0.0,
+      0.001392523933316833,
+      0.0,
+      0.0,
+      0.00043164334134533356,
+      0.0006257539096635404,
+      0.0,
+      -9.110472990888588e-07,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.666940887126445e-05,
+      -0.00232785257054699,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0006721254677233311,
+      0.0,
+      0.0
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 2,
+  "proposals": [
+    {
+      "id": "18d202682e6cb2e4",
+      "graph": {
+        "family": "drift_attention",
+        "input": "teacher_contrast",
+        "supervision": "truth_residual",
+        "pc": false
+      },
+      "parent": null,
+      "edits": [
+        "supervision:teacher_difference->truth_residual",
+        "family:drift_product->drift_attention"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "9b4e7dbf87b659be",
+      "graph": {
+        "family": "drift_attention",
+        "input": "raw_only",
+        "supervision": "truth_residual",
+        "pc": false
+      },
+      "parent": "33cb4d7e3e1792e2",
+      "edits": [
+        "pc:True->False"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

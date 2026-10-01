@@ -1,0 +1,133 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 4,
+    "mean": -0.02381689404354027,
+    "coefficients": [
+      0.0,
+      0.0,
+      0.004941323820642333,
+      0.005522670163952121,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0035729221296570213,
+      0.0,
+      0.0035729221296570204,
+      -0.0005320427483171998,
+      0.0,
+      -0.006309725511627646,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0024817907826123,
+      0.0,
+      0.0030408793813398215,
+      -0.005522670163952122,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.002481790782612298,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0030408793813398206,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.000255012599358326,
+      0.004941323820642335,
+      0.005522670163952122
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 4,
+  "proposals": [
+    {
+      "id": "8ced60afb2e3fecc",
+      "graph": {
+        "family": "measurement_gate",
+        "head": "debiased_median",
+        "input": "condition_only"
+      },
+      "parent": null,
+      "edits": [
+        "head:joint_energy->debiased_median"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "d8bd4739c35b6887",
+      "graph": {
+        "family": "measurement_attention",
+        "head": "debiased_median",
+        "input": "condition_only"
+      },
+      "parent": null,
+      "edits": [
+        "family:measurement_gate->measurement_attention",
+        "head:joint_energy->debiased_median"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "4c493696dfc9cffb",
+      "graph": {
+        "family": "measurement_gate",
+        "head": "joint_energy",
+        "input": "observed_contrast"
+      },
+      "parent": null,
+      "edits": [
+        "input:condition_only->observed_contrast"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "1e8706c717b01f85",
+      "graph": {
+        "family": "measurement_attention",
+        "head": "joint_energy",
+        "input": "observed_contrast"
+      },
+      "parent": null,
+      "edits": [
+        "family:measurement_gate->measurement_attention",
+        "input:condition_only->observed_contrast"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

@@ -1,0 +1,7 @@
+# FIT-only auxiliary Iron gradient protection
+
+Prior raw/log/latent/rate dual models already exist and are controls, not novelty. The intervention is a one-sided shared-gradient projection, retaining the Time teacher-residual head instead of relearning both outputs from scratch. For shared gradients t and a, a_protected = a - min(t dot a,0)/(t dot t) * t. The dedicated Time head receives only primary Time gradients. Plain sum and Time-only controls have identical row/mask exposure. This is not a generalization or AdamW monotonicity theorem.
+
+Each model sees 3 aligned lawful row-excluding teacher views. FIT Iron is joined only for selected identities from hash-checked official training CSVs; query Iron is absent. Rate labels are FIT Iron / FIT Time only. Epoch/mix selected externally on same-fold inner Time targets, never auxiliary query labels. Original 689 confirmation remains closed. Development folds reused. Deployment Iron stays frozen; no fictitious Iron OOF or absolute combined score.
+
+Graph syntax: Product vs feature Attention; Time-only / independent Iron head / fixed predicted Iron = predicted Time * predicted rate; sum vs protected-aux update; latent-state PC on/off. Inactive projection on Time-only rejected: 20 legal graphs, no seed/epoch sweeps. Bayesian controller uses its own actual same-fold feedback against stronger historical predictions and edits branch/batch/stop policy in known-tree replay. Bounded grammar and correlated replay views, no proof of strategy advantage; no full-paper or arbitrary code self-research claim.

@@ -1,0 +1,110 @@
+{
+  "time": "2026-10-01T17:47:16.735244+08:00",
+  "report_sha256": "cc7869570335fe85a8cc67a06b3fbedfc69f35370777669568b79c86d970bac8",
+  "completed_frozen_refits": 12,
+  "own_inner_frozen_winners": [
+    {
+      "fold": "dev0",
+      "role": "fold_winner",
+      "graph": {
+        "family": "measurement_gate",
+        "head": "joint_energy",
+        "input": "observed_contrast"
+      },
+      "steps": 300,
+      "mix": 1.0,
+      "wmape_time": 0.0373800042151229,
+      "delta_total_vs_matched_T2": 0.011071947150339198,
+      "multi_fit_control_exact_drift": 0.0,
+      "historical_control_exact_drifts": {
+        "multi_fit_control": 0.0,
+        "paired_mean_control": 0.0,
+        "previous_expert_control": 0.0
+      },
+      "exact_model_replay": true,
+      "inner_only_epoch_mix_selection": true,
+      "delta_total_vs_matched_previous_Product_PC": 0.011739763672766206,
+      "delta_total_vs_matched_multi_fit_control": 0.0025663730467112987,
+      "delta_total_vs_matched_previous_fold_winner": 0.004440883888472977,
+      "delta_total_vs_matched_Product_paired_mean": -0.003505707459400985,
+      "delta_total_vs_matched_paired_v2_fold_winner": 0.004440883888472977,
+      "delta_total_vs_matched_previous_expert": -0.0032499245633812865
+    },
+    {
+      "fold": "dev1",
+      "role": "fold_winner",
+      "graph": {
+        "family": "measurement_attention",
+        "head": "joint_energy",
+        "input": "observed_contrast"
+      },
+      "steps": 250,
+      "mix": 0.5,
+      "wmape_time": 0.03559098054290918,
+      "delta_total_vs_matched_T2": 0.007972076127720759,
+      "multi_fit_control_exact_drift": 0.0,
+      "historical_control_exact_drifts": {
+        "multi_fit_control": 0.0,
+        "paired_mean_control": 0.0,
+        "previous_expert_control": 0.0
+      },
+      "exact_model_replay": true,
+      "inner_only_epoch_mix_selection": true,
+      "delta_total_vs_matched_previous_Product_PC": -0.0007717830949369836,
+      "delta_total_vs_matched_multi_fit_control": -0.0017046942871742586,
+      "delta_total_vs_matched_previous_fold_winner": -0.0017046942871742586,
+      "delta_total_vs_matched_Product_paired_mean": -0.006388770124226325,
+      "delta_total_vs_matched_paired_v2_fold_winner": -0.009895519099694829,
+      "delta_total_vs_matched_previous_expert": 0.0025070649185333373
+    },
+    {
+      "fold": "dev2",
+      "role": "fold_winner",
+      "graph": {
+        "family": "measurement_attention",
+        "head": "joint_energy",
+        "input": "observed_contrast"
+      },
+      "steps": 100,
+      "mix": 0.25,
+      "wmape_time": 0.036616660702437465,
+      "delta_total_vs_matched_T2": 0.0061481272994451126,
+      "multi_fit_control_exact_drift": 0.0,
+      "historical_control_exact_drifts": {
+        "multi_fit_control": 0.0,
+        "paired_mean_control": 0.0,
+        "previous_expert_control": 0.0
+      },
+      "exact_model_replay": true,
+      "inner_only_epoch_mix_selection": true,
+      "delta_total_vs_matched_previous_Product_PC": -0.00202933985954487,
+      "delta_total_vs_matched_multi_fit_control": 0.0061481272994451126,
+      "delta_total_vs_matched_previous_fold_winner": -0.0007723947780014184,
+      "delta_total_vs_matched_Product_paired_mean": 0.004912929172025148,
+      "delta_total_vs_matched_paired_v2_fold_winner": 0.0034591327492826006,
+      "delta_total_vs_matched_previous_expert": -0.0007617852486497496
+    }
+  ],
+  "mean_deltas": {
+    "delta_total_vs_matched_T2": 0.008397383525835023,
+    "delta_total_vs_matched_previous_Product_PC": 0.0029795469060947843,
+    "delta_total_vs_matched_multi_fit_control": 0.0023366020196607176,
+    "delta_total_vs_matched_previous_fold_winner": 0.0006545982744324332,
+    "delta_total_vs_matched_Product_paired_mean": -0.0016605161372007205,
+    "delta_total_vs_matched_paired_v2_fold_winner": -0.0006651674873130838,
+    "delta_total_vs_matched_previous_expert": -0.0005015482978325663
+  },
+  "all_9_historical_control_drifts_zero": true,
+  "findings": [
+    "Actual multi-fit, paired-mean and expert-v3 controls exactly reproduce all three histories",
+    "Measurement winners versus actual paired mean: dev0 -0.00350570746, dev1 -0.00638877012, dev2 +0.00491292917; mean -0.00166051614",
+    "Mean versus actual previous expert is -0.00050154830; dev2 inner-positive candidate is outer -0.00076178525 versus previous expert",
+    "Third-fold benefit over weaker paired mean is not a stronger-parent improvement; no candidate promotion"
+  ],
+  "local_only": true,
+  "reused_development_outer": true,
+  "confirmation_not_opened": true,
+  "official_reward_used": false,
+  "deployment_changed": false,
+  "decision": "Do not sweep failed measurement covariance parameters; change common/differential representation and PC state in factor_state_v5"
+}

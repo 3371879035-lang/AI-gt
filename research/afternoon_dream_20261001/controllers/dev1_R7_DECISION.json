@@ -1,0 +1,110 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "novelty",
+    "branch": "repair",
+    "batch": "balanced",
+    "stop": "plateau",
+    "root_fraction": 0.2,
+    "explore": 0.2,
+    "novelty": 0.12,
+    "cost": 0.01,
+    "stall_limit": 3
+  },
+  "stall": 0,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 30,
+    "mean": 0.008852892876035044,
+    "coefficients": [
+      -0.0036984342661483126,
+      0.0015605275218568263,
+      0.0001253962584248996,
+      0.0033720839911944973,
+      0.0,
+      0.0,
+      -0.00155123680360684,
+      -0.004177057150504644,
+      0.0012332642588791113,
+      0.0,
+      0.005014637771858859,
+      0.0,
+      0.0,
+      -0.0019205270509406011,
+      0.001932271623155134,
+      0.0,
+      0.0,
+      -0.0008375806213542112,
+      0.004436890291702091,
+      -0.0024966781389456783,
+      0.0005215421150254198,
+      0.000421602160887227,
+      0.00032512344477474587,
+      0.0,
+      -0.0015567612911738344,
+      0.0,
+      -0.0037936861520817223,
+      0.0007757699666473535,
+      0.001935146712034718,
+      -0.00040161260065636723,
+      0.0012479107652639473,
+      0.0017115639275982256,
+      0.0037570553985099824,
+      0.001480988818061044,
+      0.005014637771858857,
+      0.0,
+      0.004103614251019192,
+      -0.0011220431671103196,
+      0.0,
+      0.0015762407039944578,
+      0.0,
+      -0.004103614251019191,
+      0.0014896726899329997,
+      0.0,
+      -0.007851683110432956,
+      -0.0004632853833339832,
+      0.002068336532484165,
+      0.008135324557850399
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 2,
+  "proposals": [
+    {
+      "id": "773a70d5b6ecf8b6",
+      "graph": {
+        "family": "attention",
+        "input": "expert_contrast",
+        "head": "sign_magnitude",
+        "pc": false,
+        "curriculum": "original"
+      },
+      "parent": "1f11cad21b56bf8a",
+      "edits": [
+        "input:reliability->expert_contrast",
+        "curriculum:multi_fit->original",
+        "head:residual->sign_magnitude"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "dac99b3868bce6f4",
+      "graph": {
+        "family": "attention",
+        "input": "expert_contrast",
+        "head": "sign_magnitude",
+        "pc": true,
+        "curriculum": "original"
+      },
+      "parent": "89ec0869bb3ca552",
+      "edits": [
+        "family:context_attention->attention",
+        "head:residual->sign_magnitude"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

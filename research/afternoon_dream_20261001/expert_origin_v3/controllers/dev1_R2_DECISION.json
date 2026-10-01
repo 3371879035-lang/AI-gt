@@ -1,0 +1,138 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "gain",
+    "branch": "best",
+    "batch": "balanced",
+    "stop": "plateau",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 2,
+  "surrogate": {
+    "samples": 10,
+    "mean": -0.012817481212120225,
+    "coefficients": [
+      0.0,
+      0.0,
+      0.0004368566635793979,
+      0.0,
+      0.003067127462465503,
+      0.0,
+      0.0,
+      0.0,
+      -0.002346400569506031,
+      0.0,
+      0.0,
+      0.0,
+      -0.0023462698438790302,
+      0.0,
+      -0.002228746846394494,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00010637451008591029,
+      0.0,
+      0.002976275578822113,
+      0.0009135359711155637,
+      -0.0026475490180480907,
+      0.0009027835339493553,
+      0.0,
+      0.0016718758492551696,
+      0.00033327460197422876,
+      0.0,
+      0.0,
+      -0.0013330659997852152,
+      0.0,
+      0.0,
+      0.0,
+      0.003067127462465502,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.004100744549403295,
+      0.004938680695094593,
+      0.0043045713893310154,
+      0.0,
+      0.002285914487376022,
+      -0.00041957844441741166,
+      0.0,
+      0.0
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 6,
+  "proposals": [
+    {
+      "id": "57268453c8346f9e",
+      "graph": {
+        "family": "expert_gate",
+        "head": "mixture",
+        "supervision": "relative_rank",
+        "pc": false
+      },
+      "parent": null,
+      "edits": [
+        "supervision:absolute->relative_rank",
+        "pc:True->False"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "dba51230168e1a65",
+      "graph": {
+        "family": "expert_attention",
+        "head": "bias_mixture",
+        "supervision": "absolute",
+        "pc": true
+      },
+      "parent": "1eb3ffa12ba2881d",
+      "edits": [
+        "pc:False->True",
+        "family:expert_gate->expert_attention"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "3b661ca6e4860e7e",
+      "graph": {
+        "family": "expert_attention",
+        "head": "bias_mixture",
+        "supervision": "absolute",
+        "pc": false
+      },
+      "parent": "65701071b8991bb6",
+      "edits": [
+        "family:expert_gate->expert_attention",
+        "head:mixture->bias_mixture"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "03dce7e29fb2896a",
+      "graph": {
+        "family": "expert_attention",
+        "head": "bias_mixture",
+        "supervision": "relative_rank",
+        "pc": false
+      },
+      "parent": "31bfd36c6028fc6c",
+      "edits": [
+        "family:expert_gate->expert_attention"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

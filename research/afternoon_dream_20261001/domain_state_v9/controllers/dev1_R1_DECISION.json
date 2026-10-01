@@ -1,0 +1,140 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 4,
+    "mean": -0.03184483358078484,
+    "coefficients": [
+      0.0,
+      0.00040151995114392645,
+      -0.0010973777712365892,
+      -0.0005124192446793099,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.00031987742804792224,
+      0.0,
+      0.0,
+      -0.00051241924467931,
+      0.0,
+      0.0,
+      0.0006595881791536783,
+      0.0,
+      0.0,
+      0.0,
+      -2.684619355743849e-05,
+      0.0005486888856182946,
+      0.0,
+      0.0005486888856182945,
+      0.0,
+      0.000319877428047922,
+      0.0,
+      -0.0005124192446793099,
+      0.0006595881791536786,
+      -0.0001925418166313878,
+      0.0,
+      8.164252309600411e-05,
+      0.00011089929353538369,
+      0.00031987742804792224,
+      0.0006595881791536782,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.00014716893447436826,
+      0.0,
+      -0.00014716893447436815,
+      0.0006595881791536782,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 12,
+  "proposals": [
+    {
+      "id": "b74790c148bc4477",
+      "graph": {
+        "family": "domain_product",
+        "adversary": "detached_control",
+        "head": "shared",
+        "pc": true
+      },
+      "parent": "7f3ec2e3c82d76ad",
+      "edits": [
+        "family:domain_attention->domain_product",
+        "head:conditioned->shared",
+        "adversary:reverse->detached_control"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "a5782e700e8fc88e",
+      "graph": {
+        "family": "domain_attention",
+        "adversary": "detached_control",
+        "head": "shared",
+        "pc": true
+      },
+      "parent": null,
+      "edits": [
+        "family:domain_product->domain_attention",
+        "head:conditioned->shared",
+        "adversary:reverse->detached_control"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "46c36ab0c6cf296e",
+      "graph": {
+        "family": "domain_product",
+        "adversary": "detached_control",
+        "head": "conditioned",
+        "pc": false
+      },
+      "parent": "9b6fda5c8e56361e",
+      "edits": [
+        "adversary:reverse->detached_control",
+        "head:shared->conditioned"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "d68daa7a4573ebeb",
+      "graph": {
+        "family": "domain_product",
+        "adversary": "detached_control",
+        "head": "conditioned",
+        "pc": true
+      },
+      "parent": "5720fe86f81b5492",
+      "edits": [
+        "adversary:reverse->detached_control"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

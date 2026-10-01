@@ -1,0 +1,105 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 2,
+  "surrogate": {
+    "samples": 14,
+    "mean": -0.036427537880191006,
+    "coefficients": [
+      0.0,
+      0.0,
+      0.0037224270971951178,
+      0.003117470575915999,
+      0.0,
+      -0.0006957781588115945,
+      -0.003364565302619533,
+      -0.0026162751129675844,
+      0.00013371859287067566,
+      0.0,
+      0.004663188913923841,
+      0.008129824544316806,
+      -0.0022330977902482413,
+      -0.001995299803041292,
+      0.0,
+      0.0,
+      0.009523695470405703,
+      0.0,
+      -0.0014888022175711972,
+      0.0020202820327374165,
+      0.0,
+      0.0011221707728747054,
+      -0.0009044561992827692,
+      0.0,
+      0.0021275461901326107,
+      0.0,
+      0.0,
+      -0.0008981112598627095,
+      0.005534568070102476,
+      0.0,
+      0.003557036929696303,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.002251968043506703,
+      -0.008044764493578745,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.006616745959794414,
+      0.0,
+      0.0
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 2,
+  "proposals": [
+    {
+      "id": "78a1318659c7b455",
+      "graph": {
+        "family": "drift_attention",
+        "input": "teacher_contrast",
+        "supervision": "teacher_difference",
+        "pc": false
+      },
+      "parent": "e1fc433d481fed84",
+      "edits": [
+        "family:drift_product->drift_attention"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "18d202682e6cb2e4",
+      "graph": {
+        "family": "drift_attention",
+        "input": "teacher_contrast",
+        "supervision": "truth_residual",
+        "pc": false
+      },
+      "parent": "9b4e7dbf87b659be",
+      "edits": [
+        "input:raw_only->teacher_contrast"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

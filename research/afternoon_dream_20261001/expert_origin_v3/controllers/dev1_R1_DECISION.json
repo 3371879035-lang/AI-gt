@@ -1,0 +1,138 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "best",
+    "batch": "balanced",
+    "stop": "plateau",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 6,
+    "mean": -0.01643105428196113,
+    "coefficients": [
+      0.0,
+      0.0,
+      0.0008714643549895588,
+      0.0,
+      0.0015494114950097932,
+      0.0,
+      0.0,
+      0.0,
+      -0.003942737788591053,
+      0.0,
+      0.0,
+      0.0,
+      -0.0014732201336848656,
+      0.0,
+      -0.0021936136199825628,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0002552590416081827,
+      0.0,
+      0.001662450543450756,
+      0.0006073544378567342,
+      -0.0014833828631675007,
+      0.0015494114950097932,
+      0.0,
+      -0.00022822380460181502,
+      -0.0007203934862976969,
+      0.0,
+      0.0,
+      -0.001456347626161133,
+      0.0,
+      0.0,
+      0.0,
+      0.001549411495009793,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0022529324737837575,
+      0.0022919258686196833,
+      0.00231896110562605,
+      0.0,
+      0.0007864221181399893,
+      -6.60286318422928e-05,
+      0.0,
+      0.0
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 10,
+  "proposals": [
+    {
+      "id": "a7f5b842f461ca67",
+      "graph": {
+        "family": "expert_gate",
+        "head": "bias_mixture",
+        "supervision": "absolute",
+        "pc": true
+      },
+      "parent": "21616130f3c383ac",
+      "edits": [
+        "head:mixture->bias_mixture"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "31bfd36c6028fc6c",
+      "graph": {
+        "family": "expert_gate",
+        "head": "bias_mixture",
+        "supervision": "relative_rank",
+        "pc": false
+      },
+      "parent": "24031b9c127d5dca",
+      "edits": [
+        "family:expert_attention->expert_gate",
+        "pc:True->False"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "412ad5de4a8fce75",
+      "graph": {
+        "family": "expert_gate",
+        "head": "bias_mixture",
+        "supervision": "relative_rank",
+        "pc": true
+      },
+      "parent": "8cd6cc4fa9f6ae65",
+      "edits": [
+        "head:mixture->bias_mixture",
+        "supervision:absolute->relative_rank",
+        "family:expert_attention->expert_gate"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "65701071b8991bb6",
+      "graph": {
+        "family": "expert_gate",
+        "head": "mixture",
+        "supervision": "absolute",
+        "pc": false
+      },
+      "parent": "21616130f3c383ac",
+      "edits": [
+        "pc:True->False"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

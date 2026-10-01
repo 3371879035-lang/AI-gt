@@ -1,0 +1,32 @@
+{
+  "time": "2026-10-01T17:28:01.349943+08:00",
+  "stage": "measurement_pc_v4",
+  "evidence": {
+    "expert_inner_review_sha256": "43e93267ef2d73d24ae0af13e7912e89f26956177ec7ed1cdfad34a88c8309a5",
+    "expert_outer_review_sha256": "4734cc67a9131cecd4eb5e0e2b4643909c853daaa41ce1748968048a7bf95cee",
+    "measurement_manifest_sha256": "7c32ee11be10f09663e3d659c1a3af7e4cd3e37f8960e7d6acaf26f0ef149737"
+  },
+  "hypothesis": "Generic decoder can ignore target coordinate; explicit coefficient-one latent measurement energy and conditional correlated uncertainty may make PC informative while retaining robust readout",
+  "mechanisms": [
+    "conditional expert bias and observation noise supervised from FIT truth plus row-excluding teacher outputs",
+    "diagonal-plus-common covariance with exact Gaussian MAP",
+    "Laplace observation energy with exact weighted-median readout",
+    "condition-only versus observed-contrast decoder with typed expert Attention alternative"
+  ],
+  "engineering_tests_passed": 6,
+  "tests_include": "full-covariance versus Woodbury likelihood, zero MAP energy gradient, weighted median objective, query-label perturbation, FIT/query exclusion and model replay",
+  "status": "driver launched; use snapshot for actual completion",
+  "driver_pid": 39564,
+  "ranking_gate_recipe_repeated": false,
+  "reward": "own-fold inner actual stronger of paired mean or v3 ancestor; never outer, original confirmation or official score",
+  "controller_scope": "8 declared structural combinations; learned local surrogate and known-tree branch/batch/stop replay, not arbitrary source writing",
+  "limits": [
+    "development splits reused",
+    "observation noise estimates not controller noise-floor calibration",
+    "chronological policy worlds correlated",
+    "same maximum replay probe budget but stop may change actual probes"
+  ],
+  "deadline": "2026-10-01T20:00:00+08:00",
+  "freeze_at": "19:00",
+  "no_new_training_after": "19:30"
+}

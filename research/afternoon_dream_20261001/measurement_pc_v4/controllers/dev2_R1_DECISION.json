@@ -1,0 +1,133 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 4,
+    "mean": -0.0022282106289888554,
+    "coefficients": [
+      0.0,
+      0.0,
+      0.0004925543635560339,
+      0.0005423074878877554,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0003680913525110067,
+      0.0,
+      0.0003680913525110066,
+      -0.00014460329409687856,
+      0.0,
+      -0.0006170173746010613,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00031881942947362737,
+      0.0,
+      0.00022348805841412823,
+      -0.0005423074878877556,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0003188194294736271,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0002234880584141282,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      6.989340738357275e-05,
+      0.0004925543635560341,
+      0.0005423074878877556
+    ],
+    "sigma": 0.01
+  },
+  "candidate_count": 4,
+  "proposals": [
+    {
+      "id": "8ced60afb2e3fecc",
+      "graph": {
+        "family": "measurement_gate",
+        "head": "debiased_median",
+        "input": "condition_only"
+      },
+      "parent": "0e58edba8572aac9",
+      "edits": [
+        "family:measurement_attention->measurement_gate",
+        "input:observed_contrast->condition_only"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "d8bd4739c35b6887",
+      "graph": {
+        "family": "measurement_attention",
+        "head": "debiased_median",
+        "input": "condition_only"
+      },
+      "parent": "694d97ed09d08ee1",
+      "edits": [
+        "head:joint_energy->debiased_median"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "4c493696dfc9cffb",
+      "graph": {
+        "family": "measurement_gate",
+        "head": "joint_energy",
+        "input": "observed_contrast"
+      },
+      "parent": "0e58edba8572aac9",
+      "edits": [
+        "family:measurement_attention->measurement_gate",
+        "head:debiased_median->joint_energy"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "1e8706c717b01f85",
+      "graph": {
+        "family": "measurement_attention",
+        "head": "joint_energy",
+        "input": "observed_contrast"
+      },
+      "parent": "0e58edba8572aac9",
+      "edits": [
+        "head:debiased_median->joint_energy"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

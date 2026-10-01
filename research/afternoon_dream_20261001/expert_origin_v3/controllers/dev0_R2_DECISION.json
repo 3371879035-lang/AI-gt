@@ -1,0 +1,138 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "gain",
+    "branch": "best",
+    "batch": "balanced",
+    "stop": "plateau",
+    "root_fraction": 0.8,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 0,
+  "edit_budget": 2,
+  "surrogate": {
+    "samples": 10,
+    "mean": -0.01501744860068498,
+    "coefficients": [
+      0.0,
+      0.0,
+      -0.004891520441460651,
+      0.0,
+      0.006102447491740834,
+      0.0,
+      0.0,
+      0.0,
+      -0.0051219271787704395,
+      0.0,
+      0.0,
+      0.0,
+      -0.004732344414814503,
+      0.0,
+      -0.007161469548839672,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0016157209701644268,
+      0.0,
+      0.00861766643440699,
+      0.001522416140364807,
+      -0.008220680225666927,
+      -0.002228985653317754,
+      0.0,
+      0.009267274744565268,
+      -0.0006548248272001513,
+      0.0,
+      0.0,
+      -0.002899320338061691,
+      0.0,
+      0.0,
+      0.0,
+      0.006102447491740829,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.01502998169407177,
+      0.012373221603948985,
+      0.011137448653320657,
+      0.0,
+      0.0074239188183032314,
+      0.0021182327339260942,
+      0.0,
+      0.0
+    ],
+    "sigma": 0.012733123676384328
+  },
+  "candidate_count": 6,
+  "proposals": [
+    {
+      "id": "57268453c8346f9e",
+      "graph": {
+        "family": "expert_gate",
+        "head": "mixture",
+        "supervision": "relative_rank",
+        "pc": false
+      },
+      "parent": null,
+      "edits": [
+        "supervision:absolute->relative_rank",
+        "pc:True->False"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "dba51230168e1a65",
+      "graph": {
+        "family": "expert_attention",
+        "head": "bias_mixture",
+        "supervision": "absolute",
+        "pc": true
+      },
+      "parent": null,
+      "edits": [
+        "family:expert_gate->expert_attention",
+        "head:mixture->bias_mixture"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "3b661ca6e4860e7e",
+      "graph": {
+        "family": "expert_attention",
+        "head": "bias_mixture",
+        "supervision": "absolute",
+        "pc": false
+      },
+      "parent": "24031b9c127d5dca",
+      "edits": [
+        "pc:True->False",
+        "supervision:relative_rank->absolute"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "03dce7e29fb2896a",
+      "graph": {
+        "family": "expert_attention",
+        "head": "bias_mixture",
+        "supervision": "relative_rank",
+        "pc": false
+      },
+      "parent": "24031b9c127d5dca",
+      "edits": [
+        "pc:True->False"
+      ],
+      "seconds_estimate": 60,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

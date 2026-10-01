@@ -1,0 +1,40 @@
+{
+  "time": "2026-10-01T17:28:01.349943+08:00",
+  "report_sha256": "14eff507a2bea77c2a2d6a6feaa64db6e6b1418e6b7e147680e793b08214ddef",
+  "completed_frozen_jobs": 12,
+  "controls": [
+    {
+      "fold": "dev0",
+      "paired_mean_control_max_abs_drift": 0.0,
+      "multi_fit_control_max_abs_drift": 0.0
+    },
+    {
+      "fold": "dev1",
+      "paired_mean_control_max_abs_drift": 0.0,
+      "multi_fit_control_max_abs_drift": 0.0
+    },
+    {
+      "fold": "dev2",
+      "paired_mean_control_max_abs_drift": 0.0,
+      "multi_fit_control_max_abs_drift": 0.0
+    }
+  ],
+  "winner_deltas_vs_actual_paired_mean": [
+    -0.0002557828960196985,
+    -0.008895835042759663,
+    0.005674714420674898
+  ],
+  "mean_winner_delta_vs_actual_paired_mean": -0.001158967839368155,
+  "findings": [
+    "Typed-expert selected winners have average -0.00115896783937 relative to the actual matched paired-mean parent; dev1 -0.00889583504276 dominates the loss",
+    "dev2 gains +0.00567471442067 versus paired mean, but is almost unchanged (-0.00001060952935) versus the stronger previous local fold winner; do not call this a global breakthrough",
+    "All exact multi-fit and paired-mean controls reproduce their actual historical artifacts; this is valid negative/mixed model evidence, not an implementation failure",
+    "Diagnostic PC ablation barely changes output; bias ablation is much larger. A new explicit observation-error energy is motivated, not proved to work"
+  ],
+  "decision": "Do not promote v3 or continue rank/gate parameter sweeps; test fixed latent-coordinate measurement likelihood with learned FIT bias/noise and analytic energy/median readouts",
+  "local_only": true,
+  "reused_development_outer": true,
+  "official_reward_used": false,
+  "confirmation_not_opened": true,
+  "noise_floor_calibrated": false
+}
