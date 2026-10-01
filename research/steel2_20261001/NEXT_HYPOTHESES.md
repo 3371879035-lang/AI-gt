@@ -1,5 +1,5 @@
-# Next real hypothesis
+# Current structural hypothesis
 
-B18 exact LAD fits nonzero training coefficients, but all9 internal selections prefer the parent. Query features currently use full-fit teachers whereas training features use excluding teachers fitted on2/3 rows. B19 changes only query functional representation to the mean of cached inner-fit, individually normalized teachers. This is an unproven generalization explanation and averaging still changes variance. No query label or deployment teacher enters this preparation.
+B20 capacity-matched function learning produced no gain. Attention jointPC can descend energy while K3 has worse physical prediction than K1 at the same checkpoint. Its previous training also optimized an Iron auxiliary error even though final Iron output is frozen. B21 isolates final-only Time supervision, then compares anytime Time supervision with a directional regret penalty against that control. Both Attention and independentPC retain a chance under the changed learning mechanism.
 
-B20 frozen follow-up: signed LAD, convex LAD and Attention jointPC using the audited matched feature bundle. Queue once B19 preparations are audited, before22. Do not open another seed or coefficient scan if this representation fails. Retain3 already portable weak tickets; no new successful candidate established.
+No extra seed/coefficient/depth scan of failed LAD or capacity matching. K3 inference is fixed before evaluation. Allfit feedback remains withintraining; reused dev data is not a freshholdout. Official96.513 remains archiveonly. Three earlier weak tickets stay ready; no new efficacy candidate established.
