@@ -28,7 +28,7 @@ jobs:
           root=Path('work/w07night_20261001')
           cfg=json.loads((root/'SESSION.json').read_text())
           req=json.loads(sorted((root/'requests').glob('g*.json'))[-1].read_text())
-          assert req['generation'] in (0,1,2)
+          assert isinstance(req['generation'], int) and 0 <= req['generation'] <= 6
           assert datetime.now(timezone.utc)<datetime.fromisoformat(cfg['deadline'])
           if req['generation']>0:
               assert req['parent_run']>0 and req['review_path'] and (root/req['review_path']).exists()
