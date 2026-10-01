@@ -144,8 +144,12 @@ def model_task(folder,parents,fold,arm,out):
         active=inner['selected_epochs']>0;t=raw if active else parent[:,1].copy();pred=compose(parent,t)
         f=dest/f'model_{seed}.pt';torch.save({'weights':net.state_dict(),'state':state},f)
         re,rs=load(f);q,_=evaluate(re,rs,x[va],parent[:,1],pack['w07_components_valid']);assert np.array_equal(q,raw)
-        np.savez_compressed(dest/f'pred_{seed}.npz',valid=va,parent=parent,pred=pred,raw_time=raw,zero_step=zero,y=y[va],components=pack['w07_components_valid'],energy=aux['energy'],precision=aux['precision'],weights=aux['weights'],disagreement=aux['disagreement'])
-        cm=metric(y[va],pred);records.append({'seed':seed,'selected_epochs':inner['selected_epochs'],'inner_curve':inner['curve'],'refit_curve':state['curve'],'metrics':cm,'delta':cm['score']-bm['score'],'raw_metrics':metric(y[va],compose(parent,raw)),'zero_step_metrics':metric(y[va],compose(parent,zero)),'weight_mean':aux['weights'].mean(0).tolist(),'precision_mean':aux['precision'].mean(0).tolist(),'checkpoint_sha256':sha(f),'roundtrip_exact':True,'parameters':state['parameters']})
+        payload={'valid':va,'parent':parent,'pred':pred,'raw_time':raw,'zero_step':zero,'y':y[va],'components':pack['w07_components_valid'],'energy':aux['energy'],'precision':aux['precision'],'weights':aux['weights'],'disagreement':aux['disagreement']}
+        if 'risk' in aux:payload['risk']=aux['risk']
+        np.savez_compressed(dest/f'pred_{seed}.npz',**payload)
+        cm=metric(y[va],pred);rec={'seed':seed,'selected_epochs':inner['selected_epochs'],'inner_curve':inner['curve'],'refit_curve':state['curve'],'metrics':cm,'delta':cm['score']-bm['score'],'raw_metrics':metric(y[va],compose(parent,raw)),'zero_step_metrics':metric(y[va],compose(parent,zero)),'weight_mean':aux['weights'].mean(0).tolist(),'precision_mean':aux['precision'].mean(0).tolist(),'checkpoint_sha256':sha(f),'roundtrip_exact':True,'parameters':state['parameters']}
+        if 'risk' in aux:rec['risk_mean']=aux['risk'].mean(0).tolist()
+        records.append(rec)
         preds.append(t);print('FIT_COMPLETE',arm,fold,seed,records[-1]['delta'],flush=True)
     pred=compose(parent,np.mean(preds,axis=0));cm=metric(y[va],pred)
     np.savez_compressed(dest/'ensemble.npz',valid=va,parent=parent,pred=pred,y=y[va])
@@ -160,7 +164,8 @@ def smoke(folder,fold,out):
     # Synthetic component geometry exactly reconstructs p under frozen weights.
     d1=.01*np.tanh(x[tr,0]);d2=.01*np.tanh(x[tr,1]);d3=-(.35*d1+.15*d2)/.5
     comp=p[:,None]*(1+np.column_stack([d1,d2,d3]));cv=np.tile(float(np.median(y[tr,1])),(8,3))
-    net,state=fit(x[tr],y[tr,1],p,comp,groups,{'attention':True,'steps':3,'aux':.01},26100101,epochs=2)
+    session=read(HERE/'SESSION.json');cfg=session['arms'].get('rpc3',{'attention':True,'steps':3,'aux':.01})
+    net,state=fit(x[tr],y[tr,1],p,comp,groups,cfg,26100101,epochs=2)
     dest=Path(out);dest.mkdir(parents=True,exist_ok=True);f=dest/'smoke.pt';torch.save({'weights':net.state_dict(),'state':state},f)
     pv=np.full(8,float(np.median(y[tr,1])));q,_=evaluate(net,state,x[va],pv,cv);m2,s2=load(f);q2,_=evaluate(m2,s2,x[va],pv,cv);assert np.array_equal(q,q2)
     write(dest/'SMOKE.json',{'status':'completed','actual_training_rows':64,'epochs':2,'query_rows':8,'checkpoint_roundtrip_exact':True,'parent_context':m['key'],'w07_member_count':len(c['members']),'scope':'Engineering smoke, not a scored candidate'})
