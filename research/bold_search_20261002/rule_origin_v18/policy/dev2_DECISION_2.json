@@ -1,0 +1,68 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_R_interaction_joint_time_dev2",
+    "inner_R_leaf_fixed_time_dev2",
+    "inner_R_leaf_joint_time_dev2",
+    "inner_R_path_direct_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.05469404988744279,
+    -0.054694049887437805,
+    -1.7527250329619373,
+    0.49997084268291697,
+    0.22456604974425748,
+    -1.7527250329619286,
+    0.2754047929386614,
+    0.0,
+    -0.5592261751384483,
+    -0.6935280151405633,
+    0.10417914264274526
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_and_same_dictionary_generator_joint_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "rule_absolute_ensemble",
+        "max_steps": 1,
+        "id": "R_linear_time",
+        "origin": "residual",
+        "dictionary": "linear",
+        "coefficients": "joint",
+        "line": "rule_absolute"
+      },
+      "expected": -0.3029452722325269,
+      "uncertainty": 1.1864055536356806,
+      "ucb": 0.8834602814031537
+    },
+    {
+      "config": {
+        "method": "rule_absolute_ensemble",
+        "max_steps": 1,
+        "id": "R_path_joint_time",
+        "origin": "residual",
+        "dictionary": "path",
+        "coefficients": "joint",
+        "line": "rule_absolute"
+      },
+      "expected": -2.0556703051944556,
+      "uncertainty": 0.9388869511070003,
+      "ucb": -1.1167833540874552
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "R_linear_time"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

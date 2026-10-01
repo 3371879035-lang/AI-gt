@@ -1,0 +1,151 @@
+{
+  "created": "2026-10-02T07:47:47.635365+08:00",
+  "sources": {
+    "common.py": "84a5a1465ea8c0dcc952e9a44494b6ef04a8ee4e7db6983ec559388382d25755",
+    "router.py": "2506022454d1f43e4127cec903020b5b6d12c1ed3b25c67105e362210fca91cd",
+    "worker.py": "d3320b82baf2d619784c83990b0235df245612370485db4305ef0710a9b72f5a",
+    "rule_model.py": "898e4c6e65d0ea8bb5a293cdd3b1ac9c1ee535f96c397a030aaaf35a8c81692d",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e"
+  },
+  "snapshot": "D:\\AI+钢铁\\research\\bold_search_20261002\\rule_origin_v18\\snapshot",
+  "plans": {
+    "dev0": {
+      "inner": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev0_inner_blind.npz",
+      "outer": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev0_outer_blind.npz",
+      "inner_sha256": "f56e396508eba87d452ccab368fe7e58466f19ce3b2ac529c0d4c94733eee563",
+      "outer_sha256": "c7a62005c2e895930d52c49b5515f1fa151eec70e62be154eb4241d3347dcda1"
+    },
+    "dev1": {
+      "inner": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev1_inner_blind.npz",
+      "outer": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev1_outer_blind.npz",
+      "inner_sha256": "ab748abbc6c23dcd24666c2aa7175bf92838ce7668c20488bff78cb4ae64b4cc",
+      "outer_sha256": "124a9a526c3f9ba124aa98f17385b3a200ea034285756e3bd03a0005e448a836"
+    },
+    "dev2": {
+      "inner": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev2_inner_blind.npz",
+      "outer": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev2_outer_blind.npz",
+      "inner_sha256": "39b1ee84d32ab846b7844bcc7ac4931710194e6d69c563f1cb6908b20a6475fd",
+      "outer_sha256": "3204c63b96d79b7058b4ccb05b99a16fc1df5a13e06cdfddcdd9b052ecd1e860"
+    }
+  },
+  "lineage": {
+    "dev0": {
+      "parent_sha256": "0a4b8179d874c1d84ef3b9d005fba8853f843ac416509cc1a46d1abf8512be2b",
+      "metadata_sha256": "ae4a5825cb713f8bf8027fbb01c4b7f07a22afe8d2b0e5b5bdd07affe7a4b3ff",
+      "recipe_hash": "3af40decab2050a53f414769f26083950c56a7864912455f4cd801ab0cf8199d",
+      "role": "actual canonical local T2, not W07 or C063",
+      "outer_labels_physically_absent_from_worker": true
+    },
+    "dev1": {
+      "parent_sha256": "3595ced3890e4d62f533aff9079217b24c08f58544721b3f057aaa05c9ca5b1d",
+      "metadata_sha256": "2d83a4b2443037d500e7d9731f250afbfd85a82a16e6c63fa8efe74911b9ca05",
+      "recipe_hash": "3af40decab2050a53f414769f26083950c56a7864912455f4cd801ab0cf8199d",
+      "role": "actual canonical local T2, not W07 or C063",
+      "outer_labels_physically_absent_from_worker": true
+    },
+    "dev2": {
+      "parent_sha256": "09a1e43ba0b1bae2029cbb5acf331bb4801943c799c85f97fb68a84900b82b18",
+      "metadata_sha256": "1d916e8d7766749377a620760b63dbcb2d1e1c647366853f33bbfb54df284684",
+      "recipe_hash": "3af40decab2050a53f414769f26083950c56a7864912455f4cd801ab0cf8199d",
+      "role": "actual canonical local T2, not W07 or C063",
+      "outer_labels_physically_absent_from_worker": true
+    }
+  },
+  "grammar": [
+    {
+      "id": "T_actual_T2",
+      "method": "t2_control",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "rule_absolute"
+    },
+    {
+      "id": "T_magnitude_time",
+      "method": "honest_forest",
+      "target_scope": "time",
+      "max_steps": 32,
+      "line": "rule_absolute"
+    },
+    {
+      "id": "T_magnitude_dual",
+      "method": "honest_forest",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "rule_absolute"
+    },
+    {
+      "method": "rule_absolute_ensemble",
+      "max_steps": 1,
+      "id": "R_leaf_fixed_time",
+      "origin": "residual",
+      "dictionary": "leaf",
+      "coefficients": "generator",
+      "line": "rule_absolute"
+    },
+    {
+      "method": "rule_absolute_ensemble",
+      "max_steps": 1,
+      "id": "R_leaf_joint_time",
+      "origin": "residual",
+      "dictionary": "leaf",
+      "coefficients": "joint",
+      "line": "rule_absolute"
+    },
+    {
+      "method": "rule_absolute_ensemble",
+      "max_steps": 1,
+      "id": "R_path_joint_time",
+      "origin": "residual",
+      "dictionary": "path",
+      "coefficients": "joint",
+      "line": "rule_absolute"
+    },
+    {
+      "method": "rule_absolute_ensemble",
+      "max_steps": 1,
+      "id": "R_interaction_joint_time",
+      "origin": "residual",
+      "dictionary": "interaction",
+      "coefficients": "joint",
+      "line": "rule_absolute"
+    },
+    {
+      "method": "rule_absolute_ensemble",
+      "max_steps": 1,
+      "id": "R_linear_time",
+      "origin": "residual",
+      "dictionary": "linear",
+      "coefficients": "joint",
+      "line": "rule_absolute"
+    },
+    {
+      "method": "rule_absolute_ensemble",
+      "max_steps": 1,
+      "id": "R_path_direct",
+      "origin": "direct",
+      "dictionary": "path",
+      "coefficients": "joint",
+      "line": "rule_absolute"
+    }
+  ],
+  "initial": [
+    "T_actual_T2",
+    "T_magnitude_time",
+    "T_magnitude_dual",
+    "R_leaf_fixed_time",
+    "R_leaf_joint_time",
+    "R_path_direct"
+  ],
+  "seed": 20261002,
+  "outer_score_reward": false,
+  "development_folds_reused": true,
+  "original_confirmation_used": false,
+  "finite_grammar": true,
+  "noise_floor_calibrated": false,
+  "metrics_only_sha256": {
+    "dev0": "a6a4eebc052da6d86c2e1cfd1939a41ef82a6c070372ca5429441aa947b45fdb",
+    "dev1": "111aae1eb51878b4ad09e8f670624841f628ddea615d7d3bbd0b04dffcdf2dc9",
+    "dev2": "dd18a64d05475ca9ff151de2a685c0b4e3e6a6658d8285680c26eb87a0a8b008"
+  },
+  "controller_sha256": "bb2f1b512ca4cd5b8db1d32b3afccb1e7336d14f8b11937044a8d3d6466959f3"
+}

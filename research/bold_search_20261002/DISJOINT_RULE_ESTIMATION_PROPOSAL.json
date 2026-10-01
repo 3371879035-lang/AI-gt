@@ -1,0 +1,90 @@
+{
+  "status": "causal_proposal_not_implemented",
+  "implemented": false,
+  "engineering_checked": false,
+  "independently_frozen": false,
+  "training_started": false,
+  "created": "2026-10-02T07:55:24.352868+08:00",
+  "mechanism": "Disjoint dictionary-generation and global sparse estimation truth roles with swapped FIT roles",
+  "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\rule_origin_v18\\FEEDBACK_REVIEW.json",
+  "actual_source_sha256": "499d0e4d0c76fb9cfc8675b9ce0494e519216ec5baba17aa9093c99fc1d00112",
+  "actual_curves": "D:\\AI+钢铁\\research\\bold_search_20261002\\rule_origin_v18\\REPRESENTATIVE_CURVES_REVIEW.json",
+  "evidence": [
+    "All50 source/data/model/prediction/curve/stage hashes and saved inference independently checked; 27 inner plus23 unique blind refits, zero failures.",
+    "Six historical forest inner controls and actual T2 outer controls reproduce exactly. Primal/dual gate preceded metric truth.",
+    "Leaf fixed/joint generators use exact same actual rule dictionaries and starting functions. Joint refit improves completed FIT by .226729/.244903/.252347 points but reduces completed inner selection by .283446/.290494/.184365.",
+    "LP primal/dual gaps are zero to roundoff and actual function RMS changes are .020736/.021515/.021939 normalized Time. This is real coefficient adaptation, not solver failure or inactivity.",
+    "Leaf joint selects97/101/111 nonzero coefficients out of139/141/143 rules. Path/internal and multi-field-only alternatives also improve FIT and reduce inner selection in all three folds.",
+    "Fixed generator residual leaf corrections already hurt inner selection slightly; merely sparse global refitting magnifies the adverse transfer in this recipe.",
+    "All nonlinear residual branches select zero update on all folds. Their outer equality is inherited parent predictions, not a new gain.",
+    "Linear Time dev0 inner +.008434 versus actual T2 and +.004674 versus stronger magnitude control fails to transfer: outer -.003807 versus T2 and -.006076 versus stronger control.",
+    "Raw22 path-rule direct dual loses4.010291/4.268674/4.433463 points to strong outer parents; this shallow dictionary also fails to represent the original target mapping as well as T2.",
+    "Selected winner mean -.002025427571 against actual strongest historical parents. No floor clipping, no candidate promotion or new ZIP.",
+    "Static/learned terminal best values match in all three9-arm real replay worlds. No demonstrated exploration policy improvement."
+  ],
+  "hypothesis_not_proven": "Repeated use of the same FIT labels for choosing path geometry and global coefficient adaptation may contribute to the observed adverse transfer. Independent FIT labels for estimation may reduce this adaptation bias; the experiment may still fail and lower effective sample size is a cost.",
+  "change": "Partition FIT into two fixed disjoint roles. Generate a path dictionary only from raw official targets in role A; estimate sparse absolute-risk coefficients only from role E. Swap the roles and average the two predictions. This changes statistical supervision, not lambda/tree count/seed tuning.",
+  "primary_sources": [
+    {
+      "title": "Predictive learning via rule ensembles",
+      "url": "https://arxiv.org/abs/0811.1679",
+      "inspected_equations": [
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "title": "Wager and Athey: honesty/double-sample principle",
+      "url": "https://arxiv.org/abs/1510.04342",
+      "inspected": "Definition2 and double-sample description",
+      "not_claimed": "No consistency/asymptotic theorem for our global sparse head or T2 pipeline"
+    }
+  ],
+  "finite_branches": [
+    "Actual T2/honest forest strong controls",
+    "Self-estimated same-A dictionary and same-size A coefficients",
+    "Same actual dictionary but disjoint E sparse leaf coefficients",
+    "Disjoint E local leaf-response coefficient control",
+    "Disjoint E global leaf-plus-internal-path coefficients",
+    "Disjoint E multi-field-only coefficients",
+    "Raw22 independent disjoint-rule dual"
+  ],
+  "paired_controls_required": [
+    "Self vs disjoint must use identical actual generator A dictionary, equal estimation sample budgets and same original-unit objective.",
+    "Local leaf response vs global sparse head must use identical actual generator/estimation roles.",
+    "Only raw A target labels determine generator; never use T2 residual targets there, because upstream frozen teachers can depend on E labels.",
+    "All unit scales are FIT-only; label changes in E must never alter A dictionary thresholds or support selection."
+  ],
+  "historical_homology": {
+    "scope": "Actual current source inspection plus narrow four local research directories, not all history",
+    "related_already_exists": [
+      "Honest per-tree partition/estimation conditional median forest",
+      "Cross-fitted RFM gradient geometry",
+      "Row-excluding FIT teachers"
+    ],
+    "proposed_distinction": "Global joint sparse absolute-loss refit across a complete fixed rule dictionary with disjoint generator/head label roles, paired against same dictionary self-estimation and local responses.",
+    "required_next_audit": "Inspect all actual related honesty/crossfit sources before implementation; do not rebrand identical per-tree median or repeat already failed RFM."
+  },
+  "necessary_engineering_checks": [
+    "Actual disjoint role IDs and swapped-role full FIT coverage",
+    "Perturb estimation labels: generator dictionary/thresholds unchanged; perturb generator labels may change rules",
+    "Independent raw-target generator with no teacher labels or target-unit scaling before its freeze",
+    "Same dictionary self/disjoint matched controls, leaf support/backoff features-only",
+    "Original-unit LP primal/dual valid and true function/coefficients motion",
+    "Query/selection labels never determine dictionary or estimator, fixed ignores selection",
+    "Direct NaN parent blind, Time oldIronexact, save-load and exact historical controls"
+  ],
+  "constraints": [
+    "Fixed dictionary/penalty budgets, no failed lambda/depth/treecount/seed sweep",
+    "T2 used only as legal row-excluded FIT offset and same-FIT query offset",
+    "Only label-role separation in dictionary/head is claimed; not full end-to-end theoretical honesty",
+    "Own-inner choice frozen before blind outer; original689 sealed; reused dev folds disclosed"
+  ],
+  "external_data_or_weights": false,
+  "official_score_used": false,
+  "noise_floor_calibrated": false,
+  "scientific_promotion": false,
+  "new_submission_created": false,
+  "next_action": "Audit actual historical homology, implement changed label-role estimator, test/freeze and finite parallel evaluation. Currently not training."
+}

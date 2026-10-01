@@ -1,0 +1,81 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_R_leaf_fixed_time_dev1",
+    "inner_R_leaf_joint_time_dev1",
+    "inner_R_path_direct_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.05421769533815065,
+    -0.05421769533815232,
+    -1.5881531457799005,
+    0.35124085980866165,
+    0.3512408598086593,
+    -1.5881531457798972,
+    0.0,
+    0.0,
+    -0.5462673636319865,
+    -0.6906449223392499,
+    0.09834068387005512
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_and_same_dictionary_generator_joint_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "rule_absolute_ensemble",
+        "max_steps": 1,
+        "id": "R_interaction_joint_time",
+        "origin": "residual",
+        "dictionary": "interaction",
+        "coefficients": "joint",
+        "line": "rule_absolute"
+      },
+      "expected": -0.4478394532068912,
+      "uncertainty": 1.283526050435918,
+      "ucb": 0.8356865972290268
+    },
+    {
+      "config": {
+        "method": "rule_absolute_ensemble",
+        "max_steps": 1,
+        "id": "R_linear_time",
+        "origin": "residual",
+        "dictionary": "linear",
+        "coefficients": "joint",
+        "line": "rule_absolute"
+      },
+      "expected": -0.4478394532068912,
+      "uncertainty": 1.283526050435918,
+      "ucb": 0.8356865972290268
+    },
+    {
+      "config": {
+        "method": "rule_absolute_ensemble",
+        "max_steps": 1,
+        "id": "R_path_joint_time",
+        "origin": "residual",
+        "dictionary": "path",
+        "coefficients": "joint",
+        "line": "rule_absolute"
+      },
+      "expected": -2.0359925989867884,
+      "uncertainty": 1.0239363213861294,
+      "ucb": -1.012056277600659
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "R_interaction_joint_time"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
