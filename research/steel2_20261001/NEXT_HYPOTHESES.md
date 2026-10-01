@@ -1,5 +1,5 @@
-# Last new origin before delivery
+# Frozen target-relevant tangent representation
 
-B21 energy-target alignment yields only tiny early Attention signal and a negative independentPC aggregate; long training remains overfit. B22 changes the learned starting representation to the actualfit-local trained expert head derivative, freezes the body, fits eight train-only dominant tangent directions by physicalLAD, and contrasts expert versus finalcomposition targets. This is a new readout origin and optimizer, not an epoch/seed sweep. No outcome claim.
+B22 variance-dominant expert tangent bases gave no useful adaptation. B23 learns8 tangent coordinate relevance from fit-only LAD gradient scores; rank, movement penalty, solver and learned body stay unchanged. Innerselection still rejects noise-fit corrections, and query is never part of feature selection. This is the last concrete representation hypothesis before22, not a new parameter sweep.
 
-Do not turn energy descent into score evidence, or an early dev improvement into organizer performance. Keep three already prepared weak tickets unchanged.22is a delivery checkpoint; complete started tasks only afterward, no newtraining.
+If this is negative, preserve all evidence and deliver the alreadyreproduced3weak tickets without inventing benefit. A further distinct structural proposal needs a new user window;22allows completing startedtasks, not starting anothernight.

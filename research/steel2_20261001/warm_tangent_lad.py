@@ -28,6 +28,14 @@ def fit_tangent(design, residual, callback=lambda:None):
     callback();return result.x[:d]-result.x[d:2*d],float(result.fun)
 
 
+def target_score_projection(design, residual, dimensions=8):
+    """Train-only LAD gradient directions, independent of feature variance."""
+    scale=np.maximum(np.abs(design).mean(0),1e-10)
+    score=np.abs(design.T@np.sign(residual))/len(design)/scale
+    selected=np.argsort(-score,kind='stable')[:min(dimensions,design.shape[1])]
+    return np.eye(design.shape[1])[:,selected],selected,score[selected]
+
+
 class WarmTangentLAD:
     def __init__(self,config,names,seed):
         self.config=dict(config);self.names=list(names);self.seed=int(seed);self.epochs=0
@@ -38,17 +46,25 @@ class WarmTangentLAD:
         original=np.exp(np.clip(log_value.numpy().astype(float),-25,25))
         return np.column_stack([np.ones(len(x)),state]),original
 
-    def initialize(self,x,y):
+    def initialize(self,x,y,parent=None):
         # The unused random coupling module is never fitted or read out.
         self.body=WarmChannelCoupling({**self.config,'coupling':'bilinear','readout':'direct'},self.names,self.seed)
         self.body.initialize(x,y)
-        raw,_=self.raw(x);self.scale=np.maximum(raw.std(0),1e-6);self.scale[0]=1
+        raw,original=self.raw(x);self.scale=np.maximum(raw.std(0),1e-6);self.scale[0]=1
         standardized=raw/self.scale
-        with threadpool_limits(limits=1):
-            _,singular,right=np.linalg.svd(standardized,full_matrices=False)
-        keep=min(8,int((singular>singular[0]*1e-8).sum()))
-        if not keep:raise ValueError('No actual expert derivative features')
-        self.projection=right[:keep].T
+        basis=self.config.get('basis_selection','variance')
+        if basis=='target_score':
+            if parent is None:raise ValueError('Fit-local parent required for supervised tangent basis')
+            origin=parent[:,1] if self.config['tangent_target']=='composition' else original
+            physical_design=standardized*original[:,None]
+            self.projection,self.selected_features,self.training_feature_scores=target_score_projection(physical_design,y[:,1]-origin)
+        elif basis=='variance':
+            with threadpool_limits(limits=1):
+                _,singular,right=np.linalg.svd(standardized,full_matrices=False)
+            keep=min(8,int((singular>singular[0]*1e-8).sum()))
+            if not keep:raise ValueError('No actual expert derivative features')
+            self.projection=right[:keep].T
+        else:raise ValueError('Unknown tangent representation selection')
         self.lower=float(y[:,1].min()*.25);self.upper=float(y[:,1].max()*4)
         return self.design(x)
 
@@ -84,17 +100,20 @@ def fit_predict(config,x,y,parent,qx,qparent,names,seed,selection_y=None,selecte
     if selected_settings is None and selection_y is None:raise ValueError('Internal selection required')
     target=config['tangent_target']
     if target not in ('expert','composition'):raise ValueError('Unknown tangent objective')
-    fixed=dict(selected_settings) if selected_settings is not None else {'epochs':0,'tangent_target':target}
+    basis=config.get('basis_selection','variance')
+    fixed=dict(selected_settings) if selected_settings is not None else {'epochs':0,'tangent_target':target,'basis_selection':basis}
     if fixed['tangent_target']!=target:raise ValueError('Frozen target differs')
+    if fixed.get('basis_selection','variance')!=basis:raise ValueError('Frozen representation differs')
     model=WarmTangentLAD(config,names,seed);curves=[]
     # Always initialize the legal body so the zero model is self-contained.
-    design,original=model.initialize(x,y)
+    design,original=model.initialize(x,y,parent)
     if selected_settings is None or fixed['epochs']:
         coefficient=config['member_coefficient'] if target=='composition' else 1.
         origin=parent[:,1] if target=='composition' else original
         model.coefficients,value=fit_tangent(coefficient*design,y[:,1]-origin,callback);model.epochs=1
         train=model.predict(x,parent)
         row={'iteration':1,'training_target':target,'retained_tangent_dimensions':design.shape[1],
+             'basis_selection':basis,
              'solver_objective':value,'train_composition_time_mae':float(np.abs(train[:,1]-y[:,1]).mean()),
              'body_parameters_frozen':True,'fit_labels_only':True,'training_physical_target_mae':float(np.abs(origin+coefficient*design@model.coefficients-y[:,1]).mean())}
         if selection_y is not None:

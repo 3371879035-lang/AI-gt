@@ -48,3 +48,5 @@ Codex亲自读反馈并写新proposal/source/tests，然后独立冻结snapshot�
 21:11 C087 Time-only终点控制完成，两回退一−.0001496845，无收益；亲读曲线发现训练下降但selection随epoch变差，B21_FINAL_ONLY_CONTROL_REVIEW已保存。不追加seed/步数扫，C088/C089不同的全过程方向监督还在跑（PID24412/14152），可用内存约6.5GB，不再挤占资源或等待。下次读取两臂完整反馈，未完成fold不能作为整臂失败。
 
 21:37 B21两anytime线已审阅：Attention均值+.0000725仅微弱local，独立PC均值−.0015236；训练后期过拟合，没有新增可靠候选。B22换学习起点：当前fit-local已训练专家的物理head导数、训练SVD固定8维、精确LAD，身体不变，比较最终组合目标与专家目标。3新测试+5原warm回归通过，总64独立测试。冻结排两线，22点之后不新开；未在训snapshot不改。
+
+21:43 B22六fold均回退，训练SVD主方差方向多为正则化零解；B22_TANGENT_FEEDBACK_REVIEW亲读。B23仅改变表示学习原则为fit-only LAD梯度得分选择8个实际专家head导数坐标，保留rank/penalty/solver及身体固定，不扫参数。两新边界测试加三回归通过，总66。两线冻结排队，未知候选，不得22点后续开。

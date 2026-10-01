@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import numpy as np
 import test_warm_channel_coupling as fixture_module
-from warm_tangent_lad import fit_tangent,fit_predict,WarmTangentLAD
+from warm_tangent_lad import fit_tangent,fit_predict,WarmTangentLAD,target_score_projection
 
 
 class TangentTests(unittest.TestCase):
@@ -29,6 +29,22 @@ class TangentTests(unittest.TestCase):
         f=self.fixture;c={**f.c,'family':'warm_tangent_lad','tangent_target':'composition'}
         with self.assertRaises(ValueError):fit_predict(c,f.x,f.y,f.parent,f.x[:4],f.parent[:4],f.names,4,selected_settings={'epochs':1,'tangent_target':'composition'},selection_y=f.y[:4])
         with self.assertRaises(ValueError):fit_predict(c,f.x,f.y,f.parent,f.x[:4],f.parent[:4],f.names,4,selected_settings={'epochs':1,'tangent_target':'expert'})
+
+    def test_supervised_score_selects_small_variance_signal(self):
+        rng=np.random.default_rng(4);n=1000;signal=np.linspace(-1,1,n)
+        design=np.column_stack([rng.normal(size=n)*1000,signal*.001,rng.normal(size=n)])
+        projection,features,scores=target_score_projection(design,signal,dimensions=1)
+        np.testing.assert_array_equal(features,[1]);self.assertGreater(scores[0],.99)
+        np.testing.assert_allclose(design@projection,design[:,[1]])
+
+    def test_supervised_projection_is_fitted_without_query(self):
+        f=self.fixture;c={**f.c,'family':'warm_tangent_lad','tangent_target':'composition','basis_selection':'target_score'}
+        fixed={'epochs':1,'tangent_target':'composition','basis_selection':'target_score'}
+        a=fit_predict(c,f.x,f.y,f.parent,f.x[:4],f.parent[:4],f.names,4,selected_settings=fixed)
+        b=fit_predict(c,f.x,f.y,f.parent,f.x[:4]*99,f.parent[:4],f.names,4,selected_settings=fixed)
+        np.testing.assert_array_equal(a['model'].projection,b['model'].projection)
+        np.testing.assert_array_equal(a['model'].training_feature_scores,b['model'].training_feature_scores)
+        np.testing.assert_array_equal(a['train_prediction'],b['train_prediction'])
 
 
 if __name__=='__main__':unittest.main()

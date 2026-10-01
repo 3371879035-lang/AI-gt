@@ -17,3 +17,5 @@ C066冻结原双线性确认：−0.000934847与0，未推广为明确收益。C
 21:10 B20 all3 model lines complete: two exactLAD allparent fallback; Attention jointPC twofallback and one−.0000288171. B21 newTime-only/end versus anytime/physical-direction supervision tested61aggregate engineering contracts, frozen and queued3 lines. Unknown effects; no newcandidate claimed. Record generation UTC 2026-10-01T13:09:53.441030+00:00.
 
 21:38 B21 complete: Attention anytime mean+.0000725 (0,+.0001022,+.0001154), independentPC mean−.0015236. These are tiny exploratory signals, not reliable candidate gain. B22 changes to actual trainedexpert tangent subspace readout, composition/expert LADtwoarms tested/frozen/queued. UTC 2026-10-01T13:39:33.625121+00:00.
+
+21:44 B22both tangent targetlines completed:no selectiongain. B23 actualfit-only LAD gradient coordinate selectionchanges learningrepresentation, not rank/penalty sweep; tested66unique engineering contracts and frozen2lines.22checkpoint reports and3weakpackagesprepared; full source+aggregate ledger publication. UTC 2026-10-01T13:44:54.547684+00:00.
