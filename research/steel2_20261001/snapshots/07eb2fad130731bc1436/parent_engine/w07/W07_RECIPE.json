@@ -1,0 +1,859 @@
+{
+  "kind": "W07b_19_unique_members_fold_internal_calibration_v1",
+  "members": [
+    {
+      "index": 0,
+      "tag": "base",
+      "seed": 260927
+    },
+    {
+      "index": 1,
+      "tag": "base",
+      "seed": 260928
+    },
+    {
+      "index": 2,
+      "tag": "base",
+      "seed": 260931
+    },
+    {
+      "index": 3,
+      "tag": "base",
+      "seed": 260932
+    },
+    {
+      "index": 4,
+      "tag": "base",
+      "seed": 260933
+    },
+    {
+      "index": 5,
+      "tag": "base",
+      "seed": 260934
+    },
+    {
+      "index": 6,
+      "tag": "base",
+      "seed": 260975,
+      "rebuilt_job": "pool_base_260975"
+    },
+    {
+      "index": 7,
+      "tag": "d3",
+      "seed": 260931,
+      "rebuilt_job": "pool_d3_260931"
+    },
+    {
+      "index": 8,
+      "tag": "lr2",
+      "seed": 260936,
+      "rebuilt_job": "pool_lr2_260936"
+    },
+    {
+      "index": 9,
+      "tag": "d5",
+      "seed": 260932,
+      "rebuilt_job": "pool_d5_260932"
+    },
+    {
+      "index": 10,
+      "tag": "w32",
+      "seed": 260931,
+      "rebuilt_job": "pool_w32_260931"
+    },
+    {
+      "index": 11,
+      "tag": "p3",
+      "seed": 260972,
+      "rebuilt_job": "pool_p3_260972"
+    },
+    {
+      "index": 12,
+      "tag": "p3",
+      "seed": 260937,
+      "rebuilt_job": "pool_p3_260937"
+    },
+    {
+      "index": 13,
+      "tag": "p1",
+      "seed": 260971,
+      "rebuilt_job": "pool_p1_260971"
+    },
+    {
+      "index": 14,
+      "tag": "p6",
+      "seed": 260971,
+      "rebuilt_job": "pool_p6_260971"
+    },
+    {
+      "index": 15,
+      "tag": "d4",
+      "seed": 260936,
+      "rebuilt_job": "pool_d4_260936"
+    },
+    {
+      "index": 16,
+      "tag": "quant",
+      "seed": 260972,
+      "rebuilt_job": "pool_quant_260972"
+    },
+    {
+      "index": 17,
+      "tag": "p4",
+      "seed": 260978,
+      "rebuilt_job": "pool_p4_260978"
+    },
+    {
+      "index": 18,
+      "tag": "p3",
+      "seed": 260936,
+      "rebuilt_job": "pool_p3_260936"
+    }
+  ],
+  "roles": {
+    "base6": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "top16": [
+      7,
+      8,
+      5,
+      9,
+      10,
+      6,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      0,
+      17,
+      18,
+      2
+    ]
+  },
+  "jobs": {
+    "pool_base_260975": {
+      "id": "pool_base_260975",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260975,
+      "module": "distribution.py"
+    },
+    "pool_d3_260931": {
+      "id": "pool_d3_260931",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 3,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260931,
+      "module": "distribution.py"
+    },
+    "pool_lr2_260936": {
+      "id": "pool_lr2_260936",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.002,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260936,
+      "module": "distribution.py"
+    },
+    "pool_d5_260932": {
+      "id": "pool_d5_260932",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 5,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260932,
+      "module": "distribution.py"
+    },
+    "pool_w32_260931": {
+      "id": "pool_w32_260931",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 32,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260931,
+      "module": "distribution.py"
+    },
+    "pool_p3_260972": {
+      "id": "pool_p3_260972",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "hot_air_temp",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260972,
+      "module": "distribution.py"
+    },
+    "pool_p3_260937": {
+      "id": "pool_p3_260937",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "hot_air_temp",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260937,
+      "module": "distribution.py"
+    },
+    "pool_p1_260971": {
+      "id": "pool_p1_260971",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260971,
+      "module": "distribution.py"
+    },
+    "pool_p6_260971": {
+      "id": "pool_p6_260971",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "hot_air_temp",
+            "coke_rate"
+          ],
+          [
+            "furnace_throat_temp",
+            "all_quality"
+          ],
+          [
+            "air_press_ratio",
+            "spout_no"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260971,
+      "module": "distribution.py"
+    },
+    "pool_d4_260936": {
+      "id": "pool_d4_260936",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 4,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260936,
+      "module": "distribution.py"
+    },
+    "pool_quant_260972": {
+      "id": "pool_quant_260972",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "auxiliary_quantiles",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260972,
+      "module": "distribution.py"
+    },
+    "pool_p4_260978": {
+      "id": "pool_p4_260978",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "upper_press_diff",
+            "coke_rate"
+          ],
+          [
+            "hot_air_temp",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260978,
+      "module": "distribution.py"
+    },
+    "pool_p3_260936": {
+      "id": "pool_p3_260936",
+      "recipe": {
+        "family": "distribution_neural",
+        "mode": "median_mae",
+        "target_scope": "time",
+        "width": 16,
+        "depth": 2,
+        "epochs": 300,
+        "min_epochs": 80,
+        "patience": 40,
+        "eval_every": 5,
+        "inner_fraction": 0.2,
+        "learning_rate": 0.001,
+        "weight_decay": 0.003,
+        "batch_size": 256,
+        "aux_weight": 0.2,
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "backbone": "additive",
+        "input_features": [
+          "total_press_diff",
+          "upper_press_diff",
+          "lower_press_diff",
+          "furnace_throat_temp",
+          "hot_air_temp",
+          "coal_rate",
+          "all_quality",
+          "air_press_ratio",
+          "spout_no",
+          "coke_rate"
+        ],
+        "pair_names": [
+          [
+            "coal_rate",
+            "all_quality"
+          ],
+          [
+            "lower_press_diff",
+            "coke_rate"
+          ],
+          [
+            "hot_air_temp",
+            "coke_rate"
+          ]
+        ],
+        "interaction_kind": "product_augmented"
+      },
+      "seed": 260936,
+      "module": "distribution.py"
+    }
+  },
+  "source_sha256": "24742f66dd3e40fe85d28218e8062f55a86b74c9501bc0602247bec6cdbf6f49",
+  "formula": ".5*(.7*actual_T2_baseline+.3*mean(7 base-role members))+.5*mean(16 top-role members)",
+  "calibration": "subtract mean(raw_W07b_OOF - canonical_T2_OOF) inside the current fit subset only",
+  "historical_hyperparameter_selection": true,
+  "full_training_calibration_reused": false
+}

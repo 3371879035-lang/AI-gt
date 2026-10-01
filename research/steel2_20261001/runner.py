@@ -55,9 +55,13 @@ def queue(path):
     if 'crossfit_sensitivity' in families:files.add('crossfit_sensitivity.py')
     if 'direct_spline_factors' in families:files.add('direct_spline_factors.py')
     if 'joint_density_coding' in families:files.add('joint_density_coding.py')
-    if 'w07_nested_parent' in families:
+    if 'unrolled_target_pc' in families:files.add('unrolled_target_pc.py')
+    if 'ordinal_residual_distribution' in families:files.add('ordinal_residual_distribution.py')
+    if 'expert_target_pc' in families:files.update({'expert_target_pc.py','unrolled_target_pc.py'})
+    if 'w07_nested_parent' in families or 'nested_functional_features' in families:
         files.update({'nested_w07_worker.py','baseline_protocol.py','runner.py'})
         files.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'parent_engine').rglob('*') if p.suffix in ('.py','.json'))
+    if 'nested_functional_features' in families:files.add('expert_contrast_features.py')
     hashes={n:sha(ROOT/n) for n in sorted(files)}
     digest=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
     source=ROOT/'snapshots'/digest[:20];source.mkdir(parents=True,exist_ok=True)
@@ -69,9 +73,17 @@ def queue(path):
     for exp in proposal['experiments']:
         folds=[]
         for fold in exp.get('folds',['dev0','dev1','dev2']):
-            pp=ROOT/'data/parents'/fold/'predictions.npz';mp=pp.with_name('metadata.json');m=read(mp)
+            parent_dir=ROOT/exp.get('parent_bundle_directory','data/parents')
+            if not parent_dir.resolve().is_relative_to(ROOT.resolve()):raise ValueError('Parent must be isolated inside research root')
+            pp=parent_dir/fold/'predictions.npz';mp=pp.with_name('metadata.json');m=read(mp)
             if m['prediction_sha256']!=sha(pp) or m['contract']['dataset_sha256']!=sha(dataset) or m['contract']['protocol_sha256']!=sha(protocol):raise ValueError('Parent/data/protocol changed')
             folds.append({'id':fold,'parent_path':str(pp),'parent_hash':sha(pp),'metadata_path':str(mp),'metadata_hash':sha(mp),'parent_recipe_hash':m['parent_recipe_hash']})
+            if exp.get('feature_bundle_directory'):
+                fd=ROOT/exp['feature_bundle_directory']/fold
+                if not fd.resolve().is_relative_to(ROOT.resolve()):raise ValueError('Functional features must be isolated')
+                fp,fm=fd/'features.npz',fd/'metadata.json';meta=read(fm)
+                if sha(fp)!=meta['feature_sha256'] or meta['parent_prediction_sha256']!=sha(pp) or meta['parent_recipe_hash']!=m['parent_recipe_hash']:raise ValueError('Functional feature source mismatch')
+                folds[-1].update(feature_path=str(fp),feature_hash=sha(fp),feature_metadata_path=str(fm),feature_metadata_hash=sha(fm))
         for seed in exp['seeds']:
             jid=f"{exp['experiment_id']}__{seed}";dest=ROOT/'jobs'/f'{jid}.json'
             record={**exp,'job_id':jid,'root':str(ROOT),'seed':int(seed),'folds':folds,'source_dir':str(source),'source_files':hashes,'source_hash':digest,

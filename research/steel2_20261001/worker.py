@@ -11,7 +11,9 @@ MODEL_FILES={'joint_pc':'joint_pc.py','conditional_density':'density_models.py',
     'frozen_energy':'frozen_energy.py','orthogonal_residual':'orthogonal_residual.py','kernel_residual':'kernel_residual.py',
     'denoised_anchor_pc':'denoised_anchor_pc.py','joint_factor_residual':'joint_factor_residual.py',
     'center_scale_residual':'center_scale_residual.py','crossfit_sensitivity':'crossfit_sensitivity.py',
-    'direct_spline_factors':'direct_spline_factors.py','joint_density_coding':'joint_density_coding.py'}
+    'direct_spline_factors':'direct_spline_factors.py','joint_density_coding':'joint_density_coding.py',
+    'unrolled_target_pc':'unrolled_target_pc.py','ordinal_residual_distribution':'ordinal_residual_distribution.py',
+    'expert_target_pc':'expert_target_pc.py'}
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,v):
@@ -23,11 +25,30 @@ def metric(y,p):
 def check_time(root):
     settings=json.loads((root/'SETTINGS.json').read_text('utf-8'))
     if (root/'STOP').exists() or datetime.now(timezone.utc)>=datetime.fromisoformat(settings['stop_at']):raise RuntimeError('Authorized deadline reached')
+
+def feature_inputs(fold,x,names,a,b,tr,va):
+    if 'feature_path' not in fold:return x[a],x[b],x[tr],x[va],names
+    fp=Path(fold['feature_path']);mp=Path(fold['feature_metadata_path'])
+    if sha(fp)!=fold['feature_hash'] or sha(mp)!=fold['feature_metadata_hash']:raise ValueError('Frozen functional features changed')
+    metadata=json.loads(mp.read_text('utf-8'))
+    if metadata['feature_sha256']!=sha(fp) or metadata['parent_prediction_sha256']!=fold['parent_hash'] or metadata['parent_recipe_hash']!=fold['parent_recipe_hash']:raise ValueError('Functional feature parent differs')
+    with np.load(fp,allow_pickle=False) as f:
+        for key,rows in [('selection_train_idx',a),('selection_valid_idx',b),('train_idx',tr),('valid_idx',va)]:
+            if not np.array_equal(f[key],rows):raise ValueError('Functional feature row order differs')
+        extra=[f[k].copy() for k in ('selection_train_oof','selection_valid','outer_train_oof','outer_valid')]
+        added=f['names'].tolist()
+    if len(added)!=20 or len(set(names+added))!=len(names)+20:raise ValueError('Functional feature identities differ')
+    for features,rows in zip(extra,(a,b,tr,va)):
+        if features.shape!=(len(rows),20) or not np.isfinite(features).all():raise ValueError('Invalid function features')
+    return *(np.column_stack([x[rows],features]) for rows,features in zip((a,b,tr,va),extra)),names+added
 def run(path):
     job=json.loads(Path(path).read_text('utf-8'));root=Path(job['root']);source=Path(job['source_dir']);start=time.monotonic()
     if sha(root/'data/dataset.npz')!=job['dataset_hash'] or sha(root/'data/protocol.json')!=job['protocol_hash']:raise ValueError('Frozen training data changed')
     for name,h in job['source_files'].items():
         if sha(source/name)!=h:raise ValueError('Frozen source changed')
+    if job.get('kind')=='teacher_features_build':
+        spec=importlib.util.spec_from_file_location('steel2_expert_features',source/'expert_contrast_features.py')
+        mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run(path);return
     if job.get('kind')=='nested_parent_build':
         spec=importlib.util.spec_from_file_location('steel2_nested_parent_worker',source/'nested_w07_worker.py')
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run(path);return
@@ -47,25 +68,26 @@ def run(path):
             a,b,tr,va=[z[k].astype(int) for k in ('selection_train_idx','selection_valid_idx','train_idx','valid_idx')]
             pa,pb,pt,pv=[z[k].copy() for k in ('selection_train_oof','selection_valid_pred','train_oof','valid_pred')]
         if np.intersect1d(a,b).size or np.intersect1d(tr,va).size or not np.array_equal(np.sort(np.r_[a,b]),np.sort(tr)):raise ValueError('Training/selection/query overlap')
+        xa,xb,xt,xv,model_names=feature_inputs(fold,x,names,a,b,tr,va)
         cb=lambda:check_time(root)
-        selected=mod.fit_predict(job['config'],x[a],y[a],pa,x[b],pb,names,job['seed'],selection_y=y[b],callback=cb)
+        selected=mod.fit_predict(job['config'],xa,y[a],pa,xb,pb,model_names,job['seed'],selection_y=y[b],callback=cb)
         fixed=selected['selected_settings']
         # No outer-query targets are passed to refitting or prediction.
-        final=mod.fit_predict(job['config'],x[tr],y[tr],pt,x[va],pv,names,job['seed'],selected_settings=fixed,callback=cb)
+        final=mod.fit_predict(job['config'],xt,y[tr],pt,xv,pv,model_names,job['seed'],selected_settings=fixed,callback=cb)
         pred=final['prediction'];trainpred=final['train_prediction'];selpred=selected['prediction']
         if not np.isfinite(pred).all() or (pred<=0).any():raise FloatingPointError('Nonpositive/nonfinite candidate')
         modelpath=artifact/f"{fold['id']}_model.pt";final['model'].save(modelpath)
         restored=final['model'].__class__.load(modelpath)
-        if not np.array_equal(restored.predict(x[va],pv),pred):raise ValueError('Saved learned model does not reproduce predictions')
+        if not np.array_equal(restored.predict(xv,pv),pred):raise ValueError('Saved learned model does not reproduce predictions')
         cp=artifact/f"{fold['id']}_curves.json";save(cp,{'selection':selected['curves'],'refit':final['curves'],'selected_settings':fixed,'outer_labels_used_for_selection':False})
         npz=artifact/f"{fold['id']}_predictions.npz";np.savez_compressed(npz,valid_idx=va,pred=pred,truth=y[va],parent=pv)
         ablation={}
         if hasattr(final['model'],'predict_with_steps'):
             for k in (0,1,3):
-                ap,energy=final['model'].predict_with_steps(x[va],pv,steps=k,diagnostics=True)
+                ap,energy=final['model'].predict_with_steps(xv,pv,steps=k,diagnostics=True)
                 ablation[str(k)]={'metrics':metric(y[va],ap),'energy_trajectory':energy,'mean_abs_movement_vs_k0':None}
-            k0=final['model'].predict_with_steps(x[va],pv,steps=0)
-            for k in (0,1,3):ablation[str(k)]['mean_abs_movement_vs_k0']=np.abs(final['model'].predict_with_steps(x[va],pv,steps=k)-k0).mean(0).tolist()
+            k0=final['model'].predict_with_steps(xv,pv,steps=0)
+            for k in (0,1,3):ablation[str(k)]['mean_abs_movement_vs_k0']=np.abs(final['model'].predict_with_steps(xv,pv,steps=k)-k0).mean(0).tolist()
         test,par=metric(y[va],pred),metric(y[va],pv)
         weights=np.asarray(job['config'].get('task_weights',[1,1]),float)
         def objective(full):return float((np.array([full['wmape_iron'],full['wmape_time']])*weights).sum()/weights.sum())
@@ -80,7 +102,8 @@ def run(path):
             selected_iterations=int(final.get('selected_iterations',sum(fixed.get(k,0) for k in ('distill_epochs','energy_epochs','epochs')))),
             curves_path=str(cp),prediction_hash=sha(npz),predictions_path=str(npz),model_path=str(modelpath),
             same_weights_step_ablation=ablation,compute_cost={'wall_seconds':time.monotonic()-tick},created_at=job['created_at'],finished_at=datetime.now(timezone.utc).isoformat(),
-            task_weights=weights.tolist(),local_only=True,outer_labels_used_for_selection=False,official_scores_used_for_fitting=False,historical_development_partitions_reused=True)
+            task_weights=weights.tolist(),local_only=True,outer_labels_used_for_selection=False,official_scores_used_for_fitting=False,historical_development_partitions_reused=True,
+            feature_bundle_sha256=fold.get('feature_hash'),feature_metadata_sha256=fold.get('feature_metadata_hash'))
         save(root/'results'/f"{job['job_id']}__{fold['id']}.json",row);rows.append(row)
         print(json.dumps({'job':job['job_id'],'fold':fold['id'],'selected_settings':fixed,'delta':test['score']-par['score']},ensure_ascii=False),flush=True)
     save(artifact/'DONE.json',{'job_id':job['job_id'],'status':'completed','folds':[r['split'] for r in rows],'wall_seconds':time.monotonic()-start})

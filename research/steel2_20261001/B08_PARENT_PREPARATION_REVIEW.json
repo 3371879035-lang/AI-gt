@@ -1,0 +1,75 @@
+{
+  "time": "2026-10-01T09:37:18.270031+00:00",
+  "folds": [
+    {
+      "job_id": "S2_P047_NestedW07_dev0__261001",
+      "fold": "dev0",
+      "audit": {
+        "outer_query_excluded": true,
+        "selection_query_excluded": true,
+        "each_training_row_has_row_excluding_teacher_and_calibration": true,
+        "full_deployment_weights_used": false,
+        "stage_count": 8
+      },
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "prediction_sha256": "359dd541c0391db5c7c445bae4ca0ef0248e9d73e55cce2ea6db5324c7ad891e",
+      "metadata_sha256": "afb9961381bf4cd242349a34146af036590396fc15835583a988b36a54a47434",
+      "same_fold_old_W07_outer_predictions_exactly_equal": true,
+      "nested_fit_calls": 8,
+      "wall_seconds": 2358.4159778999892,
+      "training_rows": 1376,
+      "query_rows": 689,
+      "preparation_not_candidate_performance": true
+    },
+    {
+      "job_id": "S2_P048_NestedW07_dev1__261001",
+      "fold": "dev1",
+      "audit": {
+        "outer_query_excluded": true,
+        "selection_query_excluded": true,
+        "each_training_row_has_row_excluding_teacher_and_calibration": true,
+        "full_deployment_weights_used": false,
+        "stage_count": 8
+      },
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "prediction_sha256": "a317ac91f7f6d2cc6a14cea98ba1cd639263018e62384846dbd44c5516dfb79c",
+      "metadata_sha256": "6c7ef4f4afb39b09f06a2ea9e20d2d60d5509fc4b6deea0178e932fb01e22d33",
+      "same_fold_old_W07_outer_predictions_exactly_equal": true,
+      "nested_fit_calls": 8,
+      "wall_seconds": 2346.5237332000106,
+      "training_rows": 1377,
+      "query_rows": 688,
+      "preparation_not_candidate_performance": true
+    },
+    {
+      "job_id": "S2_P049_NestedW07_dev2__261001",
+      "fold": "dev2",
+      "audit": {
+        "outer_query_excluded": true,
+        "selection_query_excluded": true,
+        "each_training_row_has_row_excluding_teacher_and_calibration": true,
+        "full_deployment_weights_used": false,
+        "stage_count": 8
+      },
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "prediction_sha256": "4318151e7a54d0256f5159b67d10c19793eb016ca97e84dcdcb6565a3f501d46",
+      "metadata_sha256": "5c4a487d8a266434237a7c8d2db3f3d12f4636ba257cf39f75146ea6936893f7",
+      "same_fold_old_W07_outer_predictions_exactly_equal": true,
+      "nested_fit_calls": 8,
+      "wall_seconds": 2354.884936500006,
+      "training_rows": 1377,
+      "query_rows": 688,
+      "preparation_not_candidate_performance": true
+    }
+  ],
+  "diagnosis": [
+    "The missing W07 nested contract is now rebuilt in isolation; all eight teacher calls per fold and each fit-only calibration audited.",
+    "Outer W07 predictions equal the prior separately rebuilt reference exactly in all three folds. This is preparation/reproduction, not a new performance gain.",
+    "B07 lowered energy but failed actual error. Change training feedback itself: differentiate the physical LAD error through the joint K3 inference trajectory.",
+    "Keep Attention and independent encoders parallel, and an amortized Attention LAD control. All use lawful W07 OOF/selection teachers, not deployment weights.",
+    "PC still jointly infers both unknown targets; actual Iron is auxiliary training supervision only and query Iron is never supplied. Output Iron remains parent."
+  ],
+  "outer_query_labels_used_for_fit": false,
+  "official_scores_used": false,
+  "historical_development_reused": true
+}
