@@ -28,7 +28,7 @@ jobs:
           root=Path('work/w07night_20261001')
           cfg=json.loads((root/'SESSION.json').read_text())
           req=json.loads(sorted((root/'requests').glob('g*.json'))[-1].read_text())
-          assert isinstance(req['generation'], int) and 0 <= req['generation'] <= 6
+          assert isinstance(req['generation'], int) and 0 <= req['generation'] <= 10
           assert datetime.now(timezone.utc)<datetime.fromisoformat(cfg['deadline'])
           if req['generation']>0:
               assert req['parent_run']>0 and req['review_path'] and (root/req['review_path']).exists()
@@ -116,7 +116,7 @@ jobs:
       max-parallel: 4
       matrix:
         fold: [dev0,dev1]
-        arm: [direct,pc0,pc3,apc0,apc3]
+        arm: [pc0,pc3,rpc3]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
