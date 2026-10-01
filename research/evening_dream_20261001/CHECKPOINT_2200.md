@@ -23,3 +23,6 @@ GitHub此前三次源码与聚合证据快进快照已核对远端：590c6648、
 
 
 检查点之后的实测更新：v16表示提取60组已完成；模型5项工程检查及3个真实分折短对照通过后，独立冻结并开始训练。最近快照9组完成、0失败，本轮曾同时运行12个worker；这不是已完成的最终效能结论。源码与聚合证据第四次推送远端确认commit90fab84d6ee77a8f961a853cfc11b9a724f9f47a。
+
+
+Post-checkpoint update22:32: v16 and v17 completed48 additional inner evaluations and42 blind refits (includes controls/duplicate roles, not90 independent models). Neither qualifies as new submission. v18 independently tested/frozen/launched; its24 maximum evaluations remain separate and incomplete at first snapshot8. Local paired controls preserved, no official score comparisons.

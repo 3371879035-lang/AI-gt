@@ -1,0 +1,71 @@
+{
+  "status": "independently_frozen_actual_search_started",
+  "causal_sources": [
+    "SUPPORT_INNER_REVIEW.json",
+    "SUPPORT_OUTER_REVIEW.json",
+    "GAUGE_INNER_REVIEW.json",
+    "GAUGE_OUTER_REVIEW.json"
+  ],
+  "hypothesis": "Local support gradient fitting did not reliably transfer to query. Test known FIT support target tokens jointly interacting with an unknown-target query row, learn a latent output instead of late weighted-label aggregation or support-only gradient fitting.",
+  "historical_audit": {
+    "early_context_model": "context_dream_20261001/context_model.py already has labeled support self-attention, followed by query-weighted support residual sum",
+    "v12": "Single query-to-support attention, support states not recurrently updated jointly with query",
+    "difference": "Symmetric support/query row updates in two fixed row blocks then latent query decoder; same-parameter same-initialization query-only topology control; this is not first use of labeled support self-attention",
+    "audit_is_not_exhaustive_novelty_claim": true
+  },
+  "finite_graphs": 8,
+  "maximum_fold_evaluations": 24,
+  "families": [
+    "Product feature encoder+PC",
+    "feature Attention+PC"
+  ],
+  "row_topologies": [
+    "query-only supports isolated",
+    "joint support/query interaction"
+  ],
+  "depth_is_fixed_to_enable_cross_row_feedback_not_swept": true,
+  "known_labels_are_official_FIT_support_only": true,
+  "query_label_slot_fixed_zero": true,
+  "query_targets_absent_from_preprocessing_optimizer_teacher_inference": true,
+  "graph_epoch_mix_selected_only_same_fold_inner": true,
+  "original689_confirmation_not_opened": true,
+  "outer_reward_or_official_reward_used": false,
+  "noise_floor_not_calibrated": true,
+  "finite_grammar_not_arbitrary_source_self_research": true,
+  "engineering_checks": {
+    "status": "passed",
+    "checks": 6,
+    "verified_at": "2026-10-01T22:31:11.801373+08:00",
+    "names": [
+      "all eight graph saved replay",
+      "actual identity rejection and query batch independence",
+      "external query fields do not enter optimizer",
+      "unknown query label slot zero and legal support targets only",
+      "aligned support permutation invariance and label effect",
+      "identical parameter states in query-only/joint topology controls"
+    ],
+    "scientific_improvement_not_claimed": true
+  },
+  "driver": {
+    "identity": {
+      "pid": 37496,
+      "created": 1790865087.9005244,
+      "exe": "D:\\python\\python.exe",
+      "cmdline": [
+        "D:\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "D:\\AI+钢铁\\research\\evening_dream_20261001\\joint_row_context_v18\\controller.py",
+        "run"
+      ]
+    },
+    "started_at": "2026-10-01T22:31:31.015027+08:00"
+  },
+  "blind_outer_verifier_not_yet_implemented": true,
+  "no_submission_candidate_yet": true,
+  "target_programs": [
+    "T2 residual",
+    "direct Time"
+  ]
+}

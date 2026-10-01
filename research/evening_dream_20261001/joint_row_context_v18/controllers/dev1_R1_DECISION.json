@@ -1,0 +1,137 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 4,
+    "mean": -0.10038235788322653,
+    "coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      0.02626809296535304,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.01211446877222594,
+      0.0,
+      0.0,
+      0.012114468772225941,
+      0.0,
+      0.0,
+      -0.010986776601049244,
+      0.0,
+      0.0,
+      -0.04815201075404178,
+      0.0,
+      -0.028549815967094924,
+      0.0,
+      0.0,
+      -0.010986776601049242,
+      0.030588971387996093,
+      0.0,
+      0.0,
+      -0.010986776601049238,
+      0.0,
+      0.0,
+      0.0,
+      0.016435347194868992,
+      -0.0481520107540418,
+      0.0,
+      0.0,
+      0.01756303936604569,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.01211446877222594,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sigma": 0.06666607154458408
+  },
+  "candidate_count": 4,
+  "proposals": [
+    {
+      "id": "ac9c7a8e179feee5",
+      "graph": {
+        "family": "joint_attention",
+        "target": "residual",
+        "row_program": "query_only"
+      },
+      "parent": null,
+      "edits": [
+        "row_program:joint->query_only",
+        "family:joint_product->joint_attention"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "5deecbdafa402745",
+      "graph": {
+        "family": "joint_product",
+        "target": "time",
+        "row_program": "query_only"
+      },
+      "parent": "e9dd2329c56bab64",
+      "edits": [
+        "family:joint_attention->joint_product",
+        "target:residual->time",
+        "row_program:joint->query_only"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "60a8d1efcdf51160",
+      "graph": {
+        "family": "joint_attention",
+        "target": "time",
+        "row_program": "query_only"
+      },
+      "parent": null,
+      "edits": [
+        "row_program:joint->query_only",
+        "target:residual->time",
+        "family:joint_product->joint_attention"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "a001c60e6f3dd319",
+      "graph": {
+        "family": "joint_attention",
+        "target": "time",
+        "row_program": "joint"
+      },
+      "parent": null,
+      "edits": [
+        "family:joint_product->joint_attention",
+        "target:residual->time"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}
