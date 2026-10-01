@@ -1,0 +1,67 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_L_direct_L2_dev1",
+    "inner_L_time_linear_L2_dev1",
+    "inner_L_time_mean_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    0.019376977186246678,
+    0.01937697718624916,
+    -1.6071963531185751,
+    0.7375133611808151,
+    0.06560407974062829,
+    0.019376977186252087,
+    -0.8696829919377526,
+    0.0,
+    -0.1368270684070707
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_and_paired_constant_linear_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "local_linear_forest",
+        "max_steps": 16,
+        "id": "L_time_smooth",
+        "origin": "residual",
+        "target_scope": "time",
+        "estimator": "linear",
+        "loss": "smooth_l1",
+        "line": "local_linear_forest"
+      },
+      "expected": 0.795644292739563,
+      "uncertainty": 1.182535265990873,
+      "ucb": 1.978179558730436
+    },
+    {
+      "config": {
+        "method": "local_linear_forest",
+        "max_steps": 16,
+        "id": "L_dual_smooth",
+        "origin": "residual",
+        "target_scope": "both",
+        "estimator": "linear",
+        "loss": "smooth_l1",
+        "line": "local_linear_forest"
+      },
+      "expected": 0.6588172243324923,
+      "uncertainty": 1.217879059653363,
+      "ucb": 1.8766962839858554
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "L_time_smooth"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

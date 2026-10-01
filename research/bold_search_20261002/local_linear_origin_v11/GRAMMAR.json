@@ -1,0 +1,73 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "local_linear_forest"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "local_linear_forest"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "local_linear_forest"
+  },
+  {
+    "method": "local_linear_forest",
+    "max_steps": 16,
+    "id": "L_direct_L2",
+    "origin": "direct",
+    "target_scope": "both",
+    "estimator": "linear",
+    "loss": "l2",
+    "line": "local_linear_forest"
+  },
+  {
+    "method": "local_linear_forest",
+    "max_steps": 16,
+    "id": "L_time_mean",
+    "origin": "residual",
+    "target_scope": "time",
+    "estimator": "constant",
+    "loss": "l2",
+    "line": "local_linear_forest"
+  },
+  {
+    "method": "local_linear_forest",
+    "max_steps": 16,
+    "id": "L_time_linear_L2",
+    "origin": "residual",
+    "target_scope": "time",
+    "estimator": "linear",
+    "loss": "l2",
+    "line": "local_linear_forest"
+  },
+  {
+    "method": "local_linear_forest",
+    "max_steps": 16,
+    "id": "L_time_smooth",
+    "origin": "residual",
+    "target_scope": "time",
+    "estimator": "linear",
+    "loss": "smooth_l1",
+    "line": "local_linear_forest"
+  },
+  {
+    "method": "local_linear_forest",
+    "max_steps": 16,
+    "id": "L_dual_smooth",
+    "origin": "residual",
+    "target_scope": "both",
+    "estimator": "linear",
+    "loss": "smooth_l1",
+    "line": "local_linear_forest"
+  }
+]

@@ -13,7 +13,8 @@ AGG={'GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.js
      'V5_PREPARE_IMPORT_REPAIR.json','C063_CONTROL_AVAILABILITY.json',
      'C063_REMOTE_SOURCE_AUDIT.json','C063_ARCHIVE_LINK_AUDIT.json','CURRENT_PHASE.json',
      'SYMBOLIC_ORIGIN_PROPOSAL.json','PHASES_REVIEWED.json','OBLIQUE_ORIGIN_PROPOSAL.json',
-     'LOCAL_LINEAR_ORIGIN_PROPOSAL.json','OBLIQUE_PRE_FREEZE_REPAIR.json'}
+     'LOCAL_LINEAR_ORIGIN_PROPOSAL.json','FUNCTION_PRESERVING_ORIGIN_PROPOSAL.json',
+     'OBLIQUE_PRE_FREEZE_REPAIR.json','PRE_METRIC_GATE.json'}
 
 
 def git(*args,env=None,body=None):
@@ -32,15 +33,15 @@ def main():
     paths += [ROOT/name for name in AGG if (ROOT/name).exists()]
     paths += [ROOT/'SUPERVISOR.txt']
     paths += list((ROOT/'policy').glob('*.json'))
-    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4','honest_residual_v5','residual_loss_v5','score_partition_v6','functional_tensor_v7','adaptive_hinge_v8','orthogonal_tensor_v8','oblique_pursuit_v10'):
+    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4','honest_residual_v5','residual_loss_v5','score_partition_v6','functional_tensor_v7','adaptive_hinge_v8','orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11'):
         folder=ROOT/directory
-        if directory in ('orthogonal_tensor_v8','oblique_pursuit_v10') and not (folder/'READY.json').exists():continue
+        if directory in ('orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11') and not (folder/'READY.json').exists():continue
         paths += list(folder.glob('*.py'))+list(folder.glob('*.md'))
         if (folder/'READY.json').exists():paths.append(folder/'READY.json')
     # Include completed reviews and the current immutable phase without
     # publishing private job inputs, model artifacts or prediction arrays.
     for directory in ('next_mechanisms_v2','function_space_v3','t2_offset_v4','structured_residual_v5',
-                      'score_supervision_v6','tensor_origin_v7','hinge_origin_v8','orthogonal_origin_v9','oblique_origin_v10'):
+                      'score_supervision_v6','tensor_origin_v7','hinge_origin_v8','orthogonal_origin_v9','oblique_origin_v10','local_linear_origin_v11'):
         folder=ROOT/directory
         if not folder.exists():continue
         paths += list(folder.glob('*.py'))+list(folder.glob('*.md'))
