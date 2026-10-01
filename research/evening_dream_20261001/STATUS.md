@@ -16,3 +16,6 @@ v13是不同监督机制：官方FIT内按field身份条件化的特征补全epi
 
 
 Named-channel line is now implemented and independently frozen. At21:47 actual model search started (driver19960); 8 structures x3 folds at most24 inner evaluations. The60 inner representation jobs were derivative/artifact evaluations, not60 model trainings. Exact raw controls and label isolation tests passed. Outer representation cache is separately underway; label-blind refit code tested, choices not frozen yet. No new submission candidate or official-score improvement claimed.22:00 is a delivery checkpoint; finite useful research can continue.
+
+
+22-point update: all24v15 inner and21outer are complete, no positive promotion. See CHECKPOINT_2200.md. New gauge-function representation cache is running, NN source prepared but not yet frozen/trained; one finite local handoff will independently test/freeze/run. No artificial extension of completed experiments.
