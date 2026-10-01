@@ -10,7 +10,9 @@ BASE='codex/aggressive-origin-20261002'
 AGG={'GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.json',
      'OUTER_REVIEW.json','REPORT.json','reviewed_jobs.json','FEEDBACK_REVIEW.json',
      'REPRESENTATIVE_CURVES_REVIEW.json','POLICY_REPLAY.json','T2_BASE_AUDIT.json','V4_PREPARE_SCHEMA_REPAIR.json',
-     'V5_PREPARE_IMPORT_REPAIR.json','C063_CONTROL_AVAILABILITY.json'}
+     'V5_PREPARE_IMPORT_REPAIR.json','C063_CONTROL_AVAILABILITY.json',
+     'C063_REMOTE_SOURCE_AUDIT.json','C063_ARCHIVE_LINK_AUDIT.json','CURRENT_PHASE.json',
+     'SYMBOLIC_ORIGIN_PROPOSAL.json'}
 
 
 def git(*args,env=None,body=None):
@@ -29,9 +31,16 @@ def main():
     paths += [ROOT/name for name in AGG if (ROOT/name).exists()]
     paths += [ROOT/'SUPERVISOR.txt']
     paths += list((ROOT/'policy').glob('*.json'))
-    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4','honest_residual_v5','residual_loss_v5','score_partition_v6'):
+    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4','honest_residual_v5','residual_loss_v5','score_partition_v6','functional_tensor_v7','adaptive_hinge_v8'):
         folder=ROOT/directory
         paths += list(folder.glob('*.py'))+list(folder.glob('*.md'))
+    # A source-preparation agent may be writing the export pipeline. Publish
+    # only after it has a real gate; production artifacts remain private.
+    export_source=ROOT/'full_export_v7'
+    if (export_source/'READY.json').exists():
+        paths += list(export_source.glob('*.py'))+list(export_source.glob('*.md'))
+        for name in ('READY.json','FULL_EXPORT_ENGINEERING_REVIEW.json','PARENT_RUNTIME_CHECK.json'):
+            if (export_source/name).exists():paths.append(export_source/name)
     names=sorted({path.relative_to(REPO).as_posix() for path in paths})
     if any('/data/' in name or '/results/' in name or name.endswith(('.pkl','.npz','.csv','.zip','.pt')) for name in names):
         raise ValueError('Private training/model artifacts in publication scope')

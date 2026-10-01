@@ -1,0 +1,353 @@
+{
+  "schema": "symbolic_origin_proposal_v1",
+  "created_at_utc": "2026-10-01T20:02:32.767170+00:00",
+  "status": "PROPOSAL_ONLY_NOT_IMPLEMENTED_NOT_TRAINED",
+  "authorized_scope": {
+    "workspace": "D:\\AI+钢铁",
+    "written_file_only": "D:\\AI+钢铁\\research\\bold_search_20261002\\SYMBOLIC_ORIGIN_PROPOSAL.json",
+    "training": false,
+    "other_workspaces_accessed": false,
+    "other_AI_process_access": false,
+    "Git_changes": false,
+    "external_weights_or_data": false
+  },
+  "historical_evidence": [
+    {
+      "key": "sym_time",
+      "path": "D:\\AI+钢铁\\work\\sym_time.py",
+      "sha256": "5678c5ff30341de58b1c4700a4fd2ce79182a2e75a15fe6002f677dafeb0c688",
+      "bytes": 2992,
+      "markers": [
+        {
+          "line": 20,
+          "text": "def fam_struct(Xtr,ytr,Xte,cols,res_w=0.7,dep_res=2,it_res=1800,lr_res=.025,l2_res=20,seeds=SEEDS):"
+        },
+        {
+          "line": 21,
+          "text": "X=Xtr[cols].to_numpy(float); Xt=Xte[cols].to_numpy(float); yy=np.log(ytr)"
+        },
+        {
+          "line": 33,
+          "text": "for c in [0.25,0.35,0.45]:"
+        },
+        {
+          "line": 36,
+          "text": "pz=fam_struct(d.iloc[tr],np.log(yT[tr])-c*np.log(yI[tr]),d.iloc[va],UC)"
+        }
+      ]
+    },
+    {
+      "key": "mechanism_report",
+      "path": "D:\\AI+钢铁\\work\\mechanism_grammar_replay_20260924\\REPORT.md",
+      "sha256": "11cbca87537e55b67d07c0ba6a42a604a5993c0e465cfe09a552fbb6fb74afc7",
+      "bytes": 6298,
+      "markers": [
+        {
+          "line": 7,
+          "text": "All tested historical five-fold critic means are below +0.01 total-score points. The maximum mean over all tested critic mappings is only +0.003398. The two predeclared new final partitions (260924301, 260924307) were not opened; they must not be des"
+        },
+        {
+          "line": 13,
+          "text": "- 42 outer fits of a training-internal symbolic residual learner: 5,148 expression proposals, 4,800 evaluated expressions and 14,400 inner univariate shape fits. These are across-fold counts, not 4,800 unique independent models."
+        },
+        {
+          "line": 22,
+          "text": "Inside each outer training set, a numerical expression-tree learner generated, evaluated, selected and mutated combinations of arithmetic, protected division and elementary nonlinear operations. All expression selection and fitted transformations sta"
+        }
+      ]
+    },
+    {
+      "key": "v16_model",
+      "path": "D:\\AI+钢铁\\work\\v16_pressure_cross_target_20260924\\final_repro\\v16_model.py",
+      "sha256": "165874c7a8ea96df2c3e99e3f33b407404a666ac037f5ddfadf5aafdcdd9f271",
+      "bytes": 3763,
+      "markers": [
+        {
+          "line": 9,
+          "text": "TIME_PAIRS=[('coal_rate','all_quality'),('lower_press_diff','coke_rate'),('upper_press_diff','coke_rate')]"
+        },
+        {
+          "line": 21,
+          "text": "qs=np.linspace(self.qlo,self.qhi,self.centers)"
+        },
+        {
+          "line": 30,
+          "text": "class PSplineTime:"
+        },
+        {
+          "line": 41,
+          "text": "if fit:self.sp.append(None if len(np.unique(X[:,j]))<=2 else SplineTransformer(n_knots=self.centers,degree=3,include_bias=True,knots='quantile').fit(X[:,[j]]))"
+        }
+      ]
+    },
+    {
+      "key": "v16_report",
+      "path": "D:\\AI+钢铁\\work\\v16_pressure_cross_target_20260924\\REPORT.md",
+      "sha256": "c25e8dc23b2ffa44d7fa3ce5882970adfba5f8b2d104f69d83ffdb9048cb82fa",
+      "bytes": 3018,
+      "markers": []
+    },
+    {
+      "key": "b009_source",
+      "path": "D:\\AI+钢铁\\research\\overnight_20260930\\structural_alternatives.py",
+      "sha256": "c7c961364b4d44a64e17cf7da5624648c7602b30f543e3bc5172be7955ddebe6",
+      "bytes": 11833,
+      "markers": [
+        {
+          "line": 11,
+          "text": "from sklearn.linear_model import QuantileRegressor"
+        },
+        {
+          "line": 111,
+          "text": "self.regressor=QuantileRegressor(quantile=.5,alpha=.001,solver='highs').fit(self.output_scaler.transform(d),target)"
+        },
+        {
+          "line": 129,
+          "text": "class SparseSymbolic:"
+        },
+        {
+          "line": 140,
+          "text": "columns=[z,z*z/(1+z*z),np.tanh(z)]"
+        },
+        {
+          "line": 142,
+          "text": "pairs=[('coal_rate','all_quality'),('upper_press_diff','coke_rate'),"
+        },
+        {
+          "line": 159,
+          "text": "score=np.abs(d.T@np.sign(residual));score[self.selected]=-np.inf"
+        },
+        {
+          "line": 162,
+          "text": "fit=QuantileRegressor(quantile=.5,alpha=0.,solver='highs').fit(d[:,self.selected],target)"
+        }
+      ]
+    },
+    {
+      "key": "b009_proposal",
+      "path": "D:\\AI+钢铁\\research\\overnight_20260930\\propose_b009.py",
+      "sha256": "a237c5a9d0872453bdf66fff07513ebe9684475f55e1b3da7dabab441e9bd941",
+      "bytes": 7692,
+      "markers": [
+        {
+          "line": 58,
+          "text": "'sparse_symbolic':'Greedy finite symbolic dictionary expansion with raw-target LAD coefficients and inner-selected formula size.'}[family],"
+        }
+      ]
+    },
+    {
+      "key": "field_source",
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\structured_fields_v3\\model.py",
+      "sha256": "94784c6537495841395053d9e5634e573a89b047325d932a959839a1156d2476",
+      "bytes": 10476,
+      "markers": [
+        {
+          "line": 27,
+          "text": "self.knots=np.quantile(z,np.linspace(.03,.97,8),axis=0).T"
+        },
+        {
+          "line": 40,
+          "text": "all_pairs=np.array(list(itertools.combinations(range(x.shape[1]),2)),int)"
+        },
+        {
+          "line": 46,
+          "text": "f=np.column_stack((u[:,i]*u[:,j],u[:,i]**2*u[:,j],u[:,i]*u[:,j]**2))"
+        },
+        {
+          "line": 53,
+          "text": "self.pairs=all_pairs[indices]"
+        },
+        {
+          "line": 57,
+          "text": "self.pairs=all_pairs[indices];self.pair_mask=np.ones((len(indices),2))"
+        }
+      ]
+    },
+    {
+      "key": "field_method",
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\function_space_v3\\STRUCTURED_FIELDS_V3_METHOD.md",
+      "sha256": "8f078f785fb023915ed6e281ad236b5db5a5a36f31537276db7cd35ec55c746a",
+      "bytes": 2659,
+      "markers": []
+    },
+    {
+      "key": "v7_report",
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\tensor_origin_v7\\REPORT.json",
+      "sha256": "4aafd3554e8fb8f2a76bbb6820da91ca2b90381bcd904c2337faa114230ce020",
+      "bytes": 1304,
+      "markers": [
+        {
+          "line": 33,
+          "text": "-0.152689384994531"
+        },
+        {
+          "line": 44,
+          "text": "-0.152689384994531"
+        },
+        {
+          "line": 48,
+          "text": "\"new_submission_created\": false,"
+        }
+      ]
+    },
+    {
+      "key": "v7_outer",
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\tensor_origin_v7\\OUTER_REVIEW.json",
+      "sha256": "5121ff3dd12d880ac405edce4285b02959dbca4a72d3b820ae5513a946598a4d",
+      "bytes": 19019,
+      "markers": []
+    },
+    {
+      "key": "v7_method",
+      "path": "D:\\AI+钢铁\\research\\bold_search_20261002\\tensor_origin_v7\\METHOD.md",
+      "sha256": "16a59e49411e8d387dae8f2e1768a7ea03d9b3a4d7ae6801ccf4e2c60b11b9dd",
+      "bytes": 6240,
+      "markers": []
+    }
+  ],
+  "symbolic_novelty_decision": {
+    "sym_time_name_is_not_symbolic_expression_search": true,
+    "sym_time_actual_object": "Fixed c in {0.25,0.35,0.45}; spline plus CatBoost latent prediction then decode with precomputed Iron OOF. No tree-expression mutation, learned knots, or topology search.",
+    "sym_time_code_issue_not_rerun": "fam_struct takes log(ytr), but the caller passes log(Time)-c*log(Iron). This is a second log of the intended latent; its intended formula and actual fitted target differ. No old performance claim is validated here.",
+    "old_expression_topology_search_reported": true,
+    "old_expression_evidence": "20260924 REPORT describes actual arithmetic/protected-division/nonlinear expression-tree proposal, mutation and selection inside FIT, including 42 outer fits / 5148 proposals / 4800 evaluated expressions. These counts are report evidence, not rerun evidence.",
+    "old_expression_raw_source_available_here": false,
+    "old_report_directory_inventory": "Only REPORT.md is present; the report points to a separate full research attachment, not read in this source/document-only task.",
+    "guarded_rational_composition_search_as_wholly_new_direction": "REJECTED; broad mechanism was reported executed already. Full-signal vs residual would be a changed origin, but does not make expression topology search globally new.",
+    "old_b009_sparse_formula_actual_object": "Finite fixed unary dictionary [z, z^2/(1+z^2), tanh(z)] plus four predetermined bounded products; choose next term by residual sign correlation, LAD-refit coefficients. It does not search knot locations or grow locally supported hinge-factor ancestry."
+  },
+  "mars_homology_audit": {
+    "searched_roots": [
+      "D:\\AI+钢铁\\work",
+      "D:\\AI+钢铁\\research",
+      "D:\\AI+钢铁\\docs"
+    ],
+    "searched_file_types": [
+      ".py",
+      ".md"
+    ],
+    "excluded_paths": [
+      "gpt_repo duplicate",
+      "snapshot/freeze copies",
+      "data/models/results",
+      "c063_remote_audit.git"
+    ],
+    "exact_case_insensitive_pattern": "\\bMARS\\b|pyearth|multivariate adaptive regression splines|adaptive[- _]hinge|hinge[- _]basis|backward[- _]prun",
+    "actual_search_exit_code": 1,
+    "actual_search_matches": 0,
+    "related_code_checked": [
+      "sym_time",
+      "v16_model",
+      "b009_source",
+      "field_source"
+    ],
+    "fixed_spline_difference": "V16 has predetermined 17 quantile knots and three TIME_PAIRS; B009 has predetermined bounded formulas; new sparse pair Attention picks edges from fixed candidate products and learns small smooth functions. None implements mirror-hinge pair forward growth followed by backward subset deletion in the read source.",
+    "bounded_novelty_conclusion": "No actual MARS-style adaptive hinge implementation located in this source/doc audit. This does not prove global novelty or exclude missing archive source."
+  },
+  "primary_sources": [
+    {
+      "title": "Friedman (1991), Multivariate Adaptive Regression Splines",
+      "doi": "10.1214/aos/1176347963",
+      "url": "https://www.stat.yale.edu/~lc436/08Spring665/Mars_Friedman_91.pdf",
+      "publisher_url": "https://projecteuclid.org/journals/annals-of-statistics/volume-19/issue-1/Multivariate-Adaptive-Regression-Splines/10.1214/aos/1176347963.full",
+      "verification": "Primary paper indexed page17 Algorithm2/3 was read through domain-restricted web search. Direct PDF fetch returned502; publisher full endpoint yielded no body, so do not claim complete PDF reading.",
+      "borrowed_object": "FIT-driven reflected-hinge forward growth over parent basis, field and knot; global coefficient refit; individual backward deletion producing a complexity path. No original source/model/data downloaded."
+    },
+    {
+      "title": "Cranmer (2023), Interpretable Machine Learning for Science with PySR and SymbolicRegression.jl",
+      "url": "https://arxiv.org/abs/2305.01582",
+      "official_implementation": "https://github.com/astroautomata/PySR",
+      "verification": "Primary abstract and author README read online; evolve/simplify/constant-optimize search is real, but homologous old expression-tree work already reported.",
+      "use_in_this_proposal": "Novelty rejection context only; no Julia/PySR installation and no claim to execute PySR."
+    }
+  ],
+  "recommended_new_mechanism": {
+    "name": "FIT-grown locally supported hinge function graph with backward pruning",
+    "origin": "Raw official first22 fields to full positive Iron/Time outputs; independent of supplied T2 slots. Exact T2 only an external matched control, not a teacher feature.",
+    "why_now": "V7 direct tensor models did not establish a better local winner; CP residual dev2 selected internally but lost0.15268938499 on blind outer. Tensor amplitude/state observations supplied by root motivate explicit locally active interactions rather than more tensor rank/epochs. No claim that weak high-order amplitudes alone caused failure.",
+    "learned_objects": [
+      "Selected raw field",
+      "FIT-supported knot location",
+      "Left/right reflected hinge pair",
+      "Parent factor ancestry and resulting local product interaction",
+      "Global coefficients after each topology expansion",
+      "Retained subset on backward complexity path"
+    ],
+    "function_definition": "B0(x)=1; propose Bparent(x)*max(+(xj-t),0) and Bparent(x)*max(-(xj-t),0); sum fitted basis coefficients. Each product uses at most three distinct fields.",
+    "FIT_search_algorithm": [
+      "FIT-only finite imputation/scale and optional categorical-level map; freeze them before query evaluation.",
+      "For each current parent with degree<3, enumerate unused raw fields and up to9 candidate knot values from FIT rows where parent is active. Require adequate active support on both sides; candidates are sampled from actual FIT-supported values, not query quantiles.",
+      "Compare candidate mirror pairs using FIT least-squares loss for normalized log-target coordinates; refit all current coefficients. Use stable QR/residualization and rank2 updates rather than repeatedly fitting large full systems for every candidate.",
+      "Grow at most24 reflected pairs /49 terms under one fixed algorithm budget, then delete nonintercept coefficient columns one at a time, globally refitting after each deletion. A pruned parent column may disappear while a descendant factor expression remains well-defined; do not claim strong hierarchy unless group deletions explicitly implement it.",
+      "Optional fixed-budget final original-unit smoothL1 coefficient refinement under positive exponential decode is FIT-only and identical for additive/interaction controls. Label-free backward paths are constructed in full before evaluating selection endpoints.",
+      "Own inner selection chooses the retained-complexity checkpoint only. It cannot change FIT knot generation, coefficient gradients, pruning order or stopping. For frozen outer fixed=complexity, physically discard selection before unpacking and reestimate FIT knots/coefficients with the same frozen recipe and complexity."
+    ],
+    "positive_coordinates": {
+      "independent": "Predict both normalized log targets and decode with FIT units*exp(function).",
+      "rate_time": "Learn log Time and log(Iron/Time) from official FIT labels only; decode Iron=own predicted Time*own predicted rate. This coordinate identity is old; the new object is the adaptive local hinge function graph, not the ratio identity."
+    },
+    "recommended_configs": [
+      {
+        "id": "M_actual_T2",
+        "kind": "external exact canonical T2 control",
+        "meaning": "Samefold actual provenance and byteexact; no new fitting."
+      },
+      {
+        "id": "M_additive_direct",
+        "kind": "FIT-grown/pruned hinge basis degree1",
+        "meaning": "Real samealgorithm additive control, independent two-target fullsignal."
+      },
+      {
+        "id": "M_interaction_direct",
+        "kind": "FIT-grown/pruned local hinge products degree<=3",
+        "meaning": "Changes active-region interaction topology, same targets/loss/budget rule as additive control."
+      },
+      {
+        "id": "M_joint_rate_time",
+        "kind": "Separate adaptive Time/rate graphs with own predictedTime decode",
+        "meaning": "Different target composition on new fullsignal topology; do not label old coordinate identity novel."
+      }
+    ],
+    "API_handoff": "create(cfg).fit(x,y,selection=None,fixed=None,seed=0)->steps integer, curves, parameters; predict(x)->finite positive numpy(n,2). Fixed steps denote retained complexity under full frozen growth/prune recipe, not optimization epochs. Caller binds official IDs/provenance and owns matched refit/export.",
+    "dependency_and_resource_plan": "NumPy/SciPy already available; no new library/Julia/cloud/API. One numerical thread per worker. QR-ranked candidates can be chunked to bound RAM; worker runtime must be measured from actual trial, not promised.",
+    "not_promised": [
+      "Improvement over T2 or C063",
+      "Original MARS benchmark reproduction",
+      "Full PySR implementation",
+      "No-overfitting proof",
+      "Automatic self research over unrestricted source edits"
+    ]
+  },
+  "protocol_and_overfit_boundaries": {
+    "query_targets": "Absent from all knot/structure/gradient/coefficient/pruning operations; inner query labels only select a frozen completed path endpoint.",
+    "outer": "Freeze structural config/complexity and source hashes before new label-blind FIT refit; only after all refits/source checks/actual controls pass may independent metric process read outer labels.",
+    "official_data_only": "No external weights/data, anonymousID-derived chronology, test reverse-label inference or rowwise corrections.",
+    "comparisons": "Report own actual additive vs interaction differences plus samefold actual T2 and stronger available previous winner. Actual C063 local source/control remains missing; never subtract official96.5134 from local CV.",
+    "adaptive_dev_reuse": "Existing dev folds have been reused repeatedly. Their inner/outer values are development evidence, not fresh independent confirmation. Original689 confirmation remains controller-inaccessible.",
+    "curve_and_graph_diagnostics": [
+      "FIT vs selection WMAPE/gap at every retained size",
+      "Forward and backward objectives, actual active terms and variable counts",
+      "Local support counts and extrapolation frequency",
+      "Postpruning coefficient scale/conditioning",
+      "Composition coordinate gains per target",
+      "Matched parent deltas and fitted topology complexity"
+    ],
+    "failure_rules": "If selected inner gain vanishes on matched blind outer, do not sweep more knots/degrees/seeds as a response. Diagnose pruning/support/objective or change origin; numerical/rank/protocol failures are invalid evidence until repaired.",
+    "engineering_gates": [
+      "Query-feature/label perturbations leave FIT preprocessing/topology/coefficients unchanged",
+      "fixed ignores malformed selection entirely",
+      "Direct origin ignores caller T2 slots",
+      "Frozen refit uses chosen complexity under identical FIT-only recipe",
+      "Serialization exactly reproduces predictions",
+      "Actual constant/additive controls and nonzero localized three-field interaction test",
+      "Positive decode remains finite and all graph bounds enforced"
+    ]
+  },
+  "completion_state": {
+    "proposal_written": true,
+    "model_source_created": false,
+    "tiny_tests_run": false,
+    "actual_training_run": false,
+    "new_candidate_exported": false
+  }
+}
