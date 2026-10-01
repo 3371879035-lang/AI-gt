@@ -1,0 +1,73 @@
+{
+  "status": "all_first_phase_results_reviewed_no_promoted_candidate",
+  "completed_inner": 27,
+  "completed_blind_refits": 15,
+  "failures": 0,
+  "gaussian_historical_controls_byte_exact": true,
+  "aggregates": [
+    {
+      "line": "tabm",
+      "mean_delta_vs_T2": -0.40701429542489126,
+      "mean_delta_vs_own_control": 1.055876142294925,
+      "fold_deltas_vs_T2": [
+        -0.39702480443784793,
+        -0.356130667069408,
+        -0.4678874147674179
+      ],
+      "source_jobs": [
+        "inner_M_piecewise_dev0",
+        "inner_M_piecewise_dev1",
+        "inner_M_piecewise_dev2"
+      ]
+    },
+    {
+      "line": "rfm",
+      "mean_delta_vs_T2": -1.4635404918412718,
+      "mean_delta_vs_own_control": 0.3378056493734647,
+      "fold_deltas_vs_T2": [
+        -1.4287536652180108,
+        -1.4844204501329727,
+        -1.4774473601728317
+      ],
+      "source_jobs": [
+        "inner_F_diagonal_dev0",
+        "inner_F_diagonal_dev1",
+        "inner_F_diagonal_dev2"
+      ]
+    },
+    {
+      "line": "robust_kernel",
+      "mean_delta_vs_T2": -0.05515428857342405,
+      "mean_delta_vs_own_control": 0.0,
+      "fold_deltas_vs_T2": [
+        -0.045075996037937216,
+        -0.031113897101590737,
+        -0.08927297258074418
+      ],
+      "source_jobs": [
+        "inner_K_gaussian_dev0",
+        "inner_K_gaussian_dev1",
+        "inner_K_gaussian_dev2"
+      ]
+    }
+  ],
+  "representative_curves_file": "REPRESENTATIVE_CURVES_REVIEW.json",
+  "actual_feedback_policy_files": [
+    "policy/dev0_DECISION.json",
+    "policy/dev1_DECISION.json",
+    "policy/dev2_DECISION.json"
+  ],
+  "policy_efficacy_proven": false,
+  "causal_findings": [
+    "TabM representation/shared members improve weak single-member but all-fold below actual T2; selected 25/40/45 epochs, final training98.8 with selection95.4-95.65 suggests noise memorization, not need deeper repeats",
+    "RFM diagonal update improves weak fixed metric but train99.8 vs selection94.2-94.8; full shared metric is mostly rejected; propose independently cross-fitted gradients and task-specific geometry, not ridge/seed sweep",
+    "Student-t and Time-only robust likelihood did not beat actual Gaussian inner controls; original-unit decoded WMAPE remains unmeasured and may get one protected mechanism test"
+  ],
+  "next_directions": [
+    "GrowNet/global corrective function growth from legal FIT function prior",
+    "Cross-fitted AGOP/task-specific geometry excluding held rows from each recursive subteacher",
+    "Original-unit decoded WMAPE as distinct remaining loss mechanism"
+  ],
+  "reused_development_folds": true,
+  "official_score_used_as_reward": false
+}

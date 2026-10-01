@@ -8,7 +8,8 @@ REPO=ROOT.parents[1]
 BRANCH='codex/bold-search-20261002'
 BASE='codex/aggressive-origin-20261002'
 AGG={'GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.json',
-     'OUTER_REVIEW.json','REPORT.json','reviewed_jobs.json','FEEDBACK_REVIEW.json'}
+     'OUTER_REVIEW.json','REPORT.json','reviewed_jobs.json','FEEDBACK_REVIEW.json',
+     'REPRESENTATIVE_CURVES_REVIEW.json'}
 
 
 def git(*args,env=None,body=None):
