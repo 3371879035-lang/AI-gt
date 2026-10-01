@@ -24,7 +24,7 @@ def metric(y,p):
     return {'wmape_iron':float(w[0]),'wmape_time':float(w[1]),'score':float(100-50*w.sum())}
 def check_time(root):
     settings=json.loads((root/'SETTINGS.json').read_text('utf-8'))
-    if (root/'STOP').exists() or datetime.now(timezone.utc)>=datetime.fromisoformat(settings['stop_at']):raise RuntimeError('Authorized deadline reached')
+    if (root/'STOP').exists() or (datetime.now(timezone.utc)>=datetime.fromisoformat(settings['stop_at']) and not settings.get('finish_active_after_checkpoint',False)):raise RuntimeError('Authorized deadline reached')
 
 def feature_inputs(fold,x,names,a,b,tr,va):
     if 'feature_path' not in fold:return x[a],x[b],x[tr],x[va],names

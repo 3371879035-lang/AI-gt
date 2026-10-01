@@ -50,4 +50,25 @@ class WarmExtensionTests(unittest.TestCase):
         with self.assertRaises(ValueError):stage_config(job,fold,'selection',np.array([0,1]),np.array([1]))
         with self.assertRaises(ValueError):stage_config(job,fold,'selection',np.array([1,0]),np.array([2]))
 
+    def test_bridge_adds_missing_inputs_and_preserves_parent_at_origin(self):
+        extra=np.linspace(-3,3,len(self.x))[:,None]
+        x=np.column_stack([self.x,extra]);names=self.names+['new_official_field']
+        c={**self.c,'bridge_missing_fields':True,'coupling':'bilinear','readout':'direct'}
+        m=WarmChannelCoupling(c,names,4);state,_=m.initialize(x,self.y);m.epochs=1
+        self.assertEqual(m.extra_columns,[len(self.names)])
+        self.assertEqual(state.shape[1],len(self.names)+3+1)
+        np.testing.assert_array_equal(m.predict(x,self.parent),self.parent)
+        changed=x.copy();changed[:,-1]+=3
+        self.assertGreater(float((m.original_state(changed)[0]-state).abs().sum()),0)
+        np.testing.assert_array_equal(m.extra_center,extra.mean(0))
+    def test_bridge_refit_is_query_independent_and_portably_saved(self):
+        x=np.column_stack([self.x,np.arange(len(self.x))]);names=self.names+['new_official_field']
+        c={**self.c,'bridge_missing_fields':True,'training_objective':'composition_lad','coupling':'bilinear','readout':'direct'}
+        fixed={'epochs':3,'coupling':'bilinear','readout':'direct'}
+        a=fit_predict(c,x,self.y,self.parent,x[:4],self.parent[:4],names,4,selected_settings=fixed)
+        b=fit_predict(c,x,self.y,self.parent,x[:4]*99,self.parent[:4],names,4,selected_settings=fixed)
+        np.testing.assert_array_equal(a['train_prediction'],b['train_prediction'])
+        path=self.d/'bridge.pt';a['model'].save(path)
+        np.testing.assert_array_equal(a['prediction'],WarmChannelCoupling.load(path).predict(x[:4],self.parent[:4]))
+
 if __name__=='__main__':unittest.main()

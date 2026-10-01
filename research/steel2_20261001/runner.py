@@ -32,6 +32,10 @@ def alive(identity):
         p=psutil.Process(identity['pid'])
         return abs(p.create_time()-identity['create_time'])<.5 and p.exe().lower()==str(PYTHON).lower() and identity['marker'] in ' '.join(p.cmdline())
     except (psutil.Error,KeyError):return False
+def deadline_requires_stop(settings,active_count,manual_stop=False,at=None):
+    if manual_stop:return True
+    reached=(at or now())>=datetime.fromisoformat(settings['stop_at'])
+    return reached and not (settings.get('finish_active_after_checkpoint',False) and active_count>0)
 def snapshot():
     jobs=[read(p) for p in sorted((ROOT/'jobs').glob('*.json'))]
     states={j['job_id']:read(ROOT/'status'/f"{j['job_id']}.json",{'status':'queued'}) for j in jobs}
@@ -172,7 +176,7 @@ def daemon():
                 done=read(ROOT/'artifacts'/jid/'DONE.json')
                 save(ROOT/'status'/f'{jid}.json',{**st,'status':'completed' if done else 'failed','finished_at':now().isoformat()})
                 log('job_finished',job_id=jid,status='completed' if done else 'failed');del active[jid]
-            if (ROOT/'STOP').exists() or now()>=datetime.fromisoformat(settings['stop_at']):
+            if deadline_requires_stop(settings,len(active),(ROOT/'STOP').exists()):
                 for jid,st in active.items():
                     if alive(st):psutil.Process(st['pid']).terminate()
                     save(ROOT/'status'/f'{jid}.json',{**st,'status':'cancelled','reason':'authorized deadline'})

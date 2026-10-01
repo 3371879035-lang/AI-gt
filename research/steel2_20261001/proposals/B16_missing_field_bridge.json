@@ -1,0 +1,366 @@
+{
+  "batch": "S2_B16_FIELD_BRIDGE",
+  "created_at": "2026-10-01T12:33:14.720815+00:00",
+  "experiments": [
+    {
+      "experiment_id": "S2_C070_AttentionMissingFieldBridge",
+      "mechanism_id": "S2_C070_AttentionMissingFieldBridge",
+      "family": "warm_channel_coupling",
+      "parent_id": "W07b_19_unique_members_fold_internal_calibration_v1",
+      "parent_bundle_directory": "data/parents_w07",
+      "warm_initial_directory": "data/warm_initials",
+      "mechanism_parent_experiment": "S2_C068_AttentionCompositionLAD",
+      "config": {
+        "family": "warm_channel_coupling",
+        "coupling": "attention",
+        "readout": "direct",
+        "max_epochs": 120,
+        "member_coefficient": 0.05267857142857143,
+        "task_weights": [
+          0,
+          1
+        ],
+        "training_objective": "composition_lad",
+        "bridge_missing_fields": true
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Inherited expert uses ten of22 official fields; bridge the remaining12 into its trained channels with fit-only normalized fixed basis, then learn interaction. This changes accessible information rather than increasing depth or seeds.",
+      "structural_edit": "information_source/12_missing_official_field_channels; interaction/attention; inference/direct; supervision/composition_lad",
+      "component_edits": [
+        "information_source/missing_field_bridge",
+        "supervision/composition_lad",
+        "structure/attention"
+      ],
+      "tags": [
+        "independent",
+        "warm_function_extension",
+        "direct",
+        "objective_alignment"
+      ],
+      "priority": 1,
+      "experiment_order": 70,
+      "estimated_cost_seconds": 600,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl",
+        "S2_C041_DirectAdditiveSplineControl",
+        "S2_C042_DirectLowRankSplinePairs",
+        "S2_C043_AttentionGatedSplinePairs",
+        "S2_C044_AttentionJointDensityPC",
+        "S2_C045_IndependentJointDensityPC",
+        "S2_C046_AttentionJointDensityMedian",
+        "S2_C050_W07AttentionUnrolledTargetPC",
+        "S2_C051_W07IndependentUnrolledTargetPC",
+        "S2_C052_W07AttentionAmortizedLADControl",
+        "S2_C053_W07TimeSeverityDistribution",
+        "S2_C054_W07OrdinalCDFDistribution",
+        "S2_C055_W07JointTargetCategories",
+        "S2_C059_FunctionalAttentionJointPC",
+        "S2_C060_FunctionalIndependentJointPC",
+        "S2_C061_FunctionalAmortizedControl",
+        "S2_C062_WarmChannelAttention",
+        "S2_C063_WarmChannelBilinear",
+        "S2_C064_WarmChannelAttentionPC",
+        "S2_C066_FrozenBilinearHistoryConfirmation",
+        "S2_C067_BilinearCompositionLAD",
+        "S2_C068_AttentionCompositionLAD",
+        "S2_C069_AttentionPCCompositionLAD"
+      ],
+      "external_evidence_refs": [
+        "B15_COMPOSITION_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; same fold-local W07 parent; no external weights; bridge normalization fit-only; historical dev reused"
+    },
+    {
+      "experiment_id": "S2_C071_AttentionPCMissingFieldBridge",
+      "mechanism_id": "S2_C071_AttentionPCMissingFieldBridge",
+      "family": "warm_channel_coupling",
+      "parent_id": "W07b_19_unique_members_fold_internal_calibration_v1",
+      "parent_bundle_directory": "data/parents_w07",
+      "warm_initial_directory": "data/warm_initials",
+      "mechanism_parent_experiment": "S2_C069_AttentionPCCompositionLAD",
+      "config": {
+        "family": "warm_channel_coupling",
+        "coupling": "attention",
+        "readout": "joint_pc",
+        "max_epochs": 120,
+        "member_coefficient": 0.05267857142857143,
+        "task_weights": [
+          0,
+          1
+        ],
+        "training_objective": "composition_lad",
+        "bridge_missing_fields": true
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Inherited expert uses ten of22 official fields; bridge the remaining12 into its trained channels with fit-only normalized fixed basis, then learn interaction. This changes accessible information rather than increasing depth or seeds.",
+      "structural_edit": "information_source/12_missing_official_field_channels; interaction/attention; inference/joint_pc; supervision/composition_lad",
+      "component_edits": [
+        "information_source/missing_field_bridge",
+        "supervision/composition_lad",
+        "structure/attention"
+      ],
+      "tags": [
+        "independent",
+        "warm_function_extension",
+        "direct",
+        "objective_alignment"
+      ],
+      "priority": 2,
+      "experiment_order": 71,
+      "estimated_cost_seconds": 600,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl",
+        "S2_C041_DirectAdditiveSplineControl",
+        "S2_C042_DirectLowRankSplinePairs",
+        "S2_C043_AttentionGatedSplinePairs",
+        "S2_C044_AttentionJointDensityPC",
+        "S2_C045_IndependentJointDensityPC",
+        "S2_C046_AttentionJointDensityMedian",
+        "S2_C050_W07AttentionUnrolledTargetPC",
+        "S2_C051_W07IndependentUnrolledTargetPC",
+        "S2_C052_W07AttentionAmortizedLADControl",
+        "S2_C053_W07TimeSeverityDistribution",
+        "S2_C054_W07OrdinalCDFDistribution",
+        "S2_C055_W07JointTargetCategories",
+        "S2_C059_FunctionalAttentionJointPC",
+        "S2_C060_FunctionalIndependentJointPC",
+        "S2_C061_FunctionalAmortizedControl",
+        "S2_C062_WarmChannelAttention",
+        "S2_C063_WarmChannelBilinear",
+        "S2_C064_WarmChannelAttentionPC",
+        "S2_C066_FrozenBilinearHistoryConfirmation",
+        "S2_C067_BilinearCompositionLAD",
+        "S2_C068_AttentionCompositionLAD",
+        "S2_C069_AttentionPCCompositionLAD"
+      ],
+      "external_evidence_refs": [
+        "B15_COMPOSITION_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; same fold-local W07 parent; no external weights; bridge normalization fit-only; historical dev reused"
+    },
+    {
+      "experiment_id": "S2_C072_BilinearMissingFieldBridge",
+      "mechanism_id": "S2_C072_BilinearMissingFieldBridge",
+      "family": "warm_channel_coupling",
+      "parent_id": "W07b_19_unique_members_fold_internal_calibration_v1",
+      "parent_bundle_directory": "data/parents_w07",
+      "warm_initial_directory": "data/warm_initials",
+      "mechanism_parent_experiment": "S2_C068_AttentionCompositionLAD",
+      "config": {
+        "family": "warm_channel_coupling",
+        "coupling": "bilinear",
+        "readout": "direct",
+        "max_epochs": 120,
+        "member_coefficient": 0.05267857142857143,
+        "task_weights": [
+          0,
+          1
+        ],
+        "training_objective": "composition_lad",
+        "bridge_missing_fields": true
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Inherited expert uses ten of22 official fields; bridge the remaining12 into its trained channels with fit-only normalized fixed basis, then learn interaction. This changes accessible information rather than increasing depth or seeds.",
+      "structural_edit": "information_source/12_missing_official_field_channels; interaction/bilinear; inference/direct; supervision/composition_lad",
+      "component_edits": [
+        "information_source/missing_field_bridge",
+        "supervision/composition_lad",
+        "structure/bilinear"
+      ],
+      "tags": [
+        "independent",
+        "warm_function_extension",
+        "direct",
+        "objective_alignment"
+      ],
+      "priority": 3,
+      "experiment_order": 72,
+      "estimated_cost_seconds": 600,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl",
+        "S2_C041_DirectAdditiveSplineControl",
+        "S2_C042_DirectLowRankSplinePairs",
+        "S2_C043_AttentionGatedSplinePairs",
+        "S2_C044_AttentionJointDensityPC",
+        "S2_C045_IndependentJointDensityPC",
+        "S2_C046_AttentionJointDensityMedian",
+        "S2_C050_W07AttentionUnrolledTargetPC",
+        "S2_C051_W07IndependentUnrolledTargetPC",
+        "S2_C052_W07AttentionAmortizedLADControl",
+        "S2_C053_W07TimeSeverityDistribution",
+        "S2_C054_W07OrdinalCDFDistribution",
+        "S2_C055_W07JointTargetCategories",
+        "S2_C059_FunctionalAttentionJointPC",
+        "S2_C060_FunctionalIndependentJointPC",
+        "S2_C061_FunctionalAmortizedControl",
+        "S2_C062_WarmChannelAttention",
+        "S2_C063_WarmChannelBilinear",
+        "S2_C064_WarmChannelAttentionPC",
+        "S2_C066_FrozenBilinearHistoryConfirmation",
+        "S2_C067_BilinearCompositionLAD",
+        "S2_C068_AttentionCompositionLAD",
+        "S2_C069_AttentionPCCompositionLAD"
+      ],
+      "external_evidence_refs": [
+        "B15_COMPOSITION_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; same fold-local W07 parent; no external weights; bridge normalization fit-only; historical dev reused"
+    },
+    {
+      "experiment_id": "S2_C073_BilinearBridgeExpertControl",
+      "mechanism_id": "S2_C073_BilinearBridgeExpertControl",
+      "family": "warm_channel_coupling",
+      "parent_id": "W07b_19_unique_members_fold_internal_calibration_v1",
+      "parent_bundle_directory": "data/parents_w07",
+      "warm_initial_directory": "data/warm_initials",
+      "mechanism_parent_experiment": "S2_C068_AttentionCompositionLAD",
+      "config": {
+        "family": "warm_channel_coupling",
+        "coupling": "bilinear",
+        "readout": "direct",
+        "max_epochs": 120,
+        "member_coefficient": 0.05267857142857143,
+        "task_weights": [
+          0,
+          1
+        ],
+        "training_objective": "expert_lad",
+        "bridge_missing_fields": true
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Inherited expert uses ten of22 official fields; bridge the remaining12 into its trained channels with fit-only normalized fixed basis, then learn interaction. This changes accessible information rather than increasing depth or seeds.",
+      "structural_edit": "information_source/12_missing_official_field_channels; interaction/bilinear; inference/direct; supervision/expert_lad",
+      "component_edits": [
+        "information_source/missing_field_bridge",
+        "supervision/expert_lad",
+        "structure/bilinear"
+      ],
+      "tags": [
+        "independent",
+        "warm_function_extension",
+        "direct",
+        "objective_alignment"
+      ],
+      "priority": 4,
+      "experiment_order": 73,
+      "estimated_cost_seconds": 600,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl",
+        "S2_C041_DirectAdditiveSplineControl",
+        "S2_C042_DirectLowRankSplinePairs",
+        "S2_C043_AttentionGatedSplinePairs",
+        "S2_C044_AttentionJointDensityPC",
+        "S2_C045_IndependentJointDensityPC",
+        "S2_C046_AttentionJointDensityMedian",
+        "S2_C050_W07AttentionUnrolledTargetPC",
+        "S2_C051_W07IndependentUnrolledTargetPC",
+        "S2_C052_W07AttentionAmortizedLADControl",
+        "S2_C053_W07TimeSeverityDistribution",
+        "S2_C054_W07OrdinalCDFDistribution",
+        "S2_C055_W07JointTargetCategories",
+        "S2_C059_FunctionalAttentionJointPC",
+        "S2_C060_FunctionalIndependentJointPC",
+        "S2_C061_FunctionalAmortizedControl",
+        "S2_C062_WarmChannelAttention",
+        "S2_C063_WarmChannelBilinear",
+        "S2_C064_WarmChannelAttentionPC",
+        "S2_C066_FrozenBilinearHistoryConfirmation",
+        "S2_C067_BilinearCompositionLAD",
+        "S2_C068_AttentionCompositionLAD",
+        "S2_C069_AttentionPCCompositionLAD"
+      ],
+      "external_evidence_refs": [
+        "B15_COMPOSITION_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; same fold-local W07 parent; no external weights; bridge normalization fit-only; historical dev reused"
+    }
+  ]
+}
