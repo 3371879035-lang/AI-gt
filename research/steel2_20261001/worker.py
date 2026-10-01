@@ -68,7 +68,7 @@ def run(path):
     if job.get('kind')=='teacher_features_build':
         spec=importlib.util.spec_from_file_location('steel2_expert_features',source/'expert_contrast_features.py')
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run(path);return
-    if job.get('kind')=='nested_parent_build':
+    if job.get('kind') in ('nested_parent_build','matched_confirmation_preparation'):
         spec=importlib.util.spec_from_file_location('steel2_nested_parent_worker',source/'nested_w07_worker.py')
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run(path);return
     if job.get('kind')=='baseline':

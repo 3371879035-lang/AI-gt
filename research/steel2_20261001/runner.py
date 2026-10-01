@@ -74,6 +74,10 @@ def queue(path):
     for exp in proposal['experiments']:
         folds=[]
         for fold in exp.get('folds',['dev0','dev1','dev2']):
+            if exp.get('kind')=='matched_confirmation_preparation':
+                if read(protocol)['splits'].get(fold,{}).get('role')!='confirmation':raise ValueError('Expected declared historical confirmation partition')
+                folds.append({'id':fold,'parent_recipe_hash':'matched_confirmation_preparation_not_performance'})
+                continue
             parent_dir=ROOT/exp.get('parent_bundle_directory','data/parents')
             if not parent_dir.resolve().is_relative_to(ROOT.resolve()):raise ValueError('Parent must be isolated inside research root')
             pp=parent_dir/fold/'predictions.npz';mp=pp.with_name('metadata.json');m=read(mp)

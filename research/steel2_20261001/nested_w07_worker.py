@@ -82,10 +82,15 @@ def run(path):
     folds = job['folds']
     if len(folds) != 1: raise ValueError('One worker per nested fold')
     fold = folds[0]['id']; check()
-    bundle = protocol.get_parent_bundle(fold, kind='w07b', build=True)
-    with np.load(folds[0]['parent_path'], allow_pickle=False) as parent:
-        for name in ('train_idx', 'valid_idx', 'selection_train_idx', 'selection_valid_idx'):
-            if not np.array_equal(bundle[name], parent[name]): raise ValueError('Different nested partition')
+    confirmation=job.get('kind')=='matched_confirmation_preparation'
+    if confirmation:
+        # Preparation only: exact T2 and W07 teachers for a frozen finalist.
+        t2=protocol.get_parent_bundle(fold,kind='t2',build=True,allow_confirmation=True)
+    bundle = protocol.get_parent_bundle(fold, kind='w07b', build=True,allow_confirmation=confirmation)
+    if not confirmation:
+        with np.load(folds[0]['parent_path'], allow_pickle=False) as parent:
+            for name in ('train_idx', 'valid_idx', 'selection_train_idx', 'selection_valid_idx'):
+                if not np.array_equal(bundle[name], parent[name]): raise ValueError('Different nested partition')
     arrays = {name: bundle[name] for name in ('train_idx', 'valid_idx', 'selection_train_idx', 'selection_valid_idx',
                                                'selection_train_oof', 'selection_valid_pred', 'train_oof', 'valid_pred')}
     audit = validate_trace(bundle['metadata'], arrays)
@@ -93,17 +98,26 @@ def run(path):
     prediction = artifact/'nested_predictions.npz'; np.savez_compressed(prediction, **arrays)
     metadata = artifact/'metadata.json'; runner.save(metadata, bundle['metadata'])
     # Exact recipe, dataset and rows match. Any numerical discrepancy is disclosed.
-    old_done = runner.read(root/'artifacts'/('W07b_baseline_'+fold)/'DONE.json')
-    with np.load(old_done['prediction_path'], allow_pickle=False) as previous:
-        if not np.array_equal(previous['valid_idx'], arrays['valid_idx']): raise ValueError('W07 reference rows differ')
-        difference = np.abs(previous['valid_pred']-arrays['valid_pred'])
+    if confirmation:
+        difference=None
+        for kind,value in [('parents',t2),('parents_w07',bundle)]:
+            destination=root/'data'/kind/fold;destination.mkdir(parents=True,exist_ok=True)
+            np.savez_compressed(destination/'predictions.npz',**{k:value[k] for k in arrays})
+            meta=dict(value['metadata']);meta['prediction_sha256']=runner.sha(destination/'predictions.npz')
+            runner.save(destination/'metadata.json',meta)
+    else:
+        old_done = runner.read(root/'artifacts'/('W07b_baseline_'+fold)/'DONE.json')
+        with np.load(old_done['prediction_path'], allow_pickle=False) as previous:
+            if not np.array_equal(previous['valid_idx'], arrays['valid_idx']): raise ValueError('W07 reference rows differ')
+            difference = np.abs(previous['valid_pred']-arrays['valid_pred'])
     check()
     if protocol.source_contract('w07b') != contract: raise ValueError('Dependency changed during reconstruction')
     record = {'job_id': job['job_id'], 'status': 'completed', 'kind': 'nested_W07_parent_preparation', 'fold': fold,
               'prediction_path': str(prediction), 'prediction_sha256': runner.sha(prediction),
               'metadata_path': str(metadata), 'metadata_sha256': runner.sha(metadata), 'parent_recipe_hash': bundle['metadata']['parent_recipe_hash'],
               'audit': audit, 'local_only': True, 'official_score_used': False, 'not_a_new_model_performance_result': True,
-              'difference_from_same_fold_W07_reference': {'mean_abs': difference.mean(0).tolist(), 'max_abs': difference.max(0).tolist()},
+              'difference_from_same_fold_W07_reference': {'mean_abs': difference.mean(0).tolist(), 'max_abs': difference.max(0).tolist()} if difference is not None else None,
+              'historical_confirmation_preparation_only':confirmation,'untouched_holdout_claim':False,
               'wall_seconds': time.monotonic()-started, 'finished_at': runner.now().isoformat()}
     runner.save(artifact/'DONE.json', record)
     print(json.dumps(record, ensure_ascii=False), flush=True)
