@@ -1,0 +1,37 @@
+{
+  "time": "2026-10-01T20:14:11.261538+00:00",
+  "jobs": 18,
+  "configurations_and_controls": 6,
+  "feedback_sha256": "c0d042de96f7fb9cd91d6b04869bbc770319c3d3893a40e7f0264dfff7aaa898",
+  "policy_sha256": "98988c2a48849057e9c70a0046d1a2aa95103f937e495bbf3dd37a4f03863bf4",
+  "sources": {
+    "field_sharpness.py": "88b95f4bdece1eecb1a15c3a306d68c994a0db9ea6ce9eda8ce6171b2a36a513",
+    "warm_sharpness.py": "19c608ff0c59b37bfb9b52ec1b489c88b17060cd368c20f1235fb8bdcc6df54d",
+    "sparse_evidence.py": "19d83f7725de0aaa895b86c05fac00e6e7ade3634b4dc72dfe2178aeef893483"
+  },
+  "mechanisms": [
+    "Two-pass parameter-neighborhood minimax objective on direct field Attention and fit-local warm expert refinement; restore base weights before the optimizer update and retain epoch0 for warm selection.",
+    "Fit-only empirical-Bayes posterior relevance for explicit global numeric interactions and nominal-spout gates; independent absolute-target origin and legal OOF-residual version."
+  ],
+  "rationale": "DirectCDF has a large fit/query gap; residualCDF best epochs are very early and later fitting hurts inner validation. Flat-neighborhood learning tests a different objective, not more failed epochs. Fit-only residual feature correlations are small; sparse relevance is a competing signal-vs-noise hypothesis, not a presumed gain.",
+  "paired_controls": [
+    "E233 vs E234: same field Attention point model and batch/epoch budget, SAM vs Adam.",
+    "E235 vs historical E217: same warm manifests/folds/seed, pooled objective, max80 and lr.0003; parameter-neighborhood objective changes.",
+    "E236 vs E237: posterior relevance with vs without global cross-field interactions.",
+    "E236 vs E238: absolute-target vs fit-local OOF-residual origin, both Gaussian empirical-Bayes estimators."
+  ],
+  "historical_negative": "Previous polynomial/LAD/rational recipes were negative; posterior relevance and Gaussian estimation change the learning mechanism but do not make polynomial feature space untouched.",
+  "primary_sources": [
+    "https://research.google/pubs/sharpness-aware-minimization-for-efficiently-improving-generalization/",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ARDRegression.html"
+  ],
+  "architecture_only": true,
+  "no_external_data_or_weights": true,
+  "engineering_tests": 10,
+  "supervision": "Fit-only loss/evidence/preprocessing/weights. Only inner selection selects neural epochs. ARD evidence uses no inner/query labels. Fixed refit is reconstructed from its fit partition.",
+  "status": "tested and frozen; accuracy unknown",
+  "official_scores_used": false,
+  "reused_dev": true,
+  "complete_paper_dream_system": false,
+  "arbitrary_model_self_code": false
+}
