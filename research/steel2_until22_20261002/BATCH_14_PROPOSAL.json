@@ -1,0 +1,40 @@
+{
+  "time": "2026-10-01T23:10:01.813558+00:00",
+  "jobs": 12,
+  "configurations_and_controls": 4,
+  "source_hash": "7ee809c9611c17882009a67326371b1d32021d97c40c1be70d450cd1734d94fb",
+  "feedback_sha256": "2912bd661b967b1e557119346d7562cfca51c8c39158d054cd7780022003cb8c",
+  "earlier_feedback_sha256": "b5b7c67686d75bd8a514fae6db48711823bd40f05bf5440e260ea911d346ec2d",
+  "policy_sha256": "d29a6f9e8bf7681298e6ef1a932be0045e6dea409a9abfcb07a3967fd0e23f33",
+  "selected_policy": "stall_escape",
+  "mechanism": "Center each smooth field kernel feature map on current fit reference, normalize by its current fit average centered diagonal, then compose distinct-field products. Independently replace infinitely-smooth RBF numerical-field priors by once-differentiable Matern3/2 functions. Nominal spout equality remains unchanged.",
+  "causal_rationale": "Original interaction covariance beats additive-only1.59-1.80 points but loses W07. Log link improves identity-link on all3 reused folds; Time mask also beats all-field on3/3. Raw field kernels have nonzero means, so their products mix lower-order effects. Centering changes this decomposition and variance normalization avoids silently collapsing higher-order amplitude at long scales. Rough marginal priors separately probe smoothness bias without changing seed/iteration budget.",
+  "controls": [
+    "E259/E260 isolate pair/triple terms within the same centered-normalized RBF family.",
+    "E259/E261 isolate numeric marginal smoothness while preserving centering, targets, fields, nominal equality and mean estimator.",
+    "E261/E262 contrast centering plus its fit-variance normalization for the same rough marginal functions. It does not isolate centering alone from normalization.",
+    "E259 compares with completed E258 log-RBF uncentered history on the same folds/seed/parent. This is reused development evidence, not unseen confirmation.",
+    "Earlier full-vector ARD Matern and additive GP negatives remain evidence. These distinct-field products are a new covariance composition, not a claim that Matern was never tried."
+  ],
+  "boundary": "Fit reference contains current training inputs only. Reference means, normalized variance and every corresponding hyperparameter derivative are rebuilt during fit marginal-likelihood optimization. No query population, query label, official score or deployment teacher defines these quantities. Fixed refit reconstructs reference, transform, mean and posterior.",
+  "optimizer": "Same single-start capped45 L-BFGS-B; record convergence status. No restart/scale/iteration grid. Log-positive targets and canonical Time schema are now fixed from observed local controls, hence not independent discoveries.",
+  "new_implementation_tests": 7,
+  "tests_report_sha256": "50aa4d04f1e8bc6e4ad9e660d2993bfa40860e28bbb5ac3e73d87be997e0657f",
+  "primary_sources": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KernelCenterer.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.kernels.Matern.html",
+    "https://arxiv.org/abs/1112.4394"
+  ],
+  "computation": "Current fit n<=1377; conservative3.0GB peak perworker, dynamic memory admission leaves5GB and CPU headroom. No foreign process actions.",
+  "limitations": [
+    "Centering each marginal does not imply orthogonal effects under the empirical correlated joint input distribution.",
+    "Normalization is part of the changed mechanism and its derivative is included; it is not a post-hoc prediction rescale.",
+    "Engineering gates do not imply accuracy; unseen effectiveness remains unknown until actual results.",
+    "Repeated development partitions are not independent worlds; no untouched final confirmation.",
+    "Codex designs source from feedback. Finite policy replay and execution are not full paper Dream-RSI/RRSI or arbitrary model self-coding."
+  ],
+  "status": "tested and frozen; effectiveness unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "official_scores_used": false
+}
