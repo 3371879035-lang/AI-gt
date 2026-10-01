@@ -1,0 +1,134 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 8,
+    "mean": -0.07261875598519565,
+    "coefficients": [
+      0.0,
+      0.0,
+      -0.02135848161978283,
+      0.047785403602644244,
+      0.0,
+      0.0,
+      0.0,
+      0.030957716080343513,
+      0.0,
+      0.0,
+      0.0,
+      0.016210041506361222,
+      0.0,
+      0.021358481619782824,
+      0.013261926505421608,
+      0.004494052141892813,
+      0.0,
+      0.0,
+      0.001907743965821069,
+      0.0,
+      0.0,
+      0.0,
+      -0.0030450034909836918,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.012333635380407914,
+      0.0,
+      0.0,
+      0.013995626452553027,
+      -0.0508852243435283,
+      0.02559556188582953,
+      0.019241726715875086,
+      0.0,
+      0.0036626495069231966,
+      0.025595561885829527,
+      -0.050885224343528324,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.007539055632876516,
+      0.0,
+      -0.024458302360666925,
+      0.0,
+      0.0
+    ],
+    "sigma": 0.034115434828658406
+  },
+  "candidate_count": 4,
+  "proposals": [
+    {
+      "id": "e108af426961ee09",
+      "graph": {
+        "family": "table_attention",
+        "target": "residual",
+        "schedule": "none"
+      },
+      "parent": null,
+      "edits": [
+        "schedule:joint->none",
+        "target:time->residual"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "a08ce38da0a00cba",
+      "graph": {
+        "family": "table_product",
+        "target": "time",
+        "schedule": "pretrain"
+      },
+      "parent": "291e109399fdccba",
+      "edits": [
+        "family:table_attention->table_product"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "31026b8da384a1b1",
+      "graph": {
+        "family": "table_product",
+        "target": "time",
+        "schedule": "joint"
+      },
+      "parent": "291e109399fdccba",
+      "edits": [
+        "schedule:pretrain->joint",
+        "family:table_attention->table_product"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "4dea84770f268636",
+      "graph": {
+        "family": "table_product",
+        "target": "time",
+        "schedule": "none"
+      },
+      "parent": "7d8334dbadb0f627",
+      "edits": [
+        "schedule:joint->none",
+        "family:table_attention->table_product"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}

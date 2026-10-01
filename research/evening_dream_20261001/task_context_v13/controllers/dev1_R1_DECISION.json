@@ -1,0 +1,136 @@
+{
+  "selection_owner": "fold-local learned surrogate plus executable branching/batching/stopping program",
+  "policy": {
+    "ranker": "optimistic",
+    "branch": "diverse",
+    "batch": "balanced",
+    "stop": "budget",
+    "root_fraction": 0.35,
+    "explore": 0.8,
+    "novelty": 0.12,
+    "cost": 0.002,
+    "stall_limit": 3
+  },
+  "stall": 1,
+  "edit_budget": 3,
+  "surrogate": {
+    "samples": 4,
+    "mean": -0.18402099712244896,
+    "coefficients": [
+      0.0,
+      0.0,
+      -0.03329053686819765,
+      0.03329053686819766,
+      0.0,
+      0.0,
+      0.0,
+      0.03329053686819766,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.03329053686819767,
+      0.0066917678451595365,
+      0.0,
+      0.0,
+      0.0,
+      0.012736342858332136,
+      0.0,
+      0.0,
+      0.0,
+      0.003634230669921571,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.00781785115153338,
+      -0.023062341373413245,
+      0.006691767845159536,
+      0.03329053686819767,
+      0.0,
+      -0.0036342306699215722,
+      0.006691767845159536,
+      -0.023062341373413262,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.00363423066992157,
+      0.0,
+      -0.023062341373413255,
+      0.0,
+      0.0
+    ],
+    "sigma": 0.044197980746810875
+  },
+  "candidate_count": 8,
+  "proposals": [
+    {
+      "id": "3bee2ff6ec5f9fed",
+      "graph": {
+        "family": "table_product",
+        "target": "residual",
+        "schedule": "pretrain"
+      },
+      "parent": null,
+      "edits": [
+        "target:time->residual",
+        "family:table_attention->table_product",
+        "schedule:joint->pretrain"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "6e963236c33f279b",
+      "graph": {
+        "family": "table_attention",
+        "target": "residual",
+        "schedule": "joint"
+      },
+      "parent": null,
+      "edits": [
+        "target:time->residual"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "acd474b1cc891fa2",
+      "graph": {
+        "family": "table_product",
+        "target": "residual",
+        "schedule": "none"
+      },
+      "parent": "291e109399fdccba",
+      "edits": [
+        "schedule:pretrain->none",
+        "target:time->residual",
+        "family:table_attention->table_product"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    },
+    {
+      "id": "cbebce52dc1d7194",
+      "graph": {
+        "family": "table_attention",
+        "target": "residual",
+        "schedule": "pretrain"
+      },
+      "parent": null,
+      "edits": [
+        "target:time->residual",
+        "schedule:joint->pretrain"
+      ],
+      "seconds_estimate": 15,
+      "origin": "model_composed_structure"
+    }
+  ],
+  "no_outer_or_official_score": true
+}
