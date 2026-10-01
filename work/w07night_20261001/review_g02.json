@@ -1,0 +1,144 @@
+{
+  "generation": 2,
+  "status": "new_seed_confirmation_passed_component_mixer_pc_attention_not_isolated",
+  "evidence": {
+    "run_id": 36812798028,
+    "executed_commit": "ef6c611196df879aade94893f3280e23d42453c5",
+    "summary_artifact_id": 11140846836,
+    "summary_zip_sha256": "89ed2c6d9113dc0f95c92a176631e29e9380d1281e28061b5b28a222c03a9aa1",
+    "workflow_conclusion": "success",
+    "completed_reports": 10,
+    "report_sha256": {
+      "dev0/direct": "1f617a046c7290420b2b8da8ee7119f5b98a5d17824ae15a784a8a88302768ec",
+      "dev0/pc0": "9b2cab7f8bc0d6468c6d28d1e83c2e60ea4d92893110d6d30cfd5872689b6329",
+      "dev0/pc3": "556c35d5fcab45af2b87568522bf2c58abdebfdb1fee9506921c41e5ac35c216",
+      "dev0/apc0": "38655f581962bc5f0ccb42f8c27958327ec66ac1838107457be93b5848023247",
+      "dev0/apc3": "e194b04e770cb201aa33e9175f0a8b225535c20234bed6fdb6511724ad40d84d",
+      "dev1/direct": "308caf6aaae5434d330562f0dac8fe90cc81e059e455349e99df37293a9b2295",
+      "dev1/pc0": "42c0d8de2dc617c21fcbe7882d7096b2b22c363c260a59f6725e4689ef8b105a",
+      "dev1/pc3": "eb455b70266a948706b8eb9fd185a8e60b41f0b4dc81267901431cf1bc972b33",
+      "dev1/apc0": "a42f9669cc1009edc85000554625c260fafd292a259161fd7776f5fcd047a3ad",
+      "dev1/apc3": "9848961369d7900a13bd11c6e4170dd1df4f34c5c9cb99c79007bf4982ed6e1f"
+    }
+  },
+  "confirmation": {
+    "seeds": [
+      26100103,
+      26100104
+    ],
+    "parent_score": 96.2962431190403,
+    "arms": {
+      "direct": {
+        "pooled_delta": 0.0009224908623224337,
+        "folds": {
+          "dev0": 0,
+          "dev1": 0.0018615146179712383
+        },
+        "all_new_seed_deltas_positive": false
+      },
+      "pc0": {
+        "pooled_delta": 0.00026939908725864825,
+        "folds": {
+          "dev0": 0.0002574483929294047,
+          "dev1": 0.00028156396209055856
+        },
+        "all_new_seed_deltas_positive": true
+      },
+      "pc3": {
+        "pooled_delta": 0.0002695663037570739,
+        "folds": {
+          "dev0": 0.00019765386204539936,
+          "dev1": 0.0003427675611789027
+        },
+        "all_new_seed_deltas_positive": true
+      },
+      "apc0": {
+        "pooled_delta": 0.0002694011647719208,
+        "folds": {
+          "dev0": 0.0002574483929294047,
+          "dev1": 0.00028156815434954297
+        },
+        "all_new_seed_deltas_positive": true
+      },
+      "apc3": {
+        "pooled_delta": 0.0002503572362968498,
+        "folds": {
+          "dev0": 0.00019555171300567054,
+          "dev1": 0.0003061449848758002
+        },
+        "all_new_seed_deltas_positive": true
+      }
+    },
+    "pc0_worker_deltas": {
+      "dev0/26100103": 0.00027581393354125794,
+      "dev0/26100104": 0.00023908285231755144,
+      "dev1/26100103": 0.0003213027915478506,
+      "dev1/26100104": 0.0002418251326190557
+    },
+    "pc3_worker_deltas": {
+      "dev0/26100103": 0.000199941497911027,
+      "dev0/26100104": 0.00019536622617977173,
+      "dev1/26100103": 0.00037358809676391047,
+      "dev1/26100104": 0.0003119470255796841
+    },
+    "apc3_worker_deltas": {
+      "dev0/26100103": 0.00019696078724962263,
+      "dev0/26100104": 0.00019414263876171844,
+      "dev1/26100103": 0.0003210428408522148,
+      "dev1/26100104": 0.0002912471289135965
+    }
+  },
+  "mechanism_audit": {
+    "component_mixer": "CONFIRMED on two new predeclared seeds: pc0/apc0 remained positive on both folds and every new seed/fold worker.",
+    "pc_iteration": {
+      "g01_pooled_pc3_minus_pc0": 0.00003563328860423096,
+      "g02_pooled_pc3_minus_pc0": 1.6721649842568195e-7,
+      "g01_fold_difference": {
+        "dev0": -0.0000970914548190649,
+        "dev1": 0.0001707367266305937
+      },
+      "g02_fold_difference": {
+        "dev0": -0.00005979453088400534,
+        "dev1": 0.00006120359908834414
+      },
+      "conclusion": "Not isolated. The same sign split repeats: iterative PC hurts dev0 and helps dev1, with near-zero pooled increment on new seeds."
+    },
+    "attention": {
+      "g01_pooled_apc3_minus_pc3": 0.000006818009097742125,
+      "g02_pooled_apc3_minus_pc3": -0.000019209067460224095,
+      "g02_fold_difference": {
+        "dev0": -0.000002102149039728816,
+        "dev1": -0.0000366225763031025
+      },
+      "conclusion": "Not supported as an independent contributor. Zero-step Attention is numerically equivalent to pc0 and three-step Attention is worse than pc3 on both g02 folds."
+    },
+    "direct": "Still fold-specific: dev0 selected epoch0/fallback while dev1 improved, so it is not promoted."
+  },
+  "decision": {
+    "next_generation": "g03_target_risk_pc",
+    "hypothesis": "Keep the confirmed zero-step conditional mixer unchanged. Add a separate target-trained component-risk head that predicts scale-free per-component absolute log error from inference-available context. During free inference, PC may refine mixture logits toward lower predicted component risk while remaining regularized to the confirmed mixer prior. This makes the iterative energy target-related without exposing labels at inference.",
+    "controls": [
+      "pc0_exact_confirmed_mixer",
+      "pc3_old_disagreement_energy",
+      "rpc3_target_risk_energy"
+    ],
+    "falsifier": "rpc3 must improve both folds over pc0 and must not contain a negative paired-seed delta. If it fails, stop iterative-PC on this component-mixture lineage rather than increasing steps or changing seeds.",
+    "attention_decision": "Stop Attention in g03; current evidence does not justify more Attention capacity."
+  },
+  "source_dedup": {
+    "github_code_search": [
+      "risk_head=0 hits",
+      "component error research=0 hits",
+      "relative risk=0 hits"
+    ],
+    "note": "No existing repository implementation with a target-trained component-risk head was found by repository code search; this is structurally distinct from the g00 raw residual PC and g01 disagreement-reconstruction energy."
+  },
+  "scope": {
+    "official_w07b_user_receipt": 96.513,
+    "official_score_used_for_fit": false,
+    "test_labels_read": false,
+    "submission_created": false,
+    "independent_confirmation": false,
+    "note": "These are reused historical development folds; new-seed confirmation is not a new data split."
+  }
+}
