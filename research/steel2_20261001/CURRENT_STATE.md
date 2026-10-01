@@ -9,3 +9,7 @@ C066冻结原双线性确认：−0.000934847与0，未推广为明确收益。C
 用户最新允许22点检查之后已启动新线继续完成。finish_active_after_checkpoint启用，daemon空闲身份核验重载41088。22点不新开，只排空已启动任务；不延续下一夜。半小时短监督，不循环等待。源码和聚合证据发布独立分支，原始数据/行级标签预测/模型不发布。
 
 2026-10-01T12:47:43.676223+00:00短监督更新：B17亲读结果后确认无稳定增益，换B18精确LAD全函数组合3臂。当前{'queued': 0, 'running': 0, 'completed': 58, 'failed': 0, 'cancelled': 0}，完整模型评估147条。三个探索ZIP未变，自动监督仍每半小时一次。
+
+21:00 B18 exact LAD function mixtures complete with9/9 selection fallback. B19 capacity-matched query representation preparations queued in3 isolated workers; B20 follow-up scientific recipes frozen but not yet executed. No positive candidate claim. 147 total completed model/fold rows;3 earlier weak tickets already reproducible.
+
+21:01 B19 three matched representations completed and audited; B20 frozen signed/convex LAD and Attention jointPC queued next. This is partial representation matching, not a score improvement.

@@ -1,7 +1,5 @@
-# 20:00用户覆盖与冻结确认实际结果
+# Next real hypothesis
 
-用户明确允许20点后启动。两项C066按原冻结recipe完成，旧取消记录保留，未改配方或依据确认调参。
+B18 exact LAD fits nonzero training coefficients, but all9 internal selections prefer the parent. Query features currently use full-fit teachers whereas training features use excluding teachers fitted on2/3 rows. B19 changes only query functional representation to the mean of cached inner-fit, individually normalized teachers. This is an unproven generalization explanation and averaging still changes variance. No query label or deployment teacher enters this preparation.
 
-同划分W07父本地分96.5088746。seed261001选10epoch：96.5079398，差−0.00093485；seed261002内部选择0epoch：96.5088746，差0。六开发fold微正没有在这次历史confirmation延续。本分区以前使用过，不能称未触碰留出；官方96.513仅归档。
-
-训练专家MAE下降但最终组合选择误差没有稳定下降，训练优化目标与组合预测收益存在落差。停止这份双线性配方的seed/深度/epoch轮换，不生成新比赛包。下一假说是对合法折内函数组直接优化最终组合目标，须新结构、内部选择、对照和冻结后才能执行；现在只是提案。20:40前完成本次报告与证据收尾。
+B20 frozen follow-up: signed LAD, convex LAD and Attention jointPC using the audited matched feature bundle. Queue once B19 preparations are audited, before22. Do not open another seed or coefficient scan if this representation fails. Retain3 already portable weak tickets; no new successful candidate established.

@@ -96,7 +96,8 @@ def run(path):
     for name,h in job['source_files'].items():
         if sha(source/name)!=h:raise ValueError('Frozen source changed')
     if job.get('kind')=='teacher_features_build':
-        spec=importlib.util.spec_from_file_location('steel2_expert_features',source/'expert_contrast_features.py')
+        filename='capacity_matched_features.py' if job['config'].get('capacity_matching') else 'expert_contrast_features.py'
+        spec=importlib.util.spec_from_file_location('steel2_expert_features',source/filename)
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run(path);return
     if job.get('kind') in ('nested_parent_build','matched_confirmation_preparation'):
         spec=importlib.util.spec_from_file_location('steel2_nested_parent_worker',source/'nested_w07_worker.py')

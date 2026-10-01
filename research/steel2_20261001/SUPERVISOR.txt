@@ -36,3 +36,7 @@ Codex亲自读反馈并写新proposal/source/tests，然后独立冻结snapshot�
 20:40：B16缺失字段bridge及组合确认无明确增益，已读训练/选择曲线并保存B16_BRIDGE_FEEDBACK_REVIEW。C075–C077更换优化机制为两步sharpness-aware，固定.02扰动半径，52测试通过冻结排队，不是加深/epoch/seed扫描。新结果需亲读反馈。旧三探索票CSV与新进程推理逐字节一致，父模型CSV也与96.513原件逐字节一致。
 
 20:46监督：B17全部完成，Attention/PC均回退0epoch，双线性bridge两零一负。B17_SHARPNESS_FEEDBACK_REVIEW亲读曲线/步消融。换学习起点C078–C080：20实际折内专家函数的精确LAD组合，signed affine全局外推、spout条件simplex、全局simplex对照。不是RRSI可靠性按成绩加权，也不是神经网络加种子。3新增solver测试通过、总55工程测试。下一次读新增结果、曲线权重；标签和校准边界保持。
+
+21:00监督：B18九fold全回退父版本，非求解器惰性，训练非零系数有收益而selection变差。B18_FUNCTION_MIXTURE_FEEDBACK_REVIEW已审阅。B19将函数query表示改为当前内折教师（2/3训练规模）的平均相对函数，逐教师自身fit-only校准归一化；保留OOF训练表示和最终父不改。三个边界/公式测试通过，总58。B20三模型后续计划已预先冻结但尚未排队，须B19三准备完成审计并拷入data/capacity_matched_features之后再queue；未知效果不能称收益。
+
+21:01 B19三准备已完成，六内折教师重放与训练OOF逐位保持均审计通过，B19_CAPACITY_MATCHED_PREPARATION_REVIEW仅为工程表示证据。B20两精确LAD及Attention联合PC按预先冻结同目标配方排队，效果未知。

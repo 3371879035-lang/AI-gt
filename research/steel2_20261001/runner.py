@@ -76,6 +76,7 @@ def queue(path):
         files.update({'nested_w07_worker.py','baseline_protocol.py','runner.py'})
         files.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'parent_engine').rglob('*') if p.suffix in ('.py','.json'))
     if 'nested_functional_features' in families:files.add('expert_contrast_features.py')
+    if any(e['config'].get('capacity_matching') for e in proposal['experiments']):files.add('capacity_matched_features.py')
     hashes={n:sha(ROOT/n) for n in sorted(files)}
     digest=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
     source=ROOT/'snapshots'/digest[:20];source.mkdir(parents=True,exist_ok=True)
