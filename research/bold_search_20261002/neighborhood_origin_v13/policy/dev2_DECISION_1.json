@@ -1,0 +1,65 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_N_continue_dev2",
+    "inner_N_field_expand_dev2",
+    "inner_S_continue_dev2",
+    "inner_S_field_expand_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    9.982743920271413e-06,
+    9.982743920256885e-06,
+    0.0005503728713514192,
+    -0.00045666388809989555,
+    0.0014301085725773636,
+    0.0,
+    -1.2880959897116064e-05,
+    -1.2880959897116446e-05
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_same_start_continuation_and_field_expansion_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "E_continue",
+        "method": "risk_t2",
+        "kind": "continue",
+        "risk": "two_step",
+        "rho": 0.05,
+        "max_steps": 16,
+        "line": "neighborhood_risk"
+      },
+      "expected": 0.0005703383591919475,
+      "uncertainty": 1.03370337371538,
+      "ucb": 1.034273712074572
+    },
+    {
+      "config": {
+        "id": "E_field_expand",
+        "method": "risk_t2",
+        "kind": "expand",
+        "risk": "two_step",
+        "rho": 0.05,
+        "max_steps": 16,
+        "line": "neighborhood_risk"
+      },
+      "expected": -0.0004366984002593672,
+      "uncertainty": 1.0337033737153798,
+      "ucb": 1.0332666753151205
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "E_continue"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

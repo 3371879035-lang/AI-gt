@@ -1,0 +1,57 @@
+{
+  "status": "source_checked_actual_controls_verified_independently_frozen_training_started",
+  "actual_review_sha256": "762c895eeac6dd76f50dd0aebf9810b3d6b09f6b1fe86e8cbed668d00d5ada37",
+  "actual_geometry_diagnostic_sha256": "20b70552dbb6a8f81621894a3d295bae715aceba2b8fe84ccab34f685b19ca26",
+  "source_primary": "https://proceedings.mlr.press/v139/kwon21b/kwon21b.pdf",
+  "equation": "Algorithm1 p2: delta=rho*T(w)^2*g/||T(w)*g||; T=diag(abs(w)+eta)",
+  "fixed_rho": 0.05,
+  "fixed_eta": 0.01,
+  "no_radius_or_seed_sweep": true,
+  "hypothesis": "Euclidean SAM perturbations are dominated by old output heads. Test a parameter-scale-conditioned neighborhood and compare actual unchanged SAM controls, not more ordinary training.",
+  "counterhypotheses": [
+    "Adaptive scaling may suppress initially-zero new routes too strongly even with eta.",
+    "The ordinary and adaptive neighborhoods do not have equal raw radius or equal predictive effect.",
+    "GELU is not homogeneous: do not claim the paper scale-symmetry theorem holds for every transform here.",
+    "A group-gradient diagnostic is not causal proof; development folds are reused."
+  ],
+  "finite_arms": [
+    "Actual V12 ordinary controls",
+    "Actual V13 SAM controls",
+    "ASAM original topology",
+    "ASAM expanded field state",
+    "ASAM hidden residual block after actual feedback"
+  ],
+  "required_checks": [
+    "Analytic anisotropic quadratic and normalized radius",
+    "eta protects zero state scales; exact tensor restoration including exceptions",
+    "Preserve unchanged ordinary full curves and SAM numerical trajectories (exclude timing fields only)",
+    "Same actual own-FIT capsule; no query labels; original Iron fixed; fixed checkpoint before blind outer"
+  ],
+  "implemented": true,
+  "training_started": true,
+  "scientific_promotion": false,
+  "official_score_used": false,
+  "actual_engineering_tests": {
+    "passed": true,
+    "tests": 44,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 7.694791999994777,
+    "scope": "tiny engineering isolation/numerical/replay checks, not competition scores"
+  },
+  "actual_control_gate_sha256": "ee47a4b37955560b1639f0206f36216fd516cbf7b906c21f70c79f823fe81e83",
+  "frozen_session_sha256": "4c7c3f79621e15f2c36cca6876a0dfe6bf9ddfba181df7147f82c9a33fa553ab",
+  "driver": {
+    "pid": 31716,
+    "created": 1790893221.4277456,
+    "exe": "D:\\python\\python.exe",
+    "cmdline": [
+      "D:\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "D:\\AI+钢铁\\research\\bold_search_20261002\\adaptive_origin_v14\\controller.py",
+      "run"
+    ]
+  }
+}
