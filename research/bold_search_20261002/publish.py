@@ -9,7 +9,7 @@ BRANCH='codex/bold-search-20261002'
 BASE='codex/aggressive-origin-20261002'
 AGG={'GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.json',
      'OUTER_REVIEW.json','REPORT.json','reviewed_jobs.json','FEEDBACK_REVIEW.json',
-     'REPRESENTATIVE_CURVES_REVIEW.json','POLICY_REPLAY.json'}
+     'REPRESENTATIVE_CURVES_REVIEW.json','POLICY_REPLAY.json','T2_BASE_AUDIT.json','V4_PREPARE_SCHEMA_REPAIR.json'}
 
 
 def git(*args,env=None,body=None):
@@ -28,7 +28,7 @@ def main():
     paths += [ROOT/name for name in AGG if (ROOT/name).exists()]
     paths += [ROOT/'SUPERVISOR.txt']
     paths += list((ROOT/'policy').glob('*.json'))
-    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3'):
+    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4'):
         folder=ROOT/directory
         paths += list(folder.glob('*.py'))+list(folder.glob('*.md'))
     names=sorted({path.relative_to(REPO).as_posix() for path in paths})
