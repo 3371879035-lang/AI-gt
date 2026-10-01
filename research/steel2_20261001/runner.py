@@ -54,6 +54,7 @@ def queue(path):
     if 'center_scale_residual' in families:files.add('center_scale_residual.py')
     if 'crossfit_sensitivity' in families:files.add('crossfit_sensitivity.py')
     if 'direct_spline_factors' in families:files.add('direct_spline_factors.py')
+    if 'joint_density_coding' in families:files.add('joint_density_coding.py')
     hashes={n:sha(ROOT/n) for n in sorted(files)}
     digest=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
     source=ROOT/'snapshots'/digest[:20];source.mkdir(parents=True,exist_ok=True)

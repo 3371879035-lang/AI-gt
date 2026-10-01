@@ -53,7 +53,7 @@ def collect():
     paths = list(ROOT.glob('*.py')) + list((ROOT / 'tests').glob('*.py'))
     paths += list((ROOT / 'proposals').glob('*.json'))
     paths += list((ROOT / 'snapshots').glob('*/*.py'))
-    for name in ('SUPERVISOR.txt', 'SETTINGS.json', 'FIRST_FEEDBACK_REVIEW.json', 'B03_FEEDBACK_REVIEW.json', 'B04_FEEDBACK_REVIEW.json', 'B05_FEEDBACK_REVIEW.json',
+    for name in ('SUPERVISOR.txt', 'SETTINGS.json', 'FIRST_FEEDBACK_REVIEW.json', 'B03_FEEDBACK_REVIEW.json', 'B04_FEEDBACK_REVIEW.json', 'B05_FEEDBACK_REVIEW.json', 'B06_FEEDBACK_REVIEW.json',
                  'LOCAL_SUMMARY.json', 'SUPERVISOR_STATE.json', 'exploration_feedback.json',
                  'deployed_policy.json', 'policy_history.jsonl', 'FINAL_REPORT.md', 'FINAL_STATE.json',
                  'PROGRESS.md', 'NEXT_HYPOTHESES.md', 'RUNTIME_RECOVERY.json', 'TEST_REPORT.json'):

@@ -11,7 +11,7 @@ MODEL_FILES={'joint_pc':'joint_pc.py','conditional_density':'density_models.py',
     'frozen_energy':'frozen_energy.py','orthogonal_residual':'orthogonal_residual.py','kernel_residual':'kernel_residual.py',
     'denoised_anchor_pc':'denoised_anchor_pc.py','joint_factor_residual':'joint_factor_residual.py',
     'center_scale_residual':'center_scale_residual.py','crossfit_sensitivity':'crossfit_sensitivity.py',
-    'direct_spline_factors':'direct_spline_factors.py'}
+    'direct_spline_factors':'direct_spline_factors.py','joint_density_coding':'joint_density_coding.py'}
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,v):

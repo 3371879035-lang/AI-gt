@@ -1,0 +1,201 @@
+{
+  "batch": "S2_B07",
+  "created_at": "2026-10-01T08:39:51.601691+00:00",
+  "experiments": [
+    {
+      "experiment_id": "S2_C044_AttentionJointDensityPC",
+      "mechanism_id": "S2_C044_AttentionJointDensityPC",
+      "family": "joint_density_coding",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C043_AttentionGatedSplinePairs",
+      "config": {
+        "family": "joint_density_coding",
+        "attention": true,
+        "readout": "pc_mode",
+        "max_epochs": 200,
+        "pc_steps": 3,
+        "grid_points": 31,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Direct density supervision can teach target compatibility more usefully than reconstructing inputs; latent-target PC and marginal median test distinct readouts of the same energy.",
+      "structural_edit": "supervision/joint_residual_noise_contrast; inference/joint_latent_target_PC",
+      "component_edits": [
+        "supervision/joint_residual_noise_contrast",
+        "inference/joint_latent_target_PC"
+      ],
+      "tags": [
+        "attention",
+        "joint_PC"
+      ],
+      "priority": 0,
+      "experiment_order": 44,
+      "estimated_cost_seconds": 600,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl",
+        "S2_C041_DirectAdditiveSplineControl",
+        "S2_C042_DirectLowRankSplinePairs",
+        "S2_C043_AttentionGatedSplinePairs"
+      ],
+      "external_evidence_refs": [
+        "B06_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; development reused; finite Codex-designed mechanism, not full-paper Dream-RSI/RRSI or arbitrary model-written source"
+    },
+    {
+      "experiment_id": "S2_C045_IndependentJointDensityPC",
+      "mechanism_id": "S2_C045_IndependentJointDensityPC",
+      "family": "joint_density_coding",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C043_AttentionGatedSplinePairs",
+      "config": {
+        "family": "joint_density_coding",
+        "attention": false,
+        "readout": "pc_mode",
+        "max_epochs": 200,
+        "pc_steps": 3,
+        "grid_points": 31,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Direct density supervision can teach target compatibility more usefully than reconstructing inputs; latent-target PC and marginal median test distinct readouts of the same energy.",
+      "structural_edit": "supervision/joint_residual_noise_contrast; inference/joint_latent_target_PC",
+      "component_edits": [
+        "supervision/joint_residual_noise_contrast",
+        "inference/joint_latent_target_PC"
+      ],
+      "tags": [
+        "independent",
+        "joint_PC"
+      ],
+      "priority": 1,
+      "experiment_order": 45,
+      "estimated_cost_seconds": 600,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl",
+        "S2_C041_DirectAdditiveSplineControl",
+        "S2_C042_DirectLowRankSplinePairs",
+        "S2_C043_AttentionGatedSplinePairs"
+      ],
+      "external_evidence_refs": [
+        "B06_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; development reused; finite Codex-designed mechanism, not full-paper Dream-RSI/RRSI or arbitrary model-written source"
+    },
+    {
+      "experiment_id": "S2_C046_AttentionJointDensityMedian",
+      "mechanism_id": "S2_C046_AttentionJointDensityMedian",
+      "family": "joint_density_coding",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C043_AttentionGatedSplinePairs",
+      "config": {
+        "family": "joint_density_coding",
+        "attention": true,
+        "readout": "marginal_median",
+        "max_epochs": 200,
+        "pc_steps": 3,
+        "grid_points": 31,
+        "task_weights": [
+          0,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Direct density supervision can teach target compatibility more usefully than reconstructing inputs; latent-target PC and marginal median test distinct readouts of the same energy.",
+      "structural_edit": "supervision/joint_residual_noise_contrast; inference/joint_density_marginal_median",
+      "component_edits": [
+        "supervision/joint_residual_noise_contrast",
+        "inference/joint_density_marginal_median"
+      ],
+      "tags": [
+        "attention",
+        "density_readout_control"
+      ],
+      "priority": 2,
+      "experiment_order": 46,
+      "estimated_cost_seconds": 600,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC",
+        "S2_C035_SharedJointResidualFactor",
+        "S2_C036_CommonPlusContrastResidual",
+        "S2_C037_ConditionalStudentTResidual",
+        "S2_C038_PhysicalLADNeuralControl",
+        "S2_C039_CrossfitFieldSensitivity",
+        "S2_C040_RawResidualTreeControl",
+        "S2_C041_DirectAdditiveSplineControl",
+        "S2_C042_DirectLowRankSplinePairs",
+        "S2_C043_AttentionGatedSplinePairs"
+      ],
+      "external_evidence_refs": [
+        "B06_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; development reused; finite Codex-designed mechanism, not full-paper Dream-RSI/RRSI or arbitrary model-written source"
+    }
+  ]
+}
