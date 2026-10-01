@@ -1,0 +1,140 @@
+{
+  "status": "frozen_finite_batch",
+  "jobs": 24,
+  "distinct_mechanism_arms": 8,
+  "source_hash": "7b21b172c562a63e3529bdd74b6bf5d3b5e08f42d7ddcc8a2faca7cf55707d63",
+  "experiments": [
+    {
+      "experiment_id": "E101_JointBodies",
+      "module": "joint_experts.py",
+      "config": {
+        "freeze_bodies": false,
+        "max_epochs": 150,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0
+      },
+      "hypothesis": "All13 actual fit-local pool bodies and median heads plus unrestricted cross-expert coupling learn final Time; exact W07 comparison",
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ]
+    },
+    {
+      "experiment_id": "E102_AttentionJointPC",
+      "module": "full_input_pc.py",
+      "config": {
+        "use_attention": true,
+        "use_pc": true,
+        "max_epochs": 200
+      },
+      "hypothesis": "From-scratch full-field Attention with latent/target PC unrolling and intermediate target supervision; both physical targets",
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ]
+    },
+    {
+      "experiment_id": "E103_IndependentJointPC",
+      "module": "full_input_pc.py",
+      "config": {
+        "use_attention": false,
+        "use_pc": true,
+        "max_epochs": 200
+      },
+      "hypothesis": "Independent full-field MLP/flatten representation with joint latent/target predictive coding; no champion input",
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ]
+    },
+    {
+      "experiment_id": "E104_IndependentMaskedInteractions",
+      "module": "independent_interactions.py",
+      "config": {
+        "aux_weight": 0.05,
+        "max_epochs": 200
+      },
+      "hypothesis": "Learned Fourier field and all-pair multiplicative joint target representation with training-only masked reconstruction",
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ]
+    },
+    {
+      "experiment_id": "E105_FrozenBodiesControl",
+      "module": "joint_experts.py",
+      "config": {
+        "freeze_bodies": true,
+        "max_epochs": 150,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0
+      },
+      "hypothesis": "Same13 warm experts/coupling and objective, freeze body to isolate benefit of body learning",
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ]
+    },
+    {
+      "experiment_id": "E106_AttentionDirectControl",
+      "module": "full_input_pc.py",
+      "config": {
+        "use_attention": true,
+        "use_pc": false,
+        "max_epochs": 200
+      },
+      "hypothesis": "Same Attention origin without predictive-coding inference; independently selected epoch, not step choice on outer query",
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ]
+    },
+    {
+      "experiment_id": "E107_IndependentDirectControl",
+      "module": "full_input_pc.py",
+      "config": {
+        "use_attention": false,
+        "use_pc": false,
+        "max_epochs": 200
+      },
+      "hypothesis": "Same independent full-field origin without predictive-coding inference",
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ]
+    },
+    {
+      "experiment_id": "E108_IndependentInteractionsControl",
+      "module": "independent_interactions.py",
+      "config": {
+        "aux_weight": 0.0,
+        "max_epochs": 200
+      },
+      "hypothesis": "Same full-field multiplicative joint origin without masked auxiliary representation objective",
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ]
+    }
+  ],
+  "no_parameter_sweep": true,
+  "required_improvement_to_execute": null,
+  "scientific_automatic_hypothesis_generation": false,
+  "source_design_by": "Current Codex after verified prior failure audit",
+  "official_receipts_not_policy_reward": true,
+  "ended_prior_session_not_resumed": true,
+  "finite_stop_rule": "Drain these24 jobs then exit; do not start a new batch without Codex feedback",
+  "reserve_memory_gb": 5.0,
+  "worker_threads": 1,
+  "other_research_processes_not_stopped": true
+}
