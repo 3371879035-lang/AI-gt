@@ -1,0 +1,110 @@
+{
+  "batch": "S2_B04",
+  "created_at": "2026-10-01T08:01:44.688038+00:00",
+  "experiments": [
+    {
+      "experiment_id": "S2_C035_SharedJointResidualFactor",
+      "mechanism_id": "S2_C035_SharedJointResidualFactor",
+      "family": "joint_factor_residual",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C031_JointNeighborhoodResidual",
+      "config": {
+        "family": "joint_factor_residual",
+        "rank": 1,
+        "task_weights": [
+          1,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Training OOF residuals share a moderate stable component. Learn common and contrast fractional residual functions jointly, without accessing the true other target at inference.",
+      "structural_edit": "Training-fitted covariance factors and shared function dictionary with a paired two-target LAD objective",
+      "component_edits": [
+        "targets/training_only_shared_residual_factors",
+        "objective/paired_physical_LAD"
+      ],
+      "tags": [
+        "joint_targets",
+        "shared_error_factor"
+      ],
+      "priority": 0,
+      "experiment_order": 34,
+      "estimated_cost_seconds": 180.0,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC"
+      ],
+      "external_evidence_refs": [
+        "B03_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused development partitions; common-factor correlation is not an independent-world or causal efficacy claim"
+    },
+    {
+      "experiment_id": "S2_C036_CommonPlusContrastResidual",
+      "mechanism_id": "S2_C036_CommonPlusContrastResidual",
+      "family": "joint_factor_residual",
+      "parent_id": "canonical_fixed_T2_seven_network_v1",
+      "mechanism_parent_experiment": "S2_C031_JointNeighborhoodResidual",
+      "config": {
+        "family": "joint_factor_residual",
+        "rank": 2,
+        "task_weights": [
+          1,
+          1
+        ]
+      },
+      "folds": [
+        "dev0",
+        "dev1",
+        "dev2"
+      ],
+      "seeds": [
+        261001
+      ],
+      "hypothesis": "Training OOF residuals share a moderate stable component. Learn common and contrast fractional residual functions jointly, without accessing the true other target at inference.",
+      "structural_edit": "Training-fitted covariance factors and shared function dictionary with a paired two-target LAD objective",
+      "component_edits": [
+        "targets/training_only_shared_residual_factors",
+        "objective/paired_physical_LAD"
+      ],
+      "tags": [
+        "joint_targets",
+        "shared_error_factor"
+      ],
+      "priority": 1,
+      "experiment_order": 35,
+      "estimated_cost_seconds": 180.0,
+      "observed_history_ids": [
+        "S2_C025_AttentionFreezeEnergyReadout",
+        "S2_C026_PCFreezeEnergyReadout",
+        "S2_C027_AttentionFreezeEncoderTargetHeads",
+        "S2_C028_PCFreezeEncoderTargetHeads",
+        "S2_C029_SplineResidualControl",
+        "S2_C030_OrthogonalCrossResidual",
+        "S2_C031_JointNeighborhoodResidual",
+        "S2_C032_NominalSpoutNeighborhoodResidual",
+        "S2_C033_DenoisedAttentionAnchorPC",
+        "S2_C034_DenoisedIndependentAnchorPC"
+      ],
+      "external_evidence_refs": [
+        "B03_FEEDBACK_REVIEW.json"
+      ],
+      "claims_scope": "LOCAL ONLY; reused development partitions; common-factor correlation is not an independent-world or causal efficacy claim"
+    }
+  ]
+}

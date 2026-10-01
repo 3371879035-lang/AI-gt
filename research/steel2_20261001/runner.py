@@ -50,6 +50,7 @@ def queue(path):
     if 'orthogonal_residual' in families:files.add('orthogonal_residual.py')
     if 'kernel_residual' in families:files.update({'kernel_residual.py','orthogonal_residual.py'})
     if 'denoised_anchor_pc' in families:files.add('denoised_anchor_pc.py')
+    if 'joint_factor_residual' in families:files.update({'joint_factor_residual.py','kernel_residual.py','orthogonal_residual.py'})
     hashes={n:sha(ROOT/n) for n in sorted(files)}
     digest=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
     source=ROOT/'snapshots'/digest[:20];source.mkdir(parents=True,exist_ok=True)
