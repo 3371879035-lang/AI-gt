@@ -1,0 +1,129 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_A_additive_dev2",
+    "inner_A_gaussian_dev2",
+    "inner_S_additive_control_dev2",
+    "inner_S_global_ft_control_dev2",
+    "inner_TF_actual_GP_dev2",
+    "inner_TF_random_head_dev2"
+  ],
+  "posterior": [
+    -0.5712033581723901,
+    -0.8579168439498608,
+    0.1476158799483663,
+    0.1390976058290959,
+    -0.2361642188207783,
+    0.0,
+    0.0,
+    0.0,
+    0.14761587994837694,
+    0.14761587994837327,
+    -0.9880268909497399,
+    0.0,
+    0.13909760582909714,
+    0.1390976058290941,
+    0.13909760582909395
+  ],
+  "ranking": [
+    {
+      "config": {
+        "width": 16,
+        "max_steps": 120,
+        "id": "S_target_sparse_pair",
+        "kind": "sparse_pair",
+        "graph": "target",
+        "line": "field_graph"
+      },
+      "expected": -1.4291202021222509,
+      "uncertainty": 1.0403584713368348,
+      "ucb": -0.3887617307854161
+    },
+    {
+      "config": {
+        "width": 16,
+        "max_steps": 120,
+        "id": "S_joint_target_sparse_pair",
+        "kind": "sparse_pair",
+        "graph": "target",
+        "coords": "joint",
+        "line": "field_graph"
+      },
+      "expected": -1.4291202021222509,
+      "uncertainty": 1.0403584713368348,
+      "ucb": -0.3887617307854161
+    },
+    {
+      "config": {
+        "id": "A_all_pairs",
+        "method": "anova",
+        "anova_order": 2,
+        "task_ard": false,
+        "inducing": 128,
+        "max_steps": 100,
+        "line": "anova_kernel"
+      },
+      "expected": -1.1163826092770135,
+      "uncertainty": 1.1010123674082495,
+      "ucb": -0.015370241868764012
+    },
+    {
+      "config": {
+        "id": "A_task_ard_triples",
+        "method": "anova",
+        "anova_order": 3,
+        "task_ard": true,
+        "inducing": 128,
+        "max_steps": 100,
+        "line": "anova_kernel"
+      },
+      "expected": -1.1163826092770135,
+      "uncertainty": 0.4606823560610045,
+      "ucb": -0.655700253216009
+    },
+    {
+      "config": {
+        "base_steps": 100,
+        "width": 12,
+        "teacher_steps": 40,
+        "max_steps": 60,
+        "id": "TF_fit_parameter",
+        "method": "tangent",
+        "teacher": "fit",
+        "scope": "full",
+        "line": "tangent_function"
+      },
+      "expected": -0.29300814651420026,
+      "uncertainty": 1.0561096376759092,
+      "ucb": 0.7631014911617089
+    },
+    {
+      "config": {
+        "base_steps": 100,
+        "width": 12,
+        "teacher_steps": 40,
+        "max_steps": 60,
+        "id": "TF_random_parameter",
+        "method": "tangent",
+        "teacher": "random",
+        "scope": "full",
+        "line": "tangent_function"
+      },
+      "expected": -0.1539105406851031,
+      "uncertainty": 0.8971092105902742,
+      "ucb": 0.743198669905171
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "S_target_sparse_pair",
+      "A_all_pairs",
+      "TF_fit_parameter"
+    ],
+    "batch_width": 3,
+    "stop_after_feedback_wave": 2,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

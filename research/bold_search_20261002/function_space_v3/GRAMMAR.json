@@ -1,0 +1,113 @@
+[
+  {
+    "width": 16,
+    "max_steps": 120,
+    "id": "S_additive_control",
+    "kind": "additive",
+    "line": "field_graph"
+  },
+  {
+    "width": 16,
+    "max_steps": 120,
+    "id": "S_global_ft_control",
+    "kind": "global_ft",
+    "line": "field_graph"
+  },
+  {
+    "width": 16,
+    "max_steps": 120,
+    "id": "S_target_sparse_pair",
+    "kind": "sparse_pair",
+    "graph": "target",
+    "line": "field_graph"
+  },
+  {
+    "width": 16,
+    "max_steps": 120,
+    "id": "S_joint_target_sparse_pair",
+    "kind": "sparse_pair",
+    "graph": "target",
+    "coords": "joint",
+    "line": "field_graph"
+  },
+  {
+    "id": "A_gaussian",
+    "method": "gaussian_control",
+    "kernel": "imq",
+    "order": 2,
+    "coupling": "learned",
+    "max_steps": 100,
+    "line": "anova_kernel"
+  },
+  {
+    "id": "A_additive",
+    "method": "anova",
+    "anova_order": 1,
+    "task_ard": false,
+    "inducing": 128,
+    "max_steps": 100,
+    "line": "anova_kernel"
+  },
+  {
+    "id": "A_all_pairs",
+    "method": "anova",
+    "anova_order": 2,
+    "task_ard": false,
+    "inducing": 128,
+    "max_steps": 100,
+    "line": "anova_kernel"
+  },
+  {
+    "id": "A_task_ard_triples",
+    "method": "anova",
+    "anova_order": 3,
+    "task_ard": true,
+    "inducing": 128,
+    "max_steps": 100,
+    "line": "anova_kernel"
+  },
+  {
+    "base_steps": 100,
+    "width": 12,
+    "teacher_steps": 40,
+    "max_steps": 60,
+    "id": "TF_actual_GP",
+    "method": "gp_control",
+    "teacher": "random",
+    "scope": "head",
+    "line": "tangent_function"
+  },
+  {
+    "base_steps": 100,
+    "width": 12,
+    "teacher_steps": 40,
+    "max_steps": 60,
+    "id": "TF_random_head",
+    "method": "tangent",
+    "teacher": "random",
+    "scope": "head",
+    "line": "tangent_function"
+  },
+  {
+    "base_steps": 100,
+    "width": 12,
+    "teacher_steps": 40,
+    "max_steps": 60,
+    "id": "TF_random_parameter",
+    "method": "tangent",
+    "teacher": "random",
+    "scope": "full",
+    "line": "tangent_function"
+  },
+  {
+    "base_steps": 100,
+    "width": 12,
+    "teacher_steps": 40,
+    "max_steps": 60,
+    "id": "TF_fit_parameter",
+    "method": "tangent",
+    "teacher": "fit",
+    "scope": "full",
+    "line": "tangent_function"
+  }
+]
