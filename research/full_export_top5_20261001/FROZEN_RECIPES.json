@@ -1,0 +1,226 @@
+{
+  "schema": "full_refit_equal_weight_frozen_fold_recipes_v1",
+  "frozen_at": "2026-10-01T23:23:52.185207+08:00",
+  "candidates": [
+    {
+      "id": "01_PairedMean_Product_PC",
+      "display_name": "成对均值监督 Product + PC",
+      "heads": [
+        {
+          "origin_fold": "dev0",
+          "graph": {
+            "family": "product",
+            "input": "teacher_level",
+            "head": "residual",
+            "supervision": "paired_mean",
+            "pc": true
+          },
+          "steps": 300,
+          "mix": 1.0,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev1",
+          "graph": {
+            "family": "product",
+            "input": "teacher_level",
+            "head": "residual",
+            "supervision": "paired_mean",
+            "pc": true
+          },
+          "steps": 100,
+          "mix": 1.0,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev2",
+          "graph": {
+            "family": "product",
+            "input": "teacher_level",
+            "head": "residual",
+            "supervision": "paired_mean",
+            "pc": true
+          },
+          "steps": 50,
+          "mix": 0.25,
+          "seed": 20261001
+        }
+      ],
+      "origin_manifest_sha256": "240010b5d87c14559701285d75953cba8df12dae649e52d59b14d6e2b1d74155"
+    },
+    {
+      "id": "02_V18_RowContext_Product",
+      "display_name": "v18 行上下文 Product",
+      "heads": [
+        {
+          "origin_fold": "dev0",
+          "graph": {
+            "family": "joint_product",
+            "target": "residual",
+            "row_program": "joint"
+          },
+          "steps": 100,
+          "mix": 1.0,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev1",
+          "graph": {
+            "family": "joint_product",
+            "target": "residual",
+            "row_program": "joint"
+          },
+          "steps": 0,
+          "mix": 0.0,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev2",
+          "graph": {
+            "family": "joint_product",
+            "target": "residual",
+            "row_program": "query_only"
+          },
+          "steps": 250,
+          "mix": 0.5,
+          "seed": 20261001
+        }
+      ],
+      "origin_manifest_sha256": "2017bf001085441ccd215e1dd2837dc0053da3ea32a1f3b16198a23e3dcd938d"
+    },
+    {
+      "id": "03_V13_FeatureTask_Product",
+      "display_name": "v13 特征补全任务 Product",
+      "heads": [
+        {
+          "origin_fold": "dev0",
+          "graph": {
+            "family": "table_product",
+            "target": "residual",
+            "schedule": "joint"
+          },
+          "steps": 0,
+          "mix": 0.0,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev1",
+          "graph": {
+            "family": "table_product",
+            "target": "residual",
+            "schedule": "joint"
+          },
+          "steps": 300,
+          "mix": 0.25,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev2",
+          "graph": {
+            "family": "table_product",
+            "target": "residual",
+            "schedule": "none"
+          },
+          "steps": 300,
+          "mix": 0.5,
+          "seed": 20261001
+        }
+      ],
+      "origin_manifest_sha256": "2eceb31b993eec887c76cd962852ddb8e5f94f8d716b22308b4a390882996500"
+    },
+    {
+      "id": "04_V14_Jacobian_Product",
+      "display_name": "v14 专家敏感度 Product",
+      "heads": [
+        {
+          "origin_fold": "dev0",
+          "graph": {
+            "family": "table_product",
+            "target": "residual",
+            "geometry": "sensitivity"
+          },
+          "steps": 200,
+          "mix": 0.25,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev1",
+          "graph": {
+            "family": "table_product",
+            "target": "residual",
+            "geometry": "sensitivity"
+          },
+          "steps": 50,
+          "mix": 0.5,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev2",
+          "graph": {
+            "family": "table_product",
+            "target": "residual",
+            "geometry": "uniform"
+          },
+          "steps": 300,
+          "mix": 0.5,
+          "seed": 20261001
+        }
+      ],
+      "origin_manifest_sha256": "17f934e3b745e89394633f1e962532b5e788a91c7cb7eef76e8537180038bc89"
+    },
+    {
+      "id": "05_V12_LocalContext_Product",
+      "display_name": "v12 局部表格上下文 Product",
+      "heads": [
+        {
+          "origin_fold": "dev0",
+          "graph": {
+            "family": "table_product",
+            "target": "residual",
+            "pc": true
+          },
+          "steps": 0,
+          "mix": 0.0,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev1",
+          "graph": {
+            "family": "table_product",
+            "target": "residual",
+            "pc": false
+          },
+          "steps": 50,
+          "mix": 0.25,
+          "seed": 20261001
+        },
+        {
+          "origin_fold": "dev2",
+          "graph": {
+            "family": "table_product",
+            "target": "residual",
+            "pc": true
+          },
+          "steps": 300,
+          "mix": 0.5,
+          "seed": 20261001
+        }
+      ],
+      "origin_manifest_sha256": "d176fa6764ad6d3086452cf4a3b90f98ca8d1c25e6c2db371f44b47d8d0fbda2"
+    }
+  ],
+  "head_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "official_score_used": false,
+  "test_labels_used": false,
+  "new_search": false,
+  "train_scope": "All 2754 official training rows after recipe freeze",
+  "deployment_extension_not_existing_fold_ensemble": true,
+  "independent_validation_claim": false,
+  "old_confirmation_rows_enter_final_refit_not_policy_reward": true,
+  "iron": "Actual full-data canonical T2 inference, shared across candidates",
+  "experimental_exports_not_proven_improvements": true
+}
