@@ -1,0 +1,37 @@
+"""Reuse the audited Git-data transport; whitelist only this new task's files."""
+from pathlib import Path
+import importlib.util,json,hashlib,argparse
+ROOT=Path(__file__).resolve().parent
+source=ROOT/'git_transport_source.py'
+if not source.exists():source=ROOT.parent/'20261002_structural_reset'/'publish_reset.py'
+spec=importlib.util.spec_from_file_location('isolated_git_transport',source)
+transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+transport.ROOT=ROOT;transport.BRANCH='codex/steel2-until22-20261002';transport.PREFIX='research/steel2_until22_20261002/'
+original_api=transport.api
+def api(endpoint,*args,**kwargs):
+    if endpoint=='git/ref/heads/codex/steel2-20261001':endpoint='git/ref/heads/codex/structural-reset-20261002'
+    return original_api(endpoint,*args,**kwargs)
+transport.api=api
+def collect():
+    paths=list(ROOT.glob('*.py'))+list((ROOT/'snapshots').rglob('*.py'))
+    if (ROOT/'data/warm_experts/source/distribution.py').is_file():
+        paths.append(ROOT/'data/warm_experts/source/distribution.py')
+    # Include transport source so publication code has no missing local import
+    # in the repository; it is source only and contains no credential values.
+    transport_copy=ROOT/'git_transport_source.py'
+    if not transport_copy.exists():transport_copy.write_bytes(source.read_bytes())
+    paths.append(transport_copy)
+    for name in ('RESEARCH_PLAN.md','NEXT_PROPOSAL.md','SUPERVISOR.txt','SETTINGS.json','HISTORY_REVIEW.json','REVIEW_01.json','REVIEW_02.json','REVIEW_03.json','REVIEW_04.json','REVIEW_05.json',
+                 'LOCAL_RESULTS_SUMMARY.json','BATCH_01_PROPOSAL.json','BATCH_02_PROPOSAL.json','BATCH_03_PROPOSAL.json',
+                 'BATCH_04_PROPOSAL.json','BATCH_05_PROPOSAL.json','POLICY_STATE.json','CURRENT_STATE.md','TEST_REPORT.json','INPUT_AUDIT.json'):
+        if (ROOT/name).is_file():paths.append(ROOT/name)
+    entries=[]
+    for path in sorted(set(paths)):
+        raw=path.read_bytes()
+        if len(raw)>2_000_000:raise ValueError('Unexpectedly large publication source')
+        entries.append(dict(path=transport.PREFIX+path.relative_to(ROOT).as_posix(),mode='100644',type='blob',content=raw.decode('utf-8-sig')))
+    (ROOT/'PUBLISH_MANIFEST.json').write_text(json.dumps(dict(raw_rows_models_predictions_published=False,files=[dict(path=e['path'],sha256=hashlib.sha256(e['content'].encode()).hexdigest()) for e in entries]),indent=2)+'\n','utf-8')
+    return entries
+transport.collect=collect
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--dry-run',action='store_true');print(json.dumps(transport.publish(parser.parse_args().dry_run),ensure_ascii=False))
