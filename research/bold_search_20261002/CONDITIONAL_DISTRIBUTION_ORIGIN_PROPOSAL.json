@@ -1,9 +1,9 @@
 {
-  "status": "causal_proposal_not_implemented",
-  "implemented": false,
-  "engineering_checked": false,
-  "independently_frozen": false,
-  "training_started": false,
+  "status": "complete_independently_reviewed_not_promoted",
+  "implemented": true,
+  "engineering_checked": true,
+  "independently_frozen": true,
+  "training_started": true,
   "created": "2026-10-02T06:55:27.536929+08:00",
   "mechanism": "FIT-trained conditional rational-quadratic spline density with median decoding",
   "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\oblivious_origin_v15\\FEEDBACK_REVIEW.json",
@@ -100,9 +100,121 @@
   "external_weights_or_data": false,
   "original689_not_exploration_reward": true,
   "official_score_used": false,
-  "source_tests_freeze_and_training_not_yet_done": true,
+  "source_tests_freeze_and_training_not_yet_done": false,
   "noise_floor_calibrated": false,
   "scientific_promotion": false,
   "new_submission_created": false,
-  "next_action": "Implement the finite affine/shared-shape/conditional-shape controls after exact primary equation review; test and independently freeze, then resource-aware parallel execution."
+  "next_action": "Read actual complete feedback/curves and root audit; no density-loss-only promotion",
+  "actual_phase": "D:\\AI+钢铁\\research\\bold_search_20261002\\distribution_origin_v16",
+  "actual_graph_configs": [
+    {
+      "id": "T_actual_T2",
+      "method": "t2_control",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "conditional_distribution"
+    },
+    {
+      "id": "T_magnitude_time",
+      "method": "honest_forest",
+      "target_scope": "time",
+      "max_steps": 32,
+      "line": "conditional_distribution"
+    },
+    {
+      "id": "T_magnitude_dual",
+      "method": "honest_forest",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "conditional_distribution"
+    },
+    {
+      "method": "conditional_density",
+      "max_steps": 64,
+      "bins": 8,
+      "tail_bound": 3.0,
+      "id": "F_gaussian_time",
+      "origin": "residual",
+      "shape": "gaussian",
+      "line": "conditional_distribution"
+    },
+    {
+      "method": "conditional_density",
+      "max_steps": 64,
+      "bins": 8,
+      "tail_bound": 3.0,
+      "id": "F_shared_spline_time",
+      "origin": "residual",
+      "shape": "shared",
+      "line": "conditional_distribution"
+    },
+    {
+      "method": "conditional_density",
+      "max_steps": 64,
+      "bins": 8,
+      "tail_bound": 3.0,
+      "id": "F_conditional_spline_time",
+      "origin": "residual",
+      "shape": "conditional",
+      "line": "conditional_distribution"
+    },
+    {
+      "method": "conditional_density",
+      "max_steps": 64,
+      "bins": 8,
+      "tail_bound": 3.0,
+      "id": "F_gaussian_direct",
+      "origin": "direct",
+      "shape": "gaussian",
+      "line": "conditional_distribution"
+    },
+    {
+      "method": "conditional_density",
+      "max_steps": 64,
+      "bins": 8,
+      "tail_bound": 3.0,
+      "id": "F_conditional_spline_direct",
+      "origin": "direct",
+      "shape": "conditional",
+      "line": "conditional_distribution"
+    }
+  ],
+  "engineering_tests": {
+    "passed": true,
+    "tests": 30,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 2.8454178999818396,
+    "scope": "tiny engineering isolation/numerical/replay checks, not competition scores"
+  },
+  "numerical_equation_review_completed": true,
+  "primary_appendix_sections_reviewed": [
+    "A.1",
+    "A.2",
+    "A.3"
+  ],
+  "actual_control_gate_sha256": "935ff6698a407355eb033a62f32c1a5b7de70ac67b629130b6d3c7cd5e04a152",
+  "frozen_session_sha256": "f065b7c70dd92343032a52019f16e8f6f59ce9533e51290214003e151b8e89a2",
+  "driver": {
+    "pid": 36168,
+    "created": 1790896399.845968,
+    "exe": "D:\\python\\python.exe",
+    "cmdline": [
+      "D:\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "D:\\AI+钢铁\\research\\bold_search_20261002\\distribution_origin_v16\\controller.py",
+      "run"
+    ]
+  },
+  "actual_direct_coordinate": "Unstandardized log target; FIT-only median initialization and conditional scale provide location/scale. Raw22 features FIT-standardized.",
+  "completed_counts": {
+    "inner": 24,
+    "unique_blind_outer": 20,
+    "failed": 0
+  },
+  "feedback_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\distribution_origin_v16\\FEEDBACK_REVIEW.json",
+  "feedback_review_sha256": "91da6a3caad9a177360755cf25a8e02ce905e27fd6933a295064c20805a88195",
+  "driver_normal_ended": true
 }

@@ -1,0 +1,184 @@
+{
+  "status": "complete_independently_reviewed_not_promoted",
+  "implemented": true,
+  "engineering_checked": true,
+  "independently_frozen": true,
+  "training_started": true,
+  "created": "2026-10-02T07:25:36.110377+08:00",
+  "mechanism": "Analytic Fisher natural-gradient conditional location/log-scale boosting with FIT-only trees",
+  "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\distribution_origin_v16\\FEEDBACK_REVIEW.json",
+  "actual_source_sha256": "91da6a3caad9a177360755cf25a8e02ce905e27fd6933a295064c20805a88195",
+  "actual_curve_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\distribution_origin_v16\\REPRESENTATIVE_CURVES_REVIEW.json",
+  "evidence": [
+    "All 44 artifacts/source/data/model/prediction hashes, saved inference and original-unit metrics independently verified; selected saved NLL and median-CDF also checked.",
+    "Six actual historical forest controls and actual T2 outer are exact; pre-metric gate precedes outer truth.",
+    "Conditional spline Time selected stages 16/0/8. Against strongest same-fold parents outer deltas are -0.02362728/-0.00258503/-0.01335991.",
+    "Shared spline Time is slightly better than Gaussian in dev0/dev2 but still loses -0.01051820/-0.00258503/-0.02177961 to the strongest parents.",
+    "Conditional direct spline loses 1.37127/1.43628/1.50272 to the strong parents and also loses 0.28331/0.27222/0.30421 to paired direct Gaussian. Do not explain all failure by residual overfitting.",
+    "Real conditional shape motion at stage64 is 0.30017/0.32522/0.29389 for Time; FIT NLL decreases while own-inner selection NLL and point score deteriorate. No scale floor saturation was observed.",
+    "Selected line winners against strong parents average -0.01940127867; dev1 winner inherits the historical forest and is not a newly learned improvement.",
+    "Static/learned replay each probe 8 observed arms and have identical terminal best in all folds; no demonstrated policy gain."
+  ],
+  "change": "Change conditional function representation from MLP to additive parameter trees and update geometry from ordinary likelihood gradients to analytic Fisher-preconditioned fields; pair ordinary/natural Gaussian and robust Laplace.",
+  "primary_sources": [
+    {
+      "title": "NGBoost",
+      "url": "https://proceedings.mlr.press/v119/duan20a.html",
+      "sections": [
+        "3.2",
+        "3.4",
+        "Algorithm1"
+      ]
+    },
+    {
+      "url": "https://github.com/stanfordmlgroup/ngboost/blob/master/ngboost/distns/normal.py"
+    },
+    {
+      "url": "https://github.com/stanfordmlgroup/ngboost/blob/master/ngboost/distns/laplace.py"
+    }
+  ],
+  "hypotheses_not_proven": [
+    "Coordinate gradients may overemphasize location when conditional scale shrinks; Fisher geometry changes actual updates.",
+    "Tree condition functions may improve tabular location estimates, but cannot be assumed to beat T2/forest.",
+    "Laplace robust likelihood may align point median better; likelihood improvement still does not guarantee WMAPE improvement."
+  ],
+  "finite_branches": [
+    "Matched T2/honest forest controls",
+    "Gaussian Time natural gradient",
+    "Gaussian Time ordinary gradient paired control",
+    "Laplace Time natural gradient",
+    "Raw22 independent Gaussian dual natural gradient",
+    "Raw22 independent Laplace dual natural gradient"
+  ],
+  "protocol": "Each fold uses audited own-FIT OOF parent, fixed own-inner completed stages, source-bound blind outer; official/test/outer labels never reward. Original689 sealed.",
+  "necessary_engineering_checks": [
+    "Score gradients versus finite difference",
+    "Fisher versus expected score covariance",
+    "Analytic natural field and positive Fisher",
+    "Actual FIT line-search decrease and rejected unsafe steps",
+    "Exact paired initial density",
+    "Actual location/scale updates",
+    "FIT-only preprocessing and query label isolation",
+    "Direct NaN parent blindness, Time oldIron exact, pickle inference"
+  ],
+  "historical_homology": {
+    "scope": "Narrow actual D:/AI+钢铁 research source search, not all historical experiments",
+    "ngboost_or_natural_distribution_matches_found": false,
+    "global_novelty_claim": false,
+    "rejected_duplicate": {
+      "mechanism": "ordinary noncrossing/auxiliary pinball multi-quantile head",
+      "actual_source": "research/t2_full_reproduction_20260930/source/product/distribution.py",
+      "source_sha256": "a73f0569aa44fcb9d3273301dd01525d4817e676ffaf544474aadcea8a2cc170",
+      "reason": "Already present in earlier source; do not re-open or call new."
+    },
+    "distinction_from_previous": "Gaussian kernel marginal likelihood, NODE point MAE and honest conditional-median forest do not learn paired location/log-scale weak learners fitted to the analytic natural gradient."
+  },
+  "no_parameter_seed_tree_depth_grid": true,
+  "external_weights_or_data": false,
+  "official_score_used": false,
+  "noise_floor_calibrated": false,
+  "scientific_promotion": false,
+  "new_submission_created": false,
+  "source_tests_freeze_and_training_not_yet_done": false,
+  "actual_phase": "D:\\AI+钢铁\\research\\bold_search_20261002\\natural_origin_v17",
+  "actual_graph_configs": [
+    {
+      "id": "T_actual_T2",
+      "method": "t2_control",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "natural_distribution"
+    },
+    {
+      "id": "T_magnitude_time",
+      "method": "honest_forest",
+      "target_scope": "time",
+      "max_steps": 32,
+      "line": "natural_distribution"
+    },
+    {
+      "id": "T_magnitude_dual",
+      "method": "honest_forest",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "natural_distribution"
+    },
+    {
+      "method": "natural_distribution_boost",
+      "max_steps": 64,
+      "id": "N_gaussian_natural_time",
+      "origin": "residual",
+      "distribution": "gaussian",
+      "gradient": "natural",
+      "line": "natural_distribution"
+    },
+    {
+      "method": "natural_distribution_boost",
+      "max_steps": 64,
+      "id": "N_gaussian_ordinary_time",
+      "origin": "residual",
+      "distribution": "gaussian",
+      "gradient": "ordinary",
+      "line": "natural_distribution"
+    },
+    {
+      "method": "natural_distribution_boost",
+      "max_steps": 64,
+      "id": "N_laplace_natural_time",
+      "origin": "residual",
+      "distribution": "laplace",
+      "gradient": "natural",
+      "line": "natural_distribution"
+    },
+    {
+      "method": "natural_distribution_boost",
+      "max_steps": 64,
+      "id": "N_gaussian_natural_direct",
+      "origin": "direct",
+      "distribution": "gaussian",
+      "gradient": "natural",
+      "line": "natural_distribution"
+    },
+    {
+      "method": "natural_distribution_boost",
+      "max_steps": 64,
+      "id": "N_laplace_natural_direct",
+      "origin": "direct",
+      "distribution": "laplace",
+      "gradient": "natural",
+      "line": "natural_distribution"
+    }
+  ],
+  "engineering_tests": {
+    "passed": true,
+    "tests": 24,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 1.5601295999949798,
+    "scope": "tiny engineering isolation/numerical/replay checks, not competition scores"
+  },
+  "actual_control_gate_sha256": "0407772f0b03cc4573c07ee92a63007e2fd2c4eb070e4bc23f67c55fc1b3367c",
+  "frozen_session_sha256": "1791634984743641218e042953f641261e4cf7aba277d86a53046aa0f479efac",
+  "driver": {
+    "pid": 32672,
+    "created": 1790897196.2334735,
+    "exe": "D:\\python\\python.exe",
+    "cmdline": [
+      "D:\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "D:\\AI+钢铁\\research\\bold_search_20261002\\natural_origin_v17\\controller.py",
+      "run"
+    ]
+  },
+  "stage_trajectory_source_bound": true,
+  "completed_counts": {
+    "inner": 24,
+    "unique_blind_outer": 20,
+    "failed": 0
+  },
+  "feedback_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\natural_origin_v17\\FEEDBACK_REVIEW.json",
+  "feedback_review_sha256": "9b9295298a8c3277585ba257b97925a07c8a8bc13a0c1efae2b660e89b87a6f1",
+  "driver_normal_ended": true
+}

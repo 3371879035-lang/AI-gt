@@ -1,0 +1,65 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_N_gaussian_natural_direct_dev1",
+    "inner_N_gaussian_natural_time_dev1",
+    "inner_N_gaussian_ordinary_time_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.02075723036268448,
+    -0.020757230362684457,
+    -1.3878707559883552,
+    0.6900213590544524,
+    -0.6978493969339004,
+    0.0,
+    -0.020757230362678066,
+    0.057501779921204595,
+    0.05437525569076158
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_and_paired_ordinary_natural_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "natural_distribution_boost",
+        "max_steps": 64,
+        "id": "N_laplace_natural_time",
+        "origin": "residual",
+        "distribution": "laplace",
+        "gradient": "natural",
+        "line": "natural_distribution"
+      },
+      "expected": 0.6277496679664054,
+      "uncertainty": 1.1913265395205566,
+      "ucb": 1.819076207486962
+    },
+    {
+      "config": {
+        "method": "natural_distribution_boost",
+        "max_steps": 64,
+        "id": "N_laplace_natural_direct",
+        "origin": "direct",
+        "distribution": "laplace",
+        "gradient": "natural",
+        "line": "natural_distribution"
+      },
+      "expected": -1.4501424470764022,
+      "uncertainty": 1.1924739263554327,
+      "ucb": -0.25766852072096946
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "N_laplace_natural_time"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

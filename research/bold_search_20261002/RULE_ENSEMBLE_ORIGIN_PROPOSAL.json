@@ -1,0 +1,90 @@
+{
+  "status": "causal_proposal_not_implemented",
+  "implemented": false,
+  "engineering_checked": false,
+  "independently_frozen": false,
+  "training_started": false,
+  "created": "2026-10-02T07:33:29.042882+08:00",
+  "mechanism": "FIT-only conjunction-rule dictionary plus joint sparse original-unit absolute-loss refit",
+  "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\natural_origin_v17\\FEEDBACK_REVIEW.json",
+  "actual_source_sha256": "9b9295298a8c3277585ba257b97925a07c8a8bc13a0c1efae2b660e89b87a6f1",
+  "actual_curve_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\natural_origin_v17\\REPRESENTATIVE_CURVES_REVIEW.json",
+  "evidence": [
+    "All44 hashes/saved inference/selected FIT likelihood/original-unit scores independently verified; full stage trajectories source-bound and reviewed.",
+    "All Gaussian/Laplace Time residuals choose stage0 on every fold. They reproduce parent predictions, not new gains.",
+    "Gaussian natural Time at stage64 improves selection over matched ordinary Time by 0.96545/0.91763/0.74666, but all still fall below their initial T2 selection.",
+    "Ordinary Time FIT scores rise to97.29166/97.32693/97.29376 while selection falls to95.11134/95.28347/95.52366. Natural Time limits FIT improvement and hurts selection less, not enough to beat strong parents.",
+    "Actual location and scale updates are nonzero; all64 FIT stages accepted in these recipes. It is not an implementation stall or lack of parameter motion.",
+    "Natural Gaussian direct loses2.08593/2.08114/2.20834 to strongest local parents; natural Laplace direct loses2.20109/2.26079/2.58353. NLL objective and this finite representation do not reproduce the strong parent.",
+    "No prediction floor clipping observed. Safety bounds and distribution scales are not noise-floor estimates.",
+    "Selected winner mean delta against actual strongest historical parent is0, consisting of inherited controls/zero-update parent. Against T2 alone the small inherited forest gain is not a V17 gain.",
+    "Static/learned replay terminal values equal in all three actual worlds; no demonstrated exploration-policy improvement."
+  ],
+  "change": "Stop likelihood-location/scale boosting. Extract a fixed finite dictionary of FIT-derived decision-path conjunctions, then jointly re-estimate rule coefficients for original-unit absolute error and sparsity instead of sequentially retaining density-coordinate tree updates.",
+  "primary_sources": [
+    {
+      "title": "Predictive learning via rule ensembles",
+      "url": "https://arxiv.org/abs/0811.1679",
+      "inspected_sections": [
+        "2",
+        "3"
+      ],
+      "inspected_equations": [
+        4,
+        6
+      ],
+      "full_equation_audit_before_implementation_required": true
+    },
+    {
+      "url": "https://doi.org/10.1214/07-AOAS148"
+    }
+  ],
+  "hypothesis_not_proven": "A joint sparse coefficient solve over explicit multi-field conjunctions may avoid retaining unstable sequential corrections; not guaranteed to improve the already strong T2/forest.",
+  "finite_branches": [
+    "Actual T2/honest forest controls",
+    "Raw linear original-unit absolute-loss residual control",
+    "Leaf-rule joint sparse Time residual",
+    "Leaf plus internal-path conjunction sparse Time residual",
+    "Multi-field conjunction-only sparse Time residual",
+    "Raw22 independent rule-based dual output"
+  ],
+  "paired_control_required": "Same generated rule dictionary fixed generator coefficients versus jointly re-estimated sparse coefficients. Separate dictionary changes from head/optimization changes.",
+  "structural_constraints": [
+    "Every rule is a canonical conjunction of FIT-derived intervals; do not use arbitrary test-defined bins or IDs.",
+    "FIT-only tree generation/support/normalization; no query feature or label choices.",
+    "Joint normalized original-unit absolute loss plus fixed predeclared L1 penalty; report primal/dual solver validity, no parameter grid.",
+    "Raw linear and actual strong T2/forest controls required; a weak-control win is not promotion.",
+    "Track true multi-field rule count/support, active coefficients and actual fitted function change.",
+    "No post-hoc query mixing; own-inner select completed frozen structure before outer."
+  ],
+  "historical_homology": {
+    "scope": "Narrow four actual D:/AI+钢铁 research source directories; not all history",
+    "rulefit_keyword_matches_found": false,
+    "global_novelty_claim": false,
+    "existing_related_mechanisms": [
+      "Adaptive MARS hinge-product dictionary and global coefficient refit",
+      "Ordinary CatBoost/forest partitions",
+      "Oblivious learned routing",
+      "Honest forest conditional median"
+    ],
+    "required_next_audit": "Inspect actual hinge/forest sources before implementation; if truly same mechanism, select a different mechanism instead of rebranding.",
+    "proposed_distinction": "Multivariate interval-conjunction rules from complete decision paths and global sparse original-unit absolute-loss solve, rather than hinge products or sequential distribution gradients."
+  },
+  "necessary_engineering_checks": [
+    "Exact path-rule equivalence to tree leaves and complete partition mass",
+    "Canonical interval/conjunction logic, repeated-field intersection and boundary handling",
+    "FIT-only support/dictionary and query perturbation isolation",
+    "Declared absolute-loss/L1 objective and primal-dual solver validation",
+    "Fixed dictionary control exact and actual coefficient/function movement",
+    "Direct NaN parent blindness and residual oldIronexact/save-load",
+    "Actual historical same-fold controls and independent freeze"
+  ],
+  "no_failed_tree_depth_seed_stage_grid": true,
+  "external_weights_or_data": false,
+  "official_score_used": false,
+  "noise_floor_calibrated": false,
+  "scientific_promotion": false,
+  "new_submission_created": false,
+  "original689_not_exploration_reward": true,
+  "next_action": "Historical homology/equation audit, implement finite paired rule mechanism, tests, independent freeze and resource-aware parallel execution; currently not training."
+}

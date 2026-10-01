@@ -1,0 +1,66 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_F_gaussian_direct_dev2",
+    "inner_F_gaussian_time_dev2",
+    "inner_F_shared_spline_time_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.016040082576943237,
+    -0.016040082576943934,
+    -0.8567532272512152,
+    0.3136818600032526,
+    -0.3075595104651779,
+    -0.23551185678278508,
+    -0.016040082576943948,
+    0.045828807362697205
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_and_affine_shared_density_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "conditional_density",
+        "max_steps": 64,
+        "bins": 8,
+        "tail_bound": 3.0,
+        "id": "F_conditional_spline_time",
+        "origin": "residual",
+        "shape": "conditional",
+        "line": "conditional_distribution"
+      },
+      "expected": 0.2655616122724215,
+      "uncertainty": 0.5525585108973561,
+      "ucb": 0.8181201231697776
+    },
+    {
+      "config": {
+        "method": "conditional_density",
+        "max_steps": 64,
+        "bins": 8,
+        "tail_bound": 3.0,
+        "id": "F_conditional_spline_direct",
+        "origin": "direct",
+        "shape": "conditional",
+        "line": "conditional_distribution"
+      },
+      "expected": -0.9048734749820464,
+      "uncertainty": 0.5919116560931101,
+      "ucb": -0.31296181888893626
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "F_conditional_spline_time"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
