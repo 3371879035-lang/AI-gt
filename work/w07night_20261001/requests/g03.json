@@ -1,0 +1,29 @@
+{
+  "generation": 3,
+  "parent_run": 36745057534,
+  "review_path": "review_g02.json",
+  "reason": "g02 confirmed the zero-step W07b component mixer on two new predeclared seeds, while old disagreement-energy PC added no reproducible gain and Attention was unsupported. g03 tests a target-risk energy without changing the confirmed mixer control.",
+  "candidate_seeds": [
+    26100103,
+    26100104
+  ],
+  "feedback_review": {
+    "observed": "pc0/pc3 were positive on both folds and all new seed-fold workers; pc3-pc0 was effectively zero pooled and sign-split by fold; apc3 was worse than pc3 on both g02 folds.",
+    "decision": "Preserve pc0 exactly, retain old pc3 as a mechanism control, and add rpc3 whose inference energy uses training-side learned component risk. Stop this PC lineage if rpc3 fails to beat pc0 on both folds without negative seed workers."
+  },
+  "arms": [
+    "pc0",
+    "pc3",
+    "rpc3"
+  ],
+  "structural_change": "Add a training-side component-risk head and use predicted risk as the free-inference PC energy, regularized to the confirmed mixer prior. No target is an inference argument.",
+  "source_git_blob_shas": {
+    "model.py": "7e97bff015ffbffd4456abfde6d660d22c5ff086",
+    "night.py": "c84fd0146b89ac18fde1095353b8b5bd0ec62fff",
+    "tests/test_night.py": "3cc59ca8bd6062b7de57185521fb681470244893",
+    "workflow": "aa89170f150c9613df5261c8c73c9076a73d6d05"
+  },
+  "cloud_admission_required": true,
+  "deadline": "2026-10-02T10:00:00+08:00",
+  "no_competition_upload": true
+}
