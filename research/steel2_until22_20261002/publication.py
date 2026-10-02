@@ -47,7 +47,7 @@ def collect():
                  'REVIEW_40.json','REVIEW_41A.json','REVIEW_41B.json','BATCH_41_PROPOSAL.json','BATCH_41_DISPATCH.json','BATCH_41_PUBLISH_RECEIPT.json','HARD_TREE_RESOURCE_SMOKE.json',
                  'BATCH_42_PROPOSAL.json','BATCH_42_DISPATCH.json','BATCH_42_PUBLISH_RECEIPT.json','SEQUENTIAL_ATTENTION_RESOURCE_SMOKE.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
-    for name in ('REVIEW_42.json','BATCH_42_BN_DEFECT.json','EVIDENCE_EXCLUSIONS.json',
+    for name in ('REVIEW_42.json','REVIEW_43A.json','BATCH_42_BN_DEFECT.json','EVIDENCE_EXCLUSIONS.json',
                  'SEQUENTIAL_BN_REPAIR_DERIVATION.json','SEQUENTIAL_BN_REPAIR_RESOURCE_SMOKE.json',
                  'BATCH_43_PROPOSAL.json','BATCH_43_DISPATCH.json','BATCH_43_PUBLISH_RECEIPT.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
