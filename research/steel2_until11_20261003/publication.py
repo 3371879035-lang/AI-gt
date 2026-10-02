@@ -57,6 +57,21 @@ def collect():
                      'CONVEX_GAP_DIAGNOSTIC.json','DIAGNOSTIC_TESTS.json','LP_FIRST_FAILURE.json'):
             p=additive/name
             if p.is_file():paths.append(p)
+    if (ROOT/'reviews/INTERACTION_OBSERVATION_ROOT_REVIEW.json').is_file():
+        # Only completed root-reviewed flat audit files; the head-forensic
+        # implementation subdirectory remains local until its own root review.
+        idir=ROOT/'line_mechanism/interaction_depth'
+        paths+=list(idir.glob('*.py'))
+        for name in ('INTERACTION_REVIEW.md','INTERACTION_HISTORY_AUDIT.json'):
+            p=idir/name
+            if p.is_file():paths.append(p)
+        gdir=ROOT/'line_mechanism/robust_interaction_gp'
+        paths+=list(gdir.glob('*.py'))
+        # Full repeated stage traces exceed the concise-evidence budget;
+        # publish the source/result digest index, not the local876KB audit.
+        for name in ('ROBUST_STOP_REVIEW.json','HISTORY_AUDIT_COMPACT.json'):
+            p=gdir/name
+            if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
                  'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):
