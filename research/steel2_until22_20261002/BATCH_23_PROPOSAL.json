@@ -1,0 +1,32 @@
+{
+  "time": "2026-10-02T04:46:23.996760+00:00",
+  "batch": 23,
+  "jobs": 12,
+  "new_configurations_and_controls": 4,
+  "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+  "feedback_sha256": "b53c63fb71ba4bc1ca5e0f337143fb58922ef46fa779a7e7604437a693a019f1",
+  "policy_sha256": "f3ba9dbcc8d2519d6d8d51cff42b9282b11a17fb881433e80575d17f4e3d4dc5",
+  "selected_policy": "prefix_exploitation",
+  "causal_rationale": "Direct rational/arithmetic fit remains7.18-7.45s and query8.22-8.83s; direct denominator effect mixed, residual prefix0/0/0. Surrogate reweighting stalls after1/2acceptedsteps despite valid LPs. Earlier quadratic latent agreement lowers energy without accuracy and fixed histogram shape fails to beat W07. Change both response-energy representation and supervision: continuous bounded Fourier potential with Gaussian tails, trained through response score and curvature rather than regression/decoder consistency or fixed response bins.",
+  "mechanism": "Current-fit field tokens feed Attention or MLP, producing Time conditional location, scale(.2..3) and16bounded(.5tanh) response Fourier coefficients at8frequencies(.5..4). E(X,t)=.5u^2+sum(a*cos(fu)+b*sin(fu)), u=(normalizedTime-location)/scale. Gaussian tails ensure normalizability, while the learned response potential can express asymmetry and multiple modes. No target contexts or response-label memory.",
+  "controls": [
+    "E290Attention nonlinear energy versus E291Attention quadratic Gaussian energy: same initialized parameters/head size/random stream/fit transforms/score loss. Set Fourier coefficients exactlyzero in control; response shape has different parameter gradients after learning. Both integrate a density median, not mean/mode.",
+    "E292MLP nonlinear energy versus E290Attention nonlinear energy: same response objective/potential; different representation and parameter counts explicitly, not a matched single-parameter ablation.",
+    "E293Attention lawful physicalTimeOOFresidual energy versus E290direct: changes modeling origin. All four arms preserve exact local W07Iron. No older deployment weights or query teacher used."
+  ],
+  "objective": "Conditional scalar Hyvarinen score matching: fit average[.5(dE/dt)^2-d2E/dt2] in current-fit normalized target units. Analytic sine/cosine derivatives retain model gradients. No query labels or artificial-noise labels, likelihood normalizer, L1 auxiliary, wrong-label clamping, or RL. Bounded coefficients/scale plus AdamW/gradientclip; finite-sample derivative fitting can overfit and is not proof of optimality, calibration or WMAPE gain.",
+  "inference": "Deploy median of piecewise-linear quadrature approximation to exp(-E):401u nodes over[-10,10], trapezoidalCDF plus exact within-segment area inversion. Finite truncation/discretization is explicit, not exact continuous posterior. Record conditional scale/coefficient activation/median-location movement and conservative Gaussian-tail bound. Separate K0/K1/K3 response-mode energy descent in fit curve diagnostics; mode steps are not deployment or medians, no outer-step choice, and not full joint predictive coding.",
+  "prefix": "Internal physicalTimeMAE chooses epoch0..180 with25stale patience. Outer current-fit refit rebuilds preprocessing, targetmedian/std and from-scratch weights for exact selectedepochs. Fixed inner recipe/source/seed261002, all devfolds reused, no freshworld/untouched-confirm claim.",
+  "source_inspiration": "Primary paper https://www.jmlr.org/papers/volume6/hyvarinen05a/hyvarinen05a.pdf, score and curvature objective. Custom conditional tabular parameterization and numerical median readout, not paper reproduction; regularity/consistency assumptions not asserted for official data. Author Vincent PDF was access-denied; no denoising-paper reproduction claim. No external package data/weights.",
+  "tests_passed": 7,
+  "tests_sha256": "614437dcfcbd76cc1c6b707dbd00880779da46332eb6ef16e6b428ac177b6048",
+  "resource": "1.5GB admission plus observedRSS/5GBreserve, everyworker1thread including BLAS; same existing daemon and no foreign process/file/Git mutation.",
+  "status": "tested/frozen; dispatch only after aggregate publication; predictive effect unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "full_joint_predictive_coding": false,
+  "code_designed_by_Codex": true
+}

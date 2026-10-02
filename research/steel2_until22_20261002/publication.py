@@ -28,7 +28,8 @@ def collect():
     for name in ('REVIEW_16E.json','REVIEW_17.json','REVIEW_18.json','REVIEW_19.json','REVIEW_20.json',
                  'BATCH_18_PROPOSAL.json','BATCH_19_PROPOSAL.json','BATCH_20_PROPOSAL.json','BATCH_20_DISPATCH.json',
                  'BATCH_21_PROPOSAL.json','BATCH_21_DISPATCH.json','REVIEW_21.json',
-                 'BATCH_22_PROPOSAL.json','BATCH_22_DISPATCH.json'):
+                 'BATCH_22_PROPOSAL.json','BATCH_22_DISPATCH.json','REVIEW_22.json',
+                 'BATCH_23_PROPOSAL.json','BATCH_23_DISPATCH.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
     for path in sorted(set(paths)):
