@@ -1,11 +1,11 @@
 # October 2 current verified state
 
-Last verified UTC: 2026-10-02T10:48:36.768401+00:00 (Beijing UTC+8).
+Last verified UTC: 2026-10-02T10:50:06.643713+00:00 (Beijing UTC+8).
 
-- Completed this session: 442 configuration-by-fold runs, 3 failed. These are reused development folds, not independent worlds.
+- Completed this session: 448 configuration-by-fold runs, 3 failed. These are reused development folds, not independent worlds.
 - Latest REVIEW_38A/38B completes all8 tangent-attribution pilots: MLP regularization improves its weak task-only controls+.003462/+.066299, but W07-.773761/-.653060. Attention regularization fails to learn the task near11s fit-local trend, while its task-only body fits4.25-4.83s; regularized Attention loses its control1.80-1.81localpoints and W072.48-2.57. Smaller hidden Jacobians are not useful learning. No batch38 candidate or attribution-weight/seed extension. Earlier batch38 unknown wording below is historical and superseded here.
 - Batch39 field_presence_learning.py changes the computational graph to fit-supervised whole-field structural presence, not hidden-gradient shrinkage. Hard-concrete stochastic22 field gates, one shared nominal block, nonlinear MLP/Attention physicalTime risk and expected-active-field cost; fully-open/frozen-stochastic controls. No ungated ridge or query adaptation. Source1791b1cfb9c86328c0e5 frozen;7 focused contracts pass282cumulative,1.5GB estimatedpeak/thread1/5GB reserve/existing daemon. Five arms xdev0/dev1 are10 frozen pilots; actual dispatch is bound in BATCH_39_DISPATCH.json when present. Effects unknown; existing dev reuse, no unseen worlds/full paper/Dream claim. Latent/body code reuse declared; no external data/weights/code execution.
-- Current executor: 0 running, 0 queued, controller verified alive=True.
+- Current executor: 4 running, 0 queued, controller verified alive=True.
 - Results reviewed: 442. Any completed result beyond this ledger awaits the next bounded feedback check.
 - First42 new runs: all below matching fit-local W07. REVIEW_01/02/03 explains the negatives and changed mechanisms.
 - Warm member-learning batch: all9 completed. Corrected pooled control deltas +.001645/0/+.003939 point; separate-member supervision has mixed tiny results. This is weak local evidence, not a new official gain or a proven submission candidate. REVIEW_04 describes the plateau.
