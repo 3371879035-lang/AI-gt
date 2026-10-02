@@ -6,6 +6,8 @@ frozen component's scale-free absolute error from inference-available context.
 At inference no target is accepted: PC can only move bounded mixture logits to
 lower predicted component risk while remaining anchored to the confirmed prior.
 """
+import json
+from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
@@ -162,3 +164,81 @@ def fit(x,y,parent,components,groups,config,seed,epochs=None,stop=None):
 def load(path):
     z=torch.load(path,map_location='cpu',weights_only=True);s=z['state'];c=s['config']
     m=ConditionalMixerPC(s['n'],s['groups'],c.get('attention',False),risk_pc=bool(c.get('risk_pc',False)));m.load_state_dict(z['weights']);m.eval();return m,s
+
+
+COMMON_RIDGE = 20.0
+COMMON_CLIP = 0.03
+COMMON_ALPHAS = (0.0, 0.25, 0.5, 1.0)
+
+
+def _common_features(x,components,parent,groups,state=None):
+    c,p=_validate_components(components,parent);x=np.asarray(x,float)
+    if x.ndim!=2 or len(x)!=len(p) or not np.isfinite(x).all():raise ValueError('Bad common-error features')
+    if state is None:
+        xm=x.mean(0);xs=np.maximum(x.std(0),1e-6)
+    else:
+        xm=np.asarray(state['x_mean'],float);xs=np.asarray(state['x_scale'],float)
+        if xm.shape!=(x.shape[1],) or xs.shape!=(x.shape[1],):raise ValueError('Bad common-error scaling state')
+    xz=np.clip((x-xm)/xs,-8,8)
+    q=np.column_stack([xz[:,g].mean(1) for g in groups])
+    d=np.clip(np.log(c/p[:,None]),-RISK_LOG_CLIP,RISK_LOG_CLIP)
+    spread=d.std(1)
+    level=np.log(p)
+    raw=np.column_stack([q,d,spread,level])
+    if state is None:
+        rm=raw.mean(0);rs=np.maximum(raw.std(0),1e-6)
+        state={'x_mean':xm.tolist(),'x_scale':xs.tolist(),'raw_mean':rm.tolist(),'raw_scale':rs.tolist(),
+               'groups':[list(map(int,g)) for g in groups],'ridge':COMMON_RIDGE,'clip':COMMON_CLIP,
+               'family':'w07_common_error_specialist_g04'}
+    else:
+        rm=np.asarray(state['raw_mean'],float);rs=np.asarray(state['raw_scale'],float)
+        if rm.shape!=(raw.shape[1],) or rs.shape!=(raw.shape[1],):raise ValueError('Bad common-error design state')
+    return np.clip((raw-rm)/rs,-8,8),state
+
+
+def fit_common_error(x,y,parent,components,groups):
+    y=np.asarray(y,float);p=np.asarray(parent,float)
+    if y.shape!=p.shape or (y<=0).any() or not np.isfinite(y).all():raise ValueError('Bad common-error target')
+    a,state=_common_features(x,components,p,groups,None)
+    target=np.clip(np.log(y/p),-0.08,0.08)
+    z=np.column_stack([np.ones(len(a)),a])
+    pen=np.eye(z.shape[1])*COMMON_RIDGE;pen[0,0]=0.0
+    beta=np.linalg.solve(z.T@z+pen,z.T@target)
+    state['beta']=beta.tolist();state['parameters']=int(len(beta))
+    return state
+
+
+def evaluate_common(state,x,parent,components,alpha=1.0):
+    if float(alpha) not in COMMON_ALPHAS:raise ValueError('Unsupported common-error alpha')
+    p=np.asarray(parent,float);a,_=_common_features(x,components,p,state)
+    beta=np.asarray(state['beta'],float);z=np.column_stack([np.ones(len(a)),a])
+    if beta.shape!=(z.shape[1],):raise ValueError('Bad common-error beta')
+    corr=np.clip(z@beta,-float(state.get('clip',COMMON_CLIP)),float(state.get('clip',COMMON_CLIP)))
+    candidate=p*np.exp(corr);pred=p+float(alpha)*(candidate-p)
+    if not np.isfinite(pred).all() or (pred<=0).any():raise ValueError('Invalid common-error prediction')
+    return pred,{'log_correction':corr,'candidate':candidate}
+
+
+def _wmape(y,p):
+    y=np.asarray(y,float);p=np.asarray(p,float)
+    return float(np.abs(y-p).sum()/np.abs(y).sum())
+
+
+def select_common_alpha(y,parent,candidate):
+    y=np.asarray(y,float);p=np.asarray(parent,float);c=np.asarray(candidate,float)
+    best_a=0.0;best=_wmape(y,p);parent_w=best
+    rows=[]
+    for a in COMMON_ALPHAS:
+        q=p+float(a)*(c-p);w=_wmape(y,q);rows.append({'alpha':float(a),'wmape':w})
+        if w<best-1e-12:best_a=float(a);best=w
+    return best_a,{'parent_wmape':parent_w,'selected_wmape':best,'grid':rows}
+
+
+def save_common(path,state):
+    Path(path).write_text(json.dumps(state,sort_keys=True,allow_nan=False)+'\n',encoding='utf-8')
+
+
+def load_common(path):
+    state=json.loads(Path(path).read_text(encoding='utf-8'))
+    if state.get('family')!='w07_common_error_specialist_g04' or 'beta' not in state:raise ValueError('Bad common-error checkpoint')
+    return state
