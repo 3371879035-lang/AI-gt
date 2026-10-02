@@ -1,0 +1,67 @@
+{
+  "schema": "public_source_aggregate_v1",
+  "client_date": "2026-10-03",
+  "experiment": "CPU continuation of actual V32 column context",
+  "registered_jobs": 18,
+  "mechanisms": [
+    "row_only",
+    "induced_column",
+    "query_scaling_pc"
+  ],
+  "origins": [
+    "Time residual",
+    "independent dual raw22"
+  ],
+  "cold_observation_grace_steps": 8192,
+  "maximum_steps": 32768,
+  "post_grace_plateau_patience": 4,
+  "fixed_seed": 20261002,
+  "lr": 0.001,
+  "context_size": 96,
+  "query_batch": 32,
+  "one_thread_per_worker": true,
+  "worker_resume_checks": {
+    "passed": 7,
+    "scope": "exact network/AdamW/NumPy+Torch RNG continuation, fixed/query isolation and saved inference"
+  },
+  "actual_prefix_controls": [
+    {
+      "config": "C_direct_row_only",
+      "fold": "dev0",
+      "steps": 320,
+      "curves_events_prediction_ID_exact": true,
+      "seconds": 28.142608099995414
+    },
+    {
+      "config": "C_direct_induced_column",
+      "fold": "dev0",
+      "steps": 320,
+      "curves_events_prediction_ID_exact": true,
+      "seconds": 69.50610120000783
+    },
+    {
+      "config": "C_time_query_scaling_pc",
+      "fold": "dev0",
+      "steps": 320,
+      "curves_events_prediction_ID_exact": true,
+      "seconds": 79.7755310999928
+    }
+  ],
+  "controller_engineering_checks": 9,
+  "delivery_engineering_checks": 9,
+  "stage": "actual deep CPU study launched; this backup does not assert finished models, confirmed score gain or submission readiness",
+  "full_export_interface_ready": true,
+  "full_export_model_training_claimed": false,
+  "blind_refit_dispatcher_engineering_checks": 3,
+  "blind_refit_or_full_fit_launched_by_backup": false,
+  "official_new_score": null,
+  "development_folds_reused": true,
+  "original_confirmation_used": false,
+  "no_complete_DreamRSI_or_RRSI_claim": true,
+  "no_full_TabPFN_claim": true,
+  "GPU_used": false,
+  "paid_services": false,
+  "external_weights": false,
+  "competition_uploaded": false,
+  "public_content": "source and scalar engineering aggregates only; private data/model/prediction artifacts excluded"
+}
