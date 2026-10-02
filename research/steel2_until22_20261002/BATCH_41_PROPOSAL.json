@@ -1,0 +1,42 @@
+{
+  "time": "2026-10-02T11:47:06.192923+00:00",
+  "batch": 41,
+  "jobs": 20,
+  "source_hash": "7e4e3177fde82b0c96e711701e00d456d7e1f4e70655f91dac860eadbd2c5292",
+  "status": "tested frozen hard conditional affine-leaf pilots; effects unknown",
+  "feedback_sha256": "483fd8811f1553c445d46d09d4e8cd6d244a96de58cf93e8192a88f2df9985b8",
+  "selected_policy": "stall_escape",
+  "rationale": "Batch40 all12 below W07. Input-gate learning helps opencontrols but ensemble coupling harms MLPbothfolds and Attentionmixed; fit error cancellation does not transfer. Coupled gates keepnearlyall22fields, memberonly selects9-12. Stop unchanged count/auxweight/cost/seeds. Test feature use conditional on discrete regimes rather than another global gate/densebody. Dedicated Iron origin and lawful OOF-residual origins expand beyond the recent Time-only exploration.",
+  "mechanism": "Sixteen depth3 complete non-oblivious hard axis-aligned trees with independently fit-local Poisson-bootstrap CART initialization, minleaf24 and.75feature search fraction. Each of7nodes/tree has its own feature choice and threshold. Forward hardmax selector and strict value>threshold branch produce exactlyoneleaf/example/tree; backward uses declared biased softmax/softsign surrogate. Local affine leaf response starts at current-fit weighted median target and ridge10 weighted-deviation slope, centered on local weighted featuremeans. Learn selectors/thresholds and leaf intercept/slopes jointly under target physicalL1/current-fit targetSTD plus.001 mean slope-square penalty. Uniform physical ensemblemean; no instancewise learned weights. Direct target begins at its fit median; residual begins at lawful current-fit W07 OOF innovations and adds its matching queryparent. Other target unchanged exactly.",
+  "controls": [
+    "E372HardAffineAllTime versus E373sameinitializedFrozenRoutes: same bootstrap/CART/leaf parameters/selection policy; only routing gradients disabled. E374SoftBranches shares initialization/parameter budget but softsign branchforward rather than hard leaf assignment; featurechooser remains hard-forward with surrogate.",
+    "E375HardTimeSchema uses historical nine numeric Timefields plus nominalonehot; changes input representation, not label-derived new schema. E376/E377hard/frozen Time residual learn only current-fit OOF innovations, same lawful W07 queryparent; explicit parentidentity is an inner-selection candidate.",
+    "E378/E379hard/frozen direct Iron use allfields and Ironlabels only. E380/E381hard/frozen Iron residual use current-fit IronOOF innovations. Dedicated targetMAE chooses epoch; Time cannot choose Ironcheckpoint or viceversa."
+  ],
+  "historical_difference": "Batch10 already tested sparsemax soft oblique oblivious interaction partitions plus Attention/PC. This has hard one-feature forward decisions, node-specific non-oblivious conditions and local affine leaf risk; it is not a renamed NODE parameter run. Earlier honest affine forest has fixed greedy partitions and leaf OOF correction; this jointly changes routing by a declared surrogate. Earlier OrderedCatBoost is sequential native tree boosting, not simultaneous route/leaf gradients.",
+  "primary_sources": [
+    "https://s-marton.github.io/files/paper_grande.pdf",
+    "https://github.com/s-marton/GRANDE",
+    "https://arxiv.org/abs/2309.17130"
+  ],
+  "attribution": "Marton etal ICLR2024 GRANDE/GradTree supplies hard axis-aligned arithmetic routing with straight-through gradients and scaled softsign idea. Independently written custom regression uses bootstrap-CART initialization, affine leaves and uniform physical risk; it omits paper instancewise weighting/classification recipe and is not a full reproduction. Read primary paper/authorrepository only; no external code run, weights/data fetched.",
+  "data_boundary": "Actual official current-fit features/targetlabels alone initialize allCART trees, bootstrap weights, weightedmedians/localaffine slopes/centers, nominaldictionary/scales and learn gradients. Bootstrap is observation reweighting, not synthetic trainingdata. Residual fitting receives lawful samefit OOF parent only, not deploymentteacher; outerquerylabels never passed. Inner targetMAE selects fit-initialized epoch0 or1..160; residual additionally considers exactparentidentity. Epoch0 tree is already label-fit, never falsely called untrainedparent. Fixedouterrefit rebuilds entire treeinitialization/statistics using chosenbudget/enabled flag. Allother targetvalues copiedexact. No fullOOF shift/test label reverseengineering/officialreward/outputcalibration/rowedit/externalweights/RL.",
+  "diagnostics": "Truehard assignment oneleaf/tree, route mass, changing featureindices/thresholds, local affine slope magnitude, target fit/queryMAE and exactcontrols. STE backward is biased and not the true mathematical derivative of hardforward; tests explicitly demonstrate that distinction. Sparse/changedroutes are not accuracy. Query labels are evaluationonly. No PC/Kstep evidence for this batch.",
+  "tests": {
+    "passed": 9,
+    "failures": 0,
+    "source_sha256": "b87368591db62cf19fa9ac6fdc552179785bb45f7121bb3c1daae3a64e959c68",
+    "tests_sha256": "8135db24f1000ec658a9723498c973a4e3df0b50f269a59c4f11b94cdc840b3f",
+    "time": "2026-10-02T11:45:25.540630+00:00",
+    "engineering_only": true
+  },
+  "engineering_only": true,
+  "resource": "Twenty pilots10arms x2alreadyreused folds; existing exact-verified2228controller,1.1GBfuturepeak+measuredRSS/thread1/reserve5GB/CPUheadroom.1377row syntheticengineering fixture16trees2epochs measuredpeak~.384GB; not effect evidence or full160epoch peakbound. No foreignAI process/file/Gitindex/HEAD changes.",
+  "stop_rule": "Validnegative switches learning/representation/origin rather than unchanged depth/treecount/ridge/STEtemperature/seed rotation. Reuseddevs and232prefix232suffix historyreplay are not independentworlds/untouchedconfirmations.",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "official_scores_used": false,
+  "no_untouched_confirm": true,
+  "source_designed_by_Codex": true,
+  "full_Dream_RSI_RRSI": false
+}
