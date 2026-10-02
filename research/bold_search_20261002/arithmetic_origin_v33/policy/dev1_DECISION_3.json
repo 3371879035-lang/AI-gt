@@ -1,0 +1,93 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_E_direct_learned_periodic_attention_dev1",
+    "inner_E_direct_learned_periodic_attention_pc_dev1",
+    "inner_M_direct_data_additive_dev1",
+    "inner_M_direct_data_product_dev1",
+    "inner_M_direct_prompt_additive_dev1",
+    "inner_M_time_data_additive_dev1",
+    "inner_M_time_data_product_dev1",
+    "inner_M_time_prompt_additive_dev1",
+    "inner_M_time_prompt_product_dev1",
+    "inner_M_time_prompt_product_pc_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.08408608979302488,
+    -0.08408608979303879,
+    -0.8493533263713606,
+    0.5299523825151606,
+    0.0,
+    -0.36022525451137116,
+    -0.45194809236946054,
+    -0.40859951814758416,
+    -0.36457861070058645,
+    0.19653131409072697,
+    0.23531485406317096,
+    -0.0840860897930218
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "M_direct_prompt_product_pc",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "direct",
+        "mechanism": "prompt_product_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -1.2696588923603056,
+      "uncertainty": 0.31588995114427615,
+      "ucb": -0.9537689412160295
+    },
+    {
+      "config": {
+        "id": "M_direct_prompt_product",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "direct",
+        "mechanism": "prompt_product",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -1.4661902064510326,
+      "uncertainty": 0.3484669041309054,
+      "ucb": -1.1177233023201272
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "M_direct_prompt_product_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

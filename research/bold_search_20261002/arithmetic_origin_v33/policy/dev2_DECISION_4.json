@@ -1,0 +1,71 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_E_direct_learned_periodic_attention_dev2",
+    "inner_E_direct_learned_periodic_attention_pc_dev2",
+    "inner_M_direct_data_additive_dev2",
+    "inner_M_direct_data_product_dev2",
+    "inner_M_direct_prompt_additive_dev2",
+    "inner_M_direct_prompt_product_pc_dev2",
+    "inner_M_time_data_additive_dev2",
+    "inner_M_time_data_product_dev2",
+    "inner_M_time_prompt_additive_dev2",
+    "inner_M_time_prompt_product_dev2",
+    "inner_M_time_prompt_product_pc_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.05396127546929719,
+    -0.05396127546930825,
+    -0.8627180690043137,
+    0.6545817207655654,
+    0.0,
+    -0.5803415043552689,
+    -0.4892352677359547,
+    -0.7208463471713148,
+    -0.6810682841086927,
+    0.13883811710515406,
+    0.15417507276944734,
+    -0.05396127546930065
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "M_direct_prompt_product",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "direct",
+        "mechanism": "prompt_product",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -1.7056701795209126,
+      "uncertainty": 0.31039630930461487,
+      "ucb": -1.3952738702162977
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "M_direct_prompt_product"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

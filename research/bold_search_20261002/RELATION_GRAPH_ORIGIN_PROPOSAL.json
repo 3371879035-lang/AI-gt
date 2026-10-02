@@ -1,0 +1,117 @@
+{
+  "status": "proposal_only_full_model_not_implemented",
+  "created": "2026-10-02T15:25:47.912996+08:00",
+  "source_written": false,
+  "engineering_checks_complete": false,
+  "independent_freeze_complete": false,
+  "training_started": false,
+  "primary_sources": [
+    "https://github.com/jyansir/t2g-former",
+    "https://arxiv.org/html/2211.16887v2",
+    "https://raw.githubusercontent.com/jyansir/t2g-former/master/bin/t2g_former.py"
+  ],
+  "inspected_primary_sections": "Paper3.1/3.2 and4.2; author MultiheadGEAttention75-229 and cross-level readout344-375.",
+  "actual_negative_evidence": [
+    {
+      "phase": "column_origin_v32",
+      "root_review_sha256": "405d8f4ee854961eb3d5189767d26b57976ab2ff42659cb1905b1ef07dd7f79c",
+      "winner": [
+        {
+          "line": "column_compression",
+          "mean_delta_vs_T2": 0.00019702599726182748,
+          "mean_delta_vs_own_control": 0.00019702599726182748,
+          "fold_deltas_vs_T2": [
+            0.004241603780755554,
+            0.002585034912044648,
+            -0.00623556070101472
+          ],
+          "source_jobs": [
+            "inner_C_time_query_scaling_pc_dev0",
+            "inner_T_magnitude_time_dev1",
+            "inner_C_time_length_scaling_dev2"
+          ],
+          "mean_delta_vs_actual_previous_winner": -0.001421204244673883,
+          "fold_deltas_vs_actual_previous_winner": [
+            0.0019719479669930706,
+            0.0,
+            -0.00623556070101472
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "arithmetic_origin_v33",
+      "status": "all_refits_and_control_gate_complete_independent_audit_running",
+      "report_sha256": "c6dcc40aa2e953609b1aeb81af2387b2f61dc4f785c9c560fb45579b78b15de4",
+      "winner": [
+        {
+          "line": "arithmetic_attention",
+          "mean_delta_vs_T2": 0.00024415129284705017,
+          "mean_delta_vs_own_control": 0.00024415129284705017,
+          "fold_deltas_vs_T2": [
+            0.0018080037132506277,
+            0.002585034912044648,
+            -0.0036605847467541253
+          ],
+          "source_jobs": [
+            "inner_M_time_prompt_additive_dev0",
+            "inner_T_magnitude_time_dev1",
+            "inner_M_time_prompt_product_dev2"
+          ],
+          "mean_delta_vs_actual_previous_winner": -0.0013740789490886602,
+          "fold_deltas_vs_actual_previous_winner": [
+            -0.0004616521005118557,
+            0.0,
+            -0.0036605847467541253
+          ]
+        }
+      ],
+      "inner_curve_review_sha256": "9bec8c109deadc1fc114443ee5ac1d6701382a91c54fbc662be49940639c63c5",
+      "no_audit_certified_promotion_claim": true
+    }
+  ],
+  "hypothesis": "Change attention connectivity to a FIT-learned shared feature relation topology plus sample-conditioned bilinear edge weights and dedicated cross-level readout. No claim that absent topology explains earlier failures.",
+  "narrow_homology": {
+    "searched": [
+      "research/bold_search_20261002",
+      "research/afternoon_dream_20261001",
+      "research/evening_dream_20261001",
+      "research/overnight_20261001"
+    ],
+    "terms": [
+      "T2G-Former",
+      "column graph",
+      "graph estimator",
+      "global feature graph",
+      "feature relation graph",
+      "node polarity",
+      "edge selection"
+    ],
+    "found_matching_implementation": false,
+    "entire_project_first_claim": false,
+    "known_related": "Feature Attention, AMFormer top-k, graph/config DSL, teacher measurement and learned routes already exist. Do not rename per-sample QK attention as shared feature topology."
+  },
+  "finite_controls": [
+    "Complete feature topology and frozen initial learned-column topology, same allocated tensors and FIT updates.",
+    "Same actual initial frozen graph versus FIT-learned hard topology, declared sigmoid straight-through derivative.",
+    "Separate learned diagonal bilinear relation and cross-level CLS readout from the topology effect.",
+    "Optional same-aux numerical-PC with actual feedback ordering; raw22 independent dual and legal row-excluded FIT OOF Time offset.",
+    "Actual samefold T2/forest and exact V33 historical controls; own-inner completed checkpoint freeze before blind outer."
+  ],
+  "required_engineering_checks": [
+    "Normalized column-head/tail cosine topology, hard forward and declared STE derivative, diagonal/CLS-key pruning.",
+    "Empty outgoing rows: explicit label-free fixed rule with logged fallback, never softmax over all masked illegal edges.",
+    "Bilinear edge weights, masked probability mass, direction convention and hand-computed tiny aggregation.",
+    "Frozen topology remains immutable; learned topology/edge weights/readout actually move.",
+    "FIT-only normalization, actual FIT/query IDs, no query labels/statistics, grouping/permutation tolerance, save/load.",
+    "Direct ignores NaN parent slots; Time initial T2 and old Iron exact; same tensor/init/FIT-budget controls."
+  ],
+  "restrictions": [
+    "Fixed small architecture; no width/head/depth/seed/epoch scan to rescue failed V33.",
+    "Official training data only; random initialization; no author datasets or externally pretrained weights.",
+    "Known reused development folds, related historical replay worlds and uncalibrated controller noise floor.",
+    "Only actual own-inner feedback can order branches; no official/outer/original689 reward; no post-outer role/mix selection."
+  ],
+  "actual_official_score": null,
+  "new_submission_created": false
+}

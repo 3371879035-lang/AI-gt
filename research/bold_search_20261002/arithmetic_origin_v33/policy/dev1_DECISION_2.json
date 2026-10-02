@@ -1,0 +1,115 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_E_direct_learned_periodic_attention_dev1",
+    "inner_E_direct_learned_periodic_attention_pc_dev1",
+    "inner_M_direct_data_additive_dev1",
+    "inner_M_direct_data_product_dev1",
+    "inner_M_direct_prompt_additive_dev1",
+    "inner_M_time_data_additive_dev1",
+    "inner_M_time_data_product_dev1",
+    "inner_M_time_prompt_additive_dev1",
+    "inner_M_time_prompt_product_pc_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.09016076969340506,
+    -0.09016076969341061,
+    -0.8664173033351149,
+    0.5235854512917166,
+    0.0,
+    -0.33171145089731463,
+    -0.4234342887554038,
+    -0.38008571453352774,
+    -0.49917027048650403,
+    0.2891363842695065,
+    0.2526710823499909,
+    -0.09016076969341391
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "M_time_prompt_product",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "time",
+        "mechanism": "prompt_product",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -0.24606712827501698,
+      "uncertainty": 0.4459674686315809,
+      "ucb": 0.1999003403565639
+    },
+    {
+      "config": {
+        "id": "M_direct_prompt_product_pc",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "direct",
+        "mechanism": "prompt_product_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -1.346933498632342,
+      "uncertainty": 0.3619039828366895,
+      "ucb": -0.9850295157956526
+    },
+    {
+      "config": {
+        "id": "M_direct_prompt_product",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "direct",
+        "mechanism": "prompt_product",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -1.6360698829018485,
+      "uncertainty": 0.5216879532655614,
+      "ucb": -1.1143819296362871
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "M_time_prompt_product"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

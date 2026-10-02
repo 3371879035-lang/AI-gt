@@ -1,0 +1,137 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_E_direct_learned_periodic_attention_dev2",
+    "inner_E_direct_learned_periodic_attention_pc_dev2",
+    "inner_M_direct_data_additive_dev2",
+    "inner_M_direct_data_product_dev2",
+    "inner_M_direct_prompt_additive_dev2",
+    "inner_M_time_data_additive_dev2",
+    "inner_M_time_data_product_dev2",
+    "inner_M_time_prompt_additive_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.0683805760625396,
+    -0.0683805760625426,
+    -0.8510567573428086,
+    0.5873031068158613,
+    0.0,
+    -0.5126590729992541,
+    -0.42155283637993907,
+    -0.6531639158152999,
+    0.0,
+    0.4065411011174941,
+    0.19537307446441263,
+    -0.0683805760625396
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "M_time_prompt_product_pc",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "time",
+        "mechanism": "prompt_product_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": 0.7887024797457336,
+      "uncertainty": 1.065541256657265,
+      "ucb": 1.8542437364029987
+    },
+    {
+      "config": {
+        "id": "M_time_prompt_product",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "time",
+        "mechanism": "prompt_product",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": 0.38216137862823946,
+      "uncertainty": 1.0265045764351484,
+      "ucb": 1.4086659550633878
+    },
+    {
+      "config": {
+        "id": "M_direct_prompt_product_pc",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "direct",
+        "mechanism": "prompt_product_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -0.6496573844129363,
+      "uncertainty": 1.0446713441493014,
+      "ucb": 0.3950139597363651
+    },
+    {
+      "config": {
+        "id": "M_direct_prompt_product",
+        "method": "arithmetic_attention",
+        "line": "arithmetic_attention",
+        "origin": "direct",
+        "mechanism": "prompt_product",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -1.0561984855304305,
+      "uncertainty": 1.0256336049933676,
+      "ucb": -0.030564880537062855
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "M_time_prompt_product_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
