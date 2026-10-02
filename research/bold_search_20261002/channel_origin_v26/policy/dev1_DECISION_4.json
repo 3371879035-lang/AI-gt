@@ -1,0 +1,72 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_N_direct_sparse_all_dev1",
+    "inner_N_direct_uniform_processing_dev1",
+    "inner_N_time_sparse_all_dev1",
+    "inner_N_time_sparse_processing_dev1",
+    "inner_N_time_uniform_processing_dev1",
+    "inner_S_direct_sparse_dev1",
+    "inner_S_direct_uniform_dev1",
+    "inner_S_time_sparse_dev1",
+    "inner_S_time_uniform_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.37574250282072047,
+    -0.3757425028207101,
+    -2.7564370217295533,
+    1.3120756276236591,
+    0.6860177759031159,
+    -0.28189797839423797,
+    0.03774867535462162,
+    -1.8763741003348038,
+    1.0686188912851835,
+    -0.37574250282072685
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "N_direct_sparse_processing",
+        "method": "channel_normalization",
+        "origin": "direct",
+        "mode": "sparse",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "scheme": "processing",
+        "line": "channel_normalization"
+      },
+      "expected": -4.127813833231327,
+      "uncertainty": 0.29223127034730306,
+      "ucb": -3.8355825628840243
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "N_direct_sparse_processing"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

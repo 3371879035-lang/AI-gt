@@ -1,0 +1,99 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_N_direct_uniform_processing_dev2",
+    "inner_N_time_sparse_all_dev2",
+    "inner_N_time_sparse_processing_dev2",
+    "inner_N_time_uniform_processing_dev2",
+    "inner_S_direct_sparse_dev2",
+    "inner_S_direct_uniform_dev2",
+    "inner_S_time_sparse_dev2",
+    "inner_S_time_uniform_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.28110412694987347,
+    -0.2811041269498977,
+    -1.9988954007448614,
+    0.9146366253667289,
+    0.18896918836041152,
+    -0.5599855185680453,
+    0.16918576373989638,
+    0.4442375218645406,
+    0.8031546484282648,
+    -0.2811041269498868
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "N_direct_sparse_all",
+        "method": "channel_normalization",
+        "origin": "direct",
+        "mode": "sparse",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "scheme": "all",
+        "line": "channel_normalization"
+      },
+      "expected": -2.9579557782980244,
+      "uncertainty": 0.38145157840158544,
+      "ucb": -2.576504199896439
+    },
+    {
+      "config": {
+        "id": "N_direct_sparse_processing",
+        "method": "channel_normalization",
+        "origin": "direct",
+        "mode": "sparse",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "scheme": "processing",
+        "line": "channel_normalization"
+      },
+      "expected": -3.2330075364226687,
+      "uncertainty": 0.30692177902900647,
+      "ucb": -2.926085757393662
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "N_direct_sparse_all"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
