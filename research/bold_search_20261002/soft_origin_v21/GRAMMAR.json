@@ -1,0 +1,77 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "soft_trees"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "soft_trees"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "soft_trees"
+  },
+  {
+    "method": "posterior_additive_trees",
+    "max_steps": 1,
+    "id": "B_time_mean",
+    "origin": "residual",
+    "decoder": "mean",
+    "topology": "moving",
+    "line": "soft_trees"
+  },
+  {
+    "method": "soft_posterior_trees",
+    "max_steps": 1,
+    "id": "S_time_fixed",
+    "origin": "residual",
+    "decoder": "mean",
+    "bandwidth": "fixed",
+    "line": "soft_trees"
+  },
+  {
+    "method": "soft_posterior_trees",
+    "max_steps": 1,
+    "id": "S_time_adaptive",
+    "origin": "residual",
+    "decoder": "mean",
+    "bandwidth": "adaptive_after_burn",
+    "line": "soft_trees"
+  },
+  {
+    "method": "soft_posterior_trees",
+    "max_steps": 1,
+    "id": "S_time_last",
+    "origin": "residual",
+    "decoder": "last",
+    "bandwidth": "adaptive_after_burn",
+    "line": "soft_trees"
+  },
+  {
+    "method": "soft_posterior_trees",
+    "max_steps": 1,
+    "id": "S_time_median",
+    "origin": "residual",
+    "decoder": "predictive_median",
+    "bandwidth": "adaptive_after_burn",
+    "line": "soft_trees"
+  },
+  {
+    "method": "soft_posterior_trees",
+    "max_steps": 1,
+    "id": "S_direct_adaptive",
+    "origin": "direct",
+    "decoder": "mean",
+    "bandwidth": "adaptive_after_burn",
+    "line": "soft_trees"
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "status": "causal_proposal_not_implemented",
+  "implemented": false,
+  "engineering_checked": false,
+  "independently_frozen": false,
+  "training_started": false,
+  "created": "2026-10-02T09:22:18.655666+08:00",
+  "mechanism": "Shared cross-tree posterior over field splitting probabilities",
+  "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\soft_origin_v21\\FEEDBACK_REVIEW.json",
+  "actual_source_sha256": "b37a94ff0b40d69d0ea8aaad48c710d5e7d5ac44bfcb3fac8c42a1cb35b06116",
+  "actual_FIT_structure_diagnostic": "D:\\AI+钢铁\\research\\bold_search_20261002\\FIT_SPLIT_USAGE_DIAGNOSTIC.json",
+  "actual_FIT_structure_diagnostic_sha256": "abd5a235ce5bc21bd053513ba77f903c7845da51596cfae334cdfa72f241e49f",
+  "evidence": [
+    "Completed27inner+23unique blind,0fail. All50 source/data/model/pred/curve/STAGES hashes, selected inference and dual-target metrics independently checked. Complete FIT-only sampler states reconstructed exactly without changing selection or rewards.",
+    "Three actual V20 hard controls reproduce full events/curves/predictions/IDs/steps exactly. Six old forest controls exact and actual T2 outer exact; PRE_METRIC_GATE preceded truth.",
+    "Fixed-width soft Time improves completed inner versus actual hard mean +.0340976410/+.0255180773/+.0279935781. Adaptive soft Time also improves against hard +.0194612111/+.0226243385/+.0184907183. This is actual representation improvement relative to the weaker hard model.",
+    "From identical actual fixed-width burn state, adaptive width raises completed FIT +.0172991060/+.0071308683/+.0129012986 but harms inner -.0146364300/-.0028937388/-.0095028599 versus fixed width. Do not continue this failed adaptive-width recipe or scan tau priors.",
+    "Fixed soft Time completed inner versus T2 +.0027558175/-.0083112053/-.0015295098. Only first fold selects1; its frozen outer is -.0120128721 versus actual strongest parent. This local positive did not transfer.",
+    "Raw22 soft direct improves inner versus actual V20 hard direct +.6335158809/+.7773554115/+.8405549781. Yet selected blind outer remains -.3295697365/-.3421363733/-.4041588118 versus actual strongest parents. Weak-control improvement is not a new submission gain.",
+    "Adaptive Time performs4521/4483/4228 accepted topology moves and5067/5027/4959 accepted width updates. Joint precision off-diagonal ratios are around.30-.38 in final Time sweeps; real correlated leaf computations and functions move, zero inference clipping. No sampler inactivity or numerical failure.",
+    "Actual independent soft retained banks use all22 fields. Six normalized split entropies .9165-.9567; four most used fields account for .3268-.4024 of branch visits. This is FIT-trained structural allocation evidence, not causal proof of nuisance fields, variable importance or independent posterior observations.",
+    "Posterior mean beats same-bank last draw +.0043437136/+.0303652561/+.0302489514. Predictive-median changes are tiny/mixed; do not repeat decoder tweaks as a new structural branch.",
+    "Stage winner delta versus strongest actual local parent is0 via inherited old forest/T2; no new submission ZIP. All three learned/static replay terminal values agree; no demonstrated exploration-policy uplift.",
+    "Repeated dev folds, related worlds, finite grammar, finite chains and uncalibrated noise floor remain explicit. Original689 excluded; no official scores or query labels entered FIT/epoch/reward."
+  ],
+  "hypothesis_not_proven": "Smooth representation helps independent models substantially against the weaker hard counterpart but their split allocations remain diffuse. Sharing inferred field preferences across all trees may reduce repeated weak partitions and change interaction allocation. The observed counts do not prove which fields are irrelevant or that sparsity will improve prediction.",
+  "change": "Keep successful fixed-width soft representation and its joint leaf posterior. Replace independent uniform feasible-cut choices with a single ensemble-wide field-probability state learned from current FIT topology posterior; the model controls which fields are reused across trees. Do not rescale outputs or scan tree count, widths, depths, seeds or sweep lengths.",
+  "primary_sources": [
+    {
+      "title": "Linero/Yang SBART",
+      "url": "https://arxiv.org/abs/1707.09461",
+      "inspected": [
+        "2.3 eq3 Dirichlet splitting proportions",
+        "2.5 Algorithm1 step7"
+      ],
+      "scope": "Borrow shared splitting-prior idea only. FIT-supported topology changes conjugacy, so author simple count Gibbs must not be copied blindly."
+    },
+    {
+      "title": "Linero: Bayesian Regression Trees for High-Dimensional Prediction and Variable Selection",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/01621459.2016.1264957",
+      "scope": "Primary author abstract motivation; not full implementation audited."
+    }
+  ],
+  "historical_homology": {
+    "scope": "Narrow own four research source directories, not a global novelty guarantee",
+    "no_code_hit_for": [
+      "DART",
+      "Dirichlet splitting proportions",
+      "Dirichlet split probabilities"
+    ],
+    "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\soft_origin_v21\\snapshot\\soft_model.py",
+    "actual_source_sha256": "a8610d7fb43d440b49e8e47d0d06f1a2cef5a3e20ec7a1b18545ebfa56917dc0",
+    "related_existing": [
+      "Deterministic NODE entmax field selectors",
+      "Soft per-tree bandwidth posterior",
+      "Fixed uniform feasible-cut priors"
+    ],
+    "distinction": "An inferred shared probabilistic field allocation across a posterior tree ensemble, not deterministic attention gates, learned smoothness or independent uniform routing."
+  },
+  "finite_branches": [
+    "Actual T2 and forest time/dual strong controls",
+    "Exact actual V21 fixed-width soft Time control",
+    "Time soft with uniform supported-field then supported-cut prior control",
+    "Same Time topology prior with shared learned field posterior",
+    "Independent raw22 direct dual uniform-field control",
+    "Independent raw22 direct dual shared learned field posterior",
+    "Same actual learned-field Time bank mean-versus-last decoder control"
+  ],
+  "declared_equations": {
+    "split_probability": "For node with supported features F and n_j supported cuts in field j: p(cut j,k | s,node)=s_j/(sum_{l in F}s_l*n_j).",
+    "prior": "s ~ Dirichlet(a/p,...,a/p), with fixed a=p/4 (median scale of author default concentration prior), declared before FIT; no a grid.",
+    "conditional": "Given current ensemble topology, p(s | trees) proportional Dirichlet(s;a/p+current_split_counts) times product_nodes 1/Z_F(s), with Z_F=sum supported field probabilities.",
+    "proposal": "Independent Dirichlet(a/p+current_split_counts) proposal; accept with log ratio sum_nodes(log Z_F(old)-log Z_F(new)). This includes availability normalizers; it is not uncorrected conjugate Gibbs.",
+    "topology": "Grow/prune MH must include weighted split prior and correct forward/reverse proposal probabilities. Uniform-field control differs from old uniform-cut-pair prior, so keep both controls.",
+    "observations": "Counts use only current FIT ensemble topology, not all retained bank draws or query/outer scores."
+  },
+  "required_mechanism_controls": [
+    "Exact old fixed-width soft source/graph/curves/events/predictions/IDs/step control.",
+    "Uniform-field and learned-field branches share actual uniform-field burn state; infer shared probabilities only after burn.",
+    "Uniform-field versus old uniform-cut-pair distinguishes cut multiplicity prior change from true shared-probability learning.",
+    "Keep bandwidth .1 fixed; do not carry failed adaptive-width updates into the field-allocation treatment.",
+    "Mean and last use the same actual learned-field bank, not different seeds or FIT exposures."
+  ],
+  "necessary_engineering_checks": [
+    "Supported-feature/cut probabilities sum1; boundary grow/prune and feature-state reversals are exact.",
+    "Tiny enumerated topology detailed balance for unequal field cut counts and unavailable fields; every normalizer belongs to the right current node.",
+    "Tiny simplex MH posterior against direct density, including Dirichlet proposal correction; all-supported case reduces to exact count conditional.",
+    "Shared split counts reflect current actual tree nodes; repeated retained functions are not treated as new observations.",
+    "Actual s movement/entropy/topology/leaf-function changes and shared uniform-field burn identity recorded; no false feature-importance or noise-floor claims.",
+    "FIT-only supported cuts/scales/priors, query/selection perturbation isolation, oldIron exact, direct NaN-parent-blind and fresh saved inference exact."
+  ],
+  "constraints": [
+    "Necessary numerical and isolation tests then independent freeze before official-data research.",
+    "One finite prior and budget, own-inner complete-state selection before label-blind outer, no reused development fold hidden as independent confirmation.",
+    "Original689 sealed; official scores excluded from fit/epoch/policy/calibration; public aggregate only.",
+    "Only official training data/local training code, no external weights/data/API, RL, automatic competition upload or interference with other tasks."
+  ],
+  "external_data_or_weights": false,
+  "official_score_used": false,
+  "scientific_promotion": false,
+  "new_submission_created": false,
+  "noise_floor_calibrated": false,
+  "next_action": "Audit corrected shared-field posterior equations, implement a finite paired mechanism, check and independently freeze. Not currently training."
+}

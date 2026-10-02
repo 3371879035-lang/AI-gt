@@ -1,0 +1,430 @@
+{
+  "selected": [
+    {
+      "fold": "dev0",
+      "line": "soft_trees",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "soft_trees"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "soft_trees",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev0",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "soft_trees",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "soft_trees"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "soft_trees",
+      "role": "B_time_mean",
+      "source_job": "inner_B_time_mean_dev0",
+      "config": {
+        "method": "posterior_additive_trees",
+        "max_steps": 1,
+        "id": "B_time_mean",
+        "origin": "residual",
+        "decoder": "mean",
+        "topology": "moving",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "soft_trees",
+      "role": "S_time_fixed",
+      "source_job": "inner_S_time_fixed_dev0",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_fixed",
+        "origin": "residual",
+        "decoder": "mean",
+        "bandwidth": "fixed",
+        "line": "soft_trees"
+      },
+      "steps": 1
+    },
+    {
+      "fold": "dev0",
+      "line": "soft_trees",
+      "role": "S_time_adaptive",
+      "source_job": "inner_S_time_adaptive_dev0",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_adaptive",
+        "origin": "residual",
+        "decoder": "mean",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "soft_trees",
+      "role": "S_time_last",
+      "source_job": "inner_S_time_last_dev0",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_last",
+        "origin": "residual",
+        "decoder": "last",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "soft_trees",
+      "role": "S_time_median",
+      "source_job": "inner_S_time_median_dev0",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_median",
+        "origin": "residual",
+        "decoder": "predictive_median",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "soft_trees",
+      "role": "S_direct_adaptive",
+      "source_job": "inner_S_direct_adaptive_dev0",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_direct_adaptive",
+        "origin": "direct",
+        "decoder": "mean",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 1
+    },
+    {
+      "fold": "dev1",
+      "line": "soft_trees",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "soft_trees"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "soft_trees",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev1",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "soft_trees",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "soft_trees"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "soft_trees",
+      "role": "B_time_mean",
+      "source_job": "inner_B_time_mean_dev1",
+      "config": {
+        "method": "posterior_additive_trees",
+        "max_steps": 1,
+        "id": "B_time_mean",
+        "origin": "residual",
+        "decoder": "mean",
+        "topology": "moving",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "soft_trees",
+      "role": "S_time_fixed",
+      "source_job": "inner_S_time_fixed_dev1",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_fixed",
+        "origin": "residual",
+        "decoder": "mean",
+        "bandwidth": "fixed",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "soft_trees",
+      "role": "S_time_adaptive",
+      "source_job": "inner_S_time_adaptive_dev1",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_adaptive",
+        "origin": "residual",
+        "decoder": "mean",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "soft_trees",
+      "role": "S_time_last",
+      "source_job": "inner_S_time_last_dev1",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_last",
+        "origin": "residual",
+        "decoder": "last",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "soft_trees",
+      "role": "S_time_median",
+      "source_job": "inner_S_time_median_dev1",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_median",
+        "origin": "residual",
+        "decoder": "predictive_median",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "soft_trees",
+      "role": "S_direct_adaptive",
+      "source_job": "inner_S_direct_adaptive_dev1",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_direct_adaptive",
+        "origin": "direct",
+        "decoder": "mean",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 1
+    },
+    {
+      "fold": "dev2",
+      "line": "soft_trees",
+      "role": "winner",
+      "source_job": "inner_B_time_mean_dev2",
+      "config": {
+        "method": "posterior_additive_trees",
+        "max_steps": 1,
+        "id": "B_time_mean",
+        "origin": "residual",
+        "decoder": "mean",
+        "topology": "moving",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "soft_trees",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "soft_trees",
+      "role": "previous_winner",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "soft_trees",
+      "role": "B_time_mean",
+      "source_job": "inner_B_time_mean_dev2",
+      "config": {
+        "method": "posterior_additive_trees",
+        "max_steps": 1,
+        "id": "B_time_mean",
+        "origin": "residual",
+        "decoder": "mean",
+        "topology": "moving",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "soft_trees",
+      "role": "S_time_fixed",
+      "source_job": "inner_S_time_fixed_dev2",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_fixed",
+        "origin": "residual",
+        "decoder": "mean",
+        "bandwidth": "fixed",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "soft_trees",
+      "role": "S_time_adaptive",
+      "source_job": "inner_S_time_adaptive_dev2",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_adaptive",
+        "origin": "residual",
+        "decoder": "mean",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "soft_trees",
+      "role": "S_time_last",
+      "source_job": "inner_S_time_last_dev2",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_last",
+        "origin": "residual",
+        "decoder": "last",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "soft_trees",
+      "role": "S_time_median",
+      "source_job": "inner_S_time_median_dev2",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_time_median",
+        "origin": "residual",
+        "decoder": "predictive_median",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "soft_trees",
+      "role": "S_direct_adaptive",
+      "source_job": "inner_S_direct_adaptive_dev2",
+      "config": {
+        "method": "soft_posterior_trees",
+        "max_steps": 1,
+        "id": "S_direct_adaptive",
+        "origin": "direct",
+        "decoder": "mean",
+        "bandwidth": "adaptive_after_burn",
+        "line": "soft_trees"
+      },
+      "steps": 1
+    }
+  ],
+  "source_hashes": {
+    "common.py": "84a5a1465ea8c0dcc952e9a44494b6ef04a8ee4e7db6983ec559388382d25755",
+    "router.py": "596b5109c9ed6f4595abb1ff867a017d2923f2fcf9b6c79350a60331e56bde77",
+    "worker.py": "d3320b82baf2d619784c83990b0235df245612370485db4305ef0710a9b72f5a",
+    "posterior_model.py": "a45dc8faaef94469e9306af4b3f7f2c47b51297fadc6646916bf28870369a58d",
+    "soft_model.py": "a8610d7fb43d440b49e8e47d0d06f1a2cef5a3e20ec7a1b18545ebfa56917dc0",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e"
+  },
+  "graph_and_epoch_frozen_before_outer": true,
+  "outer_worker_labels_absent": true
+}

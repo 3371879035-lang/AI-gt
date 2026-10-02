@@ -1,9 +1,9 @@
 {
-  "status": "causal_proposal_not_implemented",
-  "implemented": false,
-  "engineering_checked": false,
-  "independently_frozen": false,
-  "training_started": false,
+  "status": "complete_independently_reviewed_not_promoted",
+  "implemented": true,
+  "engineering_checked": true,
+  "independently_frozen": true,
+  "training_started": true,
   "created": "2026-10-02T08:51:29.000417+08:00",
   "mechanism": "Smooth probabilistic tree representation with correlated joint leaf posterior",
   "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\posterior_origin_v20\\FEEDBACK_REVIEW.json",
@@ -81,5 +81,117 @@
   "scientific_promotion": false,
   "new_submission_created": false,
   "historical_homology": "D:\\AI+钢铁\\research\\bold_search_20261002\\SOFT_POSTERIOR_HOMOLOGY.json",
-  "next_action": "Verify equations and historical mechanism, implement coupled soft posterior, engineering-test and independently freeze a finite parallel stage. Not currently training."
+  "next_action": "Change shared cross-tree selection structure; do not scan adaptive-width knobs.",
+  "actual_phase": "D:\\AI+钢铁\\research\\bold_search_20261002\\soft_origin_v21",
+  "actual_graph_configs": [
+    {
+      "id": "T_actual_T2",
+      "method": "t2_control",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "soft_trees"
+    },
+    {
+      "id": "T_magnitude_time",
+      "method": "honest_forest",
+      "target_scope": "time",
+      "max_steps": 32,
+      "line": "soft_trees"
+    },
+    {
+      "id": "T_magnitude_dual",
+      "method": "honest_forest",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "soft_trees"
+    },
+    {
+      "method": "posterior_additive_trees",
+      "max_steps": 1,
+      "id": "B_time_mean",
+      "origin": "residual",
+      "decoder": "mean",
+      "topology": "moving",
+      "line": "soft_trees"
+    },
+    {
+      "method": "soft_posterior_trees",
+      "max_steps": 1,
+      "id": "S_time_fixed",
+      "origin": "residual",
+      "decoder": "mean",
+      "bandwidth": "fixed",
+      "line": "soft_trees"
+    },
+    {
+      "method": "soft_posterior_trees",
+      "max_steps": 1,
+      "id": "S_time_adaptive",
+      "origin": "residual",
+      "decoder": "mean",
+      "bandwidth": "adaptive_after_burn",
+      "line": "soft_trees"
+    },
+    {
+      "method": "soft_posterior_trees",
+      "max_steps": 1,
+      "id": "S_time_last",
+      "origin": "residual",
+      "decoder": "last",
+      "bandwidth": "adaptive_after_burn",
+      "line": "soft_trees"
+    },
+    {
+      "method": "soft_posterior_trees",
+      "max_steps": 1,
+      "id": "S_time_median",
+      "origin": "residual",
+      "decoder": "predictive_median",
+      "bandwidth": "adaptive_after_burn",
+      "line": "soft_trees"
+    },
+    {
+      "method": "soft_posterior_trees",
+      "max_steps": 1,
+      "id": "S_direct_adaptive",
+      "origin": "direct",
+      "decoder": "mean",
+      "bandwidth": "adaptive_after_burn",
+      "line": "soft_trees"
+    }
+  ],
+  "engineering_tests": {
+    "passed": true,
+    "tests": 54,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 1.4644471000065096,
+    "scope": "tiny engineering isolation/numerical/replay checks, not competition scores"
+  },
+  "actual_control_gate_sha256": "2e5c6733fe84706361e47341b3c500e6c4120272f263c543326840e1c4287059",
+  "frozen_session_sha256": "4139ef631c385597d5a97c4f6bd1da582cb784eb7682468a63845450c8066f06",
+  "driver": {
+    "pid": 41464,
+    "created": 1790903507.1694894,
+    "exe": "D:\\python\\python.exe",
+    "cmdline": [
+      "D:\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "D:\\AI+钢铁\\research\\bold_search_20261002\\soft_origin_v21\\controller.py",
+      "run"
+    ]
+  },
+  "pre_freeze_protocol": "D:\\AI+钢铁\\research\\bold_search_20261002\\SOFT_POSTERIOR_PRE_FREEZE_PROTOCOL.json",
+  "adaptive_bandwidth_only_after_shared_fixed_burn": true,
+  "same_sweeps_not_same_likelihood_exposure": true,
+  "completed_counts": {
+    "inner": 27,
+    "unique_blind_outer": 23,
+    "failed": 0
+  },
+  "feedback_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\soft_origin_v21\\FEEDBACK_REVIEW.json",
+  "feedback_review_sha256": "b37a94ff0b40d69d0ea8aaad48c710d5e7d5ac44bfcb3fac8c42a1cb35b06116",
+  "driver_normal_ended": true
 }
