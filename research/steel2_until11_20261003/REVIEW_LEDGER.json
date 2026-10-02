@@ -4796,5 +4796,264 @@
     ],
     "official_scores_used_in_numeric_reward": false,
     "proposer": "Codex after reading actual results and curves"
+  },
+  {
+    "review_id": "full19_covariance_readout_two_fold",
+    "created_at": "2026-10-02T19:49:07.979838+00:00",
+    "family": "full_parent_function_covariance_decoder",
+    "job_ids": [
+      "FULL_G0_FrozenW07_dev0",
+      "FULL_G0_FrozenW07_dev1",
+      "FULL_G1_BlockCovariance_dev0",
+      "FULL_G1_BlockCovariance_dev1",
+      "FULL_G2_CrossCovariance_dev0",
+      "FULL_G2_CrossCovariance_dev1"
+    ],
+    "valid_evidence": true,
+    "evidence_scope": "two reused development folds, one family-depth decision event",
+    "recipe_hash": "a1bf041391f7ebf4313a7b97e2840d78fb53f0d576c4f73275c741fc4bf5c1df",
+    "source_hash": "5ec9cf900024c26c99a7b5cbe1a34b830d6d2532e2d738449f55eda078aec61e",
+    "decision": "reject_recipe",
+    "delta_vs_matched_parent": -0.008379702519697219,
+    "seconds": 181.9395692999824,
+    "causal_diagnosis": "Restoring the actual complete19 parent function and covariance/real-risk acceptance eliminates the prior finite-step fit explosion; all accepted fit updates are nonzero and raw-fit risk descends. But block loses0.00908996/0.00651789 local points to same-fold W07, selecting4/1 steps. Cross loses0.01675943 on dev0, selects2 steps; dev1 selects0 and equals the frozen parent within floating-point migration. Cross versus block is mixed, with dev1 equality achieved by choosing the old function, not learning a better one. Later fit descent accompanies steadily worsening internal query risk; numerical stabilization did not yield generalizing signal. Reject this in-fit frozen-body decoder recipe without step/penalty/seed scans. Diagnose current-fit in-sample versus lawful row-excluding function/residual information and actual historical OOF-supervision coverage before a different training-information child. Never assume that complete19 OOF tokens or teacher capacity alignment are new without checking actual old source/results. No suitable new candidate.",
+    "metrics": [
+      {
+        "job_id": "FULL_G0_FrozenW07_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.0374132728863205,
+          "score": 96.24433084664544,
+          "mae": [
+            20.316170972605804,
+            4.835251679150428
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03380805096301604,
+          "wmape_time": 0.029880586760760205,
+          "score": 96.81556811381118,
+          "mae": [
+            18.095844904632013,
+            3.804738863137807
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.03959480423356119,
+          "score": 96.13074907771092,
+          "mae": [
+            20.111599685713596,
+            4.9899358333214705
+          ]
+        },
+        "selected_settings": {
+          "arm": "frozen_function",
+          "max_epochs": 30,
+          "patience": 10,
+          "penalty_weight": 0.0003,
+          "epochs": 0,
+          "full19_W07": true,
+          "outer_labels_used": false
+        }
+      },
+      {
+        "job_id": "FULL_G0_FrozenW07_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03554445212956811,
+          "score": 96.3515098554617,
+          "mae": [
+            20.08632081275903,
+            4.519407319939716
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.034081732588591825,
+          "wmape_time": 0.030810630714518707,
+          "score": 96.75538183484447,
+          "mae": [
+            18.279635933084524,
+            3.955393006379347
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.0374058099262984,
+          "score": 96.26653976393168,
+          "mae": [
+            19.817127129842564,
+            4.711316932973755
+          ]
+        },
+        "selected_settings": {
+          "arm": "frozen_function",
+          "max_epochs": 30,
+          "patience": 10,
+          "penalty_weight": 0.0003,
+          "epochs": 0,
+          "full19_W07": true,
+          "outer_labels_used": false
+        }
+      },
+      {
+        "job_id": "FULL_G1_BlockCovariance_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03759507098625009,
+          "score": 96.23524094164897,
+          "mae": [
+            20.316170972605804,
+            4.8587470726334265
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03380805096301604,
+          "wmape_time": 0.029726466822145303,
+          "score": 96.82327411074193,
+          "mae": [
+            18.095844904632013,
+            3.7851145456929243
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.039584938197845344,
+          "score": 96.1312423794967,
+          "mae": [
+            20.111599685713596,
+            4.988692466013454
+          ]
+        },
+        "selected_settings": {
+          "arm": "block_diagonal",
+          "max_epochs": 30,
+          "patience": 10,
+          "penalty_weight": 0.0003,
+          "epochs": 4,
+          "full19_W07": true,
+          "outer_labels_used": false
+        }
+      },
+      {
+        "job_id": "FULL_G1_BlockCovariance_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.035674810366292616,
+          "score": 96.34499194362547,
+          "mae": [
+            20.08632081275903,
+            4.535982113865913
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.034081732588591825,
+          "wmape_time": 0.030739917057742653,
+          "score": 96.75891751768327,
+          "mae": [
+            18.279635933084524,
+            3.9463149610105543
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.037359407252512945,
+          "score": 96.26885989762096,
+          "mae": [
+            19.817127129842564,
+            4.705472447767542
+          ]
+        },
+        "selected_settings": {
+          "arm": "block_diagonal",
+          "max_epochs": 30,
+          "patience": 10,
+          "penalty_weight": 0.0003,
+          "epochs": 1,
+          "full19_W07": true,
+          "outer_labels_used": false
+        }
+      },
+      {
+        "job_id": "FULL_G2_CrossCovariance_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03774846024001025,
+          "score": 96.22757147896095,
+          "mae": [
+            20.316170972605804,
+            4.878570936989293
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03380805096301604,
+          "wmape_time": 0.02946644504927084,
+          "score": 96.83627519938565,
+          "mae": [
+            18.095844904632013,
+            3.7520055926312446
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.03958165901731424,
+          "score": 96.13140633852326,
+          "mae": [
+            20.111599685713596,
+            4.988279207234864
+          ]
+        },
+        "selected_settings": {
+          "arm": "cross_hidden",
+          "max_epochs": 30,
+          "patience": 10,
+          "penalty_weight": 0.0003,
+          "epochs": 2,
+          "full19_W07": true,
+          "outer_labels_used": false
+        }
+      },
+      {
+        "job_id": "FULL_G2_CrossCovariance_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03554445212956811,
+          "score": 96.3515098554617,
+          "mae": [
+            20.08632081275903,
+            4.519407319939716
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.034081732588591825,
+          "wmape_time": 0.030810630714518707,
+          "score": 96.75538183484447,
+          "mae": [
+            18.279635933084524,
+            3.955393006379347
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.0374058099262984,
+          "score": 96.26653976393168,
+          "mae": [
+            19.817127129842564,
+            4.711316932973755
+          ]
+        },
+        "selected_settings": {
+          "arm": "cross_hidden",
+          "max_epochs": 30,
+          "patience": 10,
+          "penalty_weight": 0.0003,
+          "epochs": 0,
+          "full19_W07": true,
+          "outer_labels_used": false
+        }
+      }
+    ],
+    "official_scores_used_in_numeric_reward": false,
+    "proposer": "Codex after reading actual results and curves"
   }
 ]

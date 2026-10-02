@@ -26,7 +26,7 @@ def main():
     assert all(r['baseline_from_x'] and r['parent_used_only_for_final_comparison'] and r['calibration_fit_exact_match'] for r in replay['results'])
     assert all(max(r['full_query_max_abs_delta_by_target'])==0 for r in replay['results'])
     full19_proposal=read(ROOT/'proposals/B10_full19_covariance.json',{})
-    full19_status='independently frozen for six formal jobs; execution state is recorded separately' if full19_proposal else 'implementation and engineering gates in progress, not formally frozen or queued'
+    full19_status='all six formal jobs completed and reviewed; current in-fit readout recipe rejected; no new suitable candidate' if (ROOT/'reviews/full19_covariance_readout_two_fold.json').exists() else ('independently frozen for six formal jobs; execution state is recorded separately' if full19_proposal else 'implementation and engineering gates in progress, not formally frozen or queued')
     review=dict(created_at=datetime.now(timezone.utc).isoformat(),reviewer='current Codex root',
         completed_jobs_reviewed=68,valid_scope='same-fold local parents and exact mechanism controls on reused development folds',
         result_curve_evidence={n:sha(ROOT/'reviews'/n) for n in ('EXP_DEPTH_EVIDENCE.json','INNOV_DEPTH_EVIDENCE.json')},
@@ -51,10 +51,11 @@ def main():
         other_AI_processes_or_files_modified=False)
     save(ROOT/'reviews/B08_B09_ROOT_REVIEW.json',review)
     plan=read(ROOT/'RESEARCH_PLAN.json')
-    plan.update(current_structural_depth='All68 formal jobs through B09 completed and reviewed; current B08/B09 recipes rejected. B10 complete19 covariance decoder is separately frozen for six formal matched jobs; actual status is in CURRENT_STATE.',
+    plan.update(current_structural_depth='All74 formal jobs through B10 completed and reviewed; current B08/B09/B10 recipes rejected. Numerical stabilization and complete parent restoration are verified, but no learned outer improvement.',
         B08_feedback='Function migration intact, but actual Adam first batch explodes whole fit risk due correlated coordinate amplification. Full-fit covariance-metric plus actual complete raw-risk acceptance passed a two-step fit-only prototype; no query gain yet.',
         B09_feedback='Joint OOF innovation transfers no useful gain against detached/Time-only; detached bitwise equal. Innovation is weakly learned, direct Iron gradients nearly orthogonal, dev1 epoch0 preexisting function. Retire recipe without weight/seed/lr scans.',
-        next_causal_hypothesis='Read B10 complete19 frozen/block/cross results and physical fit/inner/refit curves before depth. Actual-risk acceptance addresses observed numerical overshoot; query improvement remains unknown. Context history audit completed with149 hash bindings: equivalents already trained, no repeat proposal.',
+        next_causal_hypothesis='Diagnose actual in-fit versus current-fit row-excluding parent functions/residual distributions, bind actual prior19 OOF-supervised and capacity-matched methods before another information-boundary model. Current status is fit-only audit/diagnosis, not a new frozen model. Context history audit completed with149 hash bindings: equivalents already trained, no repeat proposal.',
+        B10_feedback='Raw-fit risk now descends without explosions, but block outer deltas -0.00908996/-0.00651789 and cross -0.01675943/epoch0 equality provide no generalizing gain. Early inner selection and later divergence separate numerical learning from statistical improvement; no penalty/seed/step sweep.',
         full_parent_replay='1929 lawful selection/refit query predictions exactly match both targets; actual X-to-prediction baseline. Recorded fit-only OOF shift reused, not recomputed. Counts/function equality do not prove useful new representation.')
     save(ROOT/'RESEARCH_PLAN.json',plan)
     print(dict(root_review='B08_B09_ROOT_REVIEW.json',reviewed=68,prototype_controls=len(compact),
