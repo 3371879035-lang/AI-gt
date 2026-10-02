@@ -1,0 +1,5878 @@
+{
+  "time": "2026-10-02T05:39:18.950210+00:00",
+  "batch": 24,
+  "status": "COMPLETE:15of15",
+  "observed": [
+    {
+      "job_id": "E294_AttentionOrderedQuantileJointPC__dev0",
+      "fold": "dev0",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.044162031136454026,
+        "score": 95.90689293413877,
+        "mae": [
+          20.316170972605804,
+          5.707454032584995
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.028177076095989344,
+        "score": 96.69273644055201,
+        "mae": [
+          20.322572586713456,
+          3.5878283559273214
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.046506254656735635,
+        "score": 95.78517655655219,
+        "mae": [
+          20.111599685713596,
+          5.860951482834158
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "quantiles",
+        "origin": "direct",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 80,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "87296dcd65b8c83eb429d525a0114b81081175eae4ef6280d91065c12d4f8552",
+      "curves_sha256": "c9ec32ff4f249df2abb51ddf9301d1be6946690c592db0a060af93352b59244e",
+      "prediction_sha256": "07c052828edd47d6bf70b0f9befd270b1a57d6c613f814549930f66eb1d1f788",
+      "delta": -0.3374379700279917,
+      "Time_correction": {
+        "mean": 0.6819951939626931,
+        "std": 3.6458638986822764,
+        "mean_abs": 2.7880851000682236
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3094215989112854,
+            "fit_time_mae": 22.184997726363637,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.263135701417923,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 22.25516652536232
+          },
+          "middle": {
+            "epoch": 53,
+            "fit_pinball_objective": 0.06430818140506744,
+            "fit_time_mae": 4.628185795598584,
+            "joint_energy_trajectory": [
+              0.004908556584268808,
+              0.0022995194885879755,
+              0.0015447026817128062,
+              0.0011027745204046369
+            ],
+            "latent_motion": [
+              0.023645974695682526,
+              0.011507944203913212,
+              0.007320689968764782
+            ],
+            "quantile_motion": [
+              0.015333779156208038,
+              0.009377648122608662,
+              0.008129834197461605
+            ],
+            "minimum_quantile_gap": 0.041311055421829224,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08392939137087928,
+            "selection_time_mae": 6.107132346104763
+          },
+          "chosen": {
+            "epoch": 80,
+            "fit_pinball_objective": 0.0507662370800972,
+            "fit_time_mae": 3.5156833457714995,
+            "joint_energy_trajectory": [
+              0.0032603994477540255,
+              0.001206683460623026,
+              0.0007755995029583573,
+              0.000579357030801475
+            ],
+            "latent_motion": [
+              0.02136421389877796,
+              0.009981892071664333,
+              0.005938978400081396
+            ],
+            "quantile_motion": [
+              0.011651864275336266,
+              0.005594185087829828,
+              0.00502574210986495
+            ],
+            "minimum_quantile_gap": 0.0379505455493927,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07381990055243175,
+            "selection_time_mae": 5.860951482834157
+          },
+          "last": {
+            "epoch": 105,
+            "fit_pinball_objective": 0.045107483863830566,
+            "fit_time_mae": 3.0534570676325226,
+            "joint_energy_trajectory": [
+              0.0023956357035785913,
+              0.0008461910765618086,
+              0.0005761005450040102,
+              0.0004358711012173444
+            ],
+            "latent_motion": [
+              0.01820012927055359,
+              0.009194732643663883,
+              0.0059700519777834415
+            ],
+            "quantile_motion": [
+              0.009291649796068668,
+              0.00431756442412734,
+              0.004174829926341772
+            ],
+            "minimum_quantile_gap": 0.03283262252807617,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.06751873344182968,
+            "selection_time_mae": 6.002671090107543
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3091243505477905,
+            "fit_time_mae": 22.187492788517442,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.25558891892433167,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 40,
+            "fit_pinball_objective": 0.062354926019907,
+            "fit_time_mae": 4.406111281622758,
+            "joint_energy_trajectory": [
+              0.007159015629440546,
+              0.0037338619586080313,
+              0.002488519065082073,
+              0.0017316514858976007
+            ],
+            "latent_motion": [
+              0.02561791054904461,
+              0.013748222962021828,
+              0.00938068050891161
+            ],
+            "quantile_motion": [
+              0.018038809299468994,
+              0.012271648272871971,
+              0.010477142408490181
+            ],
+            "minimum_quantile_gap": 0.043709635734558105,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08878872949968684
+          },
+          "chosen": {
+            "epoch": 80,
+            "fit_pinball_objective": 0.05179881677031517,
+            "fit_time_mae": 3.58782835592732,
+            "joint_energy_trajectory": [
+              0.002806610893458128,
+              0.001086955307982862,
+              0.0007351336535066366,
+              0.0005533543881028891
+            ],
+            "latent_motion": [
+              0.0190742127597332,
+              0.009699790738523006,
+              0.0065513793379068375
+            ],
+            "quantile_motion": [
+              0.010208018124103546,
+              0.005327142309397459,
+              0.004913159646093845
+            ],
+            "minimum_quantile_gap": 0.03741374611854553,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07375348630276593
+          },
+          "last": {
+            "epoch": 80,
+            "fit_pinball_objective": 0.05179881677031517,
+            "fit_time_mae": 3.58782835592732,
+            "joint_energy_trajectory": [
+              0.002806610893458128,
+              0.001086955307982862,
+              0.0007351336535066366,
+              0.0005533543881028891
+            ],
+            "latent_motion": [
+              0.0190742127597332,
+              0.009699790738523006,
+              0.0065513793379068375
+            ],
+            "quantile_motion": [
+              0.010208018124103546,
+              0.005327142309397459,
+              0.004913159646093845
+            ],
+            "minimum_quantile_gap": 0.03741374611854553,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07375348630276593
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.04424653851742596,
+            "score": 95.90266756509017,
+            "mae": [
+              20.316170972605804,
+              5.718375676809671
+            ]
+          },
+          "movement": [
+            0.0,
+            0.34250567935702453
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.003010521177202463
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.025996267795562744
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.044129011354815055,
+            "score": 95.90854392322072,
+            "mae": [
+              20.316170972605804,
+              5.703186591051609
+            ]
+          },
+          "movement": [
+            0.0,
+            0.08390857035221742
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.003010521177202463,
+              0.0010994011536240578
+            ],
+            "latent_motion": [
+              0.02051813155412674
+            ],
+            "quantile_motion": [
+              0.0105897206813097
+            ],
+            "accepted_rates": [
+              0.18281249701976776
+            ],
+            "minimum_quantile_gap": 0.02921125292778015
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.044162031136454026,
+            "score": 95.90689293413877,
+            "mae": [
+              20.316170972605804,
+              5.707454032584995
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.003010521177202463,
+              0.0010994011536240578,
+              0.0007899852353148162,
+              0.00059479009360075
+            ],
+            "latent_motion": [
+              0.02051813155412674,
+              0.010393833741545677,
+              0.0074456557631492615
+            ],
+            "quantile_motion": [
+              0.0105897206813097,
+              0.005376856774091721,
+              0.00511309877038002
+            ],
+            "accepted_rates": [
+              0.18281249701976776,
+              0.19609376788139343,
+              0.19687500596046448
+            ],
+            "minimum_quantile_gap": 0.0379406213760376
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E294_AttentionOrderedQuantileJointPC__dev1",
+      "fold": "dev1",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04332840180122374,
+        "score": 95.96231237187892,
+        "mae": [
+          20.08632081275903,
+          5.509121241985481
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.030608106818919817,
+        "score": 96.55075584496016,
+        "mae": [
+          20.58326984681991,
+          3.9293934866778866
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.04411105349848499,
+        "score": 95.93127758532235,
+        "mae": [
+          19.817127129842564,
+          5.555852250979158
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "quantiles",
+        "origin": "direct",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 78,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "06e73a1e8fdebf791cb48d28794d78c58a9cfcf0d9f3b053774fe7b9b15606fd",
+      "curves_sha256": "aa260f89ae24de7e867ed9a85ca1dd7ca51113cd6044bc83b7eb9cfe67a23fe5",
+      "prediction_sha256": "03892a0f7900f62e99761dc09b6d0d8f398e944cb3c244bd9b1a80e074b5021b",
+      "delta": -0.38919746341636596,
+      "Time_correction": {
+        "mean": -1.2223159931646526,
+        "std": 3.911249893653536,
+        "mean_abs": 3.1363249027372
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3105999827384949,
+            "fit_time_mae": 22.69991367938238,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.24614524841308594,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 20.96385148550725
+          },
+          "middle": {
+            "epoch": 52,
+            "fit_pinball_objective": 0.061032697558403015,
+            "fit_time_mae": 4.290859872723006,
+            "joint_energy_trajectory": [
+              0.005649281200021505,
+              0.0028050874825567007,
+              0.0019047613022848964,
+              0.0013541241642087698
+            ],
+            "latent_motion": [
+              0.024370303377509117,
+              0.011852959170937538,
+              0.008136682212352753
+            ],
+            "quantile_motion": [
+              0.016967719420790672,
+              0.010809429921209812,
+              0.009361369535326958
+            ],
+            "minimum_quantile_gap": 0.04348422586917877,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08485981656445397,
+            "selection_time_mae": 5.671269992710047
+          },
+          "chosen": {
+            "epoch": 78,
+            "fit_pinball_objective": 0.05513927713036537,
+            "fit_time_mae": 3.9354347987388283,
+            "joint_energy_trajectory": [
+              0.003789222566410899,
+              0.0014436999335885048,
+              0.0009294472401961684,
+              0.0006888774805702269
+            ],
+            "latent_motion": [
+              0.02428007312119007,
+              0.010034467093646526,
+              0.006077199708670378
+            ],
+            "quantile_motion": [
+              0.013236929662525654,
+              0.006240339018404484,
+              0.005692547187209129
+            ],
+            "minimum_quantile_gap": 0.03670261800289154,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07510315461291207,
+            "selection_time_mae": 5.555852250979162
+          },
+          "last": {
+            "epoch": 103,
+            "fit_pinball_objective": 0.05121998488903046,
+            "fit_time_mae": 3.5365280539010175,
+            "joint_energy_trajectory": [
+              0.0035676048137247562,
+              0.0012357652885839343,
+              0.0007172562181949615,
+              0.0005458049708977342
+            ],
+            "latent_motion": [
+              0.024445276707410812,
+              0.009918991476297379,
+              0.0055421567521989346
+            ],
+            "quantile_motion": [
+              0.01211785152554512,
+              0.004724694415926933,
+              0.004510760772973299
+            ],
+            "minimum_quantile_gap": 0.031585633754730225,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07076761995752652,
+            "selection_time_mae": 5.914462361614466
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3102976679801941,
+            "fit_time_mae": 22.347707632534494,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2594134211540222,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 39,
+            "fit_pinball_objective": 0.06504649668931961,
+            "fit_time_mae": 4.6657882269152315,
+            "joint_energy_trajectory": [
+              0.005952628795057535,
+              0.003046030178666115,
+              0.0020152470096945763,
+              0.0013876435114070773
+            ],
+            "latent_motion": [
+              0.021603822708129883,
+              0.010428586974740028,
+              0.00673161493614316
+            ],
+            "quantile_motion": [
+              0.017414135858416557,
+              0.011574103496968746,
+              0.009705726057291031
+            ],
+            "minimum_quantile_gap": 0.04606696963310242,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.095158266750249
+          },
+          "chosen": {
+            "epoch": 78,
+            "fit_pinball_objective": 0.05553485453128815,
+            "fit_time_mae": 3.9293934866778844,
+            "joint_energy_trajectory": [
+              0.0038490337319672108,
+              0.0013171787140890956,
+              0.0007856874144636095,
+              0.0006029786309227347
+            ],
+            "latent_motion": [
+              0.024735845625400543,
+              0.010418355464935303,
+              0.005878977477550507
+            ],
+            "quantile_motion": [
+              0.012513622641563416,
+              0.005194422788918018,
+              0.004854352679103613
+            ],
+            "minimum_quantile_gap": 0.03494197130203247,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.0787049958651716
+          },
+          "last": {
+            "epoch": 78,
+            "fit_pinball_objective": 0.05553485453128815,
+            "fit_time_mae": 3.9293934866778844,
+            "joint_energy_trajectory": [
+              0.0038490337319672108,
+              0.0013171787140890956,
+              0.0007856874144636095,
+              0.0006029786309227347
+            ],
+            "latent_motion": [
+              0.024735845625400543,
+              0.010418355464935303,
+              0.005878977477550507
+            ],
+            "quantile_motion": [
+              0.012513622641563416,
+              0.005194422788918018,
+              0.004854352679103613
+            ],
+            "minimum_quantile_gap": 0.03494197130203247,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.0787049958651716
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.04317952328749241,
+            "score": 95.96975629756548,
+            "mae": [
+              20.08632081275903,
+              5.490191631190343
+            ]
+          },
+          "movement": [
+            0.0,
+            0.3697013218023413
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0032498741056770086
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.025480300188064575
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.043232509090250185,
+            "score": 95.9671070074276,
+            "mae": [
+              20.08632081275903,
+              5.49692867200795
+            ]
+          },
+          "movement": [
+            0.0,
+            0.07829055393313665
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0032498741056770086,
+              0.0011884657433256507
+            ],
+            "latent_motion": [
+              0.022512154653668404
+            ],
+            "quantile_motion": [
+              0.011147689074277878
+            ],
+            "accepted_rates": [
+              0.16953124105930328
+            ],
+            "minimum_quantile_gap": 0.02829265594482422
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.04332840180122374,
+            "score": 95.96231237187892,
+            "mae": [
+              20.08632081275903,
+              5.509121241985481
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0032498741056770086,
+              0.0011884657433256507,
+              0.0006457724957726896,
+              0.0005001848912797868
+            ],
+            "latent_motion": [
+              0.022512154653668404,
+              0.009548086673021317,
+              0.005337149370461702
+            ],
+            "quantile_motion": [
+              0.011147689074277878,
+              0.004899174906313419,
+              0.004472921136766672
+            ],
+            "accepted_rates": [
+              0.16953124105930328,
+              0.18515625596046448,
+              0.19218750298023224
+            ],
+            "minimum_quantile_gap": 0.036156415939331055
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E294_AttentionOrderedQuantileJointPC__dev2",
+      "fold": "dev2",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.04554654400350386,
+        "score": 95.87093438292753,
+        "mae": [
+          19.76921328725627,
+          5.807862604493314
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.032549757611221974,
+        "score": 96.46004231993861,
+        "mae": [
+          20.570412280790972,
+          4.172691671021612
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04032600588470325,
+        "score": 96.08508674803984,
+        "mae": [
+          20.465313495464855,
+          5.108820558521845
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "quantiles",
+        "origin": "direct",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 64,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "e67f7c5ecbbe4b895da9164c5802425cc812a6d1d1ce405567093587eef40615",
+      "curves_sha256": "c754752e49f45c2d82d99b2ecab3b8be0f79a6375607188dcee39d8bae058efd",
+      "prediction_sha256": "c0d08791597f0ec674f578afef680d5b075bd05008fb5480280d3b35e1ec9229",
+      "delta": -0.44320566903407155,
+      "Time_correction": {
+        "mean": 1.1627257764188115,
+        "std": 4.00449626132653,
+        "mean_abs": 3.1066351421617955
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.31000977754592896,
+            "fit_time_mae": 21.852013168029064,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2595066428184509,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 20.860421597826086
+          },
+          "middle": {
+            "epoch": 45,
+            "fit_pinball_objective": 0.07356929779052734,
+            "fit_time_mae": 5.051332802772769,
+            "joint_energy_trajectory": [
+              0.00711068045347929,
+              0.0037232779432088137,
+              0.002449220512062311,
+              0.001660753390751779
+            ],
+            "latent_motion": [
+              0.020422428846359253,
+              0.009744965471327305,
+              0.00611583236604929
+            ],
+            "quantile_motion": [
+              0.01829579472541809,
+              0.0128867132589221,
+              0.010575523599982262
+            ],
+            "minimum_quantile_gap": 0.04248952865600586,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.09186240865124597,
+            "selection_time_mae": 5.79655048303362
+          },
+          "chosen": {
+            "epoch": 64,
+            "fit_pinball_objective": 0.05912397429347038,
+            "fit_time_mae": 4.058569176191605,
+            "joint_energy_trajectory": [
+              0.004999305587261915,
+              0.002148947911337018,
+              0.0014416485792025924,
+              0.0010644292924553156
+            ],
+            "latent_motion": [
+              0.02303791604936123,
+              0.011767642572522163,
+              0.007671344093978405
+            ],
+            "quantile_motion": [
+              0.01502293348312378,
+              0.008589883334934711,
+              0.007435936480760574
+            ],
+            "minimum_quantile_gap": 0.03968226909637451,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08113511403401692,
+            "selection_time_mae": 5.108820558521851
+          },
+          "last": {
+            "epoch": 89,
+            "fit_pinball_objective": 0.05663493648171425,
+            "fit_time_mae": 3.8959899660575377,
+            "joint_energy_trajectory": [
+              0.004421609453856945,
+              0.001658284803852439,
+              0.0011350917629897594,
+              0.0008637922001071274
+            ],
+            "latent_motion": [
+              0.024139119312167168,
+              0.0123044578358531,
+              0.008088739588856697
+            ],
+            "quantile_motion": [
+              0.013717055320739746,
+              0.006682853680104017,
+              0.006145300343632698
+            ],
+            "minimum_quantile_gap": 0.036328792572021484,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.0724512669775221,
+            "selection_time_mae": 5.624410718741177
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3100068271160126,
+            "fit_time_mae": 21.649993009440816,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2622091770172119,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 32,
+            "fit_pinball_objective": 0.07581557333469391,
+            "fit_time_mae": 5.255398585598477,
+            "joint_energy_trajectory": [
+              0.009715122170746326,
+              0.005067352671176195,
+              0.0034018736332654953,
+              0.0023503329139202833
+            ],
+            "latent_motion": [
+              0.02639881893992424,
+              0.012871768325567245,
+              0.008493798784911633
+            ],
+            "quantile_motion": [
+              0.022101078182458878,
+              0.015373599715530872,
+              0.012813764624297619
+            ],
+            "minimum_quantile_gap": 0.04837334156036377,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.10033912076191469
+          },
+          "chosen": {
+            "epoch": 64,
+            "fit_pinball_objective": 0.06119468808174133,
+            "fit_time_mae": 4.172691671021604,
+            "joint_energy_trajectory": [
+              0.005950265564024448,
+              0.001992775360122323,
+              0.0012242032680660486,
+              0.0009505723719485104
+            ],
+            "latent_motion": [
+              0.027156420052051544,
+              0.01121935248374939,
+              0.006213766522705555
+            ],
+            "quantile_motion": [
+              0.01534931268543005,
+              0.006829778663814068,
+              0.005969949997961521
+            ],
+            "minimum_quantile_gap": 0.04222425818443298,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08370440927418796
+          },
+          "last": {
+            "epoch": 64,
+            "fit_pinball_objective": 0.06119468808174133,
+            "fit_time_mae": 4.172691671021604,
+            "joint_energy_trajectory": [
+              0.005950265564024448,
+              0.001992775360122323,
+              0.0012242032680660486,
+              0.0009505723719485104
+            ],
+            "latent_motion": [
+              0.027156420052051544,
+              0.01121935248374939,
+              0.006213766522705555
+            ],
+            "quantile_motion": [
+              0.01534931268543005,
+              0.006829778663814068,
+              0.005969949997961521
+            ],
+            "minimum_quantile_gap": 0.04222425818443298,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08370440927418796
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.045326266605723455,
+            "score": 95.88194825281656,
+            "mae": [
+              19.76921328725627,
+              5.779773956074995
+            ]
+          },
+          "movement": [
+            0.0,
+            0.5471919175126801
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.00607466883957386
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.030770301818847656
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.04539855664160677,
+            "score": 95.87833375102238,
+            "mae": [
+              19.76921328725627,
+              5.788992012137643
+            ]
+          },
+          "movement": [
+            0.0,
+            0.15753263545882543
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.00607466883957386,
+              0.0022165982518345118
+            ],
+            "latent_motion": [
+              0.027739601209759712
+            ],
+            "quantile_motion": [
+              0.015894412994384766
+            ],
+            "accepted_rates": [
+              0.18359375
+            ],
+            "minimum_quantile_gap": 0.03520593047142029
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.04554654400350386,
+            "score": 95.87093438292753,
+            "mae": [
+              19.76921328725627,
+              5.807862604493314
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.00607466883957386,
+              0.0022165982518345118,
+              0.0013116993941366673,
+              0.0010062168585136533
+            ],
+            "latent_motion": [
+              0.027739601209759712,
+              0.012156861834228039,
+              0.00672675296664238
+            ],
+            "quantile_motion": [
+              0.015894412994384766,
+              0.007067205850034952,
+              0.006070202216506004
+            ],
+            "accepted_rates": [
+              0.18359375,
+              0.19140625,
+              0.1953125149011612
+            ],
+            "minimum_quantile_gap": 0.043187856674194336
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E295_OrderedQuantileNoInferenceControl__dev0",
+      "fold": "dev0",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.04317353843846511,
+        "score": 95.95631756903822,
+        "mae": [
+          20.316170972605804,
+          5.579702285436286
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.029750600892058256,
+        "score": 96.61406020074857,
+        "mae": [
+          20.322572586713456,
+          3.7881875721518314
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04560964479195825,
+        "score": 95.83000704979106,
+        "mae": [
+          20.111599685713596,
+          5.747956210364293
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "quantiles",
+        "origin": "direct",
+        "steps": 0,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 65,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": false,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "bd7d41c308ce3d2fb47cfa9408449563302ba1132d58c044f7e55ff286e36691",
+      "curves_sha256": "3c34016ac187855701fedd3344b360969c06fd452ad5f020eea3acec203eec2c",
+      "prediction_sha256": "76d9de3bb2c9d7b0bf932a7855419044c8e42dae6ad8af48029a9de34b374454",
+      "delta": -0.28801333512853944,
+      "Time_correction": {
+        "mean": 0.8481104004474226,
+        "std": 3.3828221810877346,
+        "mean_abs": 2.6276675355458208
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3094215989112854,
+            "fit_time_mae": 22.184997726363637,
+            "joint_energy_trajectory": [
+              0.0
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.263135701417923,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 22.25516652536232
+          },
+          "middle": {
+            "epoch": 45,
+            "fit_pinball_objective": 0.07328534871339798,
+            "fit_time_mae": 5.11995258703614,
+            "joint_energy_trajectory": [
+              0.0016490125562995672
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.038939833641052246,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08706902795367771,
+            "selection_time_mae": 6.4757574992494895
+          },
+          "chosen": {
+            "epoch": 65,
+            "fit_pinball_objective": 0.05449271574616432,
+            "fit_time_mae": 3.8046888647418355,
+            "joint_energy_trajectory": [
+              0.0008423462859354913
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.03583464026451111,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07597754812902874,
+            "selection_time_mae": 5.747956210364294
+          },
+          "last": {
+            "epoch": 90,
+            "fit_pinball_objective": 0.05032971873879433,
+            "fit_time_mae": 3.5645145701237895,
+            "joint_energy_trajectory": [
+              0.0005603384342975914
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.031928181648254395,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07074085623025894,
+            "selection_time_mae": 5.924618323164376
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3091243505477905,
+            "fit_time_mae": 22.187492788517442,
+            "joint_energy_trajectory": [
+              0.0
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.25558891892433167,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 33,
+            "fit_pinball_objective": 0.06558221578598022,
+            "fit_time_mae": 4.608847082270156,
+            "joint_energy_trajectory": [
+              0.002045016037300229
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.03909003734588623,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08970422094518488
+          },
+          "chosen": {
+            "epoch": 65,
+            "fit_pinball_objective": 0.05492687597870827,
+            "fit_time_mae": 3.788187572151827,
+            "joint_energy_trajectory": [
+              0.0006798904505558312
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.03457753360271454,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07565777748823166
+          },
+          "last": {
+            "epoch": 65,
+            "fit_pinball_objective": 0.05492687597870827,
+            "fit_time_mae": 3.788187572151827,
+            "joint_energy_trajectory": [
+              0.0006798904505558312
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.03457753360271454,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07565777748823166
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.04317353843846511,
+            "score": 95.95631756903822,
+            "mae": [
+              20.316170972605804,
+              5.579702285436286
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0005648642545565963
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.036306411027908325
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.043205371751386286,
+            "score": 95.95472590339216,
+            "mae": [
+              20.316170972605804,
+              5.583816389011847
+            ]
+          },
+          "movement": [
+            0.0,
+            0.1088101172999813
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0005648642545565963,
+              0.0003249584115110338
+            ],
+            "latent_motion": [
+              0.005678877234458923
+            ],
+            "quantile_motion": [
+              0.004327176604419947
+            ],
+            "accepted_rates": [
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.038112640380859375
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.04326627785208035,
+            "score": 95.95168059835746,
+            "mae": [
+              20.316170972605804,
+              5.591687828822695
+            ]
+          },
+          "movement": [
+            0.0,
+            0.19846906109954868
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0005648642545565963,
+              0.0003249584115110338,
+              0.00020488083828240633,
+              0.00013349417713470757
+            ],
+            "latent_motion": [
+              0.005678877234458923,
+              0.0034832891542464495,
+              0.0020738309249281883
+            ],
+            "quantile_motion": [
+              0.004327176604419947,
+              0.0030406550504267216,
+              0.0025575130712240934
+            ],
+            "accepted_rates": [
+              0.20000001788139343,
+              0.20000001788139343,
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.04038560390472412
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E295_OrderedQuantileNoInferenceControl__dev1",
+      "fold": "dev1",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04330266590044646,
+        "score": 95.96359916691779,
+        "mae": [
+          20.08632081275903,
+          5.5058489727172955
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03387083802160461,
+        "score": 96.38761928482593,
+        "mae": [
+          20.58326984681991,
+          4.348254895273257
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.04393941227592663,
+        "score": 95.93985964645027,
+        "mae": [
+          19.817127129842564,
+          5.534233785830861
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "quantiles",
+        "origin": "direct",
+        "steps": 0,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 55,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": false,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "8ede954c9fe2b1d75ff0ce55185b32cd3cc60cbc0970b4072e1f5d6eb91653ea",
+      "curves_sha256": "9d8ce4297ccbd1f0b4d698a8bf2b6b3bd70a38dbc60fbecd3e70c4cd8ecc9015",
+      "prediction_sha256": "d7ab0e7ce478227a522a0fb06aab17163770e95e5bae736479c00c4ed33dda25",
+      "delta": -0.38791066837750066,
+      "Time_correction": {
+        "mean": -1.2922101170916076,
+        "std": 4.013819454710906,
+        "mean_abs": 3.1604690765038033
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3105999827384949,
+            "fit_time_mae": 22.69991367938238,
+            "joint_energy_trajectory": [
+              0.0
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.24614524841308594,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 20.96385148550725
+          },
+          "middle": {
+            "epoch": 40,
+            "fit_pinball_objective": 0.06462723761796951,
+            "fit_time_mae": 4.723277701024702,
+            "joint_energy_trajectory": [
+              0.001869546016678214
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.04071152210235596,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.09042995423078537,
+            "selection_time_mae": 5.646643493362136
+          },
+          "chosen": {
+            "epoch": 55,
+            "fit_pinball_objective": 0.05975182354450226,
+            "fit_time_mae": 4.312603420227114,
+            "joint_energy_trajectory": [
+              0.0011719492031261325
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.03710812330245972,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08203060179948807,
+            "selection_time_mae": 5.534233785830859
+          },
+          "last": {
+            "epoch": 80,
+            "fit_pinball_objective": 0.05419653654098511,
+            "fit_time_mae": 3.852923647573331,
+            "joint_energy_trajectory": [
+              0.0007458062027581036
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.035152554512023926,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07900256332423952,
+            "selection_time_mae": 5.678262665272085
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3102976679801941,
+            "fit_time_mae": 22.347707632534494,
+            "joint_energy_trajectory": [
+              0.0
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.2594134211540222,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 28,
+            "fit_pinball_objective": 0.0673176646232605,
+            "fit_time_mae": 4.79826716512029,
+            "joint_energy_trajectory": [
+              0.0026655574329197407
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.04154700040817261,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.09638295051726428
+          },
+          "chosen": {
+            "epoch": 55,
+            "fit_pinball_objective": 0.06017519161105156,
+            "fit_time_mae": 4.348254895273256,
+            "joint_energy_trajectory": [
+              0.0008755806484259665
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.034166961908340454,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08238036185503006
+          },
+          "last": {
+            "epoch": 55,
+            "fit_pinball_objective": 0.06017519161105156,
+            "fit_time_mae": 4.348254895273256,
+            "joint_energy_trajectory": [
+              0.0008755806484259665
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.034166961908340454,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08238036185503006
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.04330266590044646,
+            "score": 95.96359916691779,
+            "mae": [
+              20.08632081275903,
+              5.5058489727172955
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0007314531831070781
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.033921241760253906
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.04343271349974171,
+            "score": 95.95709678695302,
+            "mae": [
+              20.08632081275903,
+              5.522384269704096
+            ]
+          },
+          "movement": [
+            0.0,
+            0.13250652526527035
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0007314531831070781,
+              0.0003974934807047248
+            ],
+            "latent_motion": [
+              0.006470125168561935
+            ],
+            "quantile_motion": [
+              0.00520436093211174
+            ],
+            "accepted_rates": [
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.036147743463516235
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.043642462309731754,
+            "score": 95.94660934645351,
+            "mae": [
+              20.08632081275903,
+              5.549053419189427
+            ]
+          },
+          "movement": [
+            0.0,
+            0.2298659947248164
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0007314531831070781,
+              0.0003974934807047248,
+              0.0002515548840165138,
+              0.0001653523650020361
+            ],
+            "latent_motion": [
+              0.006470125168561935,
+              0.0028087079990655184,
+              0.0011509492760524154
+            ],
+            "quantile_motion": [
+              0.00520436093211174,
+              0.0034503506030887365,
+              0.0028348222840577364
+            ],
+            "accepted_rates": [
+              0.20000001788139343,
+              0.20000001788139343,
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.03935346007347107
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E295_OrderedQuantileNoInferenceControl__dev2",
+      "fold": "dev2",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.04471301940962714,
+        "score": 95.91261061262136,
+        "mae": [
+          19.76921328725627,
+          5.7015758065678845
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.03228713162744036,
+        "score": 96.47317361912769,
+        "mae": [
+          20.570412280790972,
+          4.139024530755671
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.03981605662110741,
+        "score": 96.11058421121963,
+        "mae": [
+          20.465313495464855,
+          5.0442161122221005
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "quantiles",
+        "origin": "direct",
+        "steps": 0,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 64,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": false,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "8cc4eb0edf75062c431acf8aa490c5b4d7fdafdba4338dbd8e7c749c0c71eac7",
+      "curves_sha256": "9b5075f58288338c10ed0d0c4a13a50f9927a59676af70f54ac9b421355cec61",
+      "prediction_sha256": "e21c3fa04ae3d1ebafc08c2aa6985c3be4afe3041695a68e8a79232ba30ba270",
+      "delta": -0.4015294393402371,
+      "Time_correction": {
+        "mean": 0.4149358529713234,
+        "std": 3.8820082575665955,
+        "mean_abs": 2.893926855666922
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.31000977754592896,
+            "fit_time_mae": 21.852013168029064,
+            "joint_energy_trajectory": [
+              0.0
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.2595066428184509,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 20.860421597826086
+          },
+          "middle": {
+            "epoch": 45,
+            "fit_pinball_objective": 0.06757128238677979,
+            "fit_time_mae": 4.607733578475557,
+            "joint_energy_trajectory": [
+              0.0017049674643203616
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.03838181495666504,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08982014076577292,
+            "selection_time_mae": 5.396164386701192
+          },
+          "chosen": {
+            "epoch": 64,
+            "fit_pinball_objective": 0.05888000875711441,
+            "fit_time_mae": 4.043433759848305,
+            "joint_energy_trajectory": [
+              0.001115954713895917
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.034748807549476624,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08159481899605857,
+            "selection_time_mae": 5.044216112222099
+          },
+          "last": {
+            "epoch": 89,
+            "fit_pinball_objective": 0.05728171020746231,
+            "fit_time_mae": 3.9341801356170616,
+            "joint_energy_trajectory": [
+              0.0008572018123231828
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.02979797124862671,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07374328954352273,
+            "selection_time_mae": 5.5555239963779055
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3100068271160126,
+            "fit_time_mae": 21.649993009440816,
+            "joint_energy_trajectory": [
+              0.0
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.2622091770172119,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 32,
+            "fit_pinball_objective": 0.07901055365800858,
+            "fit_time_mae": 5.483290989496759,
+            "joint_energy_trajectory": [
+              0.0022876218426972628
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.04247391223907471,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.10082915763963353
+          },
+          "chosen": {
+            "epoch": 64,
+            "fit_pinball_objective": 0.06037497892975807,
+            "fit_time_mae": 4.13902453075567,
+            "joint_energy_trajectory": [
+              0.0005765752866864204
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.037551507353782654,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08373882079666312
+          },
+          "last": {
+            "epoch": 64,
+            "fit_pinball_objective": 0.06037497892975807,
+            "fit_time_mae": 4.13902453075567,
+            "joint_energy_trajectory": [
+              0.0005765752866864204
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "minimum_quantile_gap": 0.037551507353782654,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08373882079666312
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.04471301940962714,
+            "score": 95.91261061262136,
+            "mae": [
+              19.76921328725627,
+              5.7015758065678845
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0005110694910399616
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.038716673851013184
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.044921488007280616,
+            "score": 95.90218718273869,
+            "mae": [
+              19.76921328725627,
+              5.728158657122465
+            ]
+          },
+          "movement": [
+            0.0,
+            0.11565470713373369
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0005110694910399616,
+              0.00028316216776147485
+            ],
+            "latent_motion": [
+              0.005742813926190138
+            ],
+            "quantile_motion": [
+              0.004494308959692717
+            ],
+            "accepted_rates": [
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.04062694311141968
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.04514911723581408,
+            "score": 95.89080572131202,
+            "mae": [
+              19.76921328725627,
+              5.757184773439599
+            ]
+          },
+          "movement": [
+            0.0,
+            0.2088228456392017
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0005110694910399616,
+              0.00028316216776147485,
+              0.00017838593339547515,
+              0.00011668290972011164
+            ],
+            "latent_motion": [
+              0.005742813926190138,
+              0.003178406972438097,
+              0.0017677473369985819
+            ],
+            "quantile_motion": [
+              0.004494308959692717,
+              0.0030978480353951454,
+              0.0025904837530106306
+            ],
+            "accepted_rates": [
+              0.20000001788139343,
+              0.20000001788139343,
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.041919589042663574
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E296_AttentionMedianSupervisionControl__dev0",
+      "fold": "dev0",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.044357293071100166,
+        "score": 95.89712983740645,
+        "mae": [
+          20.316170972605804,
+          5.732689477776884
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03402586815502164,
+        "score": 96.40029683760041,
+        "mae": [
+          20.322572586713456,
+          4.332563612553381
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04712988314972903,
+        "score": 95.75399513190251,
+        "mae": [
+          20.111599685713596,
+          5.939544273582959
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "median",
+        "origin": "direct",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 71,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "f2097013823a80a09d178f0b2cde7c32005221d1b9f34b3338c913e327593034",
+      "curves_sha256": "2bd5d02ce9d1fa94a316845dbaa1c6714b5cc540d64ccc668ddf3c7f963e9a4d",
+      "prediction_sha256": "4e6021ca0c5aa57a14a4f2be0169b365b77d84876a0fc75cf8b6a3efc3cbd873",
+      "delta": -0.3472010667603058,
+      "Time_correction": {
+        "mean": 0.9729594824013645,
+        "std": 4.19050166536705,
+        "mean_abs": 3.2024285795831253
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.4061563313007355,
+            "fit_time_mae": 22.184997726363637,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.263135701417923,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 22.25516652536232
+          },
+          "middle": {
+            "epoch": 48,
+            "fit_pinball_objective": 0.08035951852798462,
+            "fit_time_mae": 4.389382734408464,
+            "joint_energy_trajectory": [
+              0.028715314343571663,
+              0.010851460509002209,
+              0.00652965996414423,
+              0.0047609624452888966
+            ],
+            "latent_motion": [
+              0.07034387439489365,
+              0.035735711455345154,
+              0.022159187123179436
+            ],
+            "quantile_motion": [
+              0.03276274725794792,
+              0.01336770597845316,
+              0.013925878331065178
+            ],
+            "minimum_quantile_gap": 0.21218228340148926,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.11076338009701835,
+            "selection_time_mae": 6.178457180608689
+          },
+          "chosen": {
+            "epoch": 71,
+            "fit_pinball_objective": 0.0723203644156456,
+            "fit_time_mae": 3.9502695748852537,
+            "joint_energy_trajectory": [
+              0.02163906767964363,
+              0.009039308875799179,
+              0.005557206925004721,
+              0.003994063939899206
+            ],
+            "latent_motion": [
+              0.06297961622476578,
+              0.03512076288461685,
+              0.022437823936343193
+            ],
+            "quantile_motion": [
+              0.028511881828308105,
+              0.012438696809113026,
+              0.013046950101852417
+            ],
+            "minimum_quantile_gap": 0.2125551700592041,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.11407078140311772,
+            "selection_time_mae": 5.9395442735829524
+          },
+          "last": {
+            "epoch": 96,
+            "fit_pinball_objective": 0.0654965341091156,
+            "fit_time_mae": 3.577539862778826,
+            "joint_energy_trajectory": [
+              0.013895493932068348,
+              0.006117112468928099,
+              0.0039039733819663525,
+              0.002860852051526308
+            ],
+            "latent_motion": [
+              0.05051695927977562,
+              0.030372578650712967,
+              0.02078481949865818
+            ],
+            "quantile_motion": [
+              0.022461233660578728,
+              0.010649857111275196,
+              0.01130837481468916
+            ],
+            "minimum_quantile_gap": 0.2101219892501831,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.09374227043655184,
+            "selection_time_mae": 6.163568406701523
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.406316876411438,
+            "fit_time_mae": 22.187492788517442,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.25558891892433167,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 36,
+            "fit_pinball_objective": 0.10266032069921494,
+            "fit_time_mae": 5.6059083493858815,
+            "joint_energy_trajectory": [
+              0.04356440156698227,
+              0.014089993201196194,
+              0.006756484508514404,
+              0.00524876406416297
+            ],
+            "latent_motion": [
+              0.08487749844789505,
+              0.034051161259412766,
+              0.015570856630802155
+            ],
+            "quantile_motion": [
+              0.04055887833237648,
+              0.012880721129477024,
+              0.012419811449944973
+            ],
+            "minimum_quantile_gap": 0.20951437950134277,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.13699274374680084
+          },
+          "chosen": {
+            "epoch": 71,
+            "fit_pinball_objective": 0.07934172451496124,
+            "fit_time_mae": 4.332563612553377,
+            "joint_energy_trajectory": [
+              0.022960292175412178,
+              0.008105911314487457,
+              0.004741664510220289,
+              0.0034539515618234873
+            ],
+            "latent_motion": [
+              0.06333394348621368,
+              0.032437339425086975,
+              0.01955406740307808
+            ],
+            "quantile_motion": [
+              0.027162108570337296,
+              0.01068909466266632,
+              0.011274697259068489
+            ],
+            "minimum_quantile_gap": 0.21788012981414795,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.10707419501109557
+          },
+          "last": {
+            "epoch": 71,
+            "fit_pinball_objective": 0.07934172451496124,
+            "fit_time_mae": 4.332563612553377,
+            "joint_energy_trajectory": [
+              0.022960292175412178,
+              0.008105911314487457,
+              0.004741664510220289,
+              0.0034539515618234873
+            ],
+            "latent_motion": [
+              0.06333394348621368,
+              0.032437339425086975,
+              0.01955406740307808
+            ],
+            "quantile_motion": [
+              0.027162108570337296,
+              0.01068909466266632,
+              0.011274697259068489
+            ],
+            "minimum_quantile_gap": 0.21788012981414795,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.10707419501109557
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.04441856911845077,
+            "score": 95.89406603503893,
+            "mae": [
+              20.316170972605804,
+              5.740608729100978
+            ]
+          },
+          "movement": [
+            0.0,
+            0.28961705035259455
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.019949959591031075
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.19172310829162598
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.04447987709635827,
+            "score": 95.89100063614356,
+            "mae": [
+              20.316170972605804,
+              5.748532107096357
+            ]
+          },
+          "movement": [
+            0.0,
+            0.45006385807118376
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.019949959591031075,
+              0.006963721476495266
+            ],
+            "latent_motion": [
+              0.05946185439825058
+            ],
+            "quantile_motion": [
+              0.02597615122795105
+            ],
+            "accepted_rates": [
+              0.1484375
+            ],
+            "minimum_quantile_gap": 0.2270035743713379
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.044357293071100166,
+            "score": 95.89712983740645,
+            "mae": [
+              20.316170972605804,
+              5.732689477776884
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.019949959591031075,
+              0.006963721476495266,
+              0.00418217945843935,
+              0.00305441883392632
+            ],
+            "latent_motion": [
+              0.05946185439825058,
+              0.03073613904416561,
+              0.018683578819036484
+            ],
+            "quantile_motion": [
+              0.02597615122795105,
+              0.010081445798277855,
+              0.011037074960768223
+            ],
+            "accepted_rates": [
+              0.1484375,
+              0.16015625,
+              0.17812499403953552
+            ],
+            "minimum_quantile_gap": 0.22033345699310303
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E296_AttentionMedianSupervisionControl__dev1",
+      "fold": "dev1",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04270864570665075,
+        "score": 95.99330017660756,
+        "mae": [
+          20.08632081275903,
+          5.430320471047154
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03241619432841027,
+        "score": 96.46035146948564,
+        "mae": [
+          20.58326984681991,
+          4.161511314976362
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.04304964026391798,
+        "score": 95.9843482470507,
+        "mae": [
+          19.817127129842564,
+          5.422165688523997
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "median",
+        "origin": "direct",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 79,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "98c29ba54e13cfcf94e328dc91f6b8bf16e067c157cd2ddcd834a3be098a420f",
+      "curves_sha256": "a32c0e17a0aa58bee8265c3c3f3f63354209cc35770581d12e18d4b10ef75963",
+      "prediction_sha256": "27c1001d302dfa1159e1624b46e097cd5824f6b87025cfcd7145668a0340a16b",
+      "delta": -0.35820965868772703,
+      "Time_correction": {
+        "mean": -0.451194926304828,
+        "std": 4.121684242949732,
+        "mean_abs": 3.194987818244659
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.4094749391078949,
+            "fit_time_mae": 22.69991367938238,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.24614524841308594,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 20.96385148550725
+          },
+          "middle": {
+            "epoch": 52,
+            "fit_pinball_objective": 0.07932429760694504,
+            "fit_time_mae": 4.39747252558215,
+            "joint_energy_trajectory": [
+              0.08021103590726852,
+              0.023937907069921494,
+              0.012229341082274914,
+              0.008740259334445
+            ],
+            "latent_motion": [
+              0.10712949931621552,
+              0.04669566452503204,
+              0.02404170110821724
+            ],
+            "quantile_motion": [
+              0.04604920372366905,
+              0.015513730235397816,
+              0.01305852085351944
+            ],
+            "minimum_quantile_gap": 0.1728200912475586,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.1112400194009145,
+            "selection_time_mae": 5.67261783190056
+          },
+          "chosen": {
+            "epoch": 79,
+            "fit_pinball_objective": 0.07001297920942307,
+            "fit_time_mae": 3.8812840143741236,
+            "joint_energy_trajectory": [
+              0.04745616018772125,
+              0.013841111212968826,
+              0.007168111857026815,
+              0.005243671126663685
+            ],
+            "latent_motion": [
+              0.08668521046638489,
+              0.036961279809474945,
+              0.01792909763753414
+            ],
+            "quantile_motion": [
+              0.03562543913722038,
+              0.011306893080472946,
+              0.010693266987800598
+            ],
+            "minimum_quantile_gap": 0.17331135272979736,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.1056906133890152,
+            "selection_time_mae": 5.422165688523995
+          },
+          "last": {
+            "epoch": 104,
+            "fit_pinball_objective": 0.06324222683906555,
+            "fit_time_mae": 3.5059362946227615,
+            "joint_energy_trajectory": [
+              0.03648470342159271,
+              0.011846819892525673,
+              0.006042128894478083,
+              0.004339785780757666
+            ],
+            "latent_motion": [
+              0.07504074275493622,
+              0.0332341268658638,
+              0.01686631701886654
+            ],
+            "quantile_motion": [
+              0.030833447352051735,
+              0.01047073770314455,
+              0.010130150243639946
+            ],
+            "minimum_quantile_gap": 0.17192184925079346,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.0922054722905159,
+            "selection_time_mae": 5.609320638730265
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.4074849784374237,
+            "fit_time_mae": 22.347707632534494,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2594134211540222,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 40,
+            "fit_pinball_objective": 0.0856219157576561,
+            "fit_time_mae": 4.695764869812176,
+            "joint_energy_trajectory": [
+              0.0506521500647068,
+              0.015677133575081825,
+              0.008033804595470428,
+              0.006074488628655672
+            ],
+            "latent_motion": [
+              0.08933462202548981,
+              0.03698184713721275,
+              0.017792200669646263
+            ],
+            "quantile_motion": [
+              0.041810259222984314,
+              0.013773735612630844,
+              0.012545938603579998
+            ],
+            "minimum_quantile_gap": 0.19723963737487793,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.11869069730693643
+          },
+          "chosen": {
+            "epoch": 79,
+            "fit_pinball_objective": 0.07588042318820953,
+            "fit_time_mae": 4.161511314976364,
+            "joint_energy_trajectory": [
+              0.03516964241862297,
+              0.011204110458493233,
+              0.005891435779631138,
+              0.0042258272878825665
+            ],
+            "latent_motion": [
+              0.07190308719873428,
+              0.034697115421295166,
+              0.01860474981367588
+            ],
+            "quantile_motion": [
+              0.030824387446045876,
+              0.011139466427266598,
+              0.010734054259955883
+            ],
+            "minimum_quantile_gap": 0.2131047248840332,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.1056245511228388
+          },
+          "last": {
+            "epoch": 79,
+            "fit_pinball_objective": 0.07588042318820953,
+            "fit_time_mae": 4.161511314976364,
+            "joint_energy_trajectory": [
+              0.03516964241862297,
+              0.011204110458493233,
+              0.005891435779631138,
+              0.0042258272878825665
+            ],
+            "latent_motion": [
+              0.07190308719873428,
+              0.034697115421295166,
+              0.01860474981367588
+            ],
+            "quantile_motion": [
+              0.030824387446045876,
+              0.011139466427266598,
+              0.010734054259955883
+            ],
+            "minimum_quantile_gap": 0.2131047248840332,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.1056245511228388
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.04268321609919881,
+            "score": 95.99457165698017,
+            "mae": [
+              20.08632081275903,
+              5.427087146374078
+            ]
+          },
+          "movement": [
+            0.0,
+            0.2804692228868049
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.02784193865954876
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.18864500522613525
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.042365961079267545,
+            "score": 96.01043440797673,
+            "mae": [
+              20.08632081275903,
+              5.386748793313004
+            ]
+          },
+          "movement": [
+            0.0,
+            0.4750466839296093
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.02784193865954876,
+              0.008402133360505104
+            ],
+            "latent_motion": [
+              0.06176342815160751
+            ],
+            "quantile_motion": [
+              0.025644244626164436
+            ],
+            "accepted_rates": [
+              0.13984376192092896
+            ],
+            "minimum_quantile_gap": 0.21159756183624268
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.04270864570665075,
+            "score": 95.99330017660756,
+            "mae": [
+              20.08632081275903,
+              5.430320471047154
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.02784193865954876,
+              0.008402133360505104,
+              0.004129091277718544,
+              0.0031687929295003414
+            ],
+            "latent_motion": [
+              0.06176342815160751,
+              0.028449254110455513,
+              0.015099197626113892
+            ],
+            "quantile_motion": [
+              0.025644244626164436,
+              0.009587127715349197,
+              0.009219940751791
+            ],
+            "accepted_rates": [
+              0.13984376192092896,
+              0.14921875298023224,
+              0.16562500596046448
+            ],
+            "minimum_quantile_gap": 0.2138833999633789
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E296_AttentionMedianSupervisionControl__dev2",
+      "fold": "dev2",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.0460258870427011,
+        "score": 95.84696723096766,
+        "mae": [
+          19.76921328725627,
+          5.86898597999824
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.035228735599005426,
+        "score": 96.32609342054944,
+        "mae": [
+          20.570412280790972,
+          4.516121237225826
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04139396220989339,
+        "score": 96.03168893178034,
+        "mae": [
+          20.465313495464855,
+          5.244117796868091
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "median",
+        "origin": "direct",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 54,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "35528e69fc3af757f4e81af7ffdc7b60750e202b5b8b9e1c3b6742174b2371e0",
+      "curves_sha256": "f0dfacf5037480c97c290cab06d284b9dd19abb5bf9cd05389b66c1b1a9ebf0f",
+      "prediction_sha256": "a34aefc24299c9019819197e01b8473b097e41fc4f45b9f18207113d8567bc95",
+      "delta": -0.4671728209939374,
+      "Time_correction": {
+        "mean": 1.5921781449426797,
+        "std": 4.081768271751027,
+        "mean_abs": 3.1264686396096812
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.4069221615791321,
+            "fit_time_mae": 21.852013168029064,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2595066428184509,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 20.860421597826086
+          },
+          "middle": {
+            "epoch": 40,
+            "fit_pinball_objective": 0.09402403980493546,
+            "fit_time_mae": 5.049158827158508,
+            "joint_energy_trajectory": [
+              0.04303903505206108,
+              0.013807786628603935,
+              0.00785454735159874,
+              0.0059205167926847935
+            ],
+            "latent_motion": [
+              0.08637098222970963,
+              0.03637843579053879,
+              0.01882105879485607
+            ],
+            "quantile_motion": [
+              0.04173693060874939,
+              0.014472601935267448,
+              0.01400761492550373
+            ],
+            "minimum_quantile_gap": 0.2164078950881958,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.12158023069302241,
+            "selection_time_mae": 5.794106985043794
+          },
+          "chosen": {
+            "epoch": 54,
+            "fit_pinball_objective": 0.07913637161254883,
+            "fit_time_mae": 4.249679844846461,
+            "joint_energy_trajectory": [
+              0.0600944384932518,
+              0.019346101209521294,
+              0.00927561055868864,
+              0.007100534159690142
+            ],
+            "latent_motion": [
+              0.10086748003959656,
+              0.041454434394836426,
+              0.019237017259001732
+            ],
+            "quantile_motion": [
+              0.04468395188450813,
+              0.014232005923986435,
+              0.013036193326115608
+            ],
+            "minimum_quantile_gap": 0.21671617031097412,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.1265422428647677,
+            "selection_time_mae": 5.2441177968680925
+          },
+          "last": {
+            "epoch": 79,
+            "fit_pinball_objective": 0.07306612282991409,
+            "fit_time_mae": 3.9237032506967826,
+            "joint_energy_trajectory": [
+              0.0336061529815197,
+              0.011940447613596916,
+              0.006298525724560022,
+              0.00461317365989089
+            ],
+            "latent_motion": [
+              0.0778796374797821,
+              0.03654312342405319,
+              0.019514909014105797
+            ],
+            "quantile_motion": [
+              0.034231774508953094,
+              0.01241308730095625,
+              0.012507103383541107
+            ],
+            "minimum_quantile_gap": 0.2224045991897583,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.10840981039736006,
+            "selection_time_mae": 5.364181198240212
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.4067750573158264,
+            "fit_time_mae": 21.649993009440816,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2622091770172119,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 27,
+            "fit_pinball_objective": 0.09958139806985855,
+            "fit_time_mae": 5.300070223383657,
+            "joint_energy_trajectory": [
+              0.026599587872624397,
+              0.008544979616999626,
+              0.004897791426628828,
+              0.0037250646855682135
+            ],
+            "latent_motion": [
+              0.07066529989242554,
+              0.029833048582077026,
+              0.015450485050678253
+            ],
+            "quantile_motion": [
+              0.034949012100696564,
+              0.01190807856619358,
+              0.011702639982104301
+            ],
+            "minimum_quantile_gap": 0.21921956539154053,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.1354213221506639
+          },
+          "chosen": {
+            "epoch": 54,
+            "fit_pinball_objective": 0.08485201746225357,
+            "fit_time_mae": 4.516121237225826,
+            "joint_energy_trajectory": [
+              0.05131867155432701,
+              0.0165413785725832,
+              0.009457513689994812,
+              0.006693308707326651
+            ],
+            "latent_motion": [
+              0.09234367311000824,
+              0.04279908537864685,
+              0.02377471886575222
+            ],
+            "quantile_motion": [
+              0.039601944386959076,
+              0.013976185582578182,
+              0.014012760482728481
+            ],
+            "minimum_quantile_gap": 0.2156968116760254,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.11255142160437324
+          },
+          "last": {
+            "epoch": 54,
+            "fit_pinball_objective": 0.08485201746225357,
+            "fit_time_mae": 4.516121237225826,
+            "joint_energy_trajectory": [
+              0.05131867155432701,
+              0.0165413785725832,
+              0.009457513689994812,
+              0.006693308707326651
+            ],
+            "latent_motion": [
+              0.09234367311000824,
+              0.04279908537864685,
+              0.02377471886575222
+            ],
+            "quantile_motion": [
+              0.039601944386959076,
+              0.013976185582578182,
+              0.014012760482728481
+            ],
+            "minimum_quantile_gap": 0.2156968116760254,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.11255142160437324
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.045613362499033853,
+            "score": 95.86759345815103,
+            "mae": [
+              19.76921328725627,
+              5.81638295768295
+            ]
+          },
+          "movement": [
+            0.0,
+            0.4475028509770098
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.05578881502151489
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.18241262435913086
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.04643987212023769,
+            "score": 95.82626797709084,
+            "mae": [
+              19.76921328725627,
+              5.921775242131017
+            ]
+          },
+          "movement": [
+            0.0,
+            0.6734197033078745
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.05578881502151489,
+              0.015992421656847
+            ],
+            "latent_motion": [
+              0.09465739876031876
+            ],
+            "quantile_motion": [
+              0.04185653477907181
+            ],
+            "accepted_rates": [
+              0.13593751192092896
+            ],
+            "minimum_quantile_gap": 0.2211945652961731
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.0460258870427011,
+            "score": 95.84696723096766,
+            "mae": [
+              19.76921328725627,
+              5.86898597999824
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.05578881502151489,
+              0.015992421656847,
+              0.008564813993871212,
+              0.006550804246217012
+            ],
+            "latent_motion": [
+              0.09465739876031876,
+              0.03875002637505531,
+              0.01898711733520031
+            ],
+            "quantile_motion": [
+              0.04185653477907181,
+              0.01329735852777958,
+              0.01289560366421938
+            ],
+            "accepted_rates": [
+              0.13593751192092896,
+              0.14374999701976776,
+              0.15546874701976776
+            ],
+            "minimum_quantile_gap": 0.22122490406036377
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E297_MLPOrderedQuantileJointPC__dev0",
+      "fold": "dev0",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.04492387174857846,
+        "score": 95.86880090353255,
+        "mae": [
+          20.316170972605804,
+          5.805913504714378
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.0336461861431636,
+        "score": 96.41928093819331,
+        "mae": [
+          20.322572586713456,
+          4.284218146056461
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04798751697770169,
+        "score": 95.71111344050388,
+        "mae": [
+          20.111599685713596,
+          6.047627590394564
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "objective": "quantiles",
+        "origin": "direct",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 83,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "1b218b3ebfe8a8ef5438f84c4792c8461948588fb13983269eab34c7c5f33ce4",
+      "curves_sha256": "96989c6564f570ec88c063ce50381aa4b402bbf279a65b14fb27cf370a85172e",
+      "prediction_sha256": "ddd4cb4d587b7970b2f084c24c8f8688036eae1f57bc5588db9ef5381b935a1f",
+      "delta": -0.37553000063421393,
+      "Time_correction": {
+        "mean": -1.2455949999782192,
+        "std": 3.924975830382824,
+        "mean_abs": 3.130567972981705
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3094215989112854,
+            "fit_time_mae": 22.184997726363637,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.263135701417923,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 22.25516652536232
+          },
+          "middle": {
+            "epoch": 54,
+            "fit_pinball_objective": 0.06687026470899582,
+            "fit_time_mae": 4.757027878907365,
+            "joint_energy_trajectory": [
+              0.007950163446366787,
+              0.003447176655754447,
+              0.002264282898977399,
+              0.0016686279559507966
+            ],
+            "latent_motion": [
+              0.02913566678762436,
+              0.015722066164016724,
+              0.0102109145373106
+            ],
+            "quantile_motion": [
+              0.013991137966513634,
+              0.00795595534145832,
+              0.0071785943582654
+            ],
+            "minimum_quantile_gap": 0.027486801147460938,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.0790652334690094,
+            "selection_time_mae": 6.45681487997684
+          },
+          "chosen": {
+            "epoch": 83,
+            "fit_pinball_objective": 0.05897636339068413,
+            "fit_time_mae": 4.178891415010684,
+            "joint_energy_trajectory": [
+              0.007004333194345236,
+              0.002859792672097683,
+              0.0016578909708186984,
+              0.0012025624746456742
+            ],
+            "latent_motion": [
+              0.026083817705512047,
+              0.014846558682620525,
+              0.009864059276878834
+            ],
+            "quantile_motion": [
+              0.010722203180193901,
+              0.00608007051050663,
+              0.005706932861357927
+            ],
+            "minimum_quantile_gap": 0.024738550186157227,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07058322843578127,
+            "selection_time_mae": 6.047627590394563
+          },
+          "last": {
+            "epoch": 108,
+            "fit_pinball_objective": 0.055155061185359955,
+            "fit_time_mae": 3.8611717460559927,
+            "joint_energy_trajectory": [
+              0.006721870973706245,
+              0.002652257215231657,
+              0.0015421027783304453,
+              0.0011686172802001238
+            ],
+            "latent_motion": [
+              0.025471966713666916,
+              0.013302919454872608,
+              0.008972777053713799
+            ],
+            "quantile_motion": [
+              0.010406622663140297,
+              0.005540236830711365,
+              0.005365293473005295
+            ],
+            "minimum_quantile_gap": 0.022701740264892578,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.06542767129010624,
+            "selection_time_mae": 6.112452969842912
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3091243505477905,
+            "fit_time_mae": 22.187492788517442,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.25558891892433167,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 42,
+            "fit_pinball_objective": 0.0714171752333641,
+            "fit_time_mae": 5.0145103983559265,
+            "joint_energy_trajectory": [
+              0.008410423062741756,
+              0.0045045348815619946,
+              0.0030573089607059956,
+              0.002245118375867605
+            ],
+            "latent_motion": [
+              0.02630568854510784,
+              0.016128182411193848,
+              0.011447641998529434
+            ],
+            "quantile_motion": [
+              0.013137009926140308,
+              0.008501458913087845,
+              0.00748822744935751
+            ],
+            "minimum_quantile_gap": 0.03247559070587158,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08830362219702113
+          },
+          "chosen": {
+            "epoch": 83,
+            "fit_pinball_objective": 0.06082092225551605,
+            "fit_time_mae": 4.28421814605646,
+            "joint_energy_trajectory": [
+              0.017063084989786148,
+              0.005879019387066364,
+              0.002745466073974967,
+              0.0019959411583840847
+            ],
+            "latent_motion": [
+              0.03931345418095589,
+              0.019226044416427612,
+              0.011086145415902138
+            ],
+            "quantile_motion": [
+              0.012754046358168125,
+              0.00636486429721117,
+              0.005543047096580267
+            ],
+            "minimum_quantile_gap": 0.024276673793792725,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07276342402804982
+          },
+          "last": {
+            "epoch": 83,
+            "fit_pinball_objective": 0.06082092225551605,
+            "fit_time_mae": 4.28421814605646,
+            "joint_energy_trajectory": [
+              0.017063084989786148,
+              0.005879019387066364,
+              0.002745466073974967,
+              0.0019959411583840847
+            ],
+            "latent_motion": [
+              0.03931345418095589,
+              0.019226044416427612,
+              0.011086145415902138
+            ],
+            "quantile_motion": [
+              0.012754046358168125,
+              0.00636486429721117,
+              0.005543047096580267
+            ],
+            "minimum_quantile_gap": 0.024276673793792725,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07276342402804982
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.04500821521828174,
+            "score": 95.86458373004739,
+            "mae": [
+              20.316170972605804,
+              5.816813965220661
+            ]
+          },
+          "movement": [
+            0.0,
+            0.3074868251163129
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.016791988164186478
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.010912418365478516
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.04488352952952484,
+            "score": 95.87081801448522,
+            "mae": [
+              20.316170972605804,
+              5.80069971914121
+            ]
+          },
+          "movement": [
+            0.0,
+            0.07258022294957041
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.016791988164186478,
+              0.0062195854261517525
+            ],
+            "latent_motion": [
+              0.03649487346410751
+            ],
+            "quantile_motion": [
+              0.01216686051338911
+            ],
+            "accepted_rates": [
+              0.1093750074505806
+            ],
+            "minimum_quantile_gap": 0.01721024513244629
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.04492387174857846,
+            "score": 95.86880090353255,
+            "mae": [
+              20.316170972605804,
+              5.805913504714378
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.016791988164186478,
+              0.0062195854261517525,
+              0.002706230152398348,
+              0.001984883099794388
+            ],
+            "latent_motion": [
+              0.03649487346410751,
+              0.017841104418039322,
+              0.010128447785973549
+            ],
+            "quantile_motion": [
+              0.01216686051338911,
+              0.006162055302411318,
+              0.0052961972542107105
+            ],
+            "accepted_rates": [
+              0.1093750074505806,
+              0.12187501043081284,
+              0.13554687798023224
+            ],
+            "minimum_quantile_gap": 0.026911258697509766
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E297_MLPOrderedQuantileJointPC__dev1",
+      "fold": "dev1",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04485639766265246,
+        "score": 95.88591257880748,
+        "mae": [
+          20.08632081275903,
+          5.703402916543464
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.033187902048398214,
+        "score": 96.42176608348625,
+        "mae": [
+          20.58326984681991,
+          4.2605812544038235
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.04472772946026088,
+        "score": 95.90044378723356,
+        "mae": [
+          19.817127129842564,
+          5.633523497948469
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "objective": "quantiles",
+        "origin": "direct",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 88,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "03af4cf693a5e9a2c22d80f9360c01946d0d878d12d688ebd67dd0fb0b468945",
+      "curves_sha256": "635bcd4116edc95c9188791c76c38e6a2cf5c852aa85462079834a318504173d",
+      "prediction_sha256": "957c1de4eb4e06c7181c5247febaa6f5cf72d0c0110e6f1d5fe90f041e9cf5a6",
+      "delta": -0.46559725648781125,
+      "Time_correction": {
+        "mean": -0.6907682176758839,
+        "std": 4.199218780912323,
+        "mean_abs": 3.114243487035516
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3105999827384949,
+            "fit_time_mae": 22.69991367938238,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.24614524841308594,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 20.96385148550725
+          },
+          "middle": {
+            "epoch": 57,
+            "fit_pinball_objective": 0.06650152802467346,
+            "fit_time_mae": 4.808733462999302,
+            "joint_energy_trajectory": [
+              0.007895171642303467,
+              0.0035383340436965227,
+              0.002270015887916088,
+              0.001595906331203878
+            ],
+            "latent_motion": [
+              0.028712119907140732,
+              0.01589984819293022,
+              0.01018923707306385
+            ],
+            "quantile_motion": [
+              0.013264329172670841,
+              0.007663064170628786,
+              0.006917785853147507
+            ],
+            "minimum_quantile_gap": 0.031204938888549805,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07969525373644298,
+            "selection_time_mae": 5.723653198185969
+          },
+          "chosen": {
+            "epoch": 88,
+            "fit_pinball_objective": 0.05852117761969566,
+            "fit_time_mae": 4.160888654194957,
+            "joint_energy_trajectory": [
+              0.008043545298278332,
+              0.0035937167704105377,
+              0.0022498152684420347,
+              0.00164902419783175
+            ],
+            "latent_motion": [
+              0.030306480824947357,
+              0.017018912360072136,
+              0.011557666584849358
+            ],
+            "quantile_motion": [
+              0.012271671555936337,
+              0.006635643541812897,
+              0.006342723034322262
+            ],
+            "minimum_quantile_gap": 0.02436232566833496,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07279654757844077,
+            "selection_time_mae": 5.633523497948472
+          },
+          "last": {
+            "epoch": 113,
+            "fit_pinball_objective": 0.05432115122675896,
+            "fit_time_mae": 3.828958305651602,
+            "joint_energy_trajectory": [
+              0.00773400254547596,
+              0.002840312896296382,
+              0.0018457409460097551,
+              0.0014028395526111126
+            ],
+            "latent_motion": [
+              0.028852611780166626,
+              0.014520043507218361,
+              0.009855924174189568
+            ],
+            "quantile_motion": [
+              0.011514273472130299,
+              0.005689656361937523,
+              0.005702434107661247
+            ],
+            "minimum_quantile_gap": 0.021196603775024414,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.0668333334227403,
+            "selection_time_mae": 5.740840881187084
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3102976679801941,
+            "fit_time_mae": 22.347707632534494,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2594134211540222,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 44,
+            "fit_pinball_objective": 0.06815069168806076,
+            "fit_time_mae": 4.838637893526592,
+            "joint_energy_trajectory": [
+              0.010835355147719383,
+              0.004523403011262417,
+              0.002702476689592004,
+              0.0019476789748296142
+            ],
+            "latent_motion": [
+              0.035352565348148346,
+              0.018940841779112816,
+              0.011360123753547668
+            ],
+            "quantile_motion": [
+              0.016391465440392494,
+              0.008573128841817379,
+              0.007504553999751806
+            ],
+            "minimum_quantile_gap": 0.03527545928955078,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08366854759779843
+          },
+          "chosen": {
+            "epoch": 88,
+            "fit_pinball_objective": 0.06049494817852974,
+            "fit_time_mae": 4.2605812544038235,
+            "joint_energy_trajectory": [
+              0.007148736622184515,
+              0.002607520902529359,
+              0.001598899601958692,
+              0.0012180418707430363
+            ],
+            "latent_motion": [
+              0.031216798350214958,
+              0.01643562875688076,
+              0.010263653472065926
+            ],
+            "quantile_motion": [
+              0.013417165726423264,
+              0.006058919243514538,
+              0.005988146178424358
+            ],
+            "minimum_quantile_gap": 0.02622520923614502,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07273149761286649
+          },
+          "last": {
+            "epoch": 88,
+            "fit_pinball_objective": 0.06049494817852974,
+            "fit_time_mae": 4.2605812544038235,
+            "joint_energy_trajectory": [
+              0.007148736622184515,
+              0.002607520902529359,
+              0.001598899601958692,
+              0.0012180418707430363
+            ],
+            "latent_motion": [
+              0.031216798350214958,
+              0.01643562875688076,
+              0.010263653472065926
+            ],
+            "quantile_motion": [
+              0.013417165726423264,
+              0.006058919243514538,
+              0.005988146178424358
+            ],
+            "minimum_quantile_gap": 0.02622520923614502,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07273149761286649
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.045028988830294034,
+            "score": 95.87728302042541,
+            "mae": [
+              20.08632081275903,
+              5.725347544738968
+            ]
+          },
+          "movement": [
+            0.0,
+            0.3257590708625332
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0053429193794727325
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.009896278381347656
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.04487994566375894,
+            "score": 95.88473517875215,
+            "mae": [
+              20.08632081275903,
+              5.7063969986630205
+            ]
+          },
+          "movement": [
+            0.0,
+            0.10418297100766077
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0053429193794727325,
+              0.0021106344647705555
+            ],
+            "latent_motion": [
+              0.028801461681723595
+            ],
+            "quantile_motion": [
+              0.012235406786203384
+            ],
+            "accepted_rates": [
+              0.16132813692092896
+            ],
+            "minimum_quantile_gap": 0.01799142360687256
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.04485639766265246,
+            "score": 95.88591257880748,
+            "mae": [
+              20.08632081275903,
+              5.703402916543464
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0053429193794727325,
+              0.0021106344647705555,
+              0.001349946018308401,
+              0.000999864423647523
+            ],
+            "latent_motion": [
+              0.028801461681723595,
+              0.016707343980669975,
+              0.011021904647350311
+            ],
+            "quantile_motion": [
+              0.012235406786203384,
+              0.0059747230261564255,
+              0.006027528550475836
+            ],
+            "accepted_rates": [
+              0.16132813692092896,
+              0.173828125,
+              0.18203125894069672
+            ],
+            "minimum_quantile_gap": 0.027910232543945312
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E297_MLPOrderedQuantileJointPC__dev2",
+      "fold": "dev2",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.04479754978845342,
+        "score": 95.90838409368006,
+        "mae": [
+          19.76921328725627,
+          5.712354688629518
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.030204827222570674,
+        "score": 96.57728883937118,
+        "mae": [
+          20.570412280790972,
+          3.872085085291544
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04406384951421088,
+        "score": 95.89819456656446,
+        "mae": [
+          20.465313495464855,
+          5.582360448228901
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "objective": "quantiles",
+        "origin": "direct",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 126,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "74bd0dbb33c993c87e0f2addba3e45a51c5061235fd6893f9376239e299877d6",
+      "curves_sha256": "aa6f350f763f9ab422b22158ebc6759c70979f153df0a69b4004f7f0712039f4",
+      "prediction_sha256": "8981c4e412bb28e269acc452e38f347d7eb750a989c6f8d52217cad903ae05b4",
+      "delta": -0.40575595828154576,
+      "Time_correction": {
+        "mean": -0.3864258460859362,
+        "std": 4.345712883461199,
+        "mean_abs": 3.31921999413824
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.31000977754592896,
+            "fit_time_mae": 21.852013168029064,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2595066428184509,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 20.860421597826086
+          },
+          "middle": {
+            "epoch": 76,
+            "fit_pinball_objective": 0.06384982168674469,
+            "fit_time_mae": 4.394704981258472,
+            "joint_energy_trajectory": [
+              0.00881109293550253,
+              0.00390626722946763,
+              0.002526076277717948,
+              0.0018707922426983714
+            ],
+            "latent_motion": [
+              0.03238203004002571,
+              0.01860973984003067,
+              0.01261862087994814
+            ],
+            "quantile_motion": [
+              0.013960583135485649,
+              0.007408384699374437,
+              0.007116582710295916
+            ],
+            "minimum_quantile_gap": 0.025582551956176758,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07840636952055825,
+            "selection_time_mae": 5.710409889986844
+          },
+          "chosen": {
+            "epoch": 126,
+            "fit_pinball_objective": 0.057725246995687485,
+            "fit_time_mae": 3.9843314685129174,
+            "joint_energy_trajectory": [
+              0.00898721069097519,
+              0.003453304525464773,
+              0.00220960914157331,
+              0.0015747937140986323
+            ],
+            "latent_motion": [
+              0.030182460322976112,
+              0.015421412885189056,
+              0.010054967366158962
+            ],
+            "quantile_motion": [
+              0.011536930687725544,
+              0.005767702125012875,
+              0.005467330105602741
+            ],
+            "minimum_quantile_gap": 0.021289467811584473,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.07007181975576612,
+            "selection_time_mae": 5.5823604482289
+          },
+          "last": {
+            "epoch": 151,
+            "fit_pinball_objective": 0.05523485690355301,
+            "fit_time_mae": 3.7785037463109035,
+            "joint_energy_trajectory": [
+              0.011608963832259178,
+              0.004251074977219105,
+              0.002565347123891115,
+              0.0017814410384744406
+            ],
+            "latent_motion": [
+              0.0328991636633873,
+              0.016291117295622826,
+              0.010265488177537918
+            ],
+            "quantile_motion": [
+              0.011814742349088192,
+              0.005586659535765648,
+              0.005280373152345419
+            ],
+            "minimum_quantile_gap": 0.017245173454284668,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.06732730070749919,
+            "selection_time_mae": 5.653227915131286
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3100068271160126,
+            "fit_time_mae": 21.649993009440816,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2622091770172119,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 63,
+            "fit_pinball_objective": 0.06521765887737274,
+            "fit_time_mae": 4.488130632540478,
+            "joint_energy_trajectory": [
+              0.009020357392728329,
+              0.003873156849294901,
+              0.0024141017347574234,
+              0.0018124892376363277
+            ],
+            "latent_motion": [
+              0.03366749733686447,
+              0.01945694535970688,
+              0.013131029903888702
+            ],
+            "quantile_motion": [
+              0.014187650755047798,
+              0.007306152023375034,
+              0.007187946699559689
+            ],
+            "minimum_quantile_gap": 0.02880859375,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.08158287676897916
+          },
+          "chosen": {
+            "epoch": 126,
+            "fit_pinball_objective": 0.05724615603685379,
+            "fit_time_mae": 3.8720850852915416,
+            "joint_energy_trajectory": [
+              0.011000526137650013,
+              0.0036847779992967844,
+              0.0019458335591480136,
+              0.001490817405283451
+            ],
+            "latent_motion": [
+              0.0363016203045845,
+              0.01707242988049984,
+              0.01024624239653349
+            ],
+            "quantile_motion": [
+              0.01412169262766838,
+              0.006184684112668037,
+              0.005858639255166054
+            ],
+            "minimum_quantile_gap": 0.020255565643310547,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.0702121498232538
+          },
+          "last": {
+            "epoch": 126,
+            "fit_pinball_objective": 0.05724615603685379,
+            "fit_time_mae": 3.8720850852915416,
+            "joint_energy_trajectory": [
+              0.011000526137650013,
+              0.0036847779992967844,
+              0.0019458335591480136,
+              0.001490817405283451
+            ],
+            "latent_motion": [
+              0.0363016203045845,
+              0.01707242988049984,
+              0.01024624239653349
+            ],
+            "quantile_motion": [
+              0.01412169262766838,
+              0.006184684112668037,
+              0.005858639255166054
+            ],
+            "minimum_quantile_gap": 0.020255565643310547,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.0702121498232538
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.044899899024815317,
+            "score": 95.90326663186195,
+            "mae": [
+              19.76921328725627,
+              5.725405740371644
+            ]
+          },
+          "movement": [
+            0.0,
+            0.35716039473597927
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.011373697780072689
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.007506728172302246
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.04471156780944664,
+            "score": 95.9126831926304,
+            "mae": [
+              19.76921328725627,
+              5.70139070592876
+            ]
+          },
+          "movement": [
+            0.0,
+            0.09363809274822722
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.011373697780072689,
+              0.0035650143399834633
+            ],
+            "latent_motion": [
+              0.03739243000745773
+            ],
+            "quantile_motion": [
+              0.014407224021852016
+            ],
+            "accepted_rates": [
+              0.13046875596046448
+            ],
+            "minimum_quantile_gap": 0.011554956436157227
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.04479754978845342,
+            "score": 95.90838409368006,
+            "mae": [
+              19.76921328725627,
+              5.712354688629518
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.011373697780072689,
+              0.0035650143399834633,
+              0.0019153334433212876,
+              0.0014636330306529999
+            ],
+            "latent_motion": [
+              0.03739243000745773,
+              0.017216522246599197,
+              0.009812128730118275
+            ],
+            "quantile_motion": [
+              0.014407224021852016,
+              0.00612988555803895,
+              0.005712155718356371
+            ],
+            "accepted_rates": [
+              0.13046875596046448,
+              0.13554687798023224,
+              0.15546874701976776
+            ],
+            "minimum_quantile_gap": 0.021081089973449707
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E298_AttentionOOFResidualQuantilePC__dev0",
+      "fold": "dev0",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.037453516259440454,
+        "score": 96.24231867798945,
+        "mae": [
+          20.316170972605804,
+          4.840452689980038
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03679707373823159,
+        "score": 96.2617365584399,
+        "mae": [
+          20.322572586713456,
+          4.685425277038148
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.03967474306352389,
+        "score": 96.12675213621277,
+        "mae": [
+          20.111599685713596,
+          5.000010125639011
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "quantiles",
+        "origin": "residual",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 8,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "2a79b706d99534d9bb236de59e6c5e2e41bbf99bcc7126cc4f73af77d5d03bab",
+      "curves_sha256": "a971a13a8388bb8ef4bb37a1a5e0846dcec03efc3eac6a4fd53ecf0a535d36c8",
+      "prediction_sha256": "4557f59fcc553fd0a4693c83719f39f42583dfdf49d966ac55ed98c496e8cf43",
+      "delta": -0.0020122261773138916,
+      "Time_correction": {
+        "mean": -0.1830362089811159,
+        "std": 0.1679454853391171,
+        "mean_abs": 0.20709230182506455
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.30692893266677856,
+            "fit_time_mae": 4.637962493290035,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2259560078382492,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 5.003891989344808
+          },
+          "middle": {
+            "epoch": 17,
+            "fit_pinball_objective": 0.290336012840271,
+            "fit_time_mae": 4.45004417158459,
+            "joint_energy_trajectory": [
+              0.007260897196829319,
+              0.00447371881455183,
+              0.0028221437241882086,
+              0.0018191133858636022
+            ],
+            "latent_motion": [
+              0.004974230192601681,
+              0.0028335091192275286,
+              0.0014209318906068802
+            ],
+            "quantile_motion": [
+              0.019259760156273842,
+              0.015036859549582005,
+              0.011820542626082897
+            ],
+            "minimum_quantile_gap": 0.16846342384815216,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.353872236278322,
+            "selection_time_mae": 5.078694523442588
+          },
+          "chosen": {
+            "epoch": 8,
+            "fit_pinball_objective": 0.30227842926979065,
+            "fit_time_mae": 4.603298060195594,
+            "joint_energy_trajectory": [
+              0.009570502676069736,
+              0.006099676713347435,
+              0.003896975191310048,
+              0.0024956250563263893
+            ],
+            "latent_motion": [
+              0.0019821461755782366,
+              0.001179303857497871,
+              0.0006230550352483988
+            ],
+            "quantile_motion": [
+              0.021331211552023888,
+              0.01702217198908329,
+              0.013592349365353584
+            ],
+            "minimum_quantile_gap": 0.18314626812934875,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.3650772008630965,
+            "selection_time_mae": 5.000010125639014
+          },
+          "last": {
+            "epoch": 33,
+            "fit_pinball_objective": 0.2388100028038025,
+            "fit_time_mae": 3.6706133229633586,
+            "joint_energy_trajectory": [
+              0.004574835300445557,
+              0.002263441914692521,
+              0.0014090925687924027,
+              0.0009741932735778391
+            ],
+            "latent_motion": [
+              0.009926820173859596,
+              0.0038777091540396214,
+              0.0012502993922680616
+            ],
+            "quantile_motion": [
+              0.015053339302539825,
+              0.009990178979933262,
+              0.007304641418159008
+            ],
+            "minimum_quantile_gap": 0.12679225206375122,
+            "fit_rows": 1100,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.3154006368584103,
+            "selection_time_mae": 5.331913844498722
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3062482178211212,
+            "fit_time_mae": 4.692265885104292,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.2509550154209137,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 4,
+            "fit_pinball_objective": 0.3052806258201599,
+            "fit_time_mae": 4.6924419060800515,
+            "joint_energy_trajectory": [
+              0.0026882693637162447,
+              0.0017181229777634144,
+              0.0010989540023729205,
+              0.0007034714217297733
+            ],
+            "latent_motion": [
+              0.000629907357506454,
+              0.00037687396979890764,
+              0.00020035738998558372
+            ],
+            "quantile_motion": [
+              0.010294216684997082,
+              0.008228386752307415,
+              0.006578534841537476
+            ],
+            "minimum_quantile_gap": 0.22736406326293945,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.3676601621237668
+          },
+          "chosen": {
+            "epoch": 8,
+            "fit_pinball_objective": 0.3040006458759308,
+            "fit_time_mae": 4.685425277038153,
+            "joint_energy_trajectory": [
+              0.0031330434139817953,
+              0.0019993155729025602,
+              0.0012779950629919767,
+              0.0008182731689885259
+            ],
+            "latent_motion": [
+              0.0009723054245114326,
+              0.0005790776340290904,
+              0.00030619886820204556
+            ],
+            "quantile_motion": [
+              0.013074788264930248,
+              0.010443240404129028,
+              0.008344733156263828
+            ],
+            "minimum_quantile_gap": 0.19911053776741028,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.3648907190019434
+          },
+          "last": {
+            "epoch": 8,
+            "fit_pinball_objective": 0.3040006458759308,
+            "fit_time_mae": 4.685425277038153,
+            "joint_energy_trajectory": [
+              0.0031330434139817953,
+              0.0019993155729025602,
+              0.0012779950629919767,
+              0.0008182731689885259
+            ],
+            "latent_motion": [
+              0.0009723054245114326,
+              0.0005790776340290904,
+              0.00030619886820204556
+            ],
+            "quantile_motion": [
+              0.013074788264930248,
+              0.010443240404129028,
+              0.008344733156263828
+            ],
+            "minimum_quantile_gap": 0.19911053776741028,
+            "fit_rows": 1376,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.3648907190019434
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.037475474996253734,
+            "score": 96.24122074114878,
+            "mae": [
+              20.316170972605804,
+              4.843290613819823
+            ]
+          },
+          "movement": [
+            0.0,
+            0.09573770085016621
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0030217119492590427
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.18476733565330505
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.03746315632921132,
+            "score": 96.2418366745009,
+            "mae": [
+              20.316170972605804,
+              4.841698562365711
+            ]
+          },
+          "movement": [
+            0.0,
+            0.05649805078203191
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0030217119492590427,
+              0.0019280100241303444
+            ],
+            "latent_motion": [
+              0.0009713039617054164
+            ],
+            "quantile_motion": [
+              0.012673353776335716
+            ],
+            "accepted_rates": [
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.19118690490722656
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03770011018077062,
+            "wmape_time": 0.037453516259440454,
+            "score": 96.24231867798945,
+            "mae": [
+              20.316170972605804,
+              4.840452689980038
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0030217119492590427,
+              0.0019280100241303444,
+              0.0012323464034125209,
+              0.0007890617707744241
+            ],
+            "latent_motion": [
+              0.0009713039617054164,
+              0.0005783176748082042,
+              0.00030568274087272584
+            ],
+            "quantile_motion": [
+              0.012673353776335716,
+              0.010121600702404976,
+              0.008087128400802612
+            ],
+            "accepted_rates": [
+              0.20000001788139343,
+              0.20000001788139343,
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.20041659474372864
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E298_AttentionOOFResidualQuantilePC__dev1",
+      "fold": "dev1",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355367561887084,
+        "score": 96.35189465250468,
+        "mae": [
+          20.08632081275903,
+          4.518428796165361
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03791825673770321,
+        "score": 96.185248349021,
+        "mae": [
+          20.58326984681991,
+          4.867852557258196
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.0374021739662472,
+        "score": 96.26672156193423,
+        "mae": [
+          19.817127129842564,
+          4.710858978442344
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "quantiles",
+        "origin": "residual",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 0,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "160764996894197ddb55f02619ea23918556e504c29c441991a64a8d99d6ba40",
+      "curves_sha256": "442d40b6c4b4a4217fa63fe8451e60674c15cb8d6ceb0855863c55c23dfcad1b",
+      "prediction_sha256": "583da29c48114602d810b4999478c3b4e8f1eb40fd814a0322c86de24983e197",
+      "delta": 0.00038481720939387287,
+      "Time_correction": {
+        "mean": -0.0826621375508978,
+        "std": 0.0,
+        "mean_abs": 0.0826621375508978
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3076239824295044,
+            "fit_time_mae": 4.880649733587661,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.21900664269924164,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 4.710858978442346
+          },
+          "middle": {
+            "epoch": 13,
+            "fit_pinball_objective": 0.29370102286338806,
+            "fit_time_mae": 4.699399594453718,
+            "joint_energy_trajectory": [
+              0.010007450357079506,
+              0.00625133141875267,
+              0.003963825758546591,
+              0.002548033371567726
+            ],
+            "latent_motion": [
+              0.005095100495964289,
+              0.0029169274494051933,
+              0.0014719876926392317
+            ],
+            "quantile_motion": [
+              0.02364477328956127,
+              0.018619539216160774,
+              0.014729814603924751
+            ],
+            "minimum_quantile_gap": 0.15983301401138306,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.3551666869057549,
+            "selection_time_mae": 4.882650837414233
+          },
+          "chosen": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3076239824295044,
+            "fit_time_mae": 4.880649733587661,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.21900664269924164,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 4.710858978442346
+          },
+          "last": {
+            "epoch": 25,
+            "fit_pinball_objective": 0.26497364044189453,
+            "fit_time_mae": 4.216808782793533,
+            "joint_energy_trajectory": [
+              0.004434519447386265,
+              0.0025548713747411966,
+              0.0015941029414534569,
+              0.001049059210345149
+            ],
+            "latent_motion": [
+              0.006055395118892193,
+              0.003014778718352318,
+              0.0012805310543626547
+            ],
+            "quantile_motion": [
+              0.01509101316332817,
+              0.0113133629783988,
+              0.008703770115971565
+            ],
+            "minimum_quantile_gap": 0.1288304626941681,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.3328864640659756,
+            "selection_time_mae": 5.228239029379367
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.30711787939071655,
+            "fit_time_mae": 4.867852557258188,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.22619791328907013,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.30711787939071655,
+            "fit_time_mae": 4.867852557258188,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.22619791328907013,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "chosen": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.30711787939071655,
+            "fit_time_mae": 4.867852557258188,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.22619791328907013,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "last": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.30711787939071655,
+            "fit_time_mae": 4.867852557258188,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.22619791328907013,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.0355367561887084,
+            "score": 96.35189465250468,
+            "mae": [
+              20.08632081275903,
+              4.518428796165361
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.22619791328907013
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.0355367561887084,
+            "score": 96.35189465250468,
+            "mae": [
+              20.08632081275903,
+              4.518428796165361
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0
+            ],
+            "quantile_motion": [
+              0.0
+            ],
+            "accepted_rates": [
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.22619791328907013
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.0374253507611979,
+            "wmape_time": 0.0355367561887084,
+            "score": 96.35189465250468,
+            "mae": [
+              20.08632081275903,
+              4.518428796165361
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_rates": [
+              0.20000001788139343,
+              0.20000001788139343,
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.22619791328907013
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    },
+    {
+      "job_id": "E298_AttentionOOFResidualQuantilePC__dev2",
+      "fold": "dev2",
+      "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03670330732163649,
+        "score": 96.3130962170209,
+        "mae": [
+          19.76921328725627,
+          4.680218240886935
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.03758018849471644,
+        "score": 96.20852077576389,
+        "mae": [
+          20.570412280790972,
+          4.817563970837772
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.03556357719397341,
+        "score": 96.32320818257634,
+        "mae": [
+          20.465313495464855,
+          4.505478048647242
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "objective": "quantiles",
+        "origin": "residual",
+        "steps": 3,
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 8,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "positive_increment_quantiles": true,
+        "fit_prior_rebuilt_each_stage": true,
+        "output_statistic": "learned tau=.5 state",
+        "PC_joint_latent_and_quantile_states": true,
+        "backtracking_is_label_free": true,
+        "outer_K_is_diagnostic_only": true,
+        "full_paper_Dream_RSI_RRSI": false
+      },
+      "result_sha256": "59c8fd2ff36c9eb40594cdeb1573a4c686f49b966e1d7a243da0313f9a9d062a",
+      "curves_sha256": "bbbad569ecef318d22530a1f7c0ec10efa4a1b74f6d9c5a35589fcfe4b807fe3",
+      "prediction_sha256": "1b9c987207acc2df0c2dd498a80443493327d9d9fb6cbf3002824849b6fd6262",
+      "delta": -0.0010438349407024816,
+      "Time_correction": {
+        "mean": -0.19084906593795373,
+        "std": 0.039757249279993565,
+        "mean_abs": 0.19084906593795373
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.30395230650901794,
+            "fit_time_mae": 4.847217993835161,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.22611629962921143,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "selection_time_mae": 4.511870014963027
+          },
+          "middle": {
+            "epoch": 17,
+            "fit_pinball_objective": 0.2914409637451172,
+            "fit_time_mae": 4.7209675554057755,
+            "joint_energy_trajectory": [
+              0.006387231405824423,
+              0.004015588201582432,
+              0.0025515402667224407,
+              0.0016378348227590322
+            ],
+            "latent_motion": [
+              0.003259988036006689,
+              0.0019063043873757124,
+              0.0009862178703770041
+            ],
+            "quantile_motion": [
+              0.019090760499238968,
+              0.015099013224244118,
+              0.01197840366512537
+            ],
+            "minimum_quantile_gap": 0.15745830535888672,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.3533450861771901,
+            "selection_time_mae": 4.572501386078013
+          },
+          "chosen": {
+            "epoch": 8,
+            "fit_pinball_objective": 0.30102694034576416,
+            "fit_time_mae": 4.839677221542193,
+            "joint_energy_trajectory": [
+              0.0024538333527743816,
+              0.001565055106766522,
+              0.0010001802584156394,
+              0.0006404430023394525
+            ],
+            "latent_motion": [
+              0.0010180930839851499,
+              0.0006068533984944224,
+              0.0003211979928892106
+            ],
+            "quantile_motion": [
+              0.011362725868821144,
+              0.009072345681488514,
+              0.0072472733445465565
+            ],
+            "minimum_quantile_gap": 0.18665491044521332,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.3601314061217838,
+            "selection_time_mae": 4.5054780486472445
+          },
+          "last": {
+            "epoch": 33,
+            "fit_pinball_objective": 0.24812167882919312,
+            "fit_time_mae": 3.9898632362254416,
+            "joint_energy_trajectory": [
+              0.0044171432964503765,
+              0.002407102147117257,
+              0.0014963261783123016,
+              0.0010029864497482777
+            ],
+            "latent_motion": [
+              0.007584917359054089,
+              0.003413659054785967,
+              0.0012734963092952967
+            ],
+            "quantile_motion": [
+              0.014814559370279312,
+              0.01072307676076889,
+              0.008129148744046688
+            ],
+            "minimum_quantile_gap": 0.1159803569316864,
+            "fit_rows": 1101,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.32044388188256157,
+            "selection_time_mae": 4.766812875001695
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_pinball_objective": 0.3051970899105072,
+            "fit_time_mae": 4.820330407873998,
+            "joint_energy_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "latent_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quantile_motion": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "minimum_quantile_gap": 0.23957405984401703,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false
+          },
+          "middle": {
+            "epoch": 4,
+            "fit_pinball_objective": 0.3030281960964203,
+            "fit_time_mae": 4.820228745960829,
+            "joint_energy_trajectory": [
+              0.005636826157569885,
+              0.003602510318160057,
+              0.0023042336106300354,
+              0.0014750114642083645
+            ],
+            "latent_motion": [
+              0.0009579804027453065,
+              0.0005725828814320266,
+              0.0003040909650735557
+            ],
+            "quantile_motion": [
+              0.015616439282894135,
+              0.01248242612928152,
+              0.009979539550840855
+            ],
+            "minimum_quantile_gap": 0.20066750049591064,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.36510136452588166
+          },
+          "chosen": {
+            "epoch": 8,
+            "fit_pinball_objective": 0.30229058861732483,
+            "fit_time_mae": 4.817563970837776,
+            "joint_energy_trajectory": [
+              0.0023824041709303856,
+              0.0015200626803562045,
+              0.0009715764899738133,
+              0.0006220912327989936
+            ],
+            "latent_motion": [
+              0.0009021346922963858,
+              0.0005382281960919499,
+              0.0002851922472473234
+            ],
+            "quantile_motion": [
+              0.010758880525827408,
+              0.008591589517891407,
+              0.006864032708108425
+            ],
+            "minimum_quantile_gap": 0.19988194108009338,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.36445179039781744
+          },
+          "last": {
+            "epoch": 8,
+            "fit_pinball_objective": 0.30229058861732483,
+            "fit_time_mae": 4.817563970837776,
+            "joint_energy_trajectory": [
+              0.0023824041709303856,
+              0.0015200626803562045,
+              0.0009715764899738133,
+              0.0006220912327989936
+            ],
+            "latent_motion": [
+              0.0009021346922963858,
+              0.0005382281960919499,
+              0.0002851922472473234
+            ],
+            "quantile_motion": [
+              0.010758880525827408,
+              0.008591589517891407,
+              0.006864032708108425
+            ],
+            "minimum_quantile_gap": 0.19988194108009338,
+            "fit_rows": 1377,
+            "query_labels_used_for_PC_or_fit": false,
+            "training_dropout_composite_loss": 0.36445179039781744
+          },
+          "energy_nonincreasing": true,
+          "ordered_states": true
+        }
+      ],
+      "same_checkpoint": {
+        "0": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.0366976363786558,
+            "score": 96.31337976416994,
+            "mae": [
+              19.76921328725627,
+              4.679495111209583
+            ]
+          },
+          "movement": [
+            0.0,
+            0.04960858084354678
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0023094573989510536
+            ],
+            "latent_motion": [],
+            "quantile_motion": [],
+            "accepted_rates": [],
+            "minimum_quantile_gap": 0.18803733587265015
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "1": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.036699807345116506,
+            "score": 96.3132712158469,
+            "mae": [
+              19.76921328725627,
+              4.6797719417616825
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0292710442407095
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0023094573989510536,
+              0.0014735363656654954
+            ],
+            "latent_motion": [
+              0.0008906414732336998
+            ],
+            "quantile_motion": [
+              0.01051759161055088
+            ],
+            "accepted_rates": [
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.19415998458862305
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        },
+        "3": {
+          "metrics": {
+            "wmape_iron": 0.03703476833794555,
+            "wmape_time": 0.03670330732163649,
+            "score": 96.3130962170209,
+            "mae": [
+              19.76921328725627,
+              4.680218240886935
+            ]
+          },
+          "movement": [
+            0.0,
+            0.0
+          ],
+          "representative_first_batch": {
+            "rows": 128,
+            "energy": [
+              0.0023094573989510536,
+              0.0014735363656654954,
+              0.0009418423287570477,
+              0.000603051739744842
+            ],
+            "latent_motion": [
+              0.0008906414732336998,
+              0.0005314357695169747,
+              0.0002816318883560598
+            ],
+            "quantile_motion": [
+              0.01051759161055088,
+              0.008398995734751225,
+              0.006710211280733347
+            ],
+            "accepted_rates": [
+              0.20000001788139343,
+              0.20000001788139343,
+              0.20000001788139343
+            ],
+            "minimum_quantile_gap": 0.2010076493024826
+          },
+          "all_batches_energy_nonincreasing": true,
+          "not_outer_step_selection": true
+        }
+      }
+    }
+  ],
+  "exact_controls": [
+    {
+      "fold": "dev0",
+      "experiment": "E294_AttentionOrderedQuantileJointPC",
+      "control": "E295_OrderedQuantileNoInferenceControl",
+      "delta": -0.04942463489945226,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.04942463489944586,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.494565998162313
+      ]
+    },
+    {
+      "fold": "dev0",
+      "experiment": "E294_AttentionOrderedQuantileJointPC",
+      "control": "E296_AttentionMedianSupervisionControl",
+      "delta": 0.009763096732314125,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.00976309673230702,
+      "mean_absolute_output_motion": [
+        0.0,
+        2.9207137388017372
+      ]
+    },
+    {
+      "fold": "dev0",
+      "experiment": "E294_AttentionOrderedQuantileJointPC",
+      "control": "E297_MLPOrderedQuantileJointPC",
+      "delta": 0.03809203060622224,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.03809203060622171,
+      "mean_absolute_output_motion": [
+        0.0,
+        3.590077040881657
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E294_AttentionOrderedQuantileJointPC",
+      "control": "E295_OrderedQuantileNoInferenceControl",
+      "delta": -0.001286795038865307,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.0012867950388642524,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.5185067415234283
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E294_AttentionOrderedQuantileJointPC",
+      "control": "E296_AttentionMedianSupervisionControl",
+      "delta": -0.030987804728638935,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.030987804728649718,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.8032082350905152
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E294_AttentionOrderedQuantileJointPC",
+      "control": "E297_MLPOrderedQuantileJointPC",
+      "delta": 0.07639979307144529,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.07639979307143586,
+      "mean_absolute_output_motion": [
+        0.0,
+        3.1722645810820924
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E294_AttentionOrderedQuantileJointPC",
+      "control": "E295_OrderedQuantileNoInferenceControl",
+      "delta": -0.04167622969383444,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.04167622969383604,
+      "mean_absolute_output_motion": [
+        0.0,
+        0.992587828906109
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E294_AttentionOrderedQuantileJointPC",
+      "control": "E296_AttentionMedianSupervisionControl",
+      "delta": 0.023967151959865873,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.02396715195986214,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.9001428428061322
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E294_AttentionOrderedQuantileJointPC",
+      "control": "E297_MLPOrderedQuantileJointPC",
+      "delta": -0.03744971075252579,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.03744971075252193,
+      "mean_absolute_output_motion": [
+        0.0,
+        3.823196538398049
+      ]
+    }
+  ],
+  "findings": [
+    "Ordered Attention joint-PC loses matchedW07 by.337438/.389197/.443206points. It loses its exact no-inference initialized control3/3 by.049425/.001287/.041676. Same-checkpointK3 beatsK0 onlydev0(+.004225), losesdev1(-.007444) anddev2(-.011014); no outerK selection. Mean absolute response motion .343/.370/.547seconds is real, not an inert code path.",
+    "Joint latent and response energy decreases with positive quantile gaps on all recorded fit/query trajectories. Both state sets move, but consistency descent and noncrossing constraints are not median transfer. Selected outer-fitMAE3.59/3.93/4.17s versusquery5.71/5.51/5.81s retains a gap. Later fit objectives improve while inner selectionMAE deteriorates; not a reason to extend the failed quantile/decoder/K/seed recipe.",
+    "Full quantile supervision versus median-only is mixed(+.009763/-.030988/+.023967). Attention versus MLP is mixed(+.038092/+.076400/-.037450), and all direct arms remain below W07. These exact contrasts prevent blaming every loss only on Attention or only on lack of tail supervision.",
+    "Lawful residual selects8/0/8 and yields-.002012/+.000385/-.001044points. dev1positive is a constant fit-residual median shift with zero-epoch/no learned state motion, not a new network gain. Later residualfit improves while innerMAE deteriorates; no stable submission candidate.",
+    "Next causal change: constructive cascade learns a new shallow module against previous prediction residual, passing previous hidden representations as extra input. Then jointly optimize all active modules on physical Time absolute error. A same-final-graph/initial-weights flat control distinguishes staged learning from capacity; Attention/MLP and log/physical/residual origins test representations and learning starts. Keep this new branch separate from retained but failed PC recipes; no assertion it already has gain."
+  ],
+  "limitations": {
+    "LOCAL_ONLY": true,
+    "reused_dev": true,
+    "no_untouched_confirm": true,
+    "official_scores_used": false,
+    "state_energy_not_accuracy": true
+  }
+}
