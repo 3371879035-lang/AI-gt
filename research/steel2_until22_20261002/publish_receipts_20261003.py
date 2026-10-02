@@ -16,6 +16,7 @@ NAMES = (
     'USER_REQUESTED_CANDIDATES_INDEX.json', 'USER_REQUESTED_CANDIDATES.md',
     'OFFICIAL_RECEIPTS_20261003.json', 'OFFICIAL_RECEIPTS_20261003.md',
     'archive_official_receipts_20261003.py', 'publish_receipts_20261003.py',
+    'TIME_AND_SEARCH_AUDIT_20261003.json', 'TIME_AND_SEARCH_AUDIT_20261003.md',
 )
 
 def collect():
