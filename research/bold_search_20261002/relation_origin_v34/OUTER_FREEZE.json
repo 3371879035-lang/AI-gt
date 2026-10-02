@@ -1,0 +1,1369 @@
+{
+  "selected": [
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "winner",
+      "source_job": "inner_M_time_prompt_additive_dev0",
+      "config": {
+        "id": "M_time_prompt_additive",
+        "method": "arithmetic_attention",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "prompt_additive",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev0",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "relation_graph"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "relation_graph"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev0",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "relation_graph"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev0",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "relation_graph"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "M_time_prompt_additive",
+      "source_job": "inner_M_time_prompt_additive_dev0",
+      "config": {
+        "id": "M_time_prompt_additive",
+        "method": "arithmetic_attention",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "prompt_additive",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "M_time_prompt_product",
+      "source_job": "inner_M_time_prompt_product_dev0",
+      "config": {
+        "id": "M_time_prompt_product",
+        "method": "arithmetic_attention",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "prompt_product",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_time_unmasked_mean",
+      "source_job": "inner_F_time_unmasked_mean_dev0",
+      "config": {
+        "id": "F_time_unmasked_mean",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "unmasked_mean",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_time_unmasked_readout",
+      "source_job": "inner_F_time_unmasked_readout_dev0",
+      "config": {
+        "id": "F_time_unmasked_readout",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "unmasked_readout",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_time_frozen_graph",
+      "source_job": "inner_F_time_frozen_graph_dev0",
+      "config": {
+        "id": "F_time_frozen_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "frozen_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_time_learned_fixed_relation",
+      "source_job": "inner_F_time_learned_fixed_relation_dev0",
+      "config": {
+        "id": "F_time_learned_fixed_relation",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_fixed_relation",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_time_learned_graph",
+      "source_job": "inner_F_time_learned_graph_dev0",
+      "config": {
+        "id": "F_time_learned_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_time_learned_graph_pc",
+      "source_job": "inner_F_time_learned_graph_pc_dev0",
+      "config": {
+        "id": "F_time_learned_graph_pc",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_graph_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_direct_unmasked_mean",
+      "source_job": "inner_F_direct_unmasked_mean_dev0",
+      "config": {
+        "id": "F_direct_unmasked_mean",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "unmasked_mean",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_direct_unmasked_readout",
+      "source_job": "inner_F_direct_unmasked_readout_dev0",
+      "config": {
+        "id": "F_direct_unmasked_readout",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "unmasked_readout",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_direct_frozen_graph",
+      "source_job": "inner_F_direct_frozen_graph_dev0",
+      "config": {
+        "id": "F_direct_frozen_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "frozen_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_direct_learned_fixed_relation",
+      "source_job": "inner_F_direct_learned_fixed_relation_dev0",
+      "config": {
+        "id": "F_direct_learned_fixed_relation",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_fixed_relation",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_direct_learned_graph",
+      "source_job": "inner_F_direct_learned_graph_dev0",
+      "config": {
+        "id": "F_direct_learned_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "relation_graph",
+      "role": "F_direct_learned_graph_pc",
+      "source_job": "inner_F_direct_learned_graph_pc_dev0",
+      "config": {
+        "id": "F_direct_learned_graph_pc",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_graph_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "relation_graph"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev1",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "relation_graph"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "relation_graph"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev1",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "relation_graph"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev1",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "relation_graph"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "M_time_prompt_additive",
+      "source_job": "inner_M_time_prompt_additive_dev1",
+      "config": {
+        "id": "M_time_prompt_additive",
+        "method": "arithmetic_attention",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "prompt_additive",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "M_time_prompt_product",
+      "source_job": "inner_M_time_prompt_product_dev1",
+      "config": {
+        "id": "M_time_prompt_product",
+        "method": "arithmetic_attention",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "prompt_product",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_time_unmasked_mean",
+      "source_job": "inner_F_time_unmasked_mean_dev1",
+      "config": {
+        "id": "F_time_unmasked_mean",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "unmasked_mean",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_time_unmasked_readout",
+      "source_job": "inner_F_time_unmasked_readout_dev1",
+      "config": {
+        "id": "F_time_unmasked_readout",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "unmasked_readout",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_time_frozen_graph",
+      "source_job": "inner_F_time_frozen_graph_dev1",
+      "config": {
+        "id": "F_time_frozen_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "frozen_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_time_learned_fixed_relation",
+      "source_job": "inner_F_time_learned_fixed_relation_dev1",
+      "config": {
+        "id": "F_time_learned_fixed_relation",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_fixed_relation",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_time_learned_graph",
+      "source_job": "inner_F_time_learned_graph_dev1",
+      "config": {
+        "id": "F_time_learned_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_time_learned_graph_pc",
+      "source_job": "inner_F_time_learned_graph_pc_dev1",
+      "config": {
+        "id": "F_time_learned_graph_pc",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_graph_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_direct_unmasked_mean",
+      "source_job": "inner_F_direct_unmasked_mean_dev1",
+      "config": {
+        "id": "F_direct_unmasked_mean",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "unmasked_mean",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_direct_unmasked_readout",
+      "source_job": "inner_F_direct_unmasked_readout_dev1",
+      "config": {
+        "id": "F_direct_unmasked_readout",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "unmasked_readout",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_direct_frozen_graph",
+      "source_job": "inner_F_direct_frozen_graph_dev1",
+      "config": {
+        "id": "F_direct_frozen_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "frozen_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_direct_learned_fixed_relation",
+      "source_job": "inner_F_direct_learned_fixed_relation_dev1",
+      "config": {
+        "id": "F_direct_learned_fixed_relation",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_fixed_relation",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_direct_learned_graph",
+      "source_job": "inner_F_direct_learned_graph_dev1",
+      "config": {
+        "id": "F_direct_learned_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "relation_graph",
+      "role": "F_direct_learned_graph_pc",
+      "source_job": "inner_F_direct_learned_graph_pc_dev1",
+      "config": {
+        "id": "F_direct_learned_graph_pc",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_graph_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "winner",
+      "source_job": "inner_F_time_unmasked_readout_dev2",
+      "config": {
+        "id": "F_time_unmasked_readout",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "unmasked_readout",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "relation_graph"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "previous_winner",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "relation_graph"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev2",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "relation_graph"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev2",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "relation_graph"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "M_time_prompt_additive",
+      "source_job": "inner_M_time_prompt_additive_dev2",
+      "config": {
+        "id": "M_time_prompt_additive",
+        "method": "arithmetic_attention",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "prompt_additive",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "M_time_prompt_product",
+      "source_job": "inner_M_time_prompt_product_dev2",
+      "config": {
+        "id": "M_time_prompt_product",
+        "method": "arithmetic_attention",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "prompt_product",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_time_unmasked_mean",
+      "source_job": "inner_F_time_unmasked_mean_dev2",
+      "config": {
+        "id": "F_time_unmasked_mean",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "unmasked_mean",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_time_unmasked_readout",
+      "source_job": "inner_F_time_unmasked_readout_dev2",
+      "config": {
+        "id": "F_time_unmasked_readout",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "unmasked_readout",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_time_frozen_graph",
+      "source_job": "inner_F_time_frozen_graph_dev2",
+      "config": {
+        "id": "F_time_frozen_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "frozen_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_time_learned_fixed_relation",
+      "source_job": "inner_F_time_learned_fixed_relation_dev2",
+      "config": {
+        "id": "F_time_learned_fixed_relation",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_fixed_relation",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_time_learned_graph",
+      "source_job": "inner_F_time_learned_graph_dev2",
+      "config": {
+        "id": "F_time_learned_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_time_learned_graph_pc",
+      "source_job": "inner_F_time_learned_graph_pc_dev2",
+      "config": {
+        "id": "F_time_learned_graph_pc",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_graph_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_direct_unmasked_mean",
+      "source_job": "inner_F_direct_unmasked_mean_dev2",
+      "config": {
+        "id": "F_direct_unmasked_mean",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "unmasked_mean",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_direct_unmasked_readout",
+      "source_job": "inner_F_direct_unmasked_readout_dev2",
+      "config": {
+        "id": "F_direct_unmasked_readout",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "unmasked_readout",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_direct_frozen_graph",
+      "source_job": "inner_F_direct_frozen_graph_dev2",
+      "config": {
+        "id": "F_direct_frozen_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "frozen_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 80
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_direct_learned_fixed_relation",
+      "source_job": "inner_F_direct_learned_fixed_relation_dev2",
+      "config": {
+        "id": "F_direct_learned_fixed_relation",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_fixed_relation",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_direct_learned_graph",
+      "source_job": "inner_F_direct_learned_graph_dev2",
+      "config": {
+        "id": "F_direct_learned_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "relation_graph",
+      "role": "F_direct_learned_graph_pc",
+      "source_job": "inner_F_direct_learned_graph_pc_dev2",
+      "config": {
+        "id": "F_direct_learned_graph_pc",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_graph_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 120
+    }
+  ],
+  "source_hashes": {
+    "common.py": "5bfcba16fafb4f28e333af8dce4cf4dc6a6af94d91d26637092362248d932d67",
+    "router.py": "229133fd4e4d2ca8e8873fa459da5ea1ec39fc8e30b48dcc4078f9bdfc2c232c",
+    "worker.py": "1d5ddbd7c36195a9320350f73c3dbc530b1bed066643b0d951f4ec7e28ce02f8",
+    "embedding_model.py": "bb7915865986bca5ae0a4af51b00b7142f9aa79ff090982a0d01ee6e597ea5bd",
+    "arithmetic_model.py": "1e236933643a9ac24ccbf70c6352201b4962133b7aa64143b4f8db2754f9872d",
+    "relation_model.py": "e759a251eac4d167ce417f4a8d1b21ed3c6bb44c6f5f41a24ea3291b20f5934e",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e"
+  },
+  "graph_and_epoch_frozen_before_outer": true,
+  "outer_worker_labels_absent": true
+}
