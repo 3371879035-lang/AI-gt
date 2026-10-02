@@ -26,7 +26,7 @@ def freeze(candidates, files, batch, stage='pilot'):
     feedback=ROOT/'RESEARCH_PLAN.json';feedback_hash=sha(feedback)
     archive=ROOT/'feedback_snapshots'/(feedback_hash+'.json');archive.parent.mkdir(exist_ok=True)
     if not archive.exists():shutil.copyfile(feedback,archive)
-    jobs=[]
+    jobs=[];new_jobs=[]
     for fold_index,fold in enumerate(('dev0','dev1')):
         pd=ROOT/'data/parents_w07'/fold;meta=json.loads((pd/'metadata.json').read_text('utf-8'))
         for i,c in enumerate(candidates):
@@ -49,8 +49,11 @@ def freeze(candidates, files, batch, stage='pilot'):
                         raise ValueError('Stored expert subset cardinality differs')
                 job.update(requires_warm_experts=True,warm_manifest_sha256=sha(manifest))
             p=ROOT/'jobs'/(jid+'.json')
-            if not p.exists():put(p,job)
-            else:assert json.loads(p.read_text('utf-8'))['source_hash']==digest
+            if not p.exists():
+                put(p,job);new_jobs.append(jid)
+            else:
+                existing=json.loads(p.read_text('utf-8'))
+                assert existing['source_hash']==digest and existing['recipe_hash']==recipe
             jobs.append(jid)
     graph_path=ROOT/'RESEARCH_GRAPH.json';graph=json.loads(graph_path.read_text('utf-8')) if graph_path.exists() else []
     seen={x['experiment_id'] for x in graph}
@@ -58,7 +61,7 @@ def freeze(candidates, files, batch, stage='pilot'):
         if c['experiment_id'] not in seen:graph.append({**c,'stage':stage,'source_hash':digest,'proposal':str(proposal_path),
             'research_parent':c.get('research_parent','historical_structural_diagnosis')})
     put(graph_path,graph)
-    print(json.dumps(dict(batch=batch,source_hash=digest,queued=jobs),ensure_ascii=False))
+    print(json.dumps(dict(batch=batch,source_hash=digest,jobs=jobs,new_jobs=new_jobs),ensure_ascii=False))
 
 def main(batch):
     if batch=='mechanism':
@@ -118,6 +121,16 @@ def main(batch):
             order=400+i,estimated_seconds=600) for i,(eid,arm,control) in enumerate(arms)]
         freeze(candidates,{'warm_full_function.py':d/'warm_full_function.py',
             'model_common.py':d/'model_common.py'},'B05_warm_hidden_full_function')
+    elif batch=='common_decoder':
+        d=ROOT/'line_history/decoder'
+        m=json.loads((d/'FROZEN_DECODER_PROPOSALS.json').read_text('utf-8'))
+        assert m['tests']['status']=='PASS' and m['live_smoke']['status']=='PASS'
+        for name,digest in m['source_files'].items():
+            assert sha(d/name)==digest
+        for c in m['candidates']:
+            assert c['requires_warm_experts'] and c['config']['required_expert_count']==13
+        freeze(m['candidates'],{n:d/n for n in m['source_files']},
+            'B06_common_hidden_decoder','structural_child')
     else:raise ValueError(batch)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function']);main(p.parse_args().batch)
+    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function','common_decoder']);main(p.parse_args().batch)
