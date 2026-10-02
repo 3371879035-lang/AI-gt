@@ -22,7 +22,7 @@ def collect():
     if not transport_copy.exists():transport_copy.write_bytes(source.read_bytes())
     paths.append(transport_copy)
     for name in ('RESEARCH_PLAN.md','NEXT_PROPOSAL.md','SUPERVISOR.txt','SETTINGS.json','HISTORY_REVIEW.json','REVIEW_01.json','REVIEW_02.json','REVIEW_03.json','REVIEW_04.json','REVIEW_05.json','REVIEW_06.json','REVIEW_07.json','REVIEW_08.json','REVIEW_09.json','REVIEW_09_CLARIFICATION.json','REVIEW_10.json','REVIEW_11.json','REVIEW_12.json','REVIEW_13A.json','REVIEW_13B.json','REVIEW_14A.json','REVIEW_14B.json',
-                 'REVIEW_14C.json','JOINT_GP_RESOURCE_SMOKE.json','LOCAL_RESULTS_SUMMARY.json','BATCH_01_PROPOSAL.json','BATCH_02_PROPOSAL.json','BATCH_03_PROPOSAL.json',
+                 'REVIEW_14C.json','REVIEW_15A.json','JOINT_GP_RESOURCE_SMOKE.json','LOCAL_RESULTS_SUMMARY.json','BATCH_01_PROPOSAL.json','BATCH_02_PROPOSAL.json','BATCH_03_PROPOSAL.json',
                  'BATCH_04_PROPOSAL.json','BATCH_05_PROPOSAL.json','BATCH_06_PROPOSAL.json','BATCH_07_PROPOSAL.json','BATCH_08_PROPOSAL.json','BATCH_09_PROPOSAL.json','BATCH_10_PROPOSAL.json','BATCH_11_PROPOSAL.json','BATCH_12_PROPOSAL.json','BATCH_13_PROPOSAL.json','BATCH_14_PROPOSAL.json','BATCH_15_PROPOSAL.json','ENCODER_FREEZE_CLARIFICATION.json','POLICY_STATE.json','CURRENT_STATE.md','TEST_REPORT.json','INPUT_AUDIT.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
