@@ -1,0 +1,33 @@
+{
+  "time": "2026-10-02T09:37:42.142981+00:00",
+  "batch": 35,
+  "jobs": 8,
+  "source_hash": "ffa9a78e02dba65c7c5314f8f3c479f0cb46c68c83e69bf18454866c509d92c3",
+  "status": "tested frozen response-learning pilots; predictive effects unknown",
+  "feedback_sha256": "a3c030546856309ae1b19083708d80d6852124bff734cd2432e673ff5316214e",
+  "selected_policy": "stall_escape",
+  "rationale": "Hardlearned faces improve own weak linear/frozen-direction controls but remain W07-1.50/-1.59 points, fitTime6.47/6.31s. Not justfit/queryoverfit: functionalfitinsufficient. Change to globallysupervised smooth ridge-function projections, no hardmax localwinningcompetition and noface/rate/seedrotation.",
+  "mechanism": "Twelve learnedunit directions onnine historicalnumericTimefields, thirteen fixedGaussianRBFknots perprojection, learnedresponsecoefficients andfit-localridge-logtrend. PhysicalTimeL1/std plus.001 second-difference coefficientcurvature, AdamW. Exp of currentfitlogmedian/std normalizedlogclip[-8,8]. Nominalspout onehot enterslineartrend, notnumericprojection. Currentfitinitializer islinearTimeRidge.5, allresponsecoefficientszero initially. NotfullsequentialPPR/smoother orBayesianposterior.",
+  "controls": [
+    "E346learneddirection versus E347identicaldirectionparametersfrozen; sameinitcoefficients/trend/output.",
+    "E348additiveaxisgeometry versuslearnedmixing: axesinstead ofrandom initialdirections, samezeroheadinitialoutput butnotidenticaldirections. Testslearnedjointinteractions vsadditiveseparablebasis.",
+    "E349exactinitialparameters/no-curvaturepenalty vsE346: isolatesfunctioncoefficientregularization, notclaimsindependentworlds."
+  ],
+  "fit_boundary": "CurrentfitX preprocessing/nominallevels, currentfitTime logcenter/std/ridgeinitializer/loss; randomdirectionsseedfixednoouterselection. InnerselectionTimeMAEchooses0..250, outerfixedepochrefitrebuilt. ParentTimeunused; Ironexactmatchingparent. Noquerytruth, oldweights, full-dataOOFcalibration, officialreward or externaldata/weights.",
+  "diagnostics": "Actualdirectionmotion/coefficientcurvature/ridgeoutputmotion, fit-querygap and samefoldmechanismcontrols. Epoch0meansaddedprojectionlearningfailedtosurpasscurrentfitlinearinitalizer. Reuseddev0/dev1notindependentworlds/untouchedconfirmation. Donotconvertweakcontrolgain intoparentgain. Ifallnegative, changefunctionclass/learning, notautomaticseed/count/smoothnesssweep.",
+  "resource": "Fourarmsxdev0/dev1 eightinitialshortpilots withpriority-3500 onward. Existing verifieddaemononly; actualCPU/RAMadmission/.9GBestimate/reserve5GB/thread1; neverpause/stopforeignAI.",
+  "tests_passed": 7,
+  "tests_seconds": 1.688,
+  "tests_sha256": "fabfcb0d06339e390f9bc7a01b683d1f487fd693176a1a83e7503770d1967123",
+  "engineering": "Exactinitial/controloutputs, finite-difference directionderivative andcurvature, actuallearnedprojection/functionupdates, truefrozencontrols, query/parent/populationisolation, innerlabel/fitrefit/reload/epoch0/budget/canceltests passed; predictivegainunknown.",
+  "source_attribution": [
+    "https://sites.stat.washington.edu/wxs/Learning-papers/projection-pursuit-regression.pdf"
+  ],
+  "attribution_scope": "Projectionpursuit sumofridge-functions idea only; customjointgradientphysicalL1 model, notpaperfullreproduction.",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "source_designed_by_Codex": true
+}
