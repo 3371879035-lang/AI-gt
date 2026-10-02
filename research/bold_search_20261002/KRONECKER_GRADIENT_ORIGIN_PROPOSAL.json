@@ -1,0 +1,95 @@
+{
+  "status": "numerical_prerequisite_only_complete_model_not_implemented",
+  "parent_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\factor_origin_v41\\ROOT_CURVE_INTERPRETATION.json",
+  "parent_review_sha256": "d4b40a633289b6dd824fd3e6dc80262f908448f690ce0448a36037bd2f1c5654",
+  "mechanism": "Per-field matrix second-moment preconditioning of unrestricted own-FIT hidden deltas, with diagonal AdaGrad and norm-grafted matrix controls",
+  "observations": [
+    "V41 unrestricted hidden-only and rank2 updates are all active and valid, yet all nonzero blind strong-parent deltas are negative.",
+    "Hidden-only updates improve weaker ordinary full continuation, so update restrictions alone do not demonstrate strong-parent improvement. Learned and fixed factors are close.",
+    "Change the gradient metric for the same full hidden update class instead of increasing factor rank or extending its failed epochs. A benefit from correlated matrix directions is a hypothesis, not a diagnosis already proved."
+  ],
+  "primary_sources": [
+    {
+      "url": "https://proceedings.mlr.press/v80/gupta18a/gupta18a.pdf",
+      "section": "1.1 Algorithm1 and Lemma4",
+      "used": "L+=GG^T;R+=G^TG;left/right inverse fourth roots; row-major Kronecker direction"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/master/scalable_shampoo/pytorch/shampoo.py",
+      "lines": "26-30,95-108,221-248,319-336",
+      "used": "Online statistics and explicit AdaGrad norm grafting",
+      "implementation": "Independently implement CPU spectral roots per field; no author model, training data or weights downloaded"
+    }
+  ],
+  "homology": {
+    "scope": "Narrow four permitted task research trees; no claim of entire historical novelty",
+    "explicit_Shampoo_matrix_AdaGrad_grafting_source_found": false,
+    "existing_distribution_Fisher_natural_gradient": true,
+    "existing_empirical_tangent_function_kernel": true,
+    "existing_auxiliary_Iron_gradient_conflict_projection": true,
+    "existing_low_rank_hidden_factors": true,
+    "rejected_reopening": [
+      "afternoon joint_gradient_v7 already implements auxiliary gradient projection; do not rename it PCGrad",
+      "function_space_v3 already includes parameter-Jacobian tangent features; do not rename a kernel head as new NTK",
+      "overnight_20260930 includes teacher-anchor/distillation risk; do not rename an output penalty as new distillation"
+    ],
+    "actual_old_auxiliary_source": "research/afternoon_dream_20261001/joint_gradient_v7/joint_model.py",
+    "proposed_difference": "Online left/right full gradient second moments change update directions for the same unrestricted existing hidden matrices; neither a rank sweep nor a gradient projection/conditional-head/density model"
+  },
+  "formula": {
+    "matrix": "Each original hidden matrix is [input,output], grouped separately by actual field identity",
+    "statistics": "L_t=1e-12 I+sum(G_s G_s^T); R_t=1e-12 I+sum(G_s^T G_s); D_t=sum(G_s^2)",
+    "diagonal_control": "A_t=G_t/(sqrt(D_t)+1e-8)",
+    "matrix_direction": "P_t=L_t^(-1/4) G_t R_t^(-1/4)",
+    "grafted_direction": "P_t * ||A_t||_F / ||P_t||_F per field; zero gradient gives zero direction",
+    "update": "Unrestricted hidden delta -= fixed eta direction; same loss, FIT batches and original frozen tensors",
+    "reference": "All original input/bias/coordinate/head/log_center/normalization and seven references remain fixed; complete restored Time formula and old Iron preserved"
+  },
+  "required_controls": [
+    "actual V41 full_hidden_delta AdamW trajectories exact",
+    "same parameter class diagonal AdaGrad, matrix direction and norm-grafted matrix direction",
+    "actual same-fold T2/historical row-excluded forest strongest controls",
+    "norm grafting separates a direction change from only changing layerwise step magnitude"
+  ],
+  "fixed_budget": "16 original-unit MAE epochs; eta0.0003 fixed, batch256/permutation/exposure equal; no damping/eta/epoch/seed sweep",
+  "optimizer_adaptation": "Separate 2D field blocks instead of one 3D tensor, float64 statistics/eigensolves, no momentum, no preconditioner EMA, no additional weight decay; not the full distributed author implementation",
+  "required_next": [
+    "Recheck complete own-FIT model and new optimizer integration before actual training",
+    "Matching initialization and exposure; actual within-matrix off-diagonal state/direction/function movement",
+    "All frozen originals/references/normalization unchanged and old Iron exact",
+    "Positive spectral root residual and fail-closed nonfinite states; no silent optimizer fallback",
+    "Fixed ignores selection; query never updates metric statistics; save/load selected parameters and online state",
+    "Actual V41 AdamW historical predictions/ID/epoch/fullCURVES exact before outer metrics",
+    "Own-inner completed0/2/4/8/12/16 freezes graph/config/epoch, then blind outer and independent artifact audit"
+  ],
+  "data_boundary": "Same-FIT locally self-trained checkpoints only. Neural FIT parent in-sample, not OOF. Real outer/query labels physically absent; official/689 not reward. No external data/weights/online inference.",
+  "limitations": [
+    "Changing optimizer geometry is not proof of a Hessian/Fisher estimate, noise floor or better generalization.",
+    "Paper convex regret guarantees do not apply to these finite nonconvex expert updates.",
+    "Development folds are reused; related finite replay views remain limitations; equal terminals imply no policy uplift.",
+    "No full TabPFN or full DreamRSI/RRSI claim; complete original T2 deployed formula still required."
+  ],
+  "numeric_prerequisite": {
+    "passed": true,
+    "numerical_checks": 8,
+    "spectral_residual": true,
+    "Kronecker_orientation": true,
+    "online_statistics": true,
+    "per_field_graft_norm": true,
+    "actual_direction_rotation_and_descent": true,
+    "zero_and_rank_deficiency": true,
+    "field_separation": true,
+    "state_roundtrip": true,
+    "official_FIT_not_read": true,
+    "full_model_not_implemented": true,
+    "no_training_or_freeze": true,
+    "source_sha256": "43a80562dbea0a7048ce715dd4dce8fab3df1034e699f753de34f91d97d6f1d2"
+  },
+  "full_model_implemented": false,
+  "actual_FIT_training_started": false,
+  "independently_frozen": false,
+  "scientific_promotion": false,
+  "new_submission_created": false,
+  "prospective_full_trajectory_audit": "Fix all three new optimizer mechanisms times three inner folds before new metrics",
+  "primitive_pretest_repair": "Initial numerical root check used float32 eye against float64 roots; corrected test dtype before any official FIT/model/freeze; no training evidence invalidated"
+}
