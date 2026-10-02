@@ -1,0 +1,285 @@
+{
+  "created": "2026-10-02T14:12:37.362509+08:00",
+  "sources": {
+    "common.py": "5bfcba16fafb4f28e333af8dce4cf4dc6a6af94d91d26637092362248d932d67",
+    "router.py": "50772fca975aeb71537f39a00ccab3c393abd3b5f18cc09e6cea7c81b14ebc23",
+    "worker.py": "2a7668944051a9bef4c322f47ca35ff40dcbd43237c6479a2eb60314c59f0640",
+    "embedding_model.py": "bb7915865986bca5ae0a4af51b00b7142f9aa79ff090982a0d01ee6e597ea5bd",
+    "grande_model.py": "8727feaccca4bf189da33745a164bfb3f364a84ab1dd9f654d56eca645deca4a",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e"
+  },
+  "snapshot": "D:\\AI+钢铁\\research\\bold_search_20261002\\grande_origin_v31\\snapshot",
+  "plans": {
+    "dev0": {
+      "inner": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev0_inner_blind.npz",
+      "outer": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev0_outer_blind.npz",
+      "inner_sha256": "f56e396508eba87d452ccab368fe7e58466f19ce3b2ac529c0d4c94733eee563",
+      "outer_sha256": "c7a62005c2e895930d52c49b5515f1fa151eec70e62be154eb4241d3347dcda1"
+    },
+    "dev1": {
+      "inner": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev1_inner_blind.npz",
+      "outer": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev1_outer_blind.npz",
+      "inner_sha256": "ab748abbc6c23dcd24666c2aa7175bf92838ce7668c20488bff78cb4ae64b4cc",
+      "outer_sha256": "124a9a526c3f9ba124aa98f17385b3a200ea034285756e3bd03a0005e448a836"
+    },
+    "dev2": {
+      "inner": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev2_inner_blind.npz",
+      "outer": "D:\\AI+钢铁\\research\\bold_search_20261002\\t2_offset_v4\\data\\dev2_outer_blind.npz",
+      "inner_sha256": "39b1ee84d32ab846b7844bcc7ac4931710194e6d69c563f1cb6908b20a6475fd",
+      "outer_sha256": "3204c63b96d79b7058b4ccb05b99a16fc1df5a13e06cdfddcdd9b052ecd1e860"
+    }
+  },
+  "lineage": {
+    "dev0": {
+      "parent_sha256": "0a4b8179d874c1d84ef3b9d005fba8853f843ac416509cc1a46d1abf8512be2b",
+      "metadata_sha256": "ae4a5825cb713f8bf8027fbb01c4b7f07a22afe8d2b0e5b5bdd07affe7a4b3ff",
+      "recipe_hash": "3af40decab2050a53f414769f26083950c56a7864912455f4cd801ab0cf8199d",
+      "role": "actual canonical local T2, not W07 or C063",
+      "outer_labels_physically_absent_from_worker": true
+    },
+    "dev1": {
+      "parent_sha256": "3595ced3890e4d62f533aff9079217b24c08f58544721b3f057aaa05c9ca5b1d",
+      "metadata_sha256": "2d83a4b2443037d500e7d9731f250afbfd85a82a16e6c63fa8efe74911b9ca05",
+      "recipe_hash": "3af40decab2050a53f414769f26083950c56a7864912455f4cd801ab0cf8199d",
+      "role": "actual canonical local T2, not W07 or C063",
+      "outer_labels_physically_absent_from_worker": true
+    },
+    "dev2": {
+      "parent_sha256": "09a1e43ba0b1bae2029cbb5acf331bb4801943c799c85f97fb68a84900b82b18",
+      "metadata_sha256": "1d916e8d7766749377a620760b63dbcb2d1e1c647366853f33bbfb54df284684",
+      "recipe_hash": "3af40decab2050a53f414769f26083950c56a7864912455f4cd801ab0cf8199d",
+      "role": "actual canonical local T2, not W07 or C063",
+      "outer_labels_physically_absent_from_worker": true
+    }
+  },
+  "grammar": [
+    {
+      "id": "T_actual_T2",
+      "method": "t2_control",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "T_magnitude_time",
+      "method": "honest_forest",
+      "target_scope": "time",
+      "max_steps": 32,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "T_magnitude_dual",
+      "method": "honest_forest",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "E_direct_learned_periodic_attention",
+      "method": "numerical_embedding",
+      "origin": "direct",
+      "representation": "learned_periodic",
+      "backbone": "attention",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "auxiliary_weight": 0.01,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "E_direct_learned_periodic_attention_pc",
+      "method": "numerical_embedding",
+      "origin": "direct",
+      "representation": "learned_periodic",
+      "backbone": "attention_pc",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "auxiliary_weight": 0.01,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "G_time_fixed_uniform",
+      "method": "gradient_hard_tree",
+      "origin": "time",
+      "mechanism": "fixed_uniform",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.01,
+      "trees": 32,
+      "depth": 3,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "G_time_learned_uniform",
+      "method": "gradient_hard_tree",
+      "origin": "time",
+      "mechanism": "learned_uniform",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.01,
+      "trees": 32,
+      "depth": 3,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "G_time_learned_global",
+      "method": "gradient_hard_tree",
+      "origin": "time",
+      "mechanism": "learned_global",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.01,
+      "trees": 32,
+      "depth": 3,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "G_time_learned_leaf",
+      "method": "gradient_hard_tree",
+      "origin": "time",
+      "mechanism": "learned_leaf",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.01,
+      "trees": 32,
+      "depth": 3,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "G_direct_fixed_uniform",
+      "method": "gradient_hard_tree",
+      "origin": "direct",
+      "mechanism": "fixed_uniform",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.01,
+      "trees": 32,
+      "depth": 3,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "G_direct_learned_uniform",
+      "method": "gradient_hard_tree",
+      "origin": "direct",
+      "mechanism": "learned_uniform",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.01,
+      "trees": 32,
+      "depth": 3,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "G_direct_learned_global",
+      "method": "gradient_hard_tree",
+      "origin": "direct",
+      "mechanism": "learned_global",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.01,
+      "trees": 32,
+      "depth": 3,
+      "line": "gradient_hard_tree"
+    },
+    {
+      "id": "G_direct_learned_leaf",
+      "method": "gradient_hard_tree",
+      "origin": "direct",
+      "mechanism": "learned_leaf",
+      "max_steps": 120,
+      "checkpoints": [
+        0,
+        20,
+        40,
+        80,
+        120
+      ],
+      "lr": 0.01,
+      "trees": 32,
+      "depth": 3,
+      "line": "gradient_hard_tree"
+    }
+  ],
+  "initial": [
+    "T_actual_T2",
+    "T_magnitude_time",
+    "T_magnitude_dual",
+    "E_direct_learned_periodic_attention",
+    "E_direct_learned_periodic_attention_pc",
+    "G_time_fixed_uniform",
+    "G_time_learned_uniform",
+    "G_time_learned_global",
+    "G_direct_fixed_uniform",
+    "G_direct_learned_uniform",
+    "G_direct_learned_global"
+  ],
+  "seed": 20261002,
+  "outer_score_reward": false,
+  "development_folds_reused": true,
+  "original_confirmation_used": false,
+  "finite_grammar": true,
+  "noise_floor_calibrated": false,
+  "metrics_only_sha256": {
+    "dev0": "a6a4eebc052da6d86c2e1cfd1939a41ef82a6c070372ca5429441aa947b45fdb",
+    "dev1": "111aae1eb51878b4ad09e8f670624841f628ddea615d7d3bbd0b04dffcdf2dc9",
+    "dev2": "dd18a64d05475ca9ff151de2a685c0b4e3e6a6658d8285680c26eb87a0a8b008"
+  },
+  "controller_sha256": "e2de825c83eb84f78afffd039de763066ff4ef0afc74d0a0dcd7ed15a985abce"
+}

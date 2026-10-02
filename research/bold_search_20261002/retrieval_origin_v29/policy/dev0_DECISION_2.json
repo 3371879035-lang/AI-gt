@@ -1,0 +1,71 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_E_direct_learned_periodic_attention_dev0",
+    "inner_E_direct_learned_periodic_attention_pc_dev0",
+    "inner_R_direct_dynamic_difference_dev0",
+    "inner_R_direct_dynamic_label_dev0",
+    "inner_R_direct_fixed_label_dev0",
+    "inner_R_direct_input_only_dev0",
+    "inner_R_time_dynamic_difference_dev0",
+    "inner_R_time_dynamic_difference_pc_dev0",
+    "inner_R_time_dynamic_label_dev0",
+    "inner_R_time_fixed_label_dev0",
+    "inner_R_time_input_only_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.05712183747928892,
+    -0.05712183747932549,
+    -0.9126824569320624,
+    0.6941456398890262,
+    -0.6544277568282283,
+    -0.7325343860926076,
+    -0.7640359464779154,
+    -0.7017045486134904,
+    0.36406076317336183,
+    0.16141497956375242,
+    -0.05712183747931307
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "R_direct_dynamic_difference_pc",
+        "method": "learned_retrieval",
+        "origin": "direct",
+        "mechanism": "dynamic_difference_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 32,
+        "line": "learned_retrieval"
+      },
+      "expected": -1.4216917548101182,
+      "uncertainty": 0.2777675582438492,
+      "ucb": -1.143924196566269
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "R_direct_dynamic_difference_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

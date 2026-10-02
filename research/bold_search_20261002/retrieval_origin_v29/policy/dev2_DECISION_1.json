@@ -1,0 +1,94 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_E_direct_learned_periodic_attention_dev2",
+    "inner_E_direct_learned_periodic_attention_pc_dev2",
+    "inner_R_direct_dynamic_difference_dev2",
+    "inner_R_direct_dynamic_label_dev2",
+    "inner_R_direct_fixed_label_dev2",
+    "inner_R_direct_input_only_dev2",
+    "inner_R_time_dynamic_difference_dev2",
+    "inner_R_time_dynamic_label_dev2",
+    "inner_R_time_fixed_label_dev2",
+    "inner_R_time_input_only_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.07759850336032072,
+    -0.0775985033602739,
+    -1.0674194213722084,
+    0.7681109084110854,
+    -0.6828125248098338,
+    -0.7079028258270617,
+    -0.7032663411700579,
+    -0.6594063906851958,
+    0.6283742337744365,
+    0.22171000960083045,
+    -0.07759850336027348
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "R_time_dynamic_difference_pc",
+        "method": "learned_retrieval",
+        "origin": "time",
+        "mechanism": "dynamic_difference_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 32,
+        "line": "learned_retrieval"
+      },
+      "expected": 0.5042832414194579,
+      "uncertainty": 0.44936238530445743,
+      "ucb": 0.9536456267239153
+    },
+    {
+      "config": {
+        "id": "R_direct_dynamic_difference_pc",
+        "method": "learned_retrieval",
+        "origin": "direct",
+        "mechanism": "dynamic_difference_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 32,
+        "line": "learned_retrieval"
+      },
+      "expected": -1.3312470883638359,
+      "uncertainty": 0.40960200762285287,
+      "ucb": -0.9216450807409831
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "R_time_dynamic_difference_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

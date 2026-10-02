@@ -7,7 +7,7 @@ from common import ROOT,read,write,sha
 REPO=ROOT.parents[1]
 BRANCH='codex/bold-search-20261002'
 BASE='codex/aggressive-origin-20261002'
-AGG={'RETRIEVAL_PRE_FREEZE_PROTOCOL.json','LEARNED_SUPPORT_RETRIEVAL_ORIGIN_PROPOSAL.json','LEARNED_SUPPORT_RETRIEVAL_HOMOLOGY.json','NUMERICAL_EMBEDDING_ORIGIN_PROPOSAL.json','NUMERICAL_EMBEDDING_HOMOLOGY.json','GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.json',
+AGG={'ROOT_CURVE_INTERPRETATION.json','GRADIENT_HARD_TREE_ORIGIN_PROPOSAL.json','AXIAL_CONTEXT_ORIGIN_PROPOSAL.json','GITHUB_METHOD_SCOUT_20261002.json','RECOVERY_EVIDENCE.json','RECOVERY_COMPLETED.json','RETRIEVAL_PRE_FREEZE_PROTOCOL.json','LEARNED_SUPPORT_RETRIEVAL_ORIGIN_PROPOSAL.json','LEARNED_SUPPORT_RETRIEVAL_HOMOLOGY.json','NUMERICAL_EMBEDDING_ORIGIN_PROPOSAL.json','NUMERICAL_EMBEDDING_HOMOLOGY.json','GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.json',
      'OUTER_REVIEW.json','REPORT.json','reviewed_jobs.json','FEEDBACK_REVIEW.json',
      'REPRESENTATIVE_CURVES_REVIEW.json','POLICY_REPLAY.json','T2_BASE_AUDIT.json','V4_PREPARE_SCHEMA_REPAIR.json',
      'V5_PREPARE_IMPORT_REPAIR.json','C063_CONTROL_AVAILABILITY.json',
@@ -46,16 +46,16 @@ def main():
     paths += [ROOT/name for name in AGG if (ROOT/name).exists()]
     paths += [ROOT/'SUPERVISOR.txt']
     paths += list((ROOT/'policy').glob('*.json'))
-    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4','honest_residual_v5','residual_loss_v5','score_partition_v6','functional_tensor_v7','adaptive_hinge_v8','orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11','function_preserving_v12','neighborhood_risk_v13','adaptive_geometry_v14','oblivious_tables_v15','conditional_density_v16','natural_distribution_v17','rule_ensemble_v18','disjoint_rules_v19','posterior_trees_v20','soft_posterior_v21','shared_split_v22','rank_geometry_v23','latent_quantile_primitives_v24','latent_quantile_v24','sequential_attention_v25','channel_normalization_v26','pair_interpolation_v27','numerical_embedding_v28','learned_retrieval_v29'):
+    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4','honest_residual_v5','residual_loss_v5','score_partition_v6','functional_tensor_v7','adaptive_hinge_v8','orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11','function_preserving_v12','neighborhood_risk_v13','adaptive_geometry_v14','oblivious_tables_v15','conditional_density_v16','natural_distribution_v17','rule_ensemble_v18','disjoint_rules_v19','posterior_trees_v20','soft_posterior_v21','shared_split_v22','rank_geometry_v23','latent_quantile_primitives_v24','latent_quantile_v24','sequential_attention_v25','channel_normalization_v26','pair_interpolation_v27','numerical_embedding_v28','learned_retrieval_v29','axial_context_v30','grande_origin_v31_source'):
         folder=ROOT/directory
-        if directory in ('orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11','function_preserving_v12','neighborhood_risk_v13','adaptive_geometry_v14','oblivious_tables_v15','conditional_density_v16','natural_distribution_v17','rule_ensemble_v18','disjoint_rules_v19','posterior_trees_v20','soft_posterior_v21','shared_split_v22','rank_geometry_v23','latent_quantile_v24','sequential_attention_v25','channel_normalization_v26','pair_interpolation_v27','numerical_embedding_v28','learned_retrieval_v29') and not (folder/'READY.json').exists():continue
+        if directory in ('orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11','function_preserving_v12','neighborhood_risk_v13','adaptive_geometry_v14','oblivious_tables_v15','conditional_density_v16','natural_distribution_v17','rule_ensemble_v18','disjoint_rules_v19','posterior_trees_v20','soft_posterior_v21','shared_split_v22','rank_geometry_v23','latent_quantile_v24','sequential_attention_v25','channel_normalization_v26','pair_interpolation_v27','numerical_embedding_v28','learned_retrieval_v29','axial_context_v30','grande_origin_v31_source') and not (folder/'READY.json').exists():continue
         paths += list(folder.glob('*.py'))+list(folder.glob('*.md'))
         if (folder/'READY.json').exists():paths.append(folder/'READY.json')
         if (folder/'UTILITY_PROVENANCE.json').exists():paths.append(folder/'UTILITY_PROVENANCE.json')
     # Include completed reviews and the current immutable phase without
     # publishing private job inputs, model artifacts or prediction arrays.
     for directory in ('next_mechanisms_v2','function_space_v3','t2_offset_v4','structured_residual_v5',
-                      'score_supervision_v6','tensor_origin_v7','hinge_origin_v8','orthogonal_origin_v9','oblique_origin_v10','local_linear_origin_v11','function_origin_v12','neighborhood_origin_v13','adaptive_origin_v14','oblivious_origin_v15','distribution_origin_v16','natural_origin_v17','rule_origin_v18','disjoint_origin_v19','posterior_origin_v20','soft_origin_v21','shared_origin_v22','rank_origin_v23','quantile_origin_v24','sequential_origin_v25','channel_origin_v26','pair_origin_v27','embedding_origin_v28','retrieval_origin_v29'):
+                      'score_supervision_v6','tensor_origin_v7','hinge_origin_v8','orthogonal_origin_v9','oblique_origin_v10','local_linear_origin_v11','function_origin_v12','neighborhood_origin_v13','adaptive_origin_v14','oblivious_origin_v15','distribution_origin_v16','natural_origin_v17','rule_origin_v18','disjoint_origin_v19','posterior_origin_v20','soft_origin_v21','shared_origin_v22','rank_origin_v23','quantile_origin_v24','sequential_origin_v25','channel_origin_v26','pair_origin_v27','embedding_origin_v28','retrieval_origin_v29','axial_origin_v30','grande_origin_v31'):
         folder=ROOT/directory
         if not folder.exists():continue
         if directory in ('function_origin_v12','neighborhood_origin_v13','adaptive_origin_v14') and not (folder/'CAPSULE_GATE.json').exists():continue
@@ -88,7 +88,9 @@ def main():
         if not changes:
             print('No new scoped source/aggregate changes');return
         if not changes<=set(names):raise ValueError('Unexpected commit changes')
-        finished=(ROOT/'REPORT.json').exists()
+        active=read(ROOT/'CURRENT_PHASE.json') if (ROOT/'CURRENT_PHASE.json').exists() else {}
+        active_phase=active.get('phase')
+        finished=(ROOT/active_phase/'REPORT.json').exists() if active_phase else (ROOT/'REPORT.json').exists()
         message=('Record feedback-driven structural research and exact T2 provenance\n\n'
                  'Add lawful T2 residual functions, honest conditional distributions and original-unit loss mechanisms. '
                  'Document matched local controls, protected unseen branches and source-bound engineering checks. '
@@ -105,7 +107,7 @@ def main():
             raise RuntimeError('Main checkout changed; inspect without restoring')
         record=dict(branch=BRANCH,parent=parent,commit=commit,remote_verified=True,
                     main_HEAD_index_tracked_dirt_preserved=True,published_files=names,
-                    phase_completed=finished,source_and_aggregate_only=True)
+                    phase_completed=finished,current_phase=active_phase,source_and_aggregate_only=True)
         write(ROOT/'GITHUB_RECORD.json',record)
         print(commit)
     finally:

@@ -1,0 +1,970 @@
+{
+  "selected": [
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "winner",
+      "source_job": "inner_A_time_alternating_thinking_dev0",
+      "config": {
+        "id": "A_time_alternating_thinking",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating_thinking",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 160
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev0",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "axial_context"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "axial_context"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev0",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "axial_context"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev0",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "axial_context"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "A_time_feature_only",
+      "source_job": "inner_A_time_feature_only_dev0",
+      "config": {
+        "id": "A_time_feature_only",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "feature_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 160
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "A_time_alternating",
+      "source_job": "inner_A_time_alternating_dev0",
+      "config": {
+        "id": "A_time_alternating",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 160
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "A_time_alternating_thinking",
+      "source_job": "inner_A_time_alternating_thinking_dev0",
+      "config": {
+        "id": "A_time_alternating_thinking",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating_thinking",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 160
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "A_time_alternating_thinking_pc",
+      "source_job": "inner_A_time_alternating_thinking_pc_dev0",
+      "config": {
+        "id": "A_time_alternating_thinking_pc",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating_thinking_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 160
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "A_direct_feature_only",
+      "source_job": "inner_A_direct_feature_only_dev0",
+      "config": {
+        "id": "A_direct_feature_only",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "feature_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "A_direct_alternating",
+      "source_job": "inner_A_direct_alternating_dev0",
+      "config": {
+        "id": "A_direct_alternating",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "A_direct_alternating_thinking",
+      "source_job": "inner_A_direct_alternating_thinking_dev0",
+      "config": {
+        "id": "A_direct_alternating_thinking",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating_thinking",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev0",
+      "line": "axial_context",
+      "role": "A_direct_alternating_thinking_pc",
+      "source_job": "inner_A_direct_alternating_thinking_pc_dev0",
+      "config": {
+        "id": "A_direct_alternating_thinking_pc",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating_thinking_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "axial_context"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev1",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "axial_context"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "axial_context"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev1",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "axial_context"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev1",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "axial_context"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "A_time_feature_only",
+      "source_job": "inner_A_time_feature_only_dev1",
+      "config": {
+        "id": "A_time_feature_only",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "feature_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "A_time_alternating",
+      "source_job": "inner_A_time_alternating_dev1",
+      "config": {
+        "id": "A_time_alternating",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "A_time_alternating_thinking",
+      "source_job": "inner_A_time_alternating_thinking_dev1",
+      "config": {
+        "id": "A_time_alternating_thinking",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating_thinking",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "A_time_alternating_thinking_pc",
+      "source_job": "inner_A_time_alternating_thinking_pc_dev1",
+      "config": {
+        "id": "A_time_alternating_thinking_pc",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating_thinking_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "A_direct_feature_only",
+      "source_job": "inner_A_direct_feature_only_dev1",
+      "config": {
+        "id": "A_direct_feature_only",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "feature_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "A_direct_alternating",
+      "source_job": "inner_A_direct_alternating_dev1",
+      "config": {
+        "id": "A_direct_alternating",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "A_direct_alternating_thinking",
+      "source_job": "inner_A_direct_alternating_thinking_dev1",
+      "config": {
+        "id": "A_direct_alternating_thinking",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating_thinking",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev1",
+      "line": "axial_context",
+      "role": "A_direct_alternating_thinking_pc",
+      "source_job": "inner_A_direct_alternating_thinking_pc_dev1",
+      "config": {
+        "id": "A_direct_alternating_thinking_pc",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating_thinking_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "winner",
+      "source_job": "inner_A_time_alternating_thinking_pc_dev2",
+      "config": {
+        "id": "A_time_alternating_thinking_pc",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating_thinking_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 80
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "axial_context"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "previous_winner",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "axial_context"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev2",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "axial_context"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev2",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "axial_context"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "A_time_feature_only",
+      "source_job": "inner_A_time_feature_only_dev2",
+      "config": {
+        "id": "A_time_feature_only",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "feature_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "A_time_alternating",
+      "source_job": "inner_A_time_alternating_dev2",
+      "config": {
+        "id": "A_time_alternating",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 80
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "A_time_alternating_thinking",
+      "source_job": "inner_A_time_alternating_thinking_dev2",
+      "config": {
+        "id": "A_time_alternating_thinking",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating_thinking",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "A_time_alternating_thinking_pc",
+      "source_job": "inner_A_time_alternating_thinking_pc_dev2",
+      "config": {
+        "id": "A_time_alternating_thinking_pc",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating_thinking_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 80
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "A_direct_feature_only",
+      "source_job": "inner_A_direct_feature_only_dev2",
+      "config": {
+        "id": "A_direct_feature_only",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "feature_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "A_direct_alternating",
+      "source_job": "inner_A_direct_alternating_dev2",
+      "config": {
+        "id": "A_direct_alternating",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "A_direct_alternating_thinking",
+      "source_job": "inner_A_direct_alternating_thinking_dev2",
+      "config": {
+        "id": "A_direct_alternating_thinking",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating_thinking",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    },
+    {
+      "fold": "dev2",
+      "line": "axial_context",
+      "role": "A_direct_alternating_thinking_pc",
+      "source_job": "inner_A_direct_alternating_thinking_pc_dev2",
+      "config": {
+        "id": "A_direct_alternating_thinking_pc",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating_thinking_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "steps": 320
+    }
+  ],
+  "source_hashes": {
+    "common.py": "5bfcba16fafb4f28e333af8dce4cf4dc6a6af94d91d26637092362248d932d67",
+    "router.py": "0207ff0c000ed2d5b3dda092d6abeb27c75fbc1b85565f34ed37e0529c1e5ca0",
+    "worker.py": "a7a88053f5bbf3650ef4a2210d87ff504dc06cc7f27a79830a91ec68cf405c1c",
+    "embedding_model.py": "bb7915865986bca5ae0a4af51b00b7142f9aa79ff090982a0d01ee6e597ea5bd",
+    "axial_model.py": "98ceec5a442f974758a655a3a69e775305b86602c2eef0ea0e6e5b9e8dfd072b",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e"
+  },
+  "graph_and_epoch_frozen_before_outer": true,
+  "outer_worker_labels_absent": true
+}

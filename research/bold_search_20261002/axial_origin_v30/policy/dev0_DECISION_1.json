@@ -1,0 +1,94 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_A_direct_alternating_dev0",
+    "inner_A_direct_alternating_thinking_dev0",
+    "inner_A_direct_feature_only_dev0",
+    "inner_A_time_alternating_dev0",
+    "inner_A_time_alternating_thinking_dev0",
+    "inner_A_time_feature_only_dev0",
+    "inner_E_direct_learned_periodic_attention_dev0",
+    "inner_E_direct_learned_periodic_attention_pc_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.0667914607490874,
+    -0.06679146074912183,
+    -1.336186758036595,
+    1.0803528226671462,
+    0.0,
+    -1.6216016276117695,
+    -0.987300329203055,
+    0.0035225184936826595,
+    0.9399985719848634,
+    0.18904247462032345,
+    -0.06679146074909825
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "A_time_alternating_thinking_pc",
+        "method": "axial_context",
+        "origin": "time",
+        "mechanism": "alternating_thinking_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "expected": 0.8361992016953298,
+      "uncertainty": 0.4646166051329257,
+      "ucb": 1.3008158068282554
+    },
+    {
+      "config": {
+        "id": "A_direct_alternating_thinking_pc",
+        "method": "axial_context",
+        "origin": "direct",
+        "mechanism": "alternating_thinking_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "axial_context"
+      },
+      "expected": -1.5803403790084116,
+      "uncertainty": 0.4167453674308524,
+      "ucb": -1.1635950115775593
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "A_time_alternating_thinking_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
