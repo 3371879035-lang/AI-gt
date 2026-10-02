@@ -1,0 +1,65 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_F_full_delta_dev1",
+    "inner_N_continue_dev1",
+    "inner_N_field_expand_dev1",
+    "inner_N_hidden_block_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.0013490802153208713,
+    -0.0013490802153208936,
+    0.0008901628530529096,
+    0.001474276294910493,
+    -0.0009131230872825354,
+    0.00261741712994877,
+    -0.0036078292829317435,
+    -0.001668731193531722,
+    0.0,
+    0.0
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_same_start_continuation_and_field_expansion_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "F_fixed_factor",
+        "method": "factor_adaptation",
+        "kind": "continue",
+        "update_mode": "fixed_factor",
+        "max_steps": 16,
+        "line": "factor_adaptation"
+      },
+      "expected": -0.0018079975775888556,
+      "uncertainty": 1.0415943188093564,
+      "ucb": 1.0397863212317675
+    },
+    {
+      "config": {
+        "id": "F_learned_factor",
+        "method": "factor_adaptation",
+        "kind": "continue",
+        "update_mode": "learned_factor",
+        "max_steps": 16,
+        "line": "factor_adaptation"
+      },
+      "expected": -0.0018079975775888556,
+      "uncertainty": 1.0415943188093564,
+      "ucb": 1.0397863212317675
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "F_fixed_factor"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 2,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
