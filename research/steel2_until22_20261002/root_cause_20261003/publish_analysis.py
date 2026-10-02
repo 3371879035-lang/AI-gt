@@ -12,7 +12,8 @@ spec.loader.exec_module(publication)
 transport = publication.transport
 prefix = transport.PREFIX + 'root_cause_20261003/'
 names = ('analyze_history.py', 'ROOT_CAUSE_REPORT.md', 'LOCAL_COMPLEMENTARITY_AUDIT.json',
-         'TRAINING_DEPTH_EXAMPLES.json', 'GPU_RUNTIME_AUDIT.json', 'publish_analysis.py')
+         'TRAINING_DEPTH_EXAMPLES.json', 'GPU_RUNTIME_AUDIT.json', 'publish_analysis.py',
+         'SUBMITTED_HISTORY_AUDIT.json', 'OFFICIAL_FEEDBACK_BOUNDARY.md')
 
 def collect():
     entries = []
@@ -33,7 +34,7 @@ original_api = transport.api
 
 def api(endpoint, payload=None, **kwargs):
     if endpoint == 'git/commits' and payload is not None:
-        payload = dict(payload, message='Audit historical prediction complementarity, interval coverage and compute bottlenecks')
+        payload = dict(payload, message='Verify actually submitted artifacts and clarify official feedback versus hidden-label reconstruction')
     return original_api(endpoint, payload, **kwargs)
 
 transport.api = api
