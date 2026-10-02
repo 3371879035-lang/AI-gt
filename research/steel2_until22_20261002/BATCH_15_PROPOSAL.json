@@ -1,0 +1,39 @@
+{
+  "time": "2026-10-02T00:46:05.080180+00:00",
+  "jobs": 9,
+  "configurations_and_controls": 3,
+  "source_hash": "e1fc3b06eb11ff1bead9431c67998e77f17d8791cf2b30708d32244f53b6528b",
+  "feedback_sha256": "14ceb424df9e8c456b3c764ec212c63bd91024193392bf525fa9f0e47de02d5c",
+  "policy_sha256": "718a62d7c3539c4cefd59886508abec563b467fa392fba6b806e4803219dba48",
+  "selected_policy": "stall_escape",
+  "mechanism": "K_ab(x,xprime)=B_ab*Kshared(x,xprime)+delta_ab*Kprivate_a(x,xprime), with PSD Cholesky output mixing. Distinct shared/private lengthscales create a nonseparable functional covariance. Observation covariance is fitted separately and absent from query-to-fit function kernels.",
+  "causal_rationale": "Rough raw interaction GP improves its older independent smooth covariance on3/3 but loses W07 on3/3. Centering fails, converged Time remains negative, so move from independent-output estimation to actual latent cross-target transfer. Earlier shared-hyperparameter sklearn GP was not this block model. Residual correlation alone is not proof this will work.",
+  "controls": [
+    "E263 vs E264 tests learned functional cross-output coupling while retaining distinct private functions.",
+    "E265 keeps functional mixing diagonal but learns same-fit-row observation correlation; it tests whether paired noise rather than functional transfer explains any gain.",
+    "All use identical canonical Time fields/shared fields, all-field Iron private function, log targets, Ridge1 mean and nominal spout equality. Reused folds/local parents/seed are matched.",
+    "Historical E262 is a reused independent-output rough kernel reference; shared/private decomposition itself changes in all three new arms, so E264 is the exact new-mechanism control."
+  ],
+  "fit_scope": "Current-fit log center/scale, current-fit Ridge means and GP joint marginal likelihood. Both current-fit labels are legal supervision. Query labels and input population never define covariance or preprocessing; refit rebuilds all components on its own current subset. No parent, full-deployment teacher or receipt correction.",
+  "optimizer": "One capped45 L-BFGS-B, no restart/iteration/seed grid. Shared kernel order weights fixed [.1,.05,.05] to limit output-mixing amplitude redundancy; private variances remain fit-learned. Record termination and actual joint objective, not artificial separate-target curves.",
+  "computation": "n<=1377, joint2n covariance about60MB per matrix, gradients contracted blockwise with only one n*n*parameter kernel tensor live. Full-shape synthetic single-objective smoke used1.676GB peak and9.93seconds; it is an engineering check, not full training peak proof. Reserve2.4GB perworker plus live observed-RSS admission, keeping5GB and CPU headroom. No foreign process changes.",
+  "resource_smoke_sha256": "2e9130b4a524f966afd4305682ad8f82b08692349f0852cd27656c6d84284b80",
+  "tests_report_sha256": "5dbb5004689c8dc72ee6a8364729f25ed3707f5fe93143ed331aa12bb0102da2",
+  "new_implementation_tests": 8,
+  "primary_sources": [
+    "https://arxiv.org/abs/1106.6251",
+    "https://arxiv.org/abs/1112.4394"
+  ],
+  "attribution": "Original multiple-output kernel construction inspired by vector-valued kernel literature; neither downloaded pretrained model nor official complete paper implementation.",
+  "limitations": [
+    "Unknown prediction benefit until actual jobs complete.",
+    "Nonseparable private functions allow transfer but do not guarantee positive transfer.",
+    "GP fit posterior training score is a supervised fit diagnostic, not out-of-fold accuracy.",
+    "Finite prefix replay changes scheduling only; Codex designed this source from feedback, not an autonomous unlimited research engine.",
+    "Reused development partitions are not independent worlds or untouched final confirmation."
+  ],
+  "status": "tested and frozen; effectiveness unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "official_scores_used": false
+}
