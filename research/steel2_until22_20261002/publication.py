@@ -31,7 +31,8 @@ def collect():
                  'BATCH_22_PROPOSAL.json','BATCH_22_DISPATCH.json','REVIEW_22.json',
                  'BATCH_23_PROPOSAL.json','BATCH_23_DISPATCH.json','REVIEW_23.json',
                  'BATCH_24_PROPOSAL.json','BATCH_24_DISPATCH.json','REVIEW_24.json',
-                 'BATCH_25_PROPOSAL.json','BATCH_25_DISPATCH.json','GITHUB_METHOD_REVIEW.md'):
+                 'BATCH_25_PROPOSAL.json','BATCH_25_DISPATCH.json','REVIEW_25.json',
+                 'BATCH_26_PROPOSAL.json','BATCH_26_DISPATCH.json','AGOP_RESOURCE_SMOKE.json','GITHUB_METHOD_REVIEW.md'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
     for path in sorted(set(paths)):

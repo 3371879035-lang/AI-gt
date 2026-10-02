@@ -1,0 +1,4102 @@
+{
+  "time": "2026-10-02T05:55:47.359099+00:00",
+  "batch": 25,
+  "status": "COMPLETE:15of15",
+  "observed": [
+    {
+      "job_id": "E299_MLPLogConstructiveCascade__dev0",
+      "fold": "dev0",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.04175590224953818,
+        "score": 96.02719937848455,
+        "mae": [
+          20.316170972605804,
+          5.396488488991346
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.032587518182128794,
+        "score": 96.47221433624505,
+        "mae": [
+          20.322572586713456,
+          4.149416404485657
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.044445045052192864,
+        "score": 95.88823703677933,
+        "mae": [
+          20.111599685713596,
+          5.601187509636474
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "constructive",
+        "link": "log",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 112,
+        "active_modules": 5,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "73f904d7027a122dab34734cf6480f06b93da23210ef5f6c3f712798cf797107",
+      "curves_sha256": "9171225bee4a3ffee6318c0e9fcb8fc188305a6fd389dfb20d0bf81dde349933",
+      "prediction_sha256": "c19b485fee8dc27bfc7200db186dd651c050ee41b3efabacce92976f1cb6cf2b",
+      "delta": -0.2171315256822055,
+      "Time_correction": {
+        "mean": -0.47014623595653815,
+        "std": 3.473234572533409,
+        "mean_abs": 2.5188829267807638
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.123029042779873,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.909801815281082
+          },
+          "middle": {
+            "epoch": 72,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.332102093909358,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.028762352135446336,
+            "selection_time_mae": 5.9357050349528
+          },
+          "chosen": {
+            "epoch": 112,
+            "phase": "joint",
+            "active_modules": 5,
+            "fit_time_mae": 4.141077166874113,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02821879316535261,
+            "selection_time_mae": 5.601187509636478
+          },
+          "last": {
+            "epoch": 144,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 3.7860380462175964,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02519439533352852,
+            "selection_time_mae": 5.62466461284958
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.093072738390003,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.36517973409758675,
+              "selection_time_mae": 10.87327703760031
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 5.986836760156471,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04255001867810885,
+              "selection_time_mae": 6.576898802109869
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.966167191942693,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1389263371626536,
+              "selection_time_mae": 5.913680949457584
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.986646826429332,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03291555825206968,
+              "selection_time_mae": 5.9234258589893285
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.454414532429199,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12165469841824637,
+              "selection_time_mae": 5.695282980976492
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.423818696069114,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.029063730397158198,
+              "selection_time_mae": 5.72263242412357
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.204914562601207,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1141479288538297,
+              "selection_time_mae": 5.811910097518257
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.473175114612927,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.027089398147331342,
+              "selection_time_mae": 5.831135028173475
+            },
+            {
+              "epoch": 97,
+              "phase": "warm",
+              "active_modules": 5,
+              "fit_time_mae": 3.9461280860551313,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1063598311609692,
+              "selection_time_mae": 5.731428691687543
+            },
+            {
+              "epoch": 109,
+              "phase": "joint",
+              "active_modules": 5,
+              "fit_time_mae": 3.972640185232599,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.026499488080541294,
+              "selection_time_mae": 5.702436839428003
+            },
+            {
+              "epoch": 121,
+              "phase": "warm",
+              "active_modules": 6,
+              "fit_time_mae": 3.9495719398588416,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.10628978742493524,
+              "selection_time_mae": 5.766001522073497
+            },
+            {
+              "epoch": 133,
+              "phase": "joint",
+              "active_modules": 6,
+              "fit_time_mae": 3.8258134805925965,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.025139888955487147,
+              "selection_time_mae": 5.65934785147758
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.117784754306705,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 56,
+            "phase": "warm",
+            "active_modules": 3,
+            "fit_time_mae": 4.469680183216538,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.12274693291295659
+          },
+          "chosen": {
+            "epoch": 112,
+            "phase": "joint",
+            "active_modules": 5,
+            "fit_time_mae": 4.149416404485658,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.027575240724466064
+          },
+          "last": {
+            "epoch": 112,
+            "phase": "joint",
+            "active_modules": 5,
+            "fit_time_mae": 4.149416404485658,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.027575240724466064
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.076407790925138,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.36626398292454804
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 5.821169667240054,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04202163727446036
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.938713806488747,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.14018249782648953
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.840103328973282,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03210292925888842
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.538857068222046,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12566377899863504
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.548790386328409,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.029911221259019592
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.3657700214980375,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12185401334003969
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.477401370465478,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.028223393484950066
+            },
+            {
+              "epoch": 97,
+              "phase": "warm",
+              "active_modules": 5,
+              "fit_time_mae": 4.222807505740499,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.11696985431692818
+            },
+            {
+              "epoch": 109,
+              "phase": "joint",
+              "active_modules": 5,
+              "fit_time_mae": 4.346028274213214,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.027447751638564197
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E299_MLPLogConstructiveCascade__dev1",
+      "fold": "dev1",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04123622020379287,
+        "score": 96.06692145175046,
+        "mae": [
+          20.08632081275903,
+          5.243104458505321
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.035158969170101154,
+        "score": 96.3232127274011,
+        "mae": [
+          20.58326984681991,
+          4.513622004543816
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03944980360024326,
+        "score": 96.16434008023444,
+        "mae": [
+          19.817127129842564,
+          4.968760951053345
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "constructive",
+        "link": "log",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 62,
+        "active_modules": 3,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "35d4997c965ed63b51c820c23d64e7df8c9025a73f5b81f88ada6e2e75b64158",
+      "curves_sha256": "e976f41e0d32c8258148ef83f0db3a2c31349179aaea5d70c30afe992e07c7b4",
+      "prediction_sha256": "64c7864b25c5df33fd0c45f788adeaf545b253a242618a46c50cab63141ca1ab",
+      "delta": -0.28458838354482907,
+      "Time_correction": {
+        "mean": 0.8640487802264981,
+        "std": 3.259743496053599,
+        "mean_abs": 2.4663608167119127
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.560748596286313,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.415148875224679
+          },
+          "middle": {
+            "epoch": 49,
+            "phase": "warm",
+            "active_modules": 3,
+            "fit_time_mae": 4.689210310568162,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.12653220858838823,
+            "selection_time_mae": 5.039357001176474
+          },
+          "chosen": {
+            "epoch": 62,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.582392582372736,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.03106525871488783,
+            "selection_time_mae": 4.968760951053343
+          },
+          "last": {
+            "epoch": 98,
+            "phase": "warm",
+            "active_modules": 5,
+            "fit_time_mae": 4.219683769155615,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.11108820471498701,
+            "selection_time_mae": 5.123360488898678
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.50008776190058,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.3772294256422255,
+              "selection_time_mae": 10.3680049098095
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.220012737267434,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04287068380249871,
+              "selection_time_mae": 6.164132133597996
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 5.023102941902958,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.13757402698198953,
+              "selection_time_mae": 5.301682891910276
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.940125071061553,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03267348826759391,
+              "selection_time_mae": 5.256329059927678
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.689210310568162,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12653220858838823,
+              "selection_time_mae": 5.039357001176474
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.850351787602535,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.030442402594619326,
+              "selection_time_mae": 5.322689751811594
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.478856080870196,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12557202577590942,
+              "selection_time_mae": 5.058833095655358
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.61956094398292,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.029285024851560593,
+              "selection_time_mae": 5.135146428298729
+            },
+            {
+              "epoch": 97,
+              "phase": "warm",
+              "active_modules": 5,
+              "fit_time_mae": 4.288610641816211,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.11340778486596213,
+              "selection_time_mae": 5.1481249949951176
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.314904166764537,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 31,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.929232059454535,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.13703203269026495
+          },
+          "chosen": {
+            "epoch": 62,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.513622004543817,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02952473983168602
+          },
+          "last": {
+            "epoch": 62,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.513622004543817,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02952473983168602
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.241794175654837,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.37274037437005475
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 5.601636939394262,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03809242661703716
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.969054837259086,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.13885282183235342
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 5.052537052339708,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03243750875646418
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.559793662842328,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12530787763270465
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.545253873379488,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.030107904056256466
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E299_MLPLogConstructiveCascade__dev2",
+      "fold": "dev2",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03975972500134048,
+        "score": 96.1602753330357,
+        "mae": [
+          19.76921328725627,
+          5.069957008866772
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.032822972397785345,
+        "score": 96.44638158061045,
+        "mae": [
+          20.570412280790972,
+          4.2077162348881
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04104949363433172,
+        "score": 96.04891236055842,
+        "mae": [
+          20.465313495464855,
+          5.200477766024825
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "constructive",
+        "link": "log",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 95,
+        "active_modules": 4,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "f1fc104fc5782f71d45178d7228243e158955c7a299243a2e4f3043428426c05",
+      "curves_sha256": "51bf4d254d1aa820cb4f71f045299c1ac7c47082f6a61f7c3be86802be44d6e9",
+      "prediction_sha256": "82fdfa5c4b8e3dc7a78f63098791eec9c8e3dbfa0f290a479367b763f39085e8",
+      "delta": -0.15386471892590237,
+      "Time_correction": {
+        "mean": -0.17822971112621203,
+        "std": 3.1088106008048983,
+        "mean_abs": 2.3529243753980538
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 10.971600203434997,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.667084953892804
+          },
+          "middle": {
+            "epoch": 66,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.6028698251802345,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.030929354536864493,
+            "selection_time_mae": 5.426401331544738
+          },
+          "chosen": {
+            "epoch": 95,
+            "phase": "joint",
+            "active_modules": 4,
+            "fit_time_mae": 4.299539695120913,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.028354811999532912,
+            "selection_time_mae": 5.200477766024825
+          },
+          "last": {
+            "epoch": 131,
+            "phase": "warm",
+            "active_modules": 6,
+            "fit_time_mae": 3.9596470597729874,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.10780384474330479,
+            "selection_time_mae": 5.244909386315388
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 10.95890744276,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.36596716774834526,
+              "selection_time_mae": 10.660546896904545
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.082587801758256,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04193277201718754,
+              "selection_time_mae": 6.230101610714235
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 5.003790672874624,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.14085683557722303,
+              "selection_time_mae": 5.47027389772277
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.904429594114105,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03308709917796983,
+              "selection_time_mae": 5.588106824538964
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.6961210523809145,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.13096649530861112,
+              "selection_time_mae": 5.530491020829794
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.654184632978809,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.030809665512707498,
+              "selection_time_mae": 5.5395116190097085
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.474492866315158,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12512088649802738,
+              "selection_time_mae": 5.397403962688944
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.486529418099136,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.029682399498091802,
+              "selection_time_mae": 5.252510186284605
+            },
+            {
+              "epoch": 97,
+              "phase": "warm",
+              "active_modules": 5,
+              "fit_time_mae": 4.273930332613551,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1188668782512347,
+              "selection_time_mae": 5.275549908160666
+            },
+            {
+              "epoch": 109,
+              "phase": "joint",
+              "active_modules": 5,
+              "fit_time_mae": 4.31157972583917,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.027595975953671668,
+              "selection_time_mae": 5.309812067381044
+            },
+            {
+              "epoch": 121,
+              "phase": "warm",
+              "active_modules": 6,
+              "fit_time_mae": 4.021491010375866,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.10983059969213274,
+              "selection_time_mae": 5.3056939285641
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 10.940926320864255,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 48,
+            "phase": "joint",
+            "active_modules": 2,
+            "fit_time_mae": 4.672207547003365,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.031414859504862266
+          },
+          "chosen": {
+            "epoch": 95,
+            "phase": "joint",
+            "active_modules": 4,
+            "fit_time_mae": 4.207716234888103,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02747913026674227
+          },
+          "last": {
+            "epoch": 95,
+            "phase": "joint",
+            "active_modules": 4,
+            "fit_time_mae": 4.207716234888103,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02747913026674227
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 10.906917903802919,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.3673219220204787
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 5.684178777464313,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.039848897606134415
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.9658254643207185,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.14061259004202756
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.914026776172513,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03266842866485769
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.581037992621173,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1298672611063177
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.566393801039397,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03020446002483368
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.3664944172109745,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12196521799672734
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.444891337234619,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.028789852661165325
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E300_SameCapacityFlatLogControl__dev0",
+      "fold": "dev0",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.04382719172294836,
+        "score": 95.92363490481405,
+        "mae": [
+          20.316170972605804,
+          5.664179742166234
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03125638749648022,
+        "score": 96.53877087052747,
+        "mae": [
+          20.322572586713456,
+          3.979921585252276
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.044678291220326544,
+        "score": 95.87657472837265,
+        "mae": [
+          20.111599685713596,
+          5.630582361685486
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "flat",
+        "link": "log",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 62,
+        "active_modules": 6,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": false,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "fbfe86035854f85f509bee7a02e14f57924256faadffcad096d289b347551a48",
+      "curves_sha256": "fc8949311a1a27838f5ff5f05cf5cd1e2e904829515e994e952e5972f330b6ca",
+      "prediction_sha256": "6847ce94e24f5cb250a33964fbbb542a25ea6deee42929e8f9c4daa8cb9230ba",
+      "delta": -0.3206959993527079,
+      "Time_correction": {
+        "mean": 0.8187281756610121,
+        "std": 4.437609822904137,
+        "mean_abs": 3.1784352847177124
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 11.123029042779873,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.909801815281082
+          },
+          "middle": {
+            "epoch": 49,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 3.8313816855803884,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.025628779290450945,
+            "selection_time_mae": 5.770816279631242
+          },
+          "chosen": {
+            "epoch": 62,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 3.6508442850590384,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02357404575579696,
+            "selection_time_mae": 5.63058236168549
+          },
+          "last": {
+            "epoch": 98,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 3.1870196086106177,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.018928709336453013,
+            "selection_time_mae": 5.708387488958829
+          },
+          "phase_transitions": []
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 11.117784754306705,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 31,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.585003546091479,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.031030291691422462
+          },
+          "chosen": {
+            "epoch": 62,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 3.9799215852522747,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.025295197117057713
+          },
+          "last": {
+            "epoch": 62,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 3.9799215852522747,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.025295197117057713
+          },
+          "phase_transitions": []
+        }
+      ]
+    },
+    {
+      "job_id": "E300_SameCapacityFlatLogControl__dev1",
+      "fold": "dev1",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04240511291106727,
+        "score": 96.00847681638675,
+        "mae": [
+          20.08632081275903,
+          5.391726871877268
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.033988649321012684,
+        "score": 96.38172871985552,
+        "mae": [
+          20.58326984681991,
+          4.36337922018789
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.0411599964958257,
+        "score": 96.07883043545532,
+        "mae": [
+          19.817127129842564,
+          5.1841622687492945
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "flat",
+        "link": "log",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 40,
+        "active_modules": 6,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": false,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "a5a0bdb3dea7100dcbefd0f2e235a48b403777c4ee2786ee9c238c660a2d82b0",
+      "curves_sha256": "d8026b323426cac2578b5d00c2fa875248f0542e79b079dc87b06990873e00a9",
+      "prediction_sha256": "41bb2cd36f67b3defdb95bd161f66e74545011cfb207e7c533b005e0e187aa4c",
+      "delta": -0.34303301890854243,
+      "Time_correction": {
+        "mean": -0.3275895120417671,
+        "std": 3.410102446524354,
+        "mean_abs": 2.565708840627397
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 11.560748596286313,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.415148875224679
+          },
+          "middle": {
+            "epoch": 38,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.259354949483068,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.0284277041339212,
+            "selection_time_mae": 5.214096771066859
+          },
+          "chosen": {
+            "epoch": 40,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.302601135448154,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.0290676930712329,
+            "selection_time_mae": 5.184162268749292
+          },
+          "last": {
+            "epoch": 76,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 3.6399532761596345,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.023457015140189066,
+            "selection_time_mae": 5.719181108414359
+          },
+          "phase_transitions": []
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 11.314904166764537,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 20,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.876195106058978,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.031067490239035
+          },
+          "chosen": {
+            "epoch": 40,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.363379220187894,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02858775125985796
+          },
+          "last": {
+            "epoch": 40,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.363379220187894,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02858775125985796
+          },
+          "phase_transitions": []
+        }
+      ]
+    },
+    {
+      "job_id": "E300_SameCapacityFlatLogControl__dev2",
+      "fold": "dev2",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.043081407442878375,
+        "score": 95.9941912109588,
+        "mae": [
+          19.76921328725627,
+          5.493520984098919
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.03226699555008679,
+        "score": 96.47418042299537,
+        "mae": [
+          20.570412280790972,
+          4.13644320147931
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04043735878176863,
+        "score": 96.07951910318657,
+        "mae": [
+          20.465313495464855,
+          5.1229276330336395
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "flat",
+        "link": "log",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 47,
+        "active_modules": 6,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": false,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "6b5c913d1b8e796a554cb8b80dd29530972c3cccf207d729e36f8028db500e42",
+      "curves_sha256": "9d1732a68acd43f8af6f549f00b8d824a03d0317f54e0676770c90428ff9b3f9",
+      "prediction_sha256": "6e5b8bb1265ef4789bf1dd4983458bcf2207ac0345312a664793e40cdfd7019d",
+      "delta": -0.3199488410027982,
+      "Time_correction": {
+        "mean": 0.540985620949395,
+        "std": 3.7598227588593,
+        "mean_abs": 2.6346243955036055
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 10.971600203434997,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.667084953892804
+          },
+          "middle": {
+            "epoch": 42,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.198702114006799,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.028370663730634585,
+            "selection_time_mae": 5.275711193295686
+          },
+          "chosen": {
+            "epoch": 47,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.031519686733652,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.027102945372462273,
+            "selection_time_mae": 5.122927633033642
+          },
+          "last": {
+            "epoch": 83,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 3.3758550671229277,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.020967583482464153,
+            "selection_time_mae": 5.5136644088647815
+          },
+          "phase_transitions": []
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 10.940926320864255,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 24,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.696463177059221,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.031124599108641796
+          },
+          "chosen": {
+            "epoch": 47,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.13644320147931,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.027433699335564266
+          },
+          "last": {
+            "epoch": 47,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.13644320147931,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.027433699335564266
+          },
+          "phase_transitions": []
+        }
+      ]
+    },
+    {
+      "job_id": "E301_AttentionLogConstructiveCascade__dev0",
+      "fold": "dev0",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.04218221295644705,
+        "score": 96.00588384313912,
+        "mae": [
+          20.316170972605804,
+          5.451584432286235
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03430596573749911,
+        "score": 96.38629195847653,
+        "mae": [
+          20.322572586713456,
+          4.368228847846634
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04463309510425597,
+        "score": 95.87883453417618,
+        "mae": [
+          20.111599685713596,
+          5.624886520438812
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "training": "constructive",
+        "link": "log",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 25,
+        "active_modules": 2,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "2f7581c401b8785b18f0ef743c42060fe9f8b2a309ef59f26700704666962828",
+      "curves_sha256": "3aaafeafb104521bcb97bb8ab02201f44248907463cd1c9297c9c16cd8e6cb3c",
+      "prediction_sha256": "88743f2b9a4b0130709b156df0aa1a34d6bfcc8ef012a15f52a797215ff38556",
+      "delta": -0.23844706102764235,
+      "Time_correction": {
+        "mean": -0.7857007509812853,
+        "std": 3.2387170844442097,
+        "mean_abs": 2.5040865731642676
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.123029042779873,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.909801815281082
+          },
+          "middle": {
+            "epoch": 31,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.089864087716842,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.1106122988793585,
+            "selection_time_mae": 5.670738118848718
+          },
+          "chosen": {
+            "epoch": 25,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.248362412306686,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.1170960118373235,
+            "selection_time_mae": 5.624886520438816
+          },
+          "last": {
+            "epoch": 61,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 3.5636885032705963,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.024155434634950426,
+            "selection_time_mae": 5.840950253186211
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 10.762470335940385,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.3628062241607242,
+              "selection_time_mae": 10.510673941461093
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 5.415484379064275,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04033056998418437,
+              "selection_time_mae": 6.287513562620301
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.248362412306686,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1170960118373235,
+              "selection_time_mae": 5.624886520438816
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.209663372042348,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.02745236208041509,
+              "selection_time_mae": 5.928851321501359
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 3.570349529113326,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.09565019690328175,
+              "selection_time_mae": 5.8548473850345335
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 3.5636885032705963,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.024155434634950426,
+              "selection_time_mae": 5.840950253186211
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.117784754306705,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 13,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 6.192016848041979,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.04543419334698807
+          },
+          "chosen": {
+            "epoch": 25,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.36822884784663,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.12003265659917485
+          },
+          "last": {
+            "epoch": 25,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.36822884784663,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.12003265659917485
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 10.844345979055182,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.3651040250604803
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.192016848041979,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04543419334698807
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.36822884784663,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12003265659917485
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E301_AttentionLogConstructiveCascade__dev1",
+      "fold": "dev1",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04184060900603895,
+        "score": 96.03670201163816,
+        "mae": [
+          20.08632081275903,
+          5.319951308387931
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.034957894247420455,
+        "score": 96.33326647353513,
+        "mae": [
+          20.58326984681991,
+          4.487808500422502
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.04276011052922716,
+        "score": 95.99882473378524,
+        "mae": [
+          19.817127129842564,
+          5.385698991389623
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "training": "constructive",
+        "link": "log",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 22,
+        "active_modules": 1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "b792178077737a5b752f172aa51111a57268c8191978380d7898c98777dd6c4e",
+      "curves_sha256": "65a5c99b3b3a472527e6786136f43b0fbe2c51b5b05c9aaafb1cea0496f23e15",
+      "prediction_sha256": "b66c12e1caf3f1dd4171949d574b093d95a8243ebdab869a2bd1d4c522e4e4cb",
+      "delta": -0.31480782365713367,
+      "Time_correction": {
+        "mean": -0.5915201432801278,
+        "std": 3.5216287319237223,
+        "mean_abs": 2.7095671851060628
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.560748596286313,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.415148875224679
+          },
+          "middle": {
+            "epoch": 29,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.26291343115057,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.1133029353287485,
+            "selection_time_mae": 5.561946450468644
+          },
+          "chosen": {
+            "epoch": 22,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 4.81442251514071,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.03169451177948051,
+            "selection_time_mae": 5.38569899138962
+          },
+          "last": {
+            "epoch": 58,
+            "phase": "warm",
+            "active_modules": 3,
+            "fit_time_mae": 3.6779464994163686,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.09409987678130467,
+            "selection_time_mae": 5.571026156691399
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.239056168884996,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.37514884273211163,
+              "selection_time_mae": 10.201778164053655
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.1708398073887905,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04740749092565642,
+              "selection_time_mae": 6.5036291975186105
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.381885259957656,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.11740549736552769,
+              "selection_time_mae": 5.6921467774569745
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.333839370338044,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.028422284457418654,
+              "selection_time_mae": 5.3885241694389014
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 3.932241396974874,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.10765685472223493,
+              "selection_time_mae": 5.493001172113833
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.314904166764537,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 11,
+            "phase": "warm",
+            "active_modules": 1,
+            "fit_time_mae": 5.189929274997021,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.1504403745586222
+          },
+          "chosen": {
+            "epoch": 22,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 4.487808500422504,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.03164781968701969
+          },
+          "last": {
+            "epoch": 22,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 4.487808500422504,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.03164781968701969
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 10.82340583647117,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.36928451332178985
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 5.14238047004641,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.037206190384247086
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E301_AttentionLogConstructiveCascade__dev2",
+      "fold": "dev2",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.04213584199092454,
+        "score": 96.0414694835565,
+        "mae": [
+          19.76921328725627,
+          5.372947308342509
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.03372538622031266,
+        "score": 96.40126088948408,
+        "mae": [
+          20.570412280790972,
+          4.32340049546079
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04560346669588186,
+        "score": 95.82121370748091,
+        "mae": [
+          20.465313495464855,
+          5.777411451605307
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "training": "constructive",
+        "link": "log",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 29,
+        "active_modules": 2,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "c3dc5af8dbea614254b1559a490473c47ad4c77be79ea61f3ff44b9f8f20f776",
+      "curves_sha256": "5839ec9798ad8dbac1fe4c31b804d040a7f58a9f267e808e1974e2b4362e14d7",
+      "prediction_sha256": "c1567e941fec1df2e0a7711760ac8d5a73f6485acf8948bacf235c7957164e89",
+      "delta": -0.27267056840510406,
+      "Time_correction": {
+        "mean": -0.02568105976363764,
+        "std": 3.2908516616804335,
+        "mean_abs": 2.5138232263977693
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 10.971600203434997,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.667084953892804
+          },
+          "middle": {
+            "epoch": 33,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.181153418408248,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.11545940488576889,
+            "selection_time_mae": 5.788217888065061
+          },
+          "chosen": {
+            "epoch": 29,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.237862782676704,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.11563993493715923,
+            "selection_time_mae": 5.777411451605313
+          },
+          "last": {
+            "epoch": 65,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 3.9327162487977017,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.025122315105464723,
+            "selection_time_mae": 6.371463776853699
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 10.917756812329477,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.36545632282892865,
+              "selection_time_mae": 10.664888804059457
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.069977637587988,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04353504648639096,
+              "selection_time_mae": 6.692323990239681
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.295448421384058,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1193406879901886,
+              "selection_time_mae": 5.813385255303867
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.316050400386633,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.028283693724208407,
+              "selection_time_mae": 6.095232652612658
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 3.6315769833935594,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.09800779405567381,
+              "selection_time_mae": 6.134207095377604
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 3.587768062791816,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.023859069993098576,
+              "selection_time_mae": 6.189418187965282
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 10.940926320864255,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 15,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 5.060506750332613,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.035009233450347725
+          },
+          "chosen": {
+            "epoch": 29,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.323400495460793,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.12017375298521736
+          },
+          "last": {
+            "epoch": 29,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.323400495460793,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.12017375298521736
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 10.514901362748466,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.3640012659809806
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.4468025158320845,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04754736376079646
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.341899129082486,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12213515490293503
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E302_PhysicalConstructiveControl__dev0",
+      "fold": "dev0",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.0411650835090568,
+        "score": 96.05674031550863,
+        "mae": [
+          20.316170972605804,
+          5.320131702038589
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03547375477314591,
+        "score": 96.32790250669419,
+        "mae": [
+          20.322572586713456,
+          4.516925135621894
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.043391286168868934,
+        "score": 95.94092498094552,
+        "mae": [
+          20.111599685713596,
+          5.4683875296047
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "constructive",
+        "link": "physical",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 65,
+        "active_modules": 3,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "51a97f672af7dcda2797f163c9e2bbeaa83fe413b53e345894ff2b6455ae5f44",
+      "curves_sha256": "e08abff1a3f022639f79f10b4f514f5f08705c1e72417991faa8c50d7bf4187f",
+      "prediction_sha256": "e0264a1b40a948dbbbe55232bd436632fcd611a264705893e399fb6718eff170",
+      "delta": -0.18759058865812506,
+      "Time_correction": {
+        "mean": -0.1227373931582968,
+        "std": 3.3574069235806876,
+        "mean_abs": 2.5036853524538096
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.501508709940962,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 11.951516741343623
+          },
+          "middle": {
+            "epoch": 51,
+            "phase": "warm",
+            "active_modules": 3,
+            "fit_time_mae": 4.4617644891989965,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.12201795395877627,
+            "selection_time_mae": 5.54247461056209
+          },
+          "chosen": {
+            "epoch": 65,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.348042412546831,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.030064412703116734,
+            "selection_time_mae": 5.468387529604705
+          },
+          "last": {
+            "epoch": 101,
+            "phase": "warm",
+            "active_modules": 5,
+            "fit_time_mae": 3.9161073314206765,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.10314072254631254,
+            "selection_time_mae": 5.54756055073879
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.446330456479934,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.37572209040323895,
+              "selection_time_mae": 11.853683872227766
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.106417267525301,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.042958790643347636,
+              "selection_time_mae": 6.6639582826476165
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 5.069334294289995,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.14212008814016977,
+              "selection_time_mae": 5.858563607795162
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.992253029864391,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03379977639350626,
+              "selection_time_mae": 5.804686474828747
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.481502262962979,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1236233181423611,
+              "selection_time_mae": 5.548984713143612
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.483612283116567,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.029245442607336573,
+              "selection_time_mae": 5.606267311019233
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.262630149321733,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.11658661978112327,
+              "selection_time_mae": 5.686389043984234
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.279191435331366,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.027547527104616165,
+              "selection_time_mae": 5.686315061611895
+            },
+            {
+              "epoch": 97,
+              "phase": "warm",
+              "active_modules": 5,
+              "fit_time_mae": 4.030985549402078,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.10953416095839606,
+              "selection_time_mae": 5.596530766698864
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.581311201290928,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 33,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 5.005158298789623,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.14025440541180698
+          },
+          "chosen": {
+            "epoch": 65,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.516925135621891,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.030117793347347866
+          },
+          "last": {
+            "epoch": 65,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.516925135621891,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.030117793347347866
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.523244671159434,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.3750841942700473
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.3435001301237595,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.044759427959268745
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 5.086006572605399,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.14408758011731235
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.955438853199448,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.032967941496859894
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.566849700685368,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12577634033831683
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.593217906176189,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.030140864578160374
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E302_PhysicalConstructiveControl__dev1",
+      "fold": "dev1",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04141093579645724,
+        "score": 96.05818567211725,
+        "mae": [
+          20.08632081275903,
+          5.265319203172552
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03428828718350692,
+        "score": 96.36674682673082,
+        "mae": [
+          20.58326984681991,
+          4.401845992151688
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03891071560858205,
+        "score": 96.1912944798175,
+        "mae": [
+          19.817127129842564,
+          4.900862023360546
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "constructive",
+        "link": "physical",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 86,
+        "active_modules": 4,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "cabb20da260082e67def825199c396dcbba52713f3a554a6bc3d89658019a806",
+      "curves_sha256": "44cd40fdec39f93b54b1ae1dc0020d9964865d7c5174352f9536c4bc795898a6",
+      "prediction_sha256": "419e008e62dc39d55d304263484838dd46d69577ebdddddfac2c0216a450d8de",
+      "delta": -0.2933241631780419,
+      "Time_correction": {
+        "mean": 0.35687451012889854,
+        "std": 3.301437047107989,
+        "mean_abs": 2.5148395777386128
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 12.05784854860749,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 10.811690680490686
+          },
+          "middle": {
+            "epoch": 61,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.80663026026588,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.030732007283303473,
+            "selection_time_mae": 5.204645304452204
+          },
+          "chosen": {
+            "epoch": 86,
+            "phase": "joint",
+            "active_modules": 4,
+            "fit_time_mae": 4.438490658522437,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.02877131953007645,
+            "selection_time_mae": 4.900862023360543
+          },
+          "last": {
+            "epoch": 122,
+            "phase": "warm",
+            "active_modules": 6,
+            "fit_time_mae": 4.021906742404366,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.10586308853493796,
+            "selection_time_mae": 4.985391093964065
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.985987562481595,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.38621249463823104,
+              "selection_time_mae": 10.702006293133278
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.672851763320631,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04603489405579037,
+              "selection_time_mae": 6.692032965983072
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 5.259813826010445,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.14567076994313133,
+              "selection_time_mae": 5.351883486864173
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 5.104350892599412,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.034134692408972316,
+              "selection_time_mae": 5.2259837951624775
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.66854732096842,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12669751958714592,
+              "selection_time_mae": 4.9794865432801165
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.80663026026588,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.030732007283303473,
+              "selection_time_mae": 5.204645304452204
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.43174161840399,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1241076687971751,
+              "selection_time_mae": 4.974174866446232
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.610914341177764,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.028863672994905047,
+              "selection_time_mae": 5.0486269669764425
+            },
+            {
+              "epoch": 97,
+              "phase": "warm",
+              "active_modules": 5,
+              "fit_time_mae": 4.22988853964347,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.11137829307052824,
+              "selection_time_mae": 5.027840372833694
+            },
+            {
+              "epoch": 109,
+              "phase": "joint",
+              "active_modules": 5,
+              "fit_time_mae": 4.332615641502221,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.02845488116145134,
+              "selection_time_mae": 5.040754476599652
+            },
+            {
+              "epoch": 121,
+              "phase": "warm",
+              "active_modules": 6,
+              "fit_time_mae": 4.044371530151035,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.10844131227996615,
+              "selection_time_mae": 4.989232762705042
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.783216259472194,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 43,
+            "phase": "joint",
+            "active_modules": 2,
+            "fit_time_mae": 5.139660354093265,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.03339013660495931
+          },
+          "chosen": {
+            "epoch": 86,
+            "phase": "joint",
+            "active_modules": 4,
+            "fit_time_mae": 4.401845992151686,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.0291266068816185
+          },
+          "last": {
+            "epoch": 86,
+            "phase": "joint",
+            "active_modules": 4,
+            "fit_time_mae": 4.401845992151686,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.0291266068816185
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.699334529144753,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.38134571638974274
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 5.963143805415489,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04089268940416249
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 5.051161081340494,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.14211842620914633
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 5.199431410850908,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03328332914547487
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.647695355153158,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1311902810226787
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.654275568721064,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.030920495533130386
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.4566838344928685,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12199447845870798
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.403456000634553,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.02872637523846193
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E302_PhysicalConstructiveControl__dev2",
+      "fold": "dev2",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03993289295575247,
+        "score": 96.1516169353151,
+        "mae": [
+          19.76921328725627,
+          5.092038501738077
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.03225884621218916,
+        "score": 96.47458788989026,
+        "mae": [
+          20.570412280790972,
+          4.13539850324297
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04129259937381389,
+        "score": 96.03675707358431,
+        "mae": [
+          20.465313495464855,
+          5.231276343084803
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "constructive",
+        "link": "physical",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 117,
+        "active_modules": 5,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "6384961b35ed4637fbf95dc1b43e5e26868fb6857495ba002781c740cdc59de3",
+      "curves_sha256": "f3d427bf75d155cd0fa0b62b767e4fdfc9885e3996f8c594624b9dc1c115379d",
+      "prediction_sha256": "62deec5dd8d9b1912dd5b27ad05aed62f32be9360268b76112a0101ff9eac7cc",
+      "delta": -0.1625231166464971,
+      "Time_correction": {
+        "mean": 0.03357867649706481,
+        "std": 3.0515554637214835,
+        "mean_abs": 2.295979565254996
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.3081410348906,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 11.082563435651252
+          },
+          "middle": {
+            "epoch": 72,
+            "phase": "joint",
+            "active_modules": 3,
+            "fit_time_mae": 4.659628974945539,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.03061660358475314,
+            "selection_time_mae": 5.420447639737779
+          },
+          "chosen": {
+            "epoch": 117,
+            "phase": "joint",
+            "active_modules": 5,
+            "fit_time_mae": 4.17688325621594,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.027482764174540836,
+            "selection_time_mae": 5.231276343084806
+          },
+          "last": {
+            "epoch": 144,
+            "phase": "joint",
+            "active_modules": 6,
+            "fit_time_mae": 4.077898098600438,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.028117022787531216,
+            "selection_time_mae": 5.524438845727893
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.278141264674604,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.3740278051959144,
+              "selection_time_mae": 11.054873430304044
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 6.7740068925799,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.043990434871779546,
+              "selection_time_mae": 7.099859623025646
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 5.0817834821446946,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.14517482866843542,
+              "selection_time_mae": 5.570655523133209
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 5.028622865975888,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.0337733274532689,
+              "selection_time_mae": 5.654328634411798
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.698087890256905,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.13546283708678353,
+              "selection_time_mae": 5.473992738300711
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.624118954517999,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.031070082758863766,
+              "selection_time_mae": 5.418642606602765
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.521698401239906,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12766209741433462,
+              "selection_time_mae": 5.3350242592649595
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.530048265691523,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.029908520273036428,
+              "selection_time_mae": 5.279869955309882
+            },
+            {
+              "epoch": 97,
+              "phase": "warm",
+              "active_modules": 5,
+              "fit_time_mae": 4.298632935587676,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12042290800147587,
+              "selection_time_mae": 5.243996193300993
+            },
+            {
+              "epoch": 109,
+              "phase": "joint",
+              "active_modules": 5,
+              "fit_time_mae": 4.294988471507613,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.02848184212214417,
+              "selection_time_mae": 5.329292957342617
+            },
+            {
+              "epoch": 121,
+              "phase": "warm",
+              "active_modules": 6,
+              "fit_time_mae": 4.168791767250831,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.11640558391809464,
+              "selection_time_mae": 5.329183227321458
+            },
+            {
+              "epoch": 133,
+              "phase": "joint",
+              "active_modules": 6,
+              "fit_time_mae": 4.571108653680868,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.027357960119843483,
+              "selection_time_mae": 5.645426466451894
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 11.297923411600882,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 59,
+            "phase": "warm",
+            "active_modules": 3,
+            "fit_time_mae": 4.575012763627551,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.12947086854414505
+          },
+          "chosen": {
+            "epoch": 117,
+            "phase": "joint",
+            "active_modules": 5,
+            "fit_time_mae": 4.135398503242975,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.026946965435689144
+          },
+          "last": {
+            "epoch": 117,
+            "phase": "joint",
+            "active_modules": 5,
+            "fit_time_mae": 4.135398503242975,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.026946965435689144
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 11.22593177798699,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.375718428329988
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 5.778722565238736,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.04114619100635702
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 5.054527375242546,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1468324905092066
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.9050760590854,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.032812458209016106
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.621073355418752,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.1314782601865855
+            },
+            {
+              "epoch": 61,
+              "phase": "joint",
+              "active_modules": 3,
+              "fit_time_mae": 4.611683248441543,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03065219030461528
+            },
+            {
+              "epoch": 73,
+              "phase": "warm",
+              "active_modules": 4,
+              "fit_time_mae": 4.446401257580239,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.12514067712155255
+            },
+            {
+              "epoch": 85,
+              "phase": "joint",
+              "active_modules": 4,
+              "fit_time_mae": 4.707002878562999,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.030029838735407047
+            },
+            {
+              "epoch": 97,
+              "phase": "warm",
+              "active_modules": 5,
+              "fit_time_mae": 4.226139025773236,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.11837629838423296
+            },
+            {
+              "epoch": 109,
+              "phase": "joint",
+              "active_modules": 5,
+              "fit_time_mae": 4.233989754021671,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.027732479640028694
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E303_OOFResidualConstructiveCascade__dev0",
+      "fold": "dev0",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03757200853650456,
+        "score": 96.23639406413623,
+        "mae": [
+          20.316170972605804,
+          4.855766506105707
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03646750158038862,
+        "score": 96.27821516633205,
+        "mae": [
+          20.322572586713456,
+          4.643460371623372
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.03935605955085943,
+        "score": 96.142686311846,
+        "mae": [
+          20.111599685713596,
+          4.959848030886557
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "constructive",
+        "link": "physical",
+        "origin": "residual",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 13,
+        "active_modules": 1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "5c958cf0bc226a5373f1d88bbf5292218393e933fba31079c9fca703f3787ed0",
+      "curves_sha256": "f4da154b135d7d8f1afceb1f7ffd4b5455aa581750e75eed8069b6aa55062510",
+      "prediction_sha256": "1c6d2777c34aea4d719413277ff7a79a3ef654c4e9fc77a6dd79d802fdcf162b",
+      "delta": -0.007936840030524195,
+      "Time_correction": {
+        "mean": -0.09071722483076479,
+        "std": 0.5288415169772479,
+        "mean_abs": 0.4100260948353175
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.639264018794911,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 4.989935768899486
+          },
+          "middle": {
+            "epoch": 25,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.495739734865191,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.7187005877494812,
+            "selection_time_mae": 5.029843061085388
+          },
+          "chosen": {
+            "epoch": 13,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 4.594468372544794,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.029756453923053212,
+            "selection_time_mae": 4.959848030886559
+          },
+          "last": {
+            "epoch": 49,
+            "phase": "warm",
+            "active_modules": 3,
+            "fit_time_mae": 4.289043157370314,
+            "fit_rows": 1100,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.6868767937024435,
+            "selection_time_mae": 5.116144407269237
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 4.63965065905292,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.7450092766020033,
+              "selection_time_mae": 4.987733194314625
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 4.594468372544794,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.029756453923053212,
+              "selection_time_mae": 4.959848030886559
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.495739734865191,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.7187005877494812,
+              "selection_time_mae": 5.029843061085388
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.467077398788612,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.02907934060527219,
+              "selection_time_mae": 5.061636966735304
+            },
+            {
+              "epoch": 49,
+              "phase": "warm",
+              "active_modules": 3,
+              "fit_time_mae": 4.289043157370314,
+              "fit_rows": 1100,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.6868767937024435,
+              "selection_time_mae": 5.116144407269237
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.693392584672359,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 7,
+            "phase": "warm",
+            "active_modules": 1,
+            "fit_time_mae": 4.682051502594203,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.7442719015208158
+          },
+          "chosen": {
+            "epoch": 13,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 4.643460371623382,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.03036306459795345
+          },
+          "last": {
+            "epoch": 13,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 4.643460371623382,
+            "fit_rows": 1376,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.03036306459795345
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 4.692620647814083,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.7458490783518011
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 4.643460371623382,
+              "fit_rows": 1376,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03036306459795345
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "E303_OOFResidualConstructiveCascade__dev1",
+      "fold": "dev1",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03792341830952188,
+        "score": 96.18499027043006,
+        "mae": [
+          20.58326984681991,
+          4.868515187155736
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03740581010435988,
+        "score": 96.2665397550286,
+        "mae": [
+          19.817127129842564,
+          4.711316955400861
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "constructive",
+        "link": "physical",
+        "origin": "residual",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 0,
+        "active_modules": 0,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "7e4f15989300038b3a36effaf420bea2505e8468de8bd16582f25409a91206fb",
+      "curves_sha256": "0cb789267f4926bb4642c10e5534a05596fcd0bf9bb3a57e141a0062a47b722e",
+      "prediction_sha256": "97551a2da6facf83e49744c0f72d9d56603287ad978e97b5bef9750f58cff2e9",
+      "delta": 0.0,
+      "Time_correction": {
+        "mean": 0.0,
+        "std": 0.0,
+        "mean_abs": 0.0
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.881478125298654,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 4.711316955400858
+          },
+          "middle": {
+            "epoch": 18,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 4.8078869945191745,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.03113653345240487,
+            "selection_time_mae": 4.759232072344029
+          },
+          "chosen": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.881478125298654,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 4.711316955400858
+          },
+          "last": {
+            "epoch": 36,
+            "phase": "warm",
+            "active_modules": 2,
+            "fit_time_mae": 4.741816761419477,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.7219349079661899,
+            "selection_time_mae": 4.8191362276891505
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 4.880339573401257,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.7393224173121982,
+              "selection_time_mae": 4.711549959942904
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 4.84089327052524,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03160759723848767,
+              "selection_time_mae": 4.740306339794379
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.769667253428538,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.723936398824056,
+              "selection_time_mae": 4.771366578759876
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.86851518715573,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.86851518715573,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "chosen": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.86851518715573,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "last": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.86851518715573,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "phase_transitions": []
+        }
+      ]
+    },
+    {
+      "job_id": "E303_OOFResidualConstructiveCascade__dev2",
+      "fold": "dev2",
+      "source_hash": "f2e484a13728d2c7a4a674b36a335a5807935a770518aca12d54f26cd6059eea",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673967270253577,
+        "score": 96.31127794797594,
+        "mae": [
+          19.76921328725627,
+          4.684855368476831
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.037572684573656874,
+        "score": 96.20889597181687,
+        "mae": [
+          20.570412280790972,
+          4.816602011327066
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.035602169957400225,
+        "score": 96.32127854440499,
+        "mae": [
+          20.465313495464855,
+          4.510367288205674
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "training": "constructive",
+        "link": "physical",
+        "origin": "residual",
+        "n_bins": 4,
+        "width": 32,
+        "stages": 6,
+        "warm_epochs": 12,
+        "corrective_epochs": 12,
+        "lr": 0.002,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 144,
+        "patience": 36,
+        "epochs": 6,
+        "active_modules": 1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_local_start_rebuilt": true,
+        "warm_only_newest_module": true,
+        "joint_corrective_physical_loss": true,
+        "previous_hidden_is_not_sample_time": true,
+        "no_PC_in_this_branch": true,
+        "full_GrowNet_or_Dream_RSI": false
+      },
+      "result_sha256": "016c09dfe36ace5547c0fd009a9de658a9c6e551c7479b464a6191c25e248a1d",
+      "curves_sha256": "b54da209fd1e03f6543c25e428899f3fb8e3b03061bdc6cfd89e69508f6b48bf",
+      "prediction_sha256": "04cb2e364d5eefeb75c46943fbcd001aa3e722d97b08f829fdcbc9fe71129928",
+      "delta": -0.0028621039856631114,
+      "Time_correction": {
+        "mean": -0.21004929048239104,
+        "std": 0.06322466647154636,
+        "mean_abs": 0.21004929048239104
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.847364049248364,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "selection_time_mae": 4.515222990611202
+          },
+          "middle": {
+            "epoch": 21,
+            "phase": "joint",
+            "active_modules": 1,
+            "fit_time_mae": 4.724207429615199,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.030815591000848346,
+            "selection_time_mae": 4.635059286404253
+          },
+          "chosen": {
+            "epoch": 6,
+            "phase": "warm",
+            "active_modules": 1,
+            "fit_time_mae": 4.841926905019326,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.7279694543944465,
+            "selection_time_mae": 4.510367288205674
+          },
+          "last": {
+            "epoch": 42,
+            "phase": "joint",
+            "active_modules": 2,
+            "fit_time_mae": 4.613279083934292,
+            "fit_rows": 1101,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.029995811482270558,
+            "selection_time_mae": 4.679660790774739
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 4.8471156378289875,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.7349065939585367,
+              "selection_time_mae": 4.513195542206977
+            },
+            {
+              "epoch": 13,
+              "phase": "joint",
+              "active_modules": 1,
+              "fit_time_mae": 4.793949288282705,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.03147224605911308,
+              "selection_time_mae": 4.572860184730981
+            },
+            {
+              "epoch": 25,
+              "phase": "warm",
+              "active_modules": 2,
+              "fit_time_mae": 4.714443589288721,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.7082029845979478,
+              "selection_time_mae": 4.609776092052677
+            },
+            {
+              "epoch": 37,
+              "phase": "joint",
+              "active_modules": 2,
+              "fit_time_mae": 4.6877206674186835,
+              "fit_rows": 1101,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.030497688386175368,
+              "selection_time_mae": 4.654064858384846
+            }
+          ]
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "phase": "base",
+            "active_modules": 0,
+            "fit_time_mae": 4.821572597220869,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false
+          },
+          "middle": {
+            "epoch": 3,
+            "phase": "warm",
+            "active_modules": 1,
+            "fit_time_mae": 4.819324691496137,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.739646543156017
+          },
+          "chosen": {
+            "epoch": 6,
+            "phase": "warm",
+            "active_modules": 1,
+            "fit_time_mae": 4.816602011327063,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.7419226277958263
+          },
+          "last": {
+            "epoch": 6,
+            "phase": "warm",
+            "active_modules": 1,
+            "fit_time_mae": 4.816602011327063,
+            "fit_rows": 1377,
+            "query_labels_used_for_fit": false,
+            "phase_training_loss": 0.7419226277958263
+          },
+          "phase_transitions": [
+            {
+              "epoch": 1,
+              "phase": "warm",
+              "active_modules": 1,
+              "fit_time_mae": 4.819995464060901,
+              "fit_rows": 1377,
+              "query_labels_used_for_fit": false,
+              "phase_training_loss": 0.7402761253443632
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exact_controls": [
+    {
+      "fold": "dev0",
+      "experiment": "E299_MLPLogConstructiveCascade",
+      "control": "E300_SameCapacityFlatLogControl",
+      "delta": 0.10356447367050237,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.10356447367050915,
+      "mean_absolute_output_motion": [
+        0.0,
+        2.535329234617369
+      ]
+    },
+    {
+      "fold": "dev0",
+      "experiment": "E299_MLPLogConstructiveCascade",
+      "control": "E301_AttentionLogConstructiveCascade",
+      "delta": 0.021315535345436842,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.021315535345443545,
+      "mean_absolute_output_motion": [
+        0.0,
+        2.5927193230572216
+      ]
+    },
+    {
+      "fold": "dev0",
+      "experiment": "E299_MLPLogConstructiveCascade",
+      "control": "E302_PhysicalConstructiveControl",
+      "delta": -0.02954093702408045,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.029540937024068875,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.6178833029958783
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E299_MLPLogConstructiveCascade",
+      "control": "E300_SameCapacityFlatLogControl",
+      "delta": 0.05844463536371336,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.058444635363720174,
+      "mean_absolute_output_motion": [
+        0.0,
+        2.0171103255693303
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E299_MLPLogConstructiveCascade",
+      "control": "E301_AttentionLogConstructiveCascade",
+      "delta": 0.030219440112304596,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.030219440112303972,
+      "mean_absolute_output_motion": [
+        0.0,
+        2.6758679345596668
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E299_MLPLogConstructiveCascade",
+      "control": "E302_PhysicalConstructiveControl",
+      "delta": 0.008735779633212815,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.00873577963321874,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.1645631124806959
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E299_MLPLogConstructiveCascade",
+      "control": "E300_SameCapacityFlatLogControl",
+      "delta": 0.16608412207689582,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.1660841220768948,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.7835007656452269
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E299_MLPLogConstructiveCascade",
+      "control": "E301_AttentionLogConstructiveCascade",
+      "delta": 0.1188058494792017,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.1188058494792029,
+      "mean_absolute_output_motion": [
+        0.0,
+        2.3250868098680364
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E299_MLPLogConstructiveCascade",
+      "control": "E302_PhysicalConstructiveControl",
+      "delta": 0.008658397720594735,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.00865839772059944,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.1858093960340632
+      ]
+    }
+  ],
+  "findings": [
+    "ConstructiveMLPLog beats its same-final-graph flatcontrol on all3 folds by.103564/.058445/.166084 localpoints. Training mechanism matters: constructive selected prefixes5/3/4 at112/62/95epochs, flat all6 at62/40/47. This is not equal per-parameter updates or identical selected capacity. Mechanism advantage is real paired local evidence, not a matchedW07 or official gain.",
+    "ConstructiveMLPLog still losesW07 .217132/.284588/.153865. OuterfitMAE4.15/4.51/4.21s versusquery5.40/5.24/5.07s. Flat later fit drops3.19/3.64/3.38 while innerselection deteriorates; bigger effective fit does not guarantee transfer. Retire unchanged sixstage/seed/epoch recipe, not all constructive learning ideas.",
+    "Attention cascade losesMLP3/3 by.021316/.030219/.118806 andW07 .238447/.314808/.272671. Later Attention fit improves with addedmodules but inner worsens. No evidence to deepen unchanged generic Attention. Log versusphysicalconstructive is mixed(-.029541/+.008736/+.008658); physicalarm still belowW07 .187591/.293324/.162523.",
+    "OOF residual constructive selects13/0/6 withW07 -.007937/0/-.002862. dev1epoch0is EXACT parent, no hidden median orfloat32shift. Laterfit residual learning worsensinnerselection; no robust candidate. Source contract fix happened before any scientific job.",
+    "Next independent origin comes from primary authorGitHub xRFM: alternating exactLaplaceKRR and average gradientouter-product numerical featuremetric, with exactfixedidentity anddiagonal controls. Unlike earlier marginal-likelihood kernels or NCA, targets determine iterative predictor-gradientgeometry. Directlog/physical andlawfulOOFresidual origins test targetcoordinates andlearnable remainingstructure. This customglobalRFM has no tree/adaptivebandwidth/fullpaperclaim; unknown effect."
+  ],
+  "limitations": {
+    "LOCAL_ONLY": true,
+    "reused_dev": true,
+    "no_untouched_confirm": true,
+    "official_scores_used": false,
+    "training_schedule_not_equal_parameter_updates": true,
+    "source_designed_by_Codex": true
+  }
+}
