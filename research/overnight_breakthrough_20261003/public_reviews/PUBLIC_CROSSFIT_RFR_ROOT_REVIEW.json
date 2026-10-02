@@ -1,0 +1,84 @@
+{
+  "schema": "compact_public_root_review_v1",
+  "source_review_sha256": "800c6c38374dd9275a8c4c21a0b6c594c4e3dccbd8154ff9868e4713d27ce915",
+  "metric_scope": "Repeated local development folds; not official score feedback",
+  "at": "2026-10-02T18:53:43.440577+00:00",
+  "root_scientific_review_completed": true,
+  "actual_unique_jobs": 12,
+  "all_source_hashes_saved_inference_and_metrics_audited": true,
+  "full_inner_64_trajectory_rebuilds": 3,
+  "all_trajectories_rebuilt": false,
+  "report_sha256": "e7f811fc40cabdfce349fb812f730dc172de054d84a7cc8d8c0c507d26ece207",
+  "audit_sha256": "30ca3b36e186a8b931894697c9eed5b77d66dce616565409a3d95ceea75a68cc",
+  "matched_outer_aggregates": [
+    {
+      "id": "RFR_absolute",
+      "mean_delta_vs_actual_strong": -2.767139031854858,
+      "fold_delta_vs_actual_strong": [
+        -2.6534144264733754,
+        -2.6305946399838973,
+        -3.017408029107301
+      ],
+      "selected_depths": [
+        11,
+        7,
+        50
+      ]
+    },
+    {
+      "id": "RFR_crossfit",
+      "mean_delta_vs_actual_strong": -2.856892550469709,
+      "fold_delta_vs_actual_strong": [
+        -2.7498471156903435,
+        -2.8308362213189326,
+        -2.9899943143998513
+      ],
+      "selected_depths": [
+        12,
+        6,
+        54
+      ]
+    }
+  ],
+  "actual_cross_minus_legacy": [
+    {
+      "fold": "dev0",
+      "cross_minus_actual_legacy_score": -0.09643268921696801,
+      "residual_correlation_iron_time": [
+        0.909931096925269,
+        0.8602315025932608
+      ]
+    },
+    {
+      "fold": "dev1",
+      "cross_minus_actual_legacy_score": -0.20024158133503533,
+      "residual_correlation_iron_time": [
+        0.9583908490473918,
+        0.9167023289318869
+      ]
+    },
+    {
+      "fold": "dev2",
+      "cross_minus_actual_legacy_score": 0.0274137147074498,
+      "residual_correlation_iron_time": [
+        0.9790489919640661,
+        0.968813276191195
+      ]
+    }
+  ],
+  "findings": [
+    "The original stationarity error and later duplicate metadata keys were implementation/protocol failures, not evidence of model ineffectiveness.",
+    "The repaired three complementary-head models complete 64 layers, change the function and satisfy their fixed-head risk check; all remain below the actual strong matched parent.",
+    "Dev0/dev1 prefer early 12/6 layers while later FIT improves and inner degrades. The current recipe has no evidence supporting a mechanical 128-layer extension.",
+    "Dev2 has a small advantage over the actual old RFR, yet still trails the strong parent by nearly three local points.",
+    "Complementary heads exclude their evaluated rows, while the shared representation repeatedly sees both FIT roles. This is not end-to-end honesty."
+  ],
+  "candidate_promoted": false,
+  "new_competition_export": false,
+  "decision": "Close this valid negative recipe; focus on the already selected deep continuation and inspect its actual training/deployment risk interface before a new mechanism.",
+  "development_folds_reused": true,
+  "outer_controller_reward": false,
+  "official_score_used_for_fit": false,
+  "original_confirmation_used": false,
+  "complete_old_trials_repeated": 0
+}
