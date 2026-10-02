@@ -137,3 +137,27 @@ def test_target_risk_fit_checkpoint_roundtrip(tmp_path):
     path=tmp_path/'risk.pt';torch.save({'weights':m.state_dict(),'state':state},path)
     m2,s2=load(path);q2,a2=evaluate(m2,s2,x[48:],p[48:],c[48:])
     assert np.array_equal(q,q2) and np.array_equal(a['risk'],a2['risk'])
+
+
+def test_common_error_specialist_exact_parent_fallback_and_roundtrip(tmp_path):
+    from model import fit_common_error,evaluate_common,save_common,load_common
+    rng=np.random.default_rng(31);x=rng.normal(size=(80,8));p=np.ones(80)*100;c=_components(p,x)
+    # Shared error not representable by choosing one component alone.
+    y=p*np.exp(.006*np.tanh(x[:,0]+.5*x[:,4]))
+    groups=[[0,1],[2,3],[4,5],[6,7]]
+    state=fit_common_error(x[:56],y[:56],p[:56],c[:56],groups)
+    q0,diag0=evaluate_common(state,x[56:],p[56:],c[56:],alpha=0.0)
+    q1,diag1=evaluate_common(state,x[56:],p[56:],c[56:],alpha=1.0)
+    assert np.array_equal(q0,p[56:]) and np.isfinite(q1).all()
+    assert np.max(np.abs(diag1['log_correction']))<=0.03+1e-12
+    path=tmp_path/'common.json';save_common(path,state);state2=load_common(path)
+    q2,diag2=evaluate_common(state2,x[56:],p[56:],c[56:],alpha=1.0)
+    assert np.array_equal(q1,q2) and np.array_equal(diag1['log_correction'],diag2['log_correction'])
+
+
+def test_common_error_alpha_selection_can_fallback_exactly():
+    from model import select_common_alpha
+    y=np.array([100.,100.,100.]);p=np.array([99.,101.,100.])
+    bad=np.array([80.,120.,100.])
+    a,meta=select_common_alpha(y,p,bad)
+    assert a==0.0 and meta['selected_wmape']==meta['parent_wmape']
