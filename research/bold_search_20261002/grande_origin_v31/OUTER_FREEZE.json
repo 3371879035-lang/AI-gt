@@ -1,0 +1,907 @@
+{
+  "selected": [
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev0",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev0",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev0",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "G_time_fixed_uniform",
+      "source_job": "inner_G_time_fixed_uniform_dev0",
+      "config": {
+        "id": "G_time_fixed_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "fixed_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "G_time_learned_uniform",
+      "source_job": "inner_G_time_learned_uniform_dev0",
+      "config": {
+        "id": "G_time_learned_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "G_time_learned_global",
+      "source_job": "inner_G_time_learned_global_dev0",
+      "config": {
+        "id": "G_time_learned_global",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_global",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "G_time_learned_leaf",
+      "source_job": "inner_G_time_learned_leaf_dev0",
+      "config": {
+        "id": "G_time_learned_leaf",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_leaf",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_fixed_uniform",
+      "source_job": "inner_G_direct_fixed_uniform_dev0",
+      "config": {
+        "id": "G_direct_fixed_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "fixed_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_learned_uniform",
+      "source_job": "inner_G_direct_learned_uniform_dev0",
+      "config": {
+        "id": "G_direct_learned_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_learned_global",
+      "source_job": "inner_G_direct_learned_global_dev0",
+      "config": {
+        "id": "G_direct_learned_global",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_global",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_learned_leaf",
+      "source_job": "inner_G_direct_learned_leaf_dev0",
+      "config": {
+        "id": "G_direct_learned_leaf",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_leaf",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev1",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev1",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev1",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "G_time_fixed_uniform",
+      "source_job": "inner_G_time_fixed_uniform_dev1",
+      "config": {
+        "id": "G_time_fixed_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "fixed_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "G_time_learned_uniform",
+      "source_job": "inner_G_time_learned_uniform_dev1",
+      "config": {
+        "id": "G_time_learned_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "G_time_learned_global",
+      "source_job": "inner_G_time_learned_global_dev1",
+      "config": {
+        "id": "G_time_learned_global",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_global",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "G_time_learned_leaf",
+      "source_job": "inner_G_time_learned_leaf_dev1",
+      "config": {
+        "id": "G_time_learned_leaf",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_leaf",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_fixed_uniform",
+      "source_job": "inner_G_direct_fixed_uniform_dev1",
+      "config": {
+        "id": "G_direct_fixed_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "fixed_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_learned_uniform",
+      "source_job": "inner_G_direct_learned_uniform_dev1",
+      "config": {
+        "id": "G_direct_learned_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_learned_global",
+      "source_job": "inner_G_direct_learned_global_dev1",
+      "config": {
+        "id": "G_direct_learned_global",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_global",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_learned_leaf",
+      "source_job": "inner_G_direct_learned_leaf_dev1",
+      "config": {
+        "id": "G_direct_learned_leaf",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_leaf",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "winner",
+      "source_job": "inner_G_time_fixed_uniform_dev2",
+      "config": {
+        "id": "G_time_fixed_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "fixed_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "previous_winner",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev2",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev2",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "G_time_fixed_uniform",
+      "source_job": "inner_G_time_fixed_uniform_dev2",
+      "config": {
+        "id": "G_time_fixed_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "fixed_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "G_time_learned_uniform",
+      "source_job": "inner_G_time_learned_uniform_dev2",
+      "config": {
+        "id": "G_time_learned_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "G_time_learned_global",
+      "source_job": "inner_G_time_learned_global_dev2",
+      "config": {
+        "id": "G_time_learned_global",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_global",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "G_time_learned_leaf",
+      "source_job": "inner_G_time_learned_leaf_dev2",
+      "config": {
+        "id": "G_time_learned_leaf",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_leaf",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_fixed_uniform",
+      "source_job": "inner_G_direct_fixed_uniform_dev2",
+      "config": {
+        "id": "G_direct_fixed_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "fixed_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_learned_uniform",
+      "source_job": "inner_G_direct_learned_uniform_dev2",
+      "config": {
+        "id": "G_direct_learned_uniform",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 80
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_learned_global",
+      "source_job": "inner_G_direct_learned_global_dev2",
+      "config": {
+        "id": "G_direct_learned_global",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_global",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "gradient_hard_tree",
+      "role": "G_direct_learned_leaf",
+      "source_job": "inner_G_direct_learned_leaf_dev2",
+      "config": {
+        "id": "G_direct_learned_leaf",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_leaf",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "steps": 80
+    }
+  ],
+  "source_hashes": {
+    "common.py": "5bfcba16fafb4f28e333af8dce4cf4dc6a6af94d91d26637092362248d932d67",
+    "router.py": "50772fca975aeb71537f39a00ccab3c393abd3b5f18cc09e6cea7c81b14ebc23",
+    "worker.py": "2a7668944051a9bef4c322f47ca35ff40dcbd43237c6479a2eb60314c59f0640",
+    "embedding_model.py": "bb7915865986bca5ae0a4af51b00b7142f9aa79ff090982a0d01ee6e597ea5bd",
+    "grande_model.py": "8727feaccca4bf189da33745a164bfb3f364a84ab1dd9f654d56eca645deca4a",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e"
+  },
+  "graph_and_epoch_frozen_before_outer": true,
+  "outer_worker_labels_absent": true
+}

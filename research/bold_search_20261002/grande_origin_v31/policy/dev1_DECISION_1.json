@@ -1,0 +1,90 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_E_direct_learned_periodic_attention_dev1",
+    "inner_E_direct_learned_periodic_attention_pc_dev1",
+    "inner_G_direct_fixed_uniform_dev1",
+    "inner_G_direct_learned_global_dev1",
+    "inner_G_direct_learned_uniform_dev1",
+    "inner_G_time_fixed_uniform_dev1",
+    "inner_G_time_learned_global_dev1",
+    "inner_G_time_learned_uniform_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.05042888365939408,
+    -0.0504288836593724,
+    -1.3624003198670442,
+    1.1728200282406418,
+    0.0,
+    -2.0551947299857494,
+    -1.1369851529644974,
+    -1.0317789420864047,
+    0.0,
+    0.13915140796703057,
+    -0.05042888365936957
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "G_time_learned_leaf",
+        "method": "gradient_hard_tree",
+        "origin": "time",
+        "mechanism": "learned_leaf",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "expected": 1.0215333772625057,
+      "uncertainty": 1.0240263421800286,
+      "ucb": 2.0455597194425343
+    },
+    {
+      "config": {
+        "id": "G_direct_learned_leaf",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_leaf",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "expected": -1.5136869708451803,
+      "uncertainty": 1.0174840144943105,
+      "ucb": -0.49620295635086986
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "G_time_learned_leaf"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

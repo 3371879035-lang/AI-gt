@@ -2,9 +2,10 @@
 import numpy as np
 from common import ROOT,read,write,sha
 registry=read(ROOT/'PHASES_REVIEWED.json')
-for name in ('retrieval_origin_v29','axial_origin_v30'):
+for name in ('retrieval_origin_v29','axial_origin_v30','grande_origin_v31'):
     phase=ROOT/name;feedback=read(phase/'FEEDBACK_REVIEW.json');curves=read(phase/'REPRESENTATIVE_CURVES_REVIEW.json')
     if not read(phase/'AUDIT_COMPLETED.json')['complete'] or not feedback['all_checks_passed'] or not curves['all_actual_FIT_trajectories_and_tensors_exact']:raise ValueError('Incomplete independent audit')
+    if feedback['status']=='complete_root_interpreted_no_promotion':continue
     results=[read(p) for p in sorted((phase/'results').glob('*/RESULT.json'))]
     if len(results)!=feedback['completed_unique_jobs'] or len(read(phase/'reviewed_jobs.json')['reviewed'])!=len(results):raise ValueError('Missing reviewed evidence')
     # Full artifacts were independently rebuilt; root also reads every new curve and full paired metric output.
@@ -27,13 +28,21 @@ for name in ('retrieval_origin_v29','axial_origin_v30'):
             'Prior unexplained driver exit remains unknown;22 finished jobs untouched and19 missing blind refits completed, no repeated training.',
             'Do not sweep key width, context size, seed or epochs to rescue this failed recipe.'
         ]
-    else:
+    elif name=='axial_origin_v30':
         interpretation=[
             'Actual per-feature alternating row/field attention, thinking state and PC energy changes were rebuilt exactly; no inactive-mechanism explanation.',
             'Inner-selected frozen winner mean vs actual strong local parent is negative near zero; the positive mean vs weaker T2 does not establish strong-parent gain.',
             'A diagnostic alternating Time role gains on one outer fold, but selecting that role after outer inspection is prohibited. No new candidate selected from it.',
             'Independent direct FIT and inner both remain weak, so not proven simply overfitting or solved by enlarging this same transformer.',
             'Do not sweep thinking-row counts, support sizes, layers, seeds or epochs; change the function class to independently tested hard gradient trees.'
+        ]
+    else:
+        interpretation=[
+            'Exact hard forward, declared surrogate gradients, actual selector/threshold/leaf and conditional weight changes were independently rebuilt from FIT.',
+            'Learning routes improves weak fixed direct controls, but independent direct FIT and inner remain weaker than strong T2/forest. Not proved solely overfitting.',
+            'All12 Time inner choices are0, and blind selected winner mean0 vs actual strong comes entirely from historical inherited models. No new gain.',
+            'Leaf-conditioned weights are not a reliable improvement over global weights on these reused folds. Do not rescue with treecount/depth/lr/seed/steps.',
+            'Change context representation to source-reviewed induced column attention, CLS row compression and separate ICL/QASSMax, with explicit matched controls.'
         ]
     review=dict(status='root_interpretation_complete_not_promoted',all_actual_artifacts_and_FIT_rebuilds_valid=True,
         reviewed_unique_jobs=len(results),matched_actual_outer_winners=outer['aggregates'],all_outer_diagnostic_role_metrics=outer['rows'],

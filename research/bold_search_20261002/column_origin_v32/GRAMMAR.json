@@ -1,0 +1,261 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "column_compression"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "column_compression"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "column_compression"
+  },
+  {
+    "id": "E_direct_learned_periodic_attention",
+    "method": "numerical_embedding",
+    "origin": "direct",
+    "representation": "learned_periodic",
+    "backbone": "attention",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "column_compression"
+  },
+  {
+    "id": "E_direct_learned_periodic_attention_pc",
+    "method": "numerical_embedding",
+    "origin": "direct",
+    "representation": "learned_periodic",
+    "backbone": "attention_pc",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_time_row_only",
+    "method": "column_compression",
+    "origin": "time",
+    "mechanism": "row_only",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_time_induced_column",
+    "method": "column_compression",
+    "origin": "time",
+    "mechanism": "induced_column",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_time_length_scaling",
+    "method": "column_compression",
+    "origin": "time",
+    "mechanism": "length_scaling",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_time_query_scaling",
+    "method": "column_compression",
+    "origin": "time",
+    "mechanism": "query_scaling",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_time_query_scaling_pc",
+    "method": "column_compression",
+    "origin": "time",
+    "mechanism": "query_scaling_pc",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_direct_row_only",
+    "method": "column_compression",
+    "origin": "direct",
+    "mechanism": "row_only",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_direct_induced_column",
+    "method": "column_compression",
+    "origin": "direct",
+    "mechanism": "induced_column",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_direct_length_scaling",
+    "method": "column_compression",
+    "origin": "direct",
+    "mechanism": "length_scaling",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_direct_query_scaling",
+    "method": "column_compression",
+    "origin": "direct",
+    "mechanism": "query_scaling",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  },
+  {
+    "id": "C_direct_query_scaling_pc",
+    "method": "column_compression",
+    "origin": "direct",
+    "mechanism": "query_scaling_pc",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "column_compression"
+  }
+]

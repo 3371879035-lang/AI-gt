@@ -1,0 +1,68 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_E_direct_learned_periodic_attention_dev0",
+    "inner_E_direct_learned_periodic_attention_pc_dev0",
+    "inner_G_direct_fixed_uniform_dev0",
+    "inner_G_direct_learned_global_dev0",
+    "inner_G_direct_learned_uniform_dev0",
+    "inner_G_time_fixed_uniform_dev0",
+    "inner_G_time_learned_global_dev0",
+    "inner_G_time_learned_leaf_dev0",
+    "inner_G_time_learned_uniform_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.02434157623357697,
+    -0.024341576233549978,
+    -1.25640195894687,
+    1.1643032924231262,
+    0.0,
+    -2.2756828987525184,
+    -1.2828787281827165,
+    -1.0354112846613548,
+    -0.9954892104676394,
+    0.06775709029018594,
+    -0.024341576233548157
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "G_direct_learned_leaf",
+        "method": "gradient_hard_tree",
+        "origin": "direct",
+        "mechanism": "learned_leaf",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.01,
+        "trees": 32,
+        "depth": 3,
+        "line": "gradient_hard_tree"
+      },
+      "expected": -2.3249158981151843,
+      "uncertainty": 0.36112347452527144,
+      "ucb": -1.963792423589913
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "G_direct_learned_leaf"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
