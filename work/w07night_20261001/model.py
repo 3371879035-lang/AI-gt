@@ -208,15 +208,16 @@ def fit_common_error(x,y,parent,components,groups):
     return state
 
 
-def evaluate_common(state,x,parent,components,alpha=1.0):
+def evaluate_common(state,x,parent,components,alpha=None):
+    if alpha is None:alpha=float(state.get('alpha',1.0))
     if float(alpha) not in COMMON_ALPHAS:raise ValueError('Unsupported common-error alpha')
-    p=np.asarray(parent,float);a,_=_common_features(x,components,p,state)
+    p=np.asarray(parent,float);a,_=_common_features(x,components,p,state['groups'],state)
     beta=np.asarray(state['beta'],float);z=np.column_stack([np.ones(len(a)),a])
     if beta.shape!=(z.shape[1],):raise ValueError('Bad common-error beta')
     corr=np.clip(z@beta,-float(state.get('clip',COMMON_CLIP)),float(state.get('clip',COMMON_CLIP)))
     candidate=p*np.exp(corr);pred=p+float(alpha)*(candidate-p)
     if not np.isfinite(pred).all() or (pred<=0).any():raise ValueError('Invalid common-error prediction')
-    return pred,{'log_correction':corr,'candidate':candidate}
+    return pred,{'log_correction':corr,'correction':corr,'candidate':candidate}
 
 
 def _wmape(y,p):
@@ -241,4 +242,21 @@ def save_common(path,state):
 def load_common(path):
     state=json.loads(Path(path).read_text(encoding='utf-8'))
     if state.get('family')!='w07_common_error_specialist_g04' or 'beta' not in state:raise ValueError('Bad common-error checkpoint')
+    return state
+
+
+def fit_common(x,y,parent,components,groups,config=None,stop=None):
+    """Compatibility wrapper for the pre-existing g04 contract test.
+    The research arm uses fit_common_error + explicit inner-stop alpha selection;
+    this wrapper expresses the same mechanism in one call.
+    """
+    cfg={} if config is None else dict(config)
+    state=fit_common_error(x,y,parent,components,groups)
+    if 'correction_cap' in cfg:state['clip']=float(cfg['correction_cap'])
+    alpha=1.0;meta=None
+    if stop is not None:
+        sx,sy,sp,sc=stop
+        candidate,_=evaluate_common(state,sx,sp,sc,alpha=1.0)
+        alpha,meta=select_common_alpha(sy,sp,candidate)
+    state['alpha']=float(alpha);state['alpha_selection']=meta
     return state
