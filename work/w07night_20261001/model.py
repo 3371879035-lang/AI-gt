@@ -260,3 +260,66 @@ def fit_common(x,y,parent,components,groups,config=None,stop=None):
         alpha,meta=select_common_alpha(sy,sp,candidate)
     state['alpha']=float(alpha);state['alpha_selection']=meta
     return state
+
+
+# g05 matched R09-style transfer: learn correction on paired B anchor, then
+# add the frozen paired correction to the matched pc0 prediction with weight 1.
+TRANSFER_MAX_EPOCHS=100
+TRANSFER_MIN_EPOCHS=20
+TRANSFER_PATIENCE=15
+TRANSFER_MIN_DELTA=1e-6
+
+class R09TransferResidual(nn.Module):
+    def __init__(self,d,seed):
+        super().__init__()
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(int(seed)+1000003)
+            self.net=nn.Sequential(nn.Linear(d,16,dtype=torch.double),nn.GELU(),
+                nn.Linear(16,8,dtype=torch.double),nn.GELU(),nn.Linear(8,1,dtype=torch.double))
+            nn.init.zeros_(self.net[-1].weight);nn.init.zeros_(self.net[-1].bias)
+    def forward(self,x):return self.net(x).squeeze(1)
+
+def _transfer_predict(model,state,x,anchor):
+    x=np.asarray(x,float);a=np.asarray(anchor,float)
+    c=np.asarray(state['center'],float);q=np.asarray(state['scale'],float)
+    z=torch.tensor(np.clip((x-c)/q,-8,8),dtype=torch.double)
+    model.eval()
+    with torch.no_grad():d=(float(state['gain'])*model(z)).clamp(-5,5).cpu().numpy()
+    p=a*np.exp(d)
+    return p,d
+
+def fit_transfer(x,y,anchor,seed,stop=None,epochs=None):
+    x=np.asarray(x,float);y=np.asarray(y,float);a=np.asarray(anchor,float)
+    if x.ndim!=2 or y.shape!=(len(x),) or a.shape!=(len(x),) or (y<=0).any() or (a<=0).any():raise ValueError('Bad transfer arrays')
+    torch.set_num_threads(1);center=x.mean(0);scale=np.maximum(x.std(0),1e-6);gain=.1*max(float(np.log(y).std()),1e-6)
+    m=R09TransferResidual(x.shape[1],seed).double()
+    st={'family':'g05_matched_r09_transfer','feature_count':x.shape[1],'seed':int(seed),'center':center.tolist(),'scale':scale.tolist(),'gain':gain,'width':16,'transfer_weight':1.0}
+    z=torch.tensor(np.clip((x-center)/scale,-8,8),dtype=torch.double);ta=torch.tensor(a,dtype=torch.double);ty=torch.tensor(y,dtype=torch.double)
+    opt=torch.optim.AdamW(m.parameters(),lr=.001,weight_decay=.003);mean=float(y.mean());best=float('inf');sel=0;stale=0;curve=[]
+    if stop is not None:
+        sx,sy,sa=map(lambda v:np.asarray(v,float),stop);p,_=_transfer_predict(m,st,sx,sa);best=float(np.abs(p-sy).mean()/mean);curve=[{'epoch':0,'paired_stop_normalized_mae':best}]
+    limit=TRANSFER_MAX_EPOCHS if epochs is None else int(epochs);rng=np.random.default_rng(int(seed));done=0
+    for ep in range(1,limit+1):
+        done=ep;m.train();order=rng.permutation(len(x));tot=0.
+        for j in range(0,len(order),256):
+            ids=order[j:j+256];pred=ta[ids]*torch.exp((gain*m(z[ids])).clamp(-5,5));loss=torch.abs(pred-ty[ids]).mean()/mean
+            opt.zero_grad(set_to_none=True);loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),5.);opt.step();tot+=float(loss.detach())*len(ids)
+        if stop is not None:
+            p,_=_transfer_predict(m,st,sx,sa);score=float(np.abs(p-sy).mean()/mean);curve.append({'epoch':ep,'fit_normalized_mae':tot/len(x),'paired_stop_normalized_mae':score})
+            if score<best-TRANSFER_MIN_DELTA:best=score;sel=ep;stale=0
+            else:stale+=1
+            if ep>=TRANSFER_MIN_EPOCHS and stale>=TRANSFER_PATIENCE:break
+    st.update(selected_epochs=int(sel if stop is not None else limit),executed_epochs=int(done),curve=curve,parameters=int(sum(v.numel() for v in m.parameters())))
+    return m,st
+
+def evaluate_transfer(model,state,x,paired_anchor,current_parent):
+    a=np.asarray(paired_anchor,float);p=np.asarray(current_parent,float)
+    paired,d=_transfer_predict(model,state,x,a);corr=paired-a;out=p+corr
+    if a.shape!=p.shape or not np.isfinite(out).all() or (out<=0).any():raise ValueError('Invalid transfer prediction')
+    return out,{'paired_prediction':paired,'additive_correction':corr,'log_correction':d}
+
+def save_transfer(path,model,state):torch.save({'weights':model.state_dict(),'state':state},path)
+def load_transfer(path):
+    z=torch.load(path,map_location='cpu',weights_only=False);st=z['state']
+    if st.get('family')!='g05_matched_r09_transfer':raise ValueError('Bad transfer checkpoint')
+    m=R09TransferResidual(int(st['feature_count']),int(st['seed'])).double();m.load_state_dict(z['weights']);m.eval();return m,st
