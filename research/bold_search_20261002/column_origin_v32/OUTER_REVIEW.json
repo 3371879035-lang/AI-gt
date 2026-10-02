@@ -1,0 +1,1781 @@
+{
+  "status": "complete_local_diagnostic",
+  "rows": [
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "winner",
+      "source_job": "inner_C_time_query_scaling_pc_dev0",
+      "config": {
+        "id": "C_time_query_scaling_pc",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "query_scaling_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 160,
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03751661108251467,
+        "score": 96.23916393683574
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": 0.004241603780755554,
+      "job_id": "outer_C_time_query_scaling_pc_dev0",
+      "delta_vs_same_recipe_control": 0.004241603780755554,
+      "delta_vs_actual_previous_winner": 0.0019719479669930706
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev0",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_T_actual_T2_dev0",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": -0.0022696558137624834
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "column_compression"
+      },
+      "steps": 12,
+      "metrics": {
+        "wmape_iron": 0.037633563746005676,
+        "wmape_time": 0.03762259647661933,
+        "score": 96.23719198886874
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": 0.0022696558137624834,
+      "job_id": "outer_T_magnitude_dual_dev0",
+      "delta_vs_same_recipe_control": 0.0022696558137624834,
+      "delta_vs_actual_previous_winner": 0.0
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev0",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "column_compression"
+      },
+      "steps": 120,
+      "metrics": {
+        "wmape_iron": 0.04013080338720342,
+        "wmape_time": 0.04386292605162283,
+        "score": 95.8003135280587
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": -0.4346088049962873,
+      "job_id": "outer_E_direct_learned_periodic_attention_dev0",
+      "delta_vs_same_recipe_control": -0.4346088049962873,
+      "delta_vs_actual_previous_winner": -0.4368784608100498
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev0",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "column_compression"
+      },
+      "steps": 120,
+      "metrics": {
+        "wmape_iron": 0.039542009083819926,
+        "wmape_time": 0.04401677076391605,
+        "score": 95.8220610076132
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": -0.41286132544178145,
+      "job_id": "outer_E_direct_learned_periodic_attention_pc_dev0",
+      "delta_vs_same_recipe_control": -0.41286132544178145,
+      "delta_vs_actual_previous_winner": -0.41513098125554393
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_time_row_only",
+      "source_job": "inner_C_time_row_only_dev0",
+      "config": {
+        "id": "C_time_row_only",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "row_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 160,
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03754891274161799,
+        "score": 96.23754885388057
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": 0.0026265208255864536,
+      "job_id": "outer_C_time_row_only_dev0",
+      "delta_vs_same_recipe_control": 0.0026265208255864536,
+      "delta_vs_actual_previous_winner": 0.00035686501182397024
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_time_induced_column",
+      "source_job": "inner_C_time_induced_column_dev0",
+      "config": {
+        "id": "C_time_induced_column",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "induced_column",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 160,
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03758086665739902,
+        "score": 96.23595115809152
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": 0.0010288250365420026,
+      "job_id": "outer_C_time_induced_column_dev0",
+      "delta_vs_same_recipe_control": 0.0010288250365420026,
+      "delta_vs_actual_previous_winner": -0.0012408307772204807
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_time_length_scaling",
+      "source_job": "inner_C_time_length_scaling_dev0",
+      "config": {
+        "id": "C_time_length_scaling",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "length_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 160,
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.037634741548055274,
+        "score": 96.2332574135587
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": -0.0016649194962781166,
+      "job_id": "outer_C_time_length_scaling_dev0",
+      "delta_vs_same_recipe_control": -0.0016649194962781166,
+      "delta_vs_actual_previous_winner": -0.0039345753100406
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_time_query_scaling",
+      "source_job": "inner_C_time_query_scaling_dev0",
+      "config": {
+        "id": "C_time_query_scaling",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "query_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 160,
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.037636920696767606,
+        "score": 96.23314845612309
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": -0.0017738769318924597,
+      "job_id": "outer_C_time_query_scaling_dev0",
+      "delta_vs_same_recipe_control": -0.0017738769318924597,
+      "delta_vs_actual_previous_winner": -0.004043532745654943
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_time_query_scaling_pc",
+      "source_job": "inner_C_time_query_scaling_pc_dev0",
+      "config": {
+        "id": "C_time_query_scaling_pc",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "query_scaling_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 160,
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03751661108251467,
+        "score": 96.23916393683574
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": 0.004241603780755554,
+      "job_id": "outer_C_time_query_scaling_pc_dev0",
+      "delta_vs_same_recipe_control": 0.004241603780755554,
+      "delta_vs_actual_previous_winner": 0.0019719479669930706
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_direct_row_only",
+      "source_job": "inner_C_direct_row_only_dev0",
+      "config": {
+        "id": "C_direct_row_only",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "row_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.06257777128361963,
+        "wmape_time": 0.09758105201486403,
+        "score": 91.99205883507582
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": -4.242863497979158,
+      "job_id": "outer_C_direct_row_only_dev0",
+      "delta_vs_same_recipe_control": -4.242863497979158,
+      "delta_vs_actual_previous_winner": -4.245133153792921
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_direct_induced_column",
+      "source_job": "inner_C_direct_induced_column_dev0",
+      "config": {
+        "id": "C_direct_induced_column",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "induced_column",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.07201585309281,
+        "wmape_time": 0.10521191709509678,
+        "score": 91.13861149060466
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": -5.096310842450322,
+      "job_id": "outer_C_direct_induced_column_dev0",
+      "delta_vs_same_recipe_control": -5.096310842450322,
+      "delta_vs_actual_previous_winner": -5.098580498264084
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_direct_length_scaling",
+      "source_job": "inner_C_direct_length_scaling_dev0",
+      "config": {
+        "id": "C_direct_length_scaling",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "length_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.06227084718680934,
+        "wmape_time": 0.09037804398760563,
+        "score": 92.36755544127925
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": -3.867366891775731,
+      "job_id": "outer_C_direct_length_scaling_dev0",
+      "delta_vs_same_recipe_control": -3.867366891775731,
+      "delta_vs_actual_previous_winner": -3.8696365475894936
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_direct_query_scaling",
+      "source_job": "inner_C_direct_query_scaling_dev0",
+      "config": {
+        "id": "C_direct_query_scaling",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "query_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.06268452212317654,
+        "wmape_time": 0.0912107897599926,
+        "score": 92.30523440584155
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": -3.929687927213436,
+      "job_id": "outer_C_direct_query_scaling_dev0",
+      "delta_vs_same_recipe_control": -3.929687927213436,
+      "delta_vs_actual_previous_winner": -3.9319575830271987
+    },
+    {
+      "fold": "dev0",
+      "line": "column_compression",
+      "role": "C_direct_query_scaling_pc",
+      "source_job": "inner_C_direct_query_scaling_pc_dev0",
+      "config": {
+        "id": "C_direct_query_scaling_pc",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "query_scaling_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.061807679343968726,
+        "wmape_time": 0.08942208745175681,
+        "score": 92.43851166021372
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03760144315812966,
+        "score": 96.23492233305498
+      },
+      "delta_vs_T2": -3.7964106728412617,
+      "job_id": "outer_C_direct_query_scaling_pc_dev0",
+      "delta_vs_same_recipe_control": -3.7964106728412617,
+      "delta_vs_actual_previous_winner": -3.798680328655024
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "column_compression"
+      },
+      "steps": 4,
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0356987213672227,
+        "score": 96.34379639357897
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": 0.002585034912044648,
+      "job_id": "outer_T_magnitude_time_dev1",
+      "delta_vs_same_recipe_control": 0.002585034912044648,
+      "delta_vs_actual_previous_winner": 0.0
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev1",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_T_actual_T2_dev1",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": -0.002585034912044648
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "column_compression"
+      },
+      "steps": 4,
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0356987213672227,
+        "score": 96.34379639357897
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": 0.002585034912044648,
+      "job_id": "outer_T_magnitude_time_dev1",
+      "delta_vs_same_recipe_control": 0.002585034912044648,
+      "delta_vs_actual_previous_winner": 0.0
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev1",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "column_compression"
+      },
+      "steps": 120,
+      "metrics": {
+        "wmape_iron": 0.04319606891634291,
+        "wmape_time": 0.04863637250984414,
+        "score": 95.40837792869064
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": -0.9328334299762844,
+      "job_id": "outer_E_direct_learned_periodic_attention_dev1",
+      "delta_vs_same_recipe_control": -0.9328334299762844,
+      "delta_vs_actual_previous_winner": -0.935418464888329
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev1",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "column_compression"
+      },
+      "steps": 120,
+      "metrics": {
+        "wmape_iron": 0.04102320375767916,
+        "wmape_time": 0.04680242883775929,
+        "score": 95.60871837022808
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": -0.7324929884388496,
+      "job_id": "outer_E_direct_learned_periodic_attention_pc_dev1",
+      "delta_vs_same_recipe_control": -0.7324929884388496,
+      "delta_vs_actual_previous_winner": -0.7350780233508942
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_time_row_only",
+      "source_job": "inner_C_time_row_only_dev1",
+      "config": {
+        "id": "C_time_row_only",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "row_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_C_time_row_only_dev1",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": -0.002585034912044648
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_time_induced_column",
+      "source_job": "inner_C_time_induced_column_dev1",
+      "config": {
+        "id": "C_time_induced_column",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "induced_column",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_C_time_induced_column_dev1",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": -0.002585034912044648
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_time_length_scaling",
+      "source_job": "inner_C_time_length_scaling_dev1",
+      "config": {
+        "id": "C_time_length_scaling",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "length_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_C_time_length_scaling_dev1",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": -0.002585034912044648
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_time_query_scaling",
+      "source_job": "inner_C_time_query_scaling_dev1",
+      "config": {
+        "id": "C_time_query_scaling",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "query_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_C_time_query_scaling_dev1",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": -0.002585034912044648
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_time_query_scaling_pc",
+      "source_job": "inner_C_time_query_scaling_pc_dev1",
+      "config": {
+        "id": "C_time_query_scaling_pc",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "query_scaling_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_C_time_query_scaling_pc_dev1",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": -0.002585034912044648
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_direct_row_only",
+      "source_job": "inner_C_direct_row_only_dev1",
+      "config": {
+        "id": "C_direct_row_only",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "row_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.07357728822619412,
+        "wmape_time": 0.10269512838810921,
+        "score": 91.18637916928483
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": -5.154832189382091,
+      "job_id": "outer_C_direct_row_only_dev1",
+      "delta_vs_same_recipe_control": -5.154832189382091,
+      "delta_vs_actual_previous_winner": -5.157417224294136
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_direct_induced_column",
+      "source_job": "inner_C_direct_induced_column_dev1",
+      "config": {
+        "id": "C_direct_induced_column",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "induced_column",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.06659108824817296,
+        "wmape_time": 0.10241222392640822,
+        "score": 91.54983439127093
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": -4.7913769673959905,
+      "job_id": "outer_C_direct_induced_column_dev1",
+      "delta_vs_same_recipe_control": -4.7913769673959905,
+      "delta_vs_actual_previous_winner": -4.793962002308035
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_direct_length_scaling",
+      "source_job": "inner_C_direct_length_scaling_dev1",
+      "config": {
+        "id": "C_direct_length_scaling",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "length_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.063034061884406,
+        "wmape_time": 0.08681787094434333,
+        "score": 92.50740335856253
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": -3.8338080001043977,
+      "job_id": "outer_C_direct_length_scaling_dev1",
+      "delta_vs_same_recipe_control": -3.8338080001043977,
+      "delta_vs_actual_previous_winner": -3.8363930350164424
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_direct_query_scaling",
+      "source_job": "inner_C_direct_query_scaling_dev1",
+      "config": {
+        "id": "C_direct_query_scaling",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "query_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.06432994748483471,
+        "wmape_time": 0.0876172828066137,
+        "score": 92.40263848542757
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": -3.9385728732393517,
+      "job_id": "outer_C_direct_query_scaling_dev1",
+      "delta_vs_same_recipe_control": -3.9385728732393517,
+      "delta_vs_actual_previous_winner": -3.9411579081513963
+    },
+    {
+      "fold": "dev1",
+      "line": "column_compression",
+      "role": "C_direct_query_scaling_pc",
+      "source_job": "inner_C_direct_query_scaling_pc_dev1",
+      "config": {
+        "id": "C_direct_query_scaling_pc",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "query_scaling_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.06907616964239328,
+        "wmape_time": 0.08654658826297539,
+        "score": 92.21886210473157
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03575042206546361,
+        "score": 96.34121135866692
+      },
+      "delta_vs_T2": -4.122349253935354,
+      "job_id": "outer_C_direct_query_scaling_pc_dev1",
+      "delta_vs_same_recipe_control": -4.122349253935354,
+      "delta_vs_actual_previous_winner": -4.124934288847399
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "winner",
+      "source_job": "inner_C_time_length_scaling_dev2",
+      "config": {
+        "id": "C_time_length_scaling",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "length_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036864334462446864,
+        "score": 96.30504485998038
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": -0.00623556070101472,
+      "job_id": "outer_C_time_length_scaling_dev2",
+      "delta_vs_same_recipe_control": -0.00623556070101472,
+      "delta_vs_actual_previous_winner": -0.00623556070101472
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_T_actual_T2_dev2",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": 0.0
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "previous_winner",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_T_actual_T2_dev2",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": 0.0
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "E_direct_learned_periodic_attention",
+      "source_job": "inner_E_direct_learned_periodic_attention_dev2",
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "column_compression"
+      },
+      "steps": 120,
+      "metrics": {
+        "wmape_iron": 0.0409256423213833,
+        "wmape_time": 0.052351375885647325,
+        "score": 95.33614908964847
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": -0.9751313310329266,
+      "job_id": "outer_E_direct_learned_periodic_attention_dev2",
+      "delta_vs_same_recipe_control": -0.9751313310329266,
+      "delta_vs_actual_previous_winner": -0.9751313310329266
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "E_direct_learned_periodic_attention_pc",
+      "source_job": "inner_E_direct_learned_periodic_attention_pc_dev2",
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "column_compression"
+      },
+      "steps": 120,
+      "metrics": {
+        "wmape_iron": 0.04018261669009204,
+        "wmape_time": 0.045865522523468975,
+        "score": 95.69759303932194
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": -0.6136873813594548,
+      "job_id": "outer_E_direct_learned_periodic_attention_pc_dev2",
+      "delta_vs_same_recipe_control": -0.6136873813594548,
+      "delta_vs_actual_previous_winner": -0.6136873813594548
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_time_row_only",
+      "source_job": "inner_C_time_row_only_dev2",
+      "config": {
+        "id": "C_time_row_only",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "row_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_C_time_row_only_dev2",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": 0.0
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_time_induced_column",
+      "source_job": "inner_C_time_induced_column_dev2",
+      "config": {
+        "id": "C_time_induced_column",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "induced_column",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_C_time_induced_column_dev2",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": 0.0
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_time_length_scaling",
+      "source_job": "inner_C_time_length_scaling_dev2",
+      "config": {
+        "id": "C_time_length_scaling",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "length_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036864334462446864,
+        "score": 96.30504485998038
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": -0.00623556070101472,
+      "job_id": "outer_C_time_length_scaling_dev2",
+      "delta_vs_same_recipe_control": -0.00623556070101472,
+      "delta_vs_actual_previous_winner": -0.00623556070101472
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_time_query_scaling",
+      "source_job": "inner_C_time_query_scaling_dev2",
+      "config": {
+        "id": "C_time_query_scaling",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "query_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_C_time_query_scaling_dev2",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": 0.0
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_time_query_scaling_pc",
+      "source_job": "inner_C_time_query_scaling_pc_dev2",
+      "config": {
+        "id": "C_time_query_scaling_pc",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "query_scaling_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 0,
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": 0.0,
+      "job_id": "outer_C_time_query_scaling_pc_dev2",
+      "delta_vs_same_recipe_control": 0.0,
+      "delta_vs_actual_previous_winner": 0.0
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_direct_row_only",
+      "source_job": "inner_C_direct_row_only_dev2",
+      "config": {
+        "id": "C_direct_row_only",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "row_only",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.07352121473432568,
+        "wmape_time": 0.10744799591364361,
+        "score": 90.95153946760153
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": -5.359740953079864,
+      "job_id": "outer_C_direct_row_only_dev2",
+      "delta_vs_same_recipe_control": -5.359740953079864,
+      "delta_vs_actual_previous_winner": -5.359740953079864
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_direct_induced_column",
+      "source_job": "inner_C_direct_induced_column_dev2",
+      "config": {
+        "id": "C_direct_induced_column",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "induced_column",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.06714689767946343,
+        "wmape_time": 0.13719537851143346,
+        "score": 89.78288619045516
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": -6.52839423022624,
+      "job_id": "outer_C_direct_induced_column_dev2",
+      "delta_vs_same_recipe_control": -6.52839423022624,
+      "delta_vs_actual_previous_winner": -6.52839423022624
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_direct_length_scaling",
+      "source_job": "inner_C_direct_length_scaling_dev2",
+      "config": {
+        "id": "C_direct_length_scaling",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "length_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.06984743323096747,
+        "wmape_time": 0.13535259640803843,
+        "score": 89.7399985180497
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": -6.571281902631696,
+      "job_id": "outer_C_direct_length_scaling_dev2",
+      "delta_vs_same_recipe_control": -6.571281902631696,
+      "delta_vs_actual_previous_winner": -6.571281902631696
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_direct_query_scaling",
+      "source_job": "inner_C_direct_query_scaling_dev2",
+      "config": {
+        "id": "C_direct_query_scaling",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "query_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.07536000106445348,
+        "wmape_time": 0.13303703143815676,
+        "score": 89.58014837486948
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": -6.731132045811918,
+      "job_id": "outer_C_direct_query_scaling_dev2",
+      "delta_vs_same_recipe_control": -6.731132045811918,
+      "delta_vs_actual_previous_winner": -6.731132045811918
+    },
+    {
+      "fold": "dev2",
+      "line": "column_compression",
+      "role": "C_direct_query_scaling_pc",
+      "source_job": "inner_C_direct_query_scaling_pc_dev2",
+      "config": {
+        "id": "C_direct_query_scaling_pc",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "query_scaling_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "steps": 320,
+      "metrics": {
+        "wmape_iron": 0.07171859129495343,
+        "wmape_time": 0.12470827706425033,
+        "score": 90.1786565820398
+      },
+      "matched_local_T2": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03673962324842636,
+        "score": 96.3112804206814
+      },
+      "delta_vs_T2": -6.132623838641592,
+      "job_id": "outer_C_direct_query_scaling_pc_dev2",
+      "delta_vs_same_recipe_control": -6.132623838641592,
+      "delta_vs_actual_previous_winner": -6.132623838641592
+    }
+  ],
+  "aggregates": [
+    {
+      "line": "column_compression",
+      "mean_delta_vs_T2": 0.00019702599726182748,
+      "mean_delta_vs_own_control": 0.00019702599726182748,
+      "fold_deltas_vs_T2": [
+        0.004241603780755554,
+        0.002585034912044648,
+        -0.00623556070101472
+      ],
+      "source_jobs": [
+        "inner_C_time_query_scaling_pc_dev0",
+        "inner_T_magnitude_time_dev1",
+        "inner_C_time_length_scaling_dev2"
+      ],
+      "mean_delta_vs_actual_previous_winner": -0.001421204244673883,
+      "fold_deltas_vs_actual_previous_winner": [
+        0.0019719479669930706,
+        0.0,
+        -0.00623556070101472
+      ]
+    }
+  ],
+  "actual_T2_controls_byte_exact": true,
+  "reused_development_folds": true,
+  "official_score_used": false,
+  "query_labels_not_used_in_refit": true,
+  "original_confirmation_used": false
+}

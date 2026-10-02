@@ -1,0 +1,162 @@
+{
+  "status": "finite_driver_active_dynamic_training_queue",
+  "created": "2026-10-02T14:50:33.728391+08:00",
+  "source_written": true,
+  "engineering_checks_complete": true,
+  "independent_freeze_complete": true,
+  "training_started": true,
+  "actual_official_score": null,
+  "primary_sources": [
+    "https://github.com/aigc-apps/AMFormer",
+    "https://arxiv.org/html/2402.02334v1",
+    "https://raw.githubusercontent.com/aigc-apps/AMFormer/main/models/AM_Former.py",
+    "https://raw.githubusercontent.com/aigc-apps/AMFormer/main/models/Attention/blocks.py"
+  ],
+  "inspected_primary_sections": "Paper4.1eq2-4/4.2prompt queries; author Transformer33-75 and MemoryBlock279-394.",
+  "actual_negative_ancestors": [
+    {
+      "phase": "axial_origin_v30",
+      "review_sha256": "d0095bc7fce1d5beb6c39ec24b5c08b22965f56209d157ae882a78d1541ab142",
+      "strong_comparison": [
+        {
+          "line": "axial_context",
+          "mean_delta_vs_T2": 0.0015220090774003363,
+          "mean_delta_vs_own_control": 0.0015220090774003363,
+          "fold_deltas_vs_T2": [
+            0.0021576014170108238,
+            0.002585034912044648,
+            -0.00017660909685446313
+          ],
+          "source_jobs": [
+            "inner_A_time_alternating_thinking_dev0",
+            "inner_T_magnitude_time_dev1",
+            "inner_A_time_alternating_thinking_pc_dev2"
+          ],
+          "mean_delta_vs_actual_previous_winner": -9.622116453537426e-05,
+          "fold_deltas_vs_actual_previous_winner": [
+            -0.00011205439675165962,
+            0.0,
+            -0.00017660909685446313
+          ]
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "phase": "grande_origin_v31",
+      "review_sha256": "c6f03823ba577ea6900aab40ba71540bc10e6bb93fd81d8a7169edfae2a6af40",
+      "strong_comparison": [
+        {
+          "line": "gradient_hard_tree",
+          "mean_delta_vs_T2": 0.0016182302419357104,
+          "mean_delta_vs_own_control": 0.0016182302419357104,
+          "fold_deltas_vs_T2": [
+            0.0022696558137624834,
+            0.002585034912044648,
+            0.0
+          ],
+          "source_jobs": [
+            "inner_T_magnitude_dual_dev0",
+            "inner_T_magnitude_time_dev1",
+            "inner_G_time_fixed_uniform_dev2"
+          ],
+          "mean_delta_vs_actual_previous_winner": 0.0,
+          "fold_deltas_vs_actual_previous_winner": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "promoted": false
+    }
+  ],
+  "hypothesis": "Change the intra-row feature function class to learned sparse additive and log/exponential multiplicative attention. No claim that previous failure is caused by missing multiplication.",
+  "author_source_difference": [
+    "Paper log(ReLU(x)+epsilon), while current author MemoryBlock uses log(ReLU(x)+1). Declare the selected algebra rather than silently treating them as identical.",
+    "Current author top-k branch gathers projected values and learns grouped gather coefficients, rather than exactly paper masked softmax weighted aggregation.",
+    "Current author code338/388-390 uses global x.min()/x.max() across the batch before exp. Direct adoption would make prediction depend on other query rows and the zero-range case needs handling.",
+    "Independent adaptation must avoid query-batch min/max. Use explicitly bounded per-row log/exponential arithmetic, record saturation, test analytical behavior and gradients."
+  ],
+  "narrow_homology": {
+    "searched_directories": [
+      "research/bold_search_20261002",
+      "research/afternoon_dream_20261001",
+      "research/evening_dream_20261001",
+      "research/aggressive_origin_20261002"
+    ],
+    "search_terms": [
+      "AMFormer",
+      "multiplicative attention",
+      "arithmetic attention",
+      "log-scaled embeddings",
+      "log/ReLU"
+    ],
+    "result": "No matching learned sparse log/exponential attention implementation found in this limited search.",
+    "known_related": "Actual ProductAugmented/T2, bilinear interaction and tensor functions already exist. Do not rename fixed explicit pair coordinates as new arithmetic attention.",
+    "entire_project_novelty_claim": false
+  },
+  "proposed_controls": [
+    "Same allocation/init/update budget two additive streams vs additive plus multiplicative stream isolates arithmetic from simply adding a branch.",
+    "Data-conditioned queries vs learned shared prompt queries with identical feature count and fixed sparse top-k isolates prompt routing.",
+    "Learned additive/multiplicative interaction with optional same-aux numeric-PC, evaluated by actual own-inner feedback only.",
+    "Raw22 independent direct dual and lawful row-excluded FIT OOF Time-only output offset; actual T2/forest and exact V28 neural controls."
+  ],
+  "required_engineering_checks": [
+    "Positive log/exponential forward/inverse and exact tiny weighted-geometric algebra; finite outputs and actual gradients.",
+    "Top-k mask support/probability mass and tie behavior; query/support label roles are not conflated with prompt feature indices.",
+    "Per-row fusion has no query-batch min/max/statistics; grouping/permutation inference within declared numeric tolerance.",
+    "FIT preprocessing only; direct NaN parent slots ignored; Time initial parent and oldIron exact.",
+    "Actual same-init/exposure controls, model save/load, own-inner freeze and label-blind refit gates before metric truth."
+  ],
+  "limitations": [
+    "Architecture inspiration only, not author complete implementation or full paper performance.",
+    "No external weights, data, synthetic prior training or online inference.",
+    "Official96.53 is a requested goal, never a fit/epoch/policy reward or calibrated prediction.",
+    "All local development folds are reused; original689 remains sealed; noise floor uncalibrated.",
+    "No result or submission candidate exists for this proposed line."
+  ],
+  "engineering_checks": {
+    "passed": true,
+    "tests": 17,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 2.11110209999606
+  },
+  "source_sha256": "1e236933643a9ac24ccbf70c6352201b4962133b7aa64143b4f8db2754f9872d",
+  "method": "D:\\AI+钢铁\\research\\bold_search_20261002\\arithmetic_attention_v33\\METHOD.md",
+  "finite_modes": [
+    "data_additive",
+    "data_product",
+    "prompt_additive",
+    "prompt_product",
+    "prompt_product_pc"
+  ],
+  "pre_official_training_repair": "Standalone test import path repaired before official data/freeze; no model-effect evidence affected.",
+  "engineering_tests": {
+    "passed": true,
+    "tests": 33,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 3.7222960999934003,
+    "scope": "tiny engineering isolation/numerical/replay checks, not competition scores"
+  },
+  "actual_FIT_gate": "D:\\AI+钢铁\\research\\bold_search_20261002\\arithmetic_origin_v33\\ACTUAL_PRE_FREEZE_GATE.json",
+  "actual_FIT_gate_sha256": "b074902a4d771a6d5437af1d5a97e57483fc8443676ec4fd0cf7b8238499f39c",
+  "session_sha256": "bbb30f07f1655b956a62f35cf028f99ca8a38b0ba25c81d4bb0445023068ea85",
+  "official_score_predicted": null,
+  "driver_identity": {
+    "pid": 14580,
+    "created": 1790924636.7428608,
+    "exe": "D:\\python\\python.exe",
+    "cmdline": [
+      "D:\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "D:\\AI+钢铁\\research\\bold_search_20261002\\arithmetic_origin_v33\\controller.py",
+      "run"
+    ]
+  },
+  "completed": false
+}

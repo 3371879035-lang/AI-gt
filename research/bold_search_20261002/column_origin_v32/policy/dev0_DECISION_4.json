@@ -1,0 +1,73 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_C_direct_induced_column_dev0",
+    "inner_C_direct_length_scaling_dev0",
+    "inner_C_direct_query_scaling_pc_dev0",
+    "inner_C_direct_row_only_dev0",
+    "inner_C_time_induced_column_dev0",
+    "inner_C_time_length_scaling_dev0",
+    "inner_C_time_query_scaling_dev0",
+    "inner_C_time_query_scaling_pc_dev0",
+    "inner_C_time_row_only_dev0",
+    "inner_E_direct_learned_periodic_attention_dev0",
+    "inner_E_direct_learned_periodic_attention_pc_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.04648183833694804,
+    -0.04648183833697171,
+    -1.8520983981597434,
+    1.6746015778085792,
+    0.0,
+    -2.4402202114674787,
+    -1.841942184007334,
+    -1.5573827709834567,
+    -2.094393303004448,
+    0.6544491326138586,
+    0.13101498201421383,
+    -0.0464818383369537
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "C_direct_query_scaling",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "query_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "expected": -4.085937216175065,
+      "uncertainty": 0.31039630930461487,
+      "ucb": -3.77554090687045
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "C_direct_query_scaling"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

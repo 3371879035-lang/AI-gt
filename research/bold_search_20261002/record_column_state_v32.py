@@ -33,7 +33,7 @@ scout=read(ROOT/'GITHUB_METHOD_SCOUT_20261002.json')
 for r in scout['authors_repositories']:
     if r['name']=='GRANDE':
         r['actual_status']='V31 completed39inner+35blind; complete FIT trajectories rebuilt exactly and root-reviewed; no strong-parent gain or new submission.'
-    if r['name'] in ('NanoTabICL','TabICLv2'):
+    if r['name'] in ('NanoTabICL','TabICLv2','TabICL'):
         r['actual_status']='V32 small independent column-compression/ICL/QASSMax/PC adaptation,30 checks+6 actual FIT paired gates, frozen finite CPU driver; no external weights/data/prior training, no official gain established.'
 write(ROOT/'GITHUB_METHOD_SCOUT_20261002.json',scout)
 tail=(ROOT/'SUPERVISOR.txt').read_text(encoding='utf8').split('监督本对话',1)[1]

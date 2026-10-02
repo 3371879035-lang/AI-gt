@@ -1,0 +1,121 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_C_direct_induced_column_dev1",
+    "inner_C_direct_length_scaling_dev1",
+    "inner_C_direct_row_only_dev1",
+    "inner_C_time_induced_column_dev1",
+    "inner_C_time_length_scaling_dev1",
+    "inner_C_time_query_scaling_pc_dev1",
+    "inner_C_time_row_only_dev1",
+    "inner_E_direct_learned_periodic_attention_dev1",
+    "inner_E_direct_learned_periodic_attention_pc_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.11701852453741936,
+    -0.11701852453743423,
+    -1.8927584263011366,
+    1.4463323770022178,
+    0.0,
+    -1.661724186289451,
+    -1.3718336993997542,
+    -1.7178570595828924,
+    -2.051311808497469,
+    1.1543184149031425,
+    0.32940752476149,
+    -0.11701852453744219
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "C_time_query_scaling",
+        "method": "column_compression",
+        "origin": "time",
+        "mechanism": "query_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "expected": -0.956035005107547,
+      "uncertainty": 0.4459674686315809,
+      "ucb": -0.5100675364759661
+    },
+    {
+      "config": {
+        "id": "C_direct_query_scaling_pc",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "query_scaling_pc",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "expected": -3.1408073935077585,
+      "uncertainty": 0.3619039828366895,
+      "ucb": -2.778903410671069
+    },
+    {
+      "config": {
+        "id": "C_direct_query_scaling",
+        "method": "column_compression",
+        "origin": "direct",
+        "mechanism": "query_scaling",
+        "max_steps": 320,
+        "checkpoints": [
+          0,
+          80,
+          160,
+          320
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "context_size": 96,
+        "query_batch": 32,
+        "evaluation_panels": 2,
+        "line": "column_compression"
+      },
+      "expected": -4.2951258084109005,
+      "uncertainty": 0.5216879532655614,
+      "ucb": -3.773437855145339
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "C_time_query_scaling"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
