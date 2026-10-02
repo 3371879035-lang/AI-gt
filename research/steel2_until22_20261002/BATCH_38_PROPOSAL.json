@@ -1,0 +1,37 @@
+{
+  "time": "2026-10-02T10:25:50.972783+00:00",
+  "batch": 38,
+  "jobs": 8,
+  "source_hash": "74012a16a2866c52da99d43ad8d036a63e42d8235b60669a8d0111f32ea01bec",
+  "status": "tested frozen latent-attribution learning pilots; effect unknown",
+  "feedback_sha256": "4aac3674fba5f27bffe3ce73d73b5f0dc226741c98a72ab63383aa3b36a5f913",
+  "selected_policy": "stall_escape",
+  "rationale": "Observed-input jointPC actually learns reconstruction, moves both states and lowers energy, but all eight fail matching W07. PC/no-inference training effects mixed across the two reused folds; unmasked fit/query Time errors remain about5.6-7.3s. Do not rotate K/masks/reconstruction/energy weights or seeds. New hypothesis directly learns sparse nonoverlapping task representations via latent-input Jacobian supervision rather than reconstruction fidelity or Gaussian compression.",
+  "mechanism": "From-scratch 2x256 SiLU MLP or two-block field Attention uses all21 numerical fields and fit-only nominal spout. Sixteen tanh latent units feed an additive learned normalized-log Time correction to a fixed current-fit ridge trend. Positive exponential link, physical Time L1 divided by current-fit Time std. A TANGOS-inspired penalty adds .01 mean numerical-Jacobian L1 sum and .02 mean off-diagonal absolute cosine of latent Jacobians. Eight sampled latent units and32 actual current-fit rows per minibatch approximate this penalty, with exact per-example derivatives and differentiable second-order updates. No input corruption/reconstruction or PC in this batch; Attention retains a new learning opportunity.",
+  "controls": [
+    "E357 latent-Jacobian-specialized MLP versus E358 same initialized MLP and exact fit batches/unit draws with no gradient penalty in objective.",
+    "E359 latent-Jacobian-specialized field Attention versus E360 same initialized task-only Attention. The controls compute attribution diagnostics but contribute zero attribution gradient.",
+    "All four have identical current-fit ridge initializer within backbone pair, physical risk, capacity and epoch selection. Gradient penalties change learning rather than fixed parameter rotation. Initialization itself is not a learned basis or champion gain."
+  ],
+  "historical_difference": "Earlier AGOP accumulates output gradients to relearn an input kernel metric; this penalizes per-example hidden-unit Jacobians inside neural optimization. Earlier VIB constrains stochastic latent distribution; reconstructionPC constrains observation decoding; neither directly trains latent gradient specialization/cosine diversity. No claim complete paper implementation, locally orthogonal physical mechanisms or arbitrary autonomous source rewriting.",
+  "architecture_ideas_only": [
+    "https://arxiv.org/abs/2303.05506",
+    "https://arxiv.org/html/2303.05506v1",
+    "https://github.com/alanjeffares/TANGOS"
+  ],
+  "paper_attribution": "Jeffares et al., ICLR2023, specialization L1 and absolute-cosine latent attributions. Independently written custom physical-risk adaptation with nominal derivatives excluded and bounded row/unit subsampling. No external datasets, pretrained weights, source code downloads or execution.",
+  "external_code_weights_data_downloaded": false,
+  "fit_boundary": "Current-fit input preprocessing/category dictionary/logtarget centers/scales/ridge trend/physical risk/attribution rows/labels only. Outer fixed refit rebuilds every statistic and initializer on its own fit. Inner TimeMAE checkpoint including0, not outer query or official score. Nominal onehot block used in task, excluded from continuous-feature derivatives. No warm deployment teacher/OOF calibration/labels in memory or query gradients. Deployed Iron exact matching parent; parent Time unused for learning.",
+  "diagnostics": "Actual latent numerical-Jacobian L1, pair cosine, gradient norm, top3 attribution fraction and head norm measure specialization and possible scaling compensation; do not infer generalization solely from smaller penalty. Physical fit/query gap and matching task-only controls decide. No K-step ablation claimed because no inference in this batch. No unchanged penalty/seed/unit/count grid follows a clear negative; existing dev0/dev1 reused, not unseen worlds or untouched confirmation.",
+  "tests_passed": 8,
+  "tests_seconds": 1.913,
+  "tests_sha256": "6553957a14debc808bdf9a88c2b94bd300c8939e0f52d18d97ab74b5cdd90e77",
+  "engineering": "Exact orthogonal/parallel attribution penalties, zero-Jacobian finite backward, per-example numeric-only analytic Jacobian, second-order weight gradcheck, actual MLP/Attention latent/head gradients and learning, matching initialized task-only control, query/parent isolation, bitwise reload, inner-label fit trajectory isolation/current-fit refit, nominal label renaming/zero initializer, budget/cancellation. Engineering success is not accuracy.",
+  "resource": "Eight priority pilots four arms x two existing folds; same verified daemon, dynamic1.8GB estimate/actualRSS/worker1thread/reserve5GB/CPUheadroom. OtherAI files/processes untouched.",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "source_designed_by_Codex": true
+}
