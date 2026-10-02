@@ -161,3 +161,20 @@ def test_common_error_alpha_selection_can_fallback_exactly():
     bad=np.array([80.,120.,100.])
     a,meta=select_common_alpha(y,p,bad)
     assert a==0.0 and meta['selected_wmape']==meta['parent_wmape']
+
+
+def test_r09_transfer_exact_zero_and_roundtrip(tmp_path):
+    import inspect
+    from model import R09TransferResidual,fit_transfer,evaluate_transfer,save_transfer,load_transfer
+    rng=np.random.default_rng(41);x=rng.normal(size=(72,8));anchor=np.ones(72)*98.;parent=np.ones(72)*100.
+    y=anchor*np.exp(.02*np.tanh(x[:,0]))
+    m0=R09TransferResidual(8,41).double()
+    state0={'family':'g05_matched_r09_transfer','feature_count':8,'seed':41,'center':x.mean(0).tolist(),'scale':np.maximum(x.std(0),1e-6).tolist(),'gain':.01,'width':16,'transfer_weight':1.0}
+    q0,d0=evaluate_transfer(m0,state0,x[:8],anchor[:8],parent[:8])
+    assert np.array_equal(q0,parent[:8]) and np.all(d0['additive_correction']==0)
+    assert 'target' not in inspect.signature(evaluate_transfer).parameters
+    m,st=fit_transfer(x[:56],y[:56],anchor[:56],41,epochs=2)
+    q,_=evaluate_transfer(m,st,x[56:],anchor[56:],parent[56:])
+    path=tmp_path/'r09.pt';save_transfer(path,m,st);m2,st2=load_transfer(path)
+    q2,_=evaluate_transfer(m2,st2,x[56:],anchor[56:],parent[56:])
+    assert np.array_equal(q,q2) and np.isfinite(q).all()
