@@ -136,6 +136,26 @@ def model_task(folder,parents,fold,arm,out):
     groups=[[names.index(n) for n in g] for g in GROUPS];session=read(HERE/'SESSION.json');cfg=session['arms'][arm]
     dest=Path(out)/fold/arm;dest.mkdir(parents=True,exist_ok=True);records=[];preds=[]
     parent=pack['w07_valid'];bm=metric(y[va],parent)
+    if arm=='common':
+        from model import fit_common_error,evaluate_common,select_common_alpha,save_common,load_common
+        inner_state=fit_common_error(x[it],y[it,1],pack['w07_inner_train'][:,1],pack['w07_components_inner_train'],groups)
+        inner_candidate,inner_diag=evaluate_common(inner_state,x[st],pack['w07_inner_stop'][:,1],pack['w07_components_inner_stop'],alpha=1.0)
+        alpha,alpha_meta=select_common_alpha(y[st,1],pack['w07_inner_stop'][:,1],inner_candidate)
+        full_state=fit_common_error(x[tr],y[tr,1],pack['w07_train'][:,1],pack['w07_components_train'],groups)
+        raw,diag=evaluate_common(full_state,x[va],parent[:,1],pack['w07_components_valid'],alpha=1.0)
+        final,_=evaluate_common(full_state,x[va],parent[:,1],pack['w07_components_valid'],alpha=alpha)
+        pred=compose(parent,final);cm=metric(y[va],pred);rawm=metric(y[va],compose(parent,raw))
+        ck=dest/'common.json';save_common(ck,full_state);loaded=load_common(ck);q,_=evaluate_common(loaded,x[va],parent[:,1],pack['w07_components_valid'],alpha=alpha)
+        if not np.array_equal(q,final):raise AssertionError('Common-error checkpoint roundtrip mismatch')
+        np.savez_compressed(dest/'ensemble.npz',valid=va,parent=parent,pred=pred,raw_time=raw,y=y[va],correction=diag['log_correction'])
+        rec={'seed':None,'selected_alpha':alpha,'alpha_selection':alpha_meta,'delta':cm['score']-bm['score'],
+             'raw_metrics':rawm,'checkpoint_sha256':sha(ck),'roundtrip_exact':True,'parameters':full_state['parameters'],
+             'correction_mae':float(np.abs(diag['log_correction']).mean()),'correction_max_abs':float(np.abs(diag['log_correction']).max())}
+        write(dest/'REPORT.json',{'status':'completed','arm':arm,'fold':fold,'parent_metrics':bm,'metrics':cm,'delta':cm['score']-bm['score'],
+             'workers':[rec],'seconds':time.monotonic()-start,'parent_context':m['key'],'parent_kind':'W07b-family nested refit proxy, not original scored weights',
+             'calibration_shift':pack['shift_valid'],'inner_calibration_shift':pack['shift_inner_stop'],'official_score_used_for_fit':False,
+             'test_data_read':False,'submission_created':False,'scope':'Deterministic low-capacity W07b common-error specialist with inner-stop shrinkage and exact-parent alpha=0 fallback.'})
+        print('FIT_COMPLETE',arm,fold,'alpha',alpha,rec['delta'],flush=True);return
     for seed in session['candidate_seeds']:
         guard();_,inner=fit(x[it],y[it,1],pack['w07_inner_train'][:,1],pack['w07_components_inner_train'],groups,cfg,seed,stop=(x[st],y[st,1],pack['w07_inner_stop'][:,1],pack['w07_components_inner_stop']))
         net,state=fit(x[tr],y[tr,1],pack['w07_train'][:,1],pack['w07_components_train'],groups,cfg,seed,epochs=inner['selected_epochs'])
@@ -164,11 +184,20 @@ def smoke(folder,fold,out):
     # Synthetic component geometry exactly reconstructs p under frozen weights.
     d1=.01*np.tanh(x[tr,0]);d2=.01*np.tanh(x[tr,1]);d3=-(.35*d1+.15*d2)/.5
     comp=p[:,None]*(1+np.column_stack([d1,d2,d3]));cv=np.tile(float(np.median(y[tr,1])),(8,3))
-    session=read(HERE/'SESSION.json');cfg=session['arms'].get('rpc3',{'attention':True,'steps':3,'aux':.01})
-    net,state=fit(x[tr],y[tr,1],p,comp,groups,cfg,26100101,epochs=2)
-    dest=Path(out);dest.mkdir(parents=True,exist_ok=True);f=dest/'smoke.pt';torch.save({'weights':net.state_dict(),'state':state},f)
-    pv=np.full(8,float(np.median(y[tr,1])));q,_=evaluate(net,state,x[va],pv,cv);m2,s2=load(f);q2,_=evaluate(m2,s2,x[va],pv,cv);assert np.array_equal(q,q2)
-    write(dest/'SMOKE.json',{'status':'completed','actual_training_rows':64,'epochs':2,'query_rows':8,'checkpoint_roundtrip_exact':True,'parent_context':m['key'],'w07_member_count':len(c['members']),'scope':'Engineering smoke, not a scored candidate'})
+    session=read(HERE/'SESSION.json');dest=Path(out);dest.mkdir(parents=True,exist_ok=True)
+    pv=np.full(8,float(np.median(y[tr,1])))
+    if 'common' in session['arms']:
+        from model import fit_common_error,evaluate_common,save_common,load_common
+        state=fit_common_error(x[tr],y[tr,1],p,comp,groups);f=dest/'smoke_common.json';save_common(f,state)
+        q,_=evaluate_common(state,x[va],pv,cv,alpha=1.0);state2=load_common(f);q2,_=evaluate_common(state2,x[va],pv,cv,alpha=1.0);assert np.array_equal(q,q2)
+        epochs=0
+    else:
+        cfg=session['arms'].get('rpc3',{'attention':True,'steps':3,'aux':.01})
+        net,state=fit(x[tr],y[tr,1],p,comp,groups,cfg,26100101,epochs=2)
+        f=dest/'smoke.pt';torch.save({'weights':net.state_dict(),'state':state},f)
+        q,_=evaluate(net,state,x[va],pv,cv);m2,s2=load(f);q2,_=evaluate(m2,s2,x[va],pv,cv);assert np.array_equal(q,q2)
+        epochs=2
+    write(dest/'SMOKE.json',{'status':'completed','actual_training_rows':64,'epochs':epochs,'query_rows':8,'checkpoint_roundtrip_exact':True,'parent_context':m['key'],'w07_member_count':len(c['members']),'scope':'Engineering smoke, not a scored candidate'})
     print('REAL_FIT_RELOAD_SMOKE_PASSED',flush=True)
 
 def main():
