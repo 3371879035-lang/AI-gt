@@ -1,9 +1,9 @@
 # October 2 current verified state
 
-Last verified UTC: 2026-10-02T08:22:53.816702+00:00 (Beijing UTC+8).
+Last verified UTC: 2026-10-02T08:25:17.615599+00:00 (Beijing UTC+8).
 
 - Completed this session: 384 configuration-by-fold runs, 0 failed. These are reused development folds, not independent worlds.
-- Current executor: 0 running, 0 queued, controller verified alive=True.
+- Current executor: 0 running, 15 queued, controller verified alive=True.
 - Results reviewed: 384. Any completed result beyond this ledger awaits the next bounded feedback check.
 - First42 new runs: all below matching fit-local W07. REVIEW_01/02/03 explains the negatives and changed mechanisms.
 - Warm member-learning batch: all9 completed. Corrected pooled control deltas +.001645/0/+.003939 point; separate-member supervision has mixed tiny results. This is weak local evidence, not a new official gain or a proven submission candidate. REVIEW_04 describes the plateau.
