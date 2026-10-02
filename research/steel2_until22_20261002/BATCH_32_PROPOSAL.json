@@ -1,0 +1,33 @@
+{
+  "time": "2026-10-02T08:44:30.453268+00:00",
+  "batch": 32,
+  "jobs": 4,
+  "status": "tested frozen priority PILOT; effects unknown",
+  "source_hash": "2c4ee78be305bbe08af10e5d5b57e215122ff7e82948e35ab6a191d9250ae613",
+  "feedback_sha256": "4fbdb82b53b7d1af1f048cee93206d8b5156ba4998571e9e57e7a85201993887",
+  "selected_policy": "stall_escape",
+  "source_attribution": [
+    "https://arxiv.org/abs/1612.00410",
+    "https://github.com/alexalemi/vib_demo"
+  ],
+  "rationale": "Recent frozen expert readouts remain anchored, sparse member deltas negative3/3; earlier learned dense conditioning helped controls but fitTime nearzero/query6+s indicates memorization. Relearn all-field representation under fit-supervised stochastic compression, ratherthan heads on fixed W07. Both target heads independent and no parent fallback. Earlier independent architectures really existed: critique recent allocation, not claim all prior runs were tuning.",
+  "mechanism": "All22official fields fit-local piecewise/nominal coding -> learned MLP2x128 or fieldAttention2x32 ->8-dimensional Gaussianposterior -> nonlinear48-width dual physicalresponsehead. Two antithetic posterior draws each fit minibatch, physical WMAPE-proportional L1 +.01 KL-to-unitGaussian perlatentdimension +.01 reciprocal labelclampedFIT energy. Explicit independent-state latent/dualresponsePC,3backtrackedsteps, trained through inference. No frozen W07body or residualblend. Deterministicposterior-meanstate deployment is an approximation, notexactmixturemedian.",
+  "controls": [
+    "E334 independentMLPVIB versus E335 sameinitialized low-dimensional network with stochastic=False:jointnoise+KL mechanism control, not isolatednoise-only orKL-only.",
+    "E336 AttentionVIBjointPC versus E337 identicalAttentionVIBwithout inference:parameters/init/fitdata/lossstructure shared; terminalrisk changes with trainedinference, so not solely anevaltoggle. Samecheckpoint K0/K1/K3 separately diagnostics, neverquery-selected."
+  ],
+  "dispatch_policy": "FOUR dev0pilotjobs withorder-3200..-3197 outrankpendingoldheadcontrols. Do notchangeanyoldfrozenjobs orinterruptactiveworkers. Mechanismfeedbackbeforeaddingdev1/dev2; cannotlabelpilotindependentvalidation/confirmedwinner. Noautomaticexpansion orfixedparameterrotation. Additionalhighriskrepresentationbranchesgetnextpriorityafteractualfeedback; competingAIresourcesremainprotected.",
+  "budget_correction": "Old planned40/40/20 fractions were not enforced queuebudgets. This explicitfour-job priority isreal executor order, notclaim ofmeasured70percentresourceallocation. In-flightoldcontrols mayfinish; none falsely declaredfailures.",
+  "fit_boundary": "Onlycurrentfit rowsbuildpreprocess, targetmedian/std/WMAPEweights, posterior andclampedtargets. Innerselectionlabelschooseepoch only; outerfixedepoch rebuildsallfromscratch withouterfitlabels. Parentarguments ignored modelpredict, noquerylabels/memory/pretrainedweights/externaldata/officialreward. No fabricatedtime. Noall-datadeploymentteacher.",
+  "diagnostics": "Actual KL/posteriorvariance/labelclampedandfreestateenergy, fit/querybotherrors, stochastic-versusdeterministiccontrol, learnedAttentiongradient, jointstateK0K1K3energyandtargetmotion. Posteriorcollapse orenergygainwithoutquerygain isfailurefeedback, notsuccess. No guarantee96.53.",
+  "tests_passed": 7,
+  "tests_sha256": "fc27756b16f36ea43b3910da68336faa838a6210d470549710f9b1bc6f23a963",
+  "resource": "1.6GBestimated plusobservedRSS and5GBreserve/CPUheadroom;everyworker1thread/existingdaemononly. Noactualcontinuouspeakclaim.",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "source_designed_by_Codex": true,
+  "limitations": "Custom Alemi-inspiredregression +reciprocalPC, notoriginalpaper/fullarbitrarycodeevolution. Finitepolicyreplay onlyobservedprefix;daemonexecutesfrozenexperiments. Thisisaggressivelearningorigin, unknownaccuracy."
+}
