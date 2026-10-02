@@ -1,11 +1,11 @@
 {
   "id": "w07night-20261001",
-  "deadline": "2026-10-02T10:00:00+08:00",
+  "deadline": "2026-10-02T22:00:00+08:00",
   "candidate_seeds": [
     26100103,
     26100104
   ],
-  "generation": 3,
+  "generation": 4,
   "parent_source": "83cd9bb36a5dba6a246276b874ba1bbf6d020f2e",
   "g0_run": 36594521963,
   "max_parallel": 4,
@@ -17,23 +17,20 @@
       "risk_pc": false,
       "risk_aux": 0
     },
-    "pc3": {
-      "attention": false,
-      "steps": 3,
-      "aux": 0.01,
-      "risk_pc": false,
-      "risk_aux": 0
-    },
-    "rpc3": {
-      "attention": false,
-      "steps": 3,
-      "aux": 0.01,
-      "risk_pc": true,
-      "risk_aux": 0.01
+    "common": {
+      "kind": "w07_common_error_specialist",
+      "ridge": 20,
+      "clip": 0.03,
+      "alpha_grid": [
+        0,
+        0.25,
+        0.5,
+        1
+      ]
     }
   },
   "official_deployment_parent": "T2W07b_TrainCal_96.5130",
   "official_scores_are_not_fit_data": true,
   "no_submission_export": true,
-  "extension_note": "User authorized continuation through 2026-10-02 10:00 Asia/Shanghai. g03 isolates target-risk PC against confirmed pc0 and old disagreement-energy pc3 using the same predeclared seeds."
+  "extension_note": "User authorized continuation through 2026-10-02 22:00 Asia/Shanghai. g04 tests a deterministic low-capacity W07b common-error specialist against the confirmed pc0 mixer; alpha=0 is exact-parent fallback."
 }
