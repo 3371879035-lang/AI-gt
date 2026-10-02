@@ -1,17 +1,17 @@
 {
-  "status": "causal_proposal_pending_complete_V24_independent_audit",
-  "implemented": false,
-  "engineering_checked": false,
-  "independently_frozen": false,
-  "training_started": false,
+  "status": "complete_independently_reviewed_not_promoted",
+  "implemented": true,
+  "engineering_checked": true,
+  "independently_frozen": true,
+  "training_started": true,
   "created": "2026-10-02T10:50:22.114488+08:00",
   "mechanism": "Sparse sequential feature-selection with shared GLU processing and accumulated decision states",
-  "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\quantile_origin_v24\\OUTER_REVIEW.json",
-  "actual_source_sha256": "180131f24c18e5c66ebb240b1dd36358fc21bb4211e72ee382ae945c7c22b93f",
+  "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\quantile_origin_v24\\FEEDBACK_REVIEW.json",
+  "actual_source_sha256": "a2b68ad259954dc718ef21ee345c1702377f7072187d58d005f26fd6419ee784",
   "actual_pre_metric_gate_sha256": "d5b0e5d6027bc6fc8bbc374fafecf21294b6334c20c72a3e8bb4ff81a1c38236",
-  "independent_prior_audit_pending": true,
+  "independent_prior_audit_pending": false,
   "evidence": [
-    "V24 complete36inner+32blind,0trainingfail. Actual Gaussian12 full trajectories and six forests plus actualT2 gate passed before outer truth; full independent chain reconstruction audit running separately.",
+    "V24 complete36inner+32blind,0trainingfail; complete FIT-only reconstruction audit and root interpretation passed. Gaussian twelve and forest/T2 controls exact before outer metric truth.",
     "All new Time raw/rank/mean/last/predictive median choose0 across3folds, despite real FIT latent/sigma/topology and function updates.",
     "New independent rank Laplace dual outer versus strong parent [-0.5945340809622905, -1.0142853217806618, -0.7177144035545382]. Neither changing likelihood nor decoding fixes the strong-parent gap.",
     "Gaussian raw/rank direct also remain weaker than strong local parent, so this is not evidence that switching Gaussian to absolute loss alone will solve representation.",
@@ -149,7 +149,24 @@
       "actual gradients and masks/function movement",
       "save/load oldIronexact/directNaNblind",
       "actual historical strong control gate then label-blind outer"
-    ]
+    ],
+    "width": 32,
+    "decision_width": 16,
+    "decision_steps": 3,
+    "epochs": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "entropy_coefficient": 0.001,
+    "normalization": "FIT standardization + row-wise LayerNorm; declared replacement for paper BatchNorm",
+    "precision": "float64 one CPU thread; no minibatch query statistics",
+    "initial_output": "zero head: Time exact lawful T2; direct FIT median"
   },
   "no_external_data_or_weights": true,
   "no_official_score_reward": true,
@@ -158,5 +175,41 @@
   "new_submission_created": false,
   "scientific_promotion": false,
   "noise_floor_calibrated": false,
-  "next_action": "Complete independent V24 audit and root curve interpretation first, repair invalid evidence if necessary. Then implement/tests/independentfreeze finite sequential neural mechanism, not another posterior parameter sweep."
+  "next_action": "Different normalization-state architecture, not failed mask/capacity parameter or seed sweep.",
+  "prior_audit_complete": true,
+  "model_source_sha256": "fbfcc00545f18f482310c5a5a91227e5d3c532eadb95d0443e46778c9bccbd24",
+  "source_tests": 12,
+  "prior_total_actual_unique_jobs_reviewed": 1079,
+  "engineering_tests": {
+    "passed": true,
+    "tests": 12,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 2.6566692999913357,
+    "scope": "tiny engineering isolation/numerical/replay checks, not competition scores"
+  },
+  "actual_FIT_gate_sha256": "12fb1db0cc9877d924e942aca7bafb476725461f4525694a95acea8f3450d517",
+  "session_sha256": "af3788c4aca7f388f56157f0bfc2bad8887a764ece664d7c6dc3d61b031000cb",
+  "driver": {
+    "pid": 28568,
+    "created": 1790910879.684046,
+    "exe": "D:\\python\\python.exe",
+    "cmdline": [
+      "D:\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "D:\\AI+钢铁\\research\\bold_search_20261002\\sequential_origin_v25\\controller.py",
+      "run"
+    ]
+  },
+  "source_model_sha256": "fbfcc00545f18f482310c5a5a91227e5d3c532eadb95d0443e46778c9bccbd24",
+  "completed_counts": {
+    "inner": 27,
+    "unique_blind_outer": 23,
+    "failed": 0
+  },
+  "feedback_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\sequential_origin_v25\\FEEDBACK_REVIEW.json",
+  "feedback_review_sha256": "f5eca2b9c9761c4834ecc6edd418b86e9e594d7ffecf65eb32cd1c26e2209ddc",
+  "driver_normal_ended": true
 }

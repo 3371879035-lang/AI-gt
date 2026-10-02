@@ -1,0 +1,92 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_S_direct_sparse_dev2",
+    "inner_S_direct_uniform_dev2",
+    "inner_S_time_sparse_dev2",
+    "inner_S_time_uniform_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.28863264088194657,
+    -0.28863264088193835,
+    -2.0575698728955896,
+    0.9442725437795254,
+    0.3683818413448581,
+    -0.6979329591239148,
+    0.0,
+    0.8246646882341183,
+    -0.28863264088193924
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "S_time_reuse",
+        "method": "sequential_attention",
+        "origin": "time",
+        "mode": "reuse",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "line": "sequential_attention"
+      },
+      "expected": 0.07837462113370125,
+      "uncertainty": 1.0391513249700226,
+      "ucb": 1.117525946103724
+    },
+    {
+      "config": {
+        "id": "S_direct_reuse",
+        "method": "sequential_attention",
+        "origin": "direct",
+        "mode": "reuse",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "line": "sequential_attention"
+      },
+      "expected": -2.9234677955414137,
+      "uncertainty": 1.0729849992671359,
+      "ucb": -1.8504827962742778
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "S_time_reuse"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

@@ -1,0 +1,66 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_S_direct_sparse_dev2",
+    "inner_S_direct_uniform_dev2",
+    "inner_S_time_reuse_dev2",
+    "inner_S_time_sparse_dev2",
+    "inner_S_time_uniform_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.28964397196992303,
+    -0.289643971969916,
+    -2.059201369111374,
+    0.9420031915131135,
+    0.37312890563536444,
+    -0.6931858948334071,
+    -0.06642843236668651,
+    0.8275542056283408,
+    -0.2896439719699204
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "S_direct_reuse",
+        "method": "sequential_attention",
+        "origin": "direct",
+        "mode": "reuse",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "line": "sequential_attention"
+      },
+      "expected": -2.9945617173878203,
+      "uncertainty": 0.42483411407675037,
+      "ucb": -2.56972760331107
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "S_direct_reuse"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
