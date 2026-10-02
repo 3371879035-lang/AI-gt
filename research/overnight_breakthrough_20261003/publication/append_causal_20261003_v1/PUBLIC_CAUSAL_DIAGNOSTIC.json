@@ -1,0 +1,30 @@
+{
+  "schema": "causal_mechanism_diagnostic_public_aggregate_v1",
+  "source_review_sha256": "0d670507e002544a4a73e979783d72c3c638bdd2d46a58a805db4a764467bfa8",
+  "source_evidence_sha256": {
+    "mechanism_diagnostic\\DIAGNOSTIC.json": "577e9b43f04e30da2a0acf48babda0ef7cce60fa0eca8c2139bebd2c4cf58cb7",
+    "mechanism_diagnostic\\DEEP_ENGINEERING.json": "fba70af58c1a2c5f5f816fd4d4e6d6b8f704a193facb58ed39f671677b16224f",
+    "mechanism_diagnostic\\LATENT_ENGINEERING.json": "8db8ea76f15a6ebe69a784db001aaee5e46a5156d0b2e3e91723ed1fc11b0c33",
+    "mechanism_diagnostic\\DIRECT_INTERFACE_CONTRAST.json": "7cc3e1978d1683479d7ba4b5d94e38dc897ddc9419b252526a980b96fa8130fd",
+    "mechanism_diagnostic\\C063_LOSS_DIAGNOSTIC.json": "078c3f1b95f441aeb6a0fe58aa70ec42af89924a8cd47d841789597e602636a6",
+    "baseline_recovery\\COMPOSED_RISK_FEASIBILITY.json": "534f597950bc649f2330154e148cc577caec643da510225bc3e0c3700aeb3014"
+  },
+  "at": "2026-10-02T19:22:06.179953+00:00",
+  "measured_immutable_checkpoint_step": 14336,
+  "observed": [
+    "At the immutable14336 checkpoints, all nine Time correction outputs have standard deviation1.83e-10..1.36e-6 versus target residual standard deviation.0461...0485.",
+    "Sample variation survives numeric embedding but is strongly attenuated through compressed CLS, large common ICL state and final readout. Target gradients remain connected; no unintended detach or risk-unit mismatch was verified.",
+    "The auxiliary reconstructs input triples through affine3-to32-to3 modules before labels/attention. Near-zero auxiliary is not evidence of Time learning.",
+    "Original support labels encode absolute centered Time while query risk supervises residual Time. This semantic mismatch is an actionable hypothesis, not an established cause.",
+    "Original C063 optimizes one expert MAE; only59/1120 of its change enters the final W07 composition. FIT in-sample diagnostic gradient signs differ on5-9percent of rows, without establishing generalization benefit."
+  ],
+  "optimizer_calls": 0,
+  "new_training_in_diagnostic": false,
+  "outer_truth_read": false,
+  "official_feedback_used": false,
+  "representation_followup": "Two-factor pairing: absolute/residual support labels and zero-output raw-query bypass, with original source-bound row-only control.",
+  "composed_risk_followup": "Final-composition risk versus original expert risk at an actual same-FIT C063 warm origin; strict row-excluded fully calibrated W07 parent needed.",
+  "uncertainty": "Measured collapse and risk-interface discrepancy motivate experiments, but do not establish optimization cause or generalization benefit.",
+  "no_complete_TabPFN_DreamRSI_RRSI_claim": true,
+  "no_independent_noise_floor": true
+}
