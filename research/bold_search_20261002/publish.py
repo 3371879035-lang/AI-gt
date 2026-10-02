@@ -7,7 +7,7 @@ from common import ROOT,read,write,sha
 REPO=ROOT.parents[1]
 BRANCH='codex/bold-search-20261002'
 BASE='codex/aggressive-origin-20261002'
-AGG={'GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.json',
+AGG={'NUMERICAL_EMBEDDING_ORIGIN_PROPOSAL.json','NUMERICAL_EMBEDDING_HOMOLOGY.json','GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.json',
      'OUTER_REVIEW.json','REPORT.json','reviewed_jobs.json','FEEDBACK_REVIEW.json',
      'REPRESENTATIVE_CURVES_REVIEW.json','POLICY_REPLAY.json','T2_BASE_AUDIT.json','V4_PREPARE_SCHEMA_REPAIR.json',
      'V5_PREPARE_IMPORT_REPAIR.json','C063_CONTROL_AVAILABILITY.json',
@@ -27,7 +27,7 @@ AGG={'GRAMMAR.json','SETTINGS.json','TESTS.json','SESSION.json','OUTER_FREEZE.js
      'SOFT_POSTERIOR_HOMOLOGY.json','SOFT_POSTERIOR_PRE_FREEZE_PROTOCOL.json',
      'FIT_SPLIT_USAGE_DIAGNOSTIC.json','SHARED_SPLIT_ORIGIN_PROPOSAL.json',
      'SHARED_FIELD_PRE_FREEZE_PROTOCOL.json','FIT_SOFT_COORDINATE_DIAGNOSTIC.json',
-     'RANK_GEOMETRY_ORIGIN_PROPOSAL.json','INNER_PROGRESS_READ.json','RANK_GEOMETRY_PRE_FREEZE_PROTOCOL.json','RANK_METADATA_REPAIR.json','LATENT_QUANTILE_ORIGIN_PROPOSAL.json','LATENT_QUANTILE_PRIMITIVE_GATE.json','LATENT_QUANTILE_PRE_FREEZE_PROTOCOL.json','AUDIT_COMPLETED.json','SEQUENTIAL_ATTENTION_ORIGIN_PROPOSAL.json','SEQUENTIAL_PRE_FREEZE_REPAIR.json','CHANNEL_NORMALIZATION_ORIGIN_PROPOSAL.json','PAIR_INTERPOLATION_ORIGIN_PROPOSAL.json','PAIR_INTERPOLATION_HOMOLOGY.json'}
+     'RANK_GEOMETRY_ORIGIN_PROPOSAL.json','INNER_PROGRESS_READ.json','RANK_GEOMETRY_PRE_FREEZE_PROTOCOL.json','RANK_METADATA_REPAIR.json','LATENT_QUANTILE_ORIGIN_PROPOSAL.json','LATENT_QUANTILE_PRIMITIVE_GATE.json','LATENT_QUANTILE_PRE_FREEZE_PROTOCOL.json','AUDIT_COMPLETED.json','SEQUENTIAL_ATTENTION_ORIGIN_PROPOSAL.json','SEQUENTIAL_PRE_FREEZE_REPAIR.json','CHANNEL_NORMALIZATION_ORIGIN_PROPOSAL.json','PAIR_INTERPOLATION_ORIGIN_PROPOSAL.json','PAIR_INTERPOLATION_HOMOLOGY.json','PAIR_PRE_FREEZE_REPAIR.json'}
 
 
 def git(*args,env=None,body=None):
@@ -46,16 +46,16 @@ def main():
     paths += [ROOT/name for name in AGG if (ROOT/name).exists()]
     paths += [ROOT/'SUPERVISOR.txt']
     paths += list((ROOT/'policy').glob('*.json'))
-    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4','honest_residual_v5','residual_loss_v5','score_partition_v6','functional_tensor_v7','adaptive_hinge_v8','orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11','function_preserving_v12','neighborhood_risk_v13','adaptive_geometry_v14','oblivious_tables_v15','conditional_density_v16','natural_distribution_v17','rule_ensemble_v18','disjoint_rules_v19','posterior_trees_v20','soft_posterior_v21','shared_split_v22','rank_geometry_v23','latent_quantile_primitives_v24','latent_quantile_v24','sequential_attention_v25','channel_normalization_v26'):
+    for directory in ('grownet_v2','crossfit_metric_v2','structured_fields_v3','anova_kernel_v3','tangent_function_v3','t2_residual_v4','honest_residual_v5','residual_loss_v5','score_partition_v6','functional_tensor_v7','adaptive_hinge_v8','orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11','function_preserving_v12','neighborhood_risk_v13','adaptive_geometry_v14','oblivious_tables_v15','conditional_density_v16','natural_distribution_v17','rule_ensemble_v18','disjoint_rules_v19','posterior_trees_v20','soft_posterior_v21','shared_split_v22','rank_geometry_v23','latent_quantile_primitives_v24','latent_quantile_v24','sequential_attention_v25','channel_normalization_v26','pair_interpolation_v27'):
         folder=ROOT/directory
-        if directory in ('orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11','function_preserving_v12','neighborhood_risk_v13','adaptive_geometry_v14','oblivious_tables_v15','conditional_density_v16','natural_distribution_v17','rule_ensemble_v18','disjoint_rules_v19','posterior_trees_v20','soft_posterior_v21','shared_split_v22','rank_geometry_v23','latent_quantile_v24','sequential_attention_v25','channel_normalization_v26') and not (folder/'READY.json').exists():continue
+        if directory in ('orthogonal_tensor_v8','oblique_pursuit_v10','local_linear_forest_v11','function_preserving_v12','neighborhood_risk_v13','adaptive_geometry_v14','oblivious_tables_v15','conditional_density_v16','natural_distribution_v17','rule_ensemble_v18','disjoint_rules_v19','posterior_trees_v20','soft_posterior_v21','shared_split_v22','rank_geometry_v23','latent_quantile_v24','sequential_attention_v25','channel_normalization_v26','pair_interpolation_v27') and not (folder/'READY.json').exists():continue
         paths += list(folder.glob('*.py'))+list(folder.glob('*.md'))
         if (folder/'READY.json').exists():paths.append(folder/'READY.json')
         if (folder/'UTILITY_PROVENANCE.json').exists():paths.append(folder/'UTILITY_PROVENANCE.json')
     # Include completed reviews and the current immutable phase without
     # publishing private job inputs, model artifacts or prediction arrays.
     for directory in ('next_mechanisms_v2','function_space_v3','t2_offset_v4','structured_residual_v5',
-                      'score_supervision_v6','tensor_origin_v7','hinge_origin_v8','orthogonal_origin_v9','oblique_origin_v10','local_linear_origin_v11','function_origin_v12','neighborhood_origin_v13','adaptive_origin_v14','oblivious_origin_v15','distribution_origin_v16','natural_origin_v17','rule_origin_v18','disjoint_origin_v19','posterior_origin_v20','soft_origin_v21','shared_origin_v22','rank_origin_v23','quantile_origin_v24','sequential_origin_v25','channel_origin_v26'):
+                      'score_supervision_v6','tensor_origin_v7','hinge_origin_v8','orthogonal_origin_v9','oblique_origin_v10','local_linear_origin_v11','function_origin_v12','neighborhood_origin_v13','adaptive_origin_v14','oblivious_origin_v15','distribution_origin_v16','natural_origin_v17','rule_origin_v18','disjoint_origin_v19','posterior_origin_v20','soft_origin_v21','shared_origin_v22','rank_origin_v23','quantile_origin_v24','sequential_origin_v25','channel_origin_v26','pair_origin_v27'):
         folder=ROOT/directory
         if not folder.exists():continue
         if directory in ('function_origin_v12','neighborhood_origin_v13','adaptive_origin_v14') and not (folder/'CAPSULE_GATE.json').exists():continue

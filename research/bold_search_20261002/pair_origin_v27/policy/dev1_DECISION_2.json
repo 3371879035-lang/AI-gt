@@ -1,0 +1,67 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_M_continue_dev1",
+    "inner_M_field_expand_dev1",
+    "inner_N_continue_dev1",
+    "inner_N_field_expand_dev1",
+    "inner_S_direct_uniform_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.025904727713831472,
+    -0.02590472771383024,
+    -1.0118755153093097,
+    0.06946626856762576,
+    0.07028029663317548,
+    -1.011875515309308,
+    0.009214201170678617,
+    0.06908239097975816,
+    -0.025904727713830168
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "M_direct_uniform",
+        "method": "pair_direct",
+        "origin": "direct",
+        "mode": "uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "expected": -2.092251012589431,
+      "uncertainty": 0.42716166571633984,
+      "ucb": -1.6650893468730912
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "M_direct_uniform"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

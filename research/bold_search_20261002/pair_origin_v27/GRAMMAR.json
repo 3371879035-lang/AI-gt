@@ -1,0 +1,98 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "pair_interpolation"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "pair_interpolation"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "pair_interpolation"
+  },
+  {
+    "id": "N_continue",
+    "method": "warm_t2",
+    "kind": "continue",
+    "max_steps": 16,
+    "line": "pair_interpolation"
+  },
+  {
+    "id": "N_field_expand",
+    "method": "warm_t2",
+    "kind": "expand",
+    "max_steps": 16,
+    "line": "pair_interpolation"
+  },
+  {
+    "id": "S_direct_uniform",
+    "method": "sequential_attention",
+    "origin": "direct",
+    "mode": "uniform",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "width": 32,
+    "decision": 16,
+    "decision_steps": 3,
+    "gamma": 1.5,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "entropy_coefficient": 0.001,
+    "line": "pair_interpolation"
+  },
+  {
+    "id": "M_continue",
+    "method": "pair_warm",
+    "kind": "continue",
+    "max_steps": 16,
+    "risk": "mixup",
+    "line": "pair_interpolation"
+  },
+  {
+    "id": "M_field_expand",
+    "method": "pair_warm",
+    "kind": "expand",
+    "max_steps": 16,
+    "risk": "mixup",
+    "line": "pair_interpolation"
+  },
+  {
+    "id": "M_direct_uniform",
+    "method": "pair_direct",
+    "origin": "direct",
+    "mode": "uniform",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "width": 32,
+    "decision": 16,
+    "decision_steps": 3,
+    "gamma": 1.5,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "entropy_coefficient": 0.001,
+    "risk": "mixup",
+    "line": "pair_interpolation"
+  }
+]

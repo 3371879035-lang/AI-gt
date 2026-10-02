@@ -1,0 +1,79 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_M_continue_dev0",
+    "inner_N_continue_dev0",
+    "inner_N_field_expand_dev0",
+    "inner_S_direct_uniform_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.023666710902749438,
+    -0.023666710902748342,
+    -0.9110674791536012,
+    0.0639886834256944,
+    0.06358888453054048,
+    -0.9110674791536036,
+    0.004994153223826697,
+    0.06582890363073125,
+    -0.023666710902749723
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "M_field_expand",
+        "method": "pair_warm",
+        "kind": "expand",
+        "max_steps": 16,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "expected": -0.00241709495388032,
+      "uncertainty": 0.5012285560508379,
+      "ucb": 0.4988114610969576
+    },
+    {
+      "config": {
+        "id": "M_direct_uniform",
+        "method": "pair_direct",
+        "origin": "direct",
+        "mode": "uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "expected": -1.8881409377916256,
+      "uncertainty": 0.5055730739911188,
+      "ucb": -1.3825678638005068
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "M_field_expand"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

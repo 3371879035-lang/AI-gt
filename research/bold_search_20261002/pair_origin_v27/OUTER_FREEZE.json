@@ -1,0 +1,494 @@
+{
+  "selected": [
+    {
+      "fold": "dev0",
+      "line": "pair_interpolation",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "pair_interpolation"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "pair_interpolation",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev0",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "pair_interpolation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "pair_interpolation",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "pair_interpolation"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "pair_interpolation",
+      "role": "N_continue",
+      "source_job": "inner_N_continue_dev0",
+      "config": {
+        "id": "N_continue",
+        "method": "warm_t2",
+        "kind": "continue",
+        "max_steps": 16,
+        "line": "pair_interpolation"
+      },
+      "steps": 8
+    },
+    {
+      "fold": "dev0",
+      "line": "pair_interpolation",
+      "role": "N_field_expand",
+      "source_job": "inner_N_field_expand_dev0",
+      "config": {
+        "id": "N_field_expand",
+        "method": "warm_t2",
+        "kind": "expand",
+        "max_steps": 16,
+        "line": "pair_interpolation"
+      },
+      "steps": 8
+    },
+    {
+      "fold": "dev0",
+      "line": "pair_interpolation",
+      "role": "S_direct_uniform",
+      "source_job": "inner_S_direct_uniform_dev0",
+      "config": {
+        "id": "S_direct_uniform",
+        "method": "sequential_attention",
+        "origin": "direct",
+        "mode": "uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "line": "pair_interpolation"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "pair_interpolation",
+      "role": "M_continue",
+      "source_job": "inner_M_continue_dev0",
+      "config": {
+        "id": "M_continue",
+        "method": "pair_warm",
+        "kind": "continue",
+        "max_steps": 16,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev0",
+      "line": "pair_interpolation",
+      "role": "M_field_expand",
+      "source_job": "inner_M_field_expand_dev0",
+      "config": {
+        "id": "M_field_expand",
+        "method": "pair_warm",
+        "kind": "expand",
+        "max_steps": 16,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev0",
+      "line": "pair_interpolation",
+      "role": "M_direct_uniform",
+      "source_job": "inner_M_direct_uniform_dev0",
+      "config": {
+        "id": "M_direct_uniform",
+        "method": "pair_direct",
+        "origin": "direct",
+        "mode": "uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "pair_interpolation",
+      "role": "winner",
+      "source_job": "inner_M_field_expand_dev1",
+      "config": {
+        "id": "M_field_expand",
+        "method": "pair_warm",
+        "kind": "expand",
+        "max_steps": 16,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 16
+    },
+    {
+      "fold": "dev1",
+      "line": "pair_interpolation",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev1",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "pair_interpolation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "pair_interpolation",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "pair_interpolation"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "pair_interpolation",
+      "role": "N_continue",
+      "source_job": "inner_N_continue_dev1",
+      "config": {
+        "id": "N_continue",
+        "method": "warm_t2",
+        "kind": "continue",
+        "max_steps": 16,
+        "line": "pair_interpolation"
+      },
+      "steps": 16
+    },
+    {
+      "fold": "dev1",
+      "line": "pair_interpolation",
+      "role": "N_field_expand",
+      "source_job": "inner_N_field_expand_dev1",
+      "config": {
+        "id": "N_field_expand",
+        "method": "warm_t2",
+        "kind": "expand",
+        "max_steps": 16,
+        "line": "pair_interpolation"
+      },
+      "steps": 16
+    },
+    {
+      "fold": "dev1",
+      "line": "pair_interpolation",
+      "role": "S_direct_uniform",
+      "source_job": "inner_S_direct_uniform_dev1",
+      "config": {
+        "id": "S_direct_uniform",
+        "method": "sequential_attention",
+        "origin": "direct",
+        "mode": "uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "line": "pair_interpolation"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "pair_interpolation",
+      "role": "M_continue",
+      "source_job": "inner_M_continue_dev1",
+      "config": {
+        "id": "M_continue",
+        "method": "pair_warm",
+        "kind": "continue",
+        "max_steps": 16,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 2
+    },
+    {
+      "fold": "dev1",
+      "line": "pair_interpolation",
+      "role": "M_field_expand",
+      "source_job": "inner_M_field_expand_dev1",
+      "config": {
+        "id": "M_field_expand",
+        "method": "pair_warm",
+        "kind": "expand",
+        "max_steps": 16,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 16
+    },
+    {
+      "fold": "dev1",
+      "line": "pair_interpolation",
+      "role": "M_direct_uniform",
+      "source_job": "inner_M_direct_uniform_dev1",
+      "config": {
+        "id": "M_direct_uniform",
+        "method": "pair_direct",
+        "origin": "direct",
+        "mode": "uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "pair_interpolation",
+      "role": "winner",
+      "source_job": "inner_M_continue_dev2",
+      "config": {
+        "id": "M_continue",
+        "method": "pair_warm",
+        "kind": "continue",
+        "max_steps": 16,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 8
+    },
+    {
+      "fold": "dev2",
+      "line": "pair_interpolation",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "pair_interpolation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "pair_interpolation",
+      "role": "previous_winner",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "pair_interpolation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "pair_interpolation",
+      "role": "N_continue",
+      "source_job": "inner_N_continue_dev2",
+      "config": {
+        "id": "N_continue",
+        "method": "warm_t2",
+        "kind": "continue",
+        "max_steps": 16,
+        "line": "pair_interpolation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "pair_interpolation",
+      "role": "N_field_expand",
+      "source_job": "inner_N_field_expand_dev2",
+      "config": {
+        "id": "N_field_expand",
+        "method": "warm_t2",
+        "kind": "expand",
+        "max_steps": 16,
+        "line": "pair_interpolation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "pair_interpolation",
+      "role": "S_direct_uniform",
+      "source_job": "inner_S_direct_uniform_dev2",
+      "config": {
+        "id": "S_direct_uniform",
+        "method": "sequential_attention",
+        "origin": "direct",
+        "mode": "uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "line": "pair_interpolation"
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "pair_interpolation",
+      "role": "M_continue",
+      "source_job": "inner_M_continue_dev2",
+      "config": {
+        "id": "M_continue",
+        "method": "pair_warm",
+        "kind": "continue",
+        "max_steps": 16,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 8
+    },
+    {
+      "fold": "dev2",
+      "line": "pair_interpolation",
+      "role": "M_field_expand",
+      "source_job": "inner_M_field_expand_dev2",
+      "config": {
+        "id": "M_field_expand",
+        "method": "pair_warm",
+        "kind": "expand",
+        "max_steps": 16,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 8
+    },
+    {
+      "fold": "dev2",
+      "line": "pair_interpolation",
+      "role": "M_direct_uniform",
+      "source_job": "inner_M_direct_uniform_dev2",
+      "config": {
+        "id": "M_direct_uniform",
+        "method": "pair_direct",
+        "origin": "direct",
+        "mode": "uniform",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "width": 32,
+        "decision": 16,
+        "decision_steps": 3,
+        "gamma": 1.5,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "entropy_coefficient": 0.001,
+        "risk": "mixup",
+        "line": "pair_interpolation"
+      },
+      "steps": 120
+    }
+  ],
+  "source_hashes": {
+    "common.py": "5bfcba16fafb4f28e333af8dce4cf4dc6a6af94d91d26637092362248d932d67",
+    "router.py": "7bb7cfd0e1b24f7265fb402e7a1892cba938bfb819b819ea3f92abab0be1b1c4",
+    "worker.py": "79f518148c3c3ef7c15546610b9bf0be5504ba7203357f6b3390b70e903c8121",
+    "warm_model.py": "6a88d8ce241d846f70d1883498175ec1c23775c7e420f5b7a88e23fd4687b4e7",
+    "sequential_model.py": "fbfcc00545f18f482310c5a5a91227e5d3c532eadb95d0443e46778c9bccbd24",
+    "pair_model.py": "e5c78ba62ca1d59f7af66f68271b8c7907f0398ce9528ec16a80065676fc4574",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e"
+  },
+  "graph_and_epoch_frozen_before_outer": true,
+  "outer_worker_labels_absent": true
+}
