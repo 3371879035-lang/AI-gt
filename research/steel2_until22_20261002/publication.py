@@ -51,7 +51,7 @@ def collect():
                  'SEQUENTIAL_BN_REPAIR_DERIVATION.json','SEQUENTIAL_BN_REPAIR_RESOURCE_SMOKE.json',
                  'BATCH_43_PROPOSAL.json','BATCH_43_DISPATCH.json','BATCH_43_PUBLISH_RECEIPT.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
-    for name in ('REVIEW_43B.json','REVIEW_43B_NUMERIC_ERRATA.json','BATCH_44_PROPOSAL.json','BATCH_44_DISPATCH.json','BATCH_44_PUBLISH_RECEIPT.json','CROSSFIT_ROUTING_RESOURCE_SMOKE.json','RESOURCE_ADMISSION_44.json','RESEARCH_CONTROLLER_AUDIT.json'):
+    for name in ('REVIEW_43B.json','REVIEW_43B_NUMERIC_ERRATA.json','BATCH_44_PROPOSAL.json','BATCH_44_DISPATCH.json','BATCH_44_PUBLISH_RECEIPT.json','CROSSFIT_ROUTING_RESOURCE_SMOKE.json','RESOURCE_ADMISSION_44.json','RESEARCH_CONTROLLER_AUDIT.json','REVIEW_44.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
     for path in sorted(set(paths)):
