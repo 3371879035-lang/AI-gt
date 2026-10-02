@@ -1,6 +1,8 @@
+Latest batch45: two E397 exact-teacher-aligned committee pilots are tested and frozen, pending source publication/dispatch. E396 parent branch completed2/2: conditional gates chooseepoch0, exactW07; not a new candidate. Newteacher/meta-fit/serving graph retains exact teacher functions, with separate global control and prospective code ancestry. Same reused dev0/dev1; effects unknown. Deadline22 prevents newstarts; actual queue/process states in snapshot. Full Dream/RRSI is still not integrated.
+
 # October 2 current verified state
 
-Last verified UTC: 2026-10-02T13:31:26.080937+00:00 (Beijing UTC+8).
+Last verified UTC: 2026-10-02T13:47:03.061714+00:00 (Beijing UTC+8).
 
 - Latest REVIEW_44 completes2/2,514reviewed: both conditional routes select inner epoch0 and outer bitwiseW07; actual78 teacher rebuilds perjob andmembershipSHAchecked. Global learnedcontrol16/1epochs losesW07 .002794/.000184, metricsrecomputed fromsavedmodel. OOF-featurefitimproves butinnerqueryworsens; no newcandidate or unchangedgaterate/width/seed/count sweep. RESEARCH_CONTROLLER_AUDIT identifies three-predefinedsort replay/hardcodedjoborder without actual evolving parent/branch/stoppingprogram or fullRRSIhistory/critic/pruner/noise-costloop. Framework adaptation remainsproposed, not implemented/scored. Earlierunknown/resource-wait statements below retain timestampedchronology andaresuperseded forcurrentruntime/results.
 - Batch44 runtime admission at UTC 2026-10-02T13:16:02.684416+00:00: source and dispatch published, two jobs queued; available RAM 1.65GB below5GBreserve, no active ownworker yet. Resource wait is not an effect failure; existingdaemon will admit only when CPU/RAM budget allows. No foreignprocess interrupted.

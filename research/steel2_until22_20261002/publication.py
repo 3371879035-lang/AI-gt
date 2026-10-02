@@ -54,6 +54,8 @@ def collect():
     for name in ('REVIEW_43B.json','REVIEW_43B_NUMERIC_ERRATA.json','BATCH_44_PROPOSAL.json','BATCH_44_DISPATCH.json','BATCH_44_PUBLISH_RECEIPT.json','CROSSFIT_ROUTING_RESOURCE_SMOKE.json','RESOURCE_ADMISSION_44.json','RESEARCH_CONTROLLER_AUDIT.json','REVIEW_44.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
+    for name in ('BATCH_45_PROPOSAL.json','BATCH_45_DISPATCH.json','DISCOVERY_NODE_45.json','ALIGNED_COMMITTEE_RESOURCE_SMOKE.json','REVIEW_45.json'):
+        if (ROOT/name).is_file():paths.append(ROOT/name)
     for path in sorted(set(paths)):
         raw=path.read_bytes()
         if len(raw)>2_000_000:raise ValueError('Unexpectedly large publication source')
