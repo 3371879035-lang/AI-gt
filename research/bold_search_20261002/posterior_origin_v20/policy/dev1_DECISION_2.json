@@ -1,0 +1,67 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_B_direct_mean_dev1",
+    "inner_B_time_fixed_dev1",
+    "inner_B_time_last_dev1",
+    "inner_B_time_mean_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.013873493346254418,
+    -0.013873493346255893,
+    -0.6586731244297236,
+    0.34583517932049196,
+    -0.19185775938002095,
+    -0.1209801857292082,
+    0.0,
+    -0.1918577593800216,
+    -0.12098018572920881,
+    0.021494584837871027
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_and_same_chain_mean_last_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "posterior_additive_trees",
+        "max_steps": 1,
+        "id": "B_time_predictive_median",
+        "origin": "residual",
+        "decoder": "predictive_median",
+        "topology": "moving",
+        "line": "posterior_trees"
+      },
+      "expected": 0.12623043324796007,
+      "uncertainty": 1.1815453098491413,
+      "ucb": 1.3077757430971013
+    },
+    {
+      "config": {
+        "method": "posterior_additive_trees",
+        "max_steps": 1,
+        "id": "B_direct_predictive_median",
+        "origin": "direct",
+        "decoder": "predictive_median",
+        "topology": "moving",
+        "line": "posterior_trees"
+      },
+      "expected": -0.8782778705022555,
+      "uncertainty": 1.1954217803430705,
+      "ucb": 0.317143909840815
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "B_time_predictive_median"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

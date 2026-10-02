@@ -1,0 +1,77 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "posterior_trees"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "posterior_trees"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "posterior_trees"
+  },
+  {
+    "method": "posterior_additive_trees",
+    "max_steps": 1,
+    "id": "B_time_mean",
+    "origin": "residual",
+    "decoder": "mean",
+    "topology": "moving",
+    "line": "posterior_trees"
+  },
+  {
+    "method": "posterior_additive_trees",
+    "max_steps": 1,
+    "id": "B_time_last",
+    "origin": "residual",
+    "decoder": "last",
+    "topology": "moving",
+    "line": "posterior_trees"
+  },
+  {
+    "method": "posterior_additive_trees",
+    "max_steps": 1,
+    "id": "B_time_fixed",
+    "origin": "residual",
+    "decoder": "mean",
+    "topology": "fixed_after_burn",
+    "line": "posterior_trees"
+  },
+  {
+    "method": "posterior_additive_trees",
+    "max_steps": 1,
+    "id": "B_time_predictive_median",
+    "origin": "residual",
+    "decoder": "predictive_median",
+    "topology": "moving",
+    "line": "posterior_trees"
+  },
+  {
+    "method": "posterior_additive_trees",
+    "max_steps": 1,
+    "id": "B_direct_mean",
+    "origin": "direct",
+    "decoder": "mean",
+    "topology": "moving",
+    "line": "posterior_trees"
+  },
+  {
+    "method": "posterior_additive_trees",
+    "max_steps": 1,
+    "id": "B_direct_predictive_median",
+    "origin": "direct",
+    "decoder": "predictive_median",
+    "topology": "moving",
+    "line": "posterior_trees"
+  }
+]

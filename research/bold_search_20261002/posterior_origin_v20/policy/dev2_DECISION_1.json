@@ -1,0 +1,80 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_B_direct_mean_dev2",
+    "inner_B_time_last_dev2",
+    "inner_B_time_mean_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.011140247196737906,
+    -0.01114024719673834,
+    -0.6409052417878597,
+    0.38574053218637866,
+    -0.1567144112456444,
+    -0.09845029835583848,
+    0.0,
+    -0.25516470960148,
+    0.0,
+    0.02121951846997756
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_and_same_chain_mean_last_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "posterior_additive_trees",
+        "max_steps": 1,
+        "id": "B_time_fixed",
+        "origin": "residual",
+        "decoder": "mean",
+        "topology": "fixed_after_burn",
+        "line": "posterior_trees"
+      },
+      "expected": 0.20674562654725803,
+      "uncertainty": 1.2723483865292984,
+      "ucb": 1.4790940130765564
+    },
+    {
+      "config": {
+        "method": "posterior_additive_trees",
+        "max_steps": 1,
+        "id": "B_time_predictive_median",
+        "origin": "residual",
+        "decoder": "predictive_median",
+        "topology": "moving",
+        "line": "posterior_trees"
+      },
+      "expected": 0.1082953281914224,
+      "uncertainty": 1.1913171509900158,
+      "ucb": 1.2996124791814383
+    },
+    {
+      "config": {
+        "method": "posterior_additive_trees",
+        "max_steps": 1,
+        "id": "B_direct_predictive_median",
+        "origin": "direct",
+        "decoder": "predictive_median",
+        "topology": "moving",
+        "line": "posterior_trees"
+      },
+      "expected": -0.918350445782816,
+      "uncertainty": 1.2181470135132373,
+      "ucb": 0.2997965677304213
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "B_time_fixed"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

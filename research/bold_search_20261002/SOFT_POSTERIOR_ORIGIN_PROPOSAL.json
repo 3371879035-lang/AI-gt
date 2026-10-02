@@ -1,0 +1,85 @@
+{
+  "status": "causal_proposal_not_implemented",
+  "implemented": false,
+  "engineering_checked": false,
+  "independently_frozen": false,
+  "training_started": false,
+  "created": "2026-10-02T08:51:29.000417+08:00",
+  "mechanism": "Smooth probabilistic tree representation with correlated joint leaf posterior",
+  "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\posterior_origin_v20\\FEEDBACK_REVIEW.json",
+  "actual_source_sha256": "a94a26bca273a4667c44c20e94b7c5b191db06317b03220dae0a55ec446eaf7d",
+  "actual_curves": "D:\\AI+钢铁\\research\\bold_search_20261002\\posterior_origin_v20\\REPRESENTATIVE_CURVES_REVIEW.json",
+  "evidence": [
+    "Completed27inner+23unique blind,0fail. All50 source/data/model/prediction/curve/STAGES hashes, saved inference and dual-target metrics independently checked.",
+    "Nine unique complete inner sampler banks independently reconstructed from FIT-only inputs; full events and draw/burn hashes exact. Decoder controls reuse the same actual bank. Reconstruction did not change graph, completed step or controller reward.",
+    "Six actual old forest inner controls reproduce predictions, IDs, selected step and full curves exactly; actual T2 outer exact. PRE_METRIC_GATE preceded metric truth.",
+    "Moving-tree posterior mean vs same retained bank final function improves completed inner +.0314678330/+.0935046101/+.1528219556 and completed FIT +.0805825038/+.0816320801/+.0777975037. Integration has a real paired effect, not a new seed or changed exposure.",
+    "Moving-tree mean vs same actual burn-in then fixed-topology leaf draws improves completed inner +.0138837055/+.0594665980/+.0370887561. Changing partitions contributes relative to this weaker paired control.",
+    "Completed mean still loses to initial same-fold T2 by -.0313418236/-.0338292826/-.0295230879 on inner. Predictive-mixture median vs mean only +.0002658439/+.0002508996/+.0002291576; decoder replacement alone is not a breakthrough.",
+    "All four Time posterior branches select completed step0 on all three inner folds. Their outer equality to T2 is an inherited zero update, not learned improvement. The strongest phase winner is also inherited and its mean delta versus actual strongest local parent is0.",
+    "Raw22 independent dual posterior mean has FIT96.03469/95.72581/95.81082 and inner94.96951/95.13099/95.18137; selected blind outer loses -1.108877/-1.100764/-1.132958 versus actual strong parents. FIT and inner are both below strong-parent predictions, so the failure is not established to be only overfitting.",
+    "Time chains actually accept4200/4274/4368 topology moves, with2131/2169/2215 grows and2069/2105/2153 prunes; function and leaf parameters move. Partial-sum numerical gaps remain tiny; no inference floor clips. This is not an inactive sampler or solver error.",
+    "Finite64-draw banks, grow/prune-only truncated priors and related dev worlds are explicit limitations. Acceptance, function standard deviation and lag1 do not prove chain convergence or irreducible noise floor.",
+    "Static and learned nine-arm replay terminal best values match in every actual related world; no demonstrated policy uplift. Dev folds have been reused. Original689 remains excluded from exploration and no official score entered fit/selection/reward.",
+    "Do not promote this phase or produce a new submission ZIP. Change representation rather than sweep tree count, depth, sweeps, seed or prior knobs of the failed hard-tree recipe."
+  ],
+  "hypothesis_not_proven": "Posterior averaging and moving partitions outperform their paired controls but still fail against T2; independent hard-tree models also fail on FIT. Smooth leaf influence across regions may better express continuous target relations. This does not prove hard boundaries caused the failure or that longer chains or soft trees will solve it.",
+  "change": "Replace one-hot hard leaf assignments with products of logistic branch probabilities. Overlapping leaf design columns require a joint correlated Gaussian leaf posterior, marginal likelihood and conditional joint draw; old independent scalar hard-leaf integrals are invalid here.",
+  "primary_sources": [
+    {
+      "title": "Linero and Yang: Bayesian Regression Tree Ensembles that Adapt to Smoothness and Sparsity",
+      "url": "https://arxiv.org/abs/1707.09461",
+      "inspected_sections": [
+        "2.1 soft paths and eq2",
+        "2.3 bandwidth prior",
+        "2.5 Algorithm1",
+        "Supplement S.1 joint Gaussian leaf marginal and bandwidth MH"
+      ],
+      "scope": "Borrow equations; local finite implementation from scratch, no external training data or weights. Do not transplant typeset/OCR precision expressions without dense Gaussian checks."
+    }
+  ],
+  "declared_equations": {
+    "left_mass": "sigmoid((cut - raw_x)/(tau * FIT_feature_scale)); path mass is product of left/right probabilities; sum of leaf masses is1.",
+    "posterior_precision": "A = I / leaf_prior_variance + W.T @ W / sigma2; V = inv(A); m = V @ W.T @ partial_residual / sigma2.",
+    "marginal": "partial_residual ~ N(0, sigma2*I + leaf_prior_variance*W@W.T); determinant lemma and Woodbury in leaf dimension.",
+    "bandwidth_update": "log(tau_new)=log(tau)+Uniform(-1,1); Exp(mean=.1) prior in FIT-affine scaled coordinates; log acceptance includes log(tau_new/tau) proposal Jacobian."
+  },
+  "finite_branches": [
+    "Actual T2 and forest time/dual strong controls",
+    "Actual V20 hard posterior mean control",
+    "Same topology prior/budget, soft Time posterior mean with prespecified fixed tau=.1",
+    "Soft Time posterior mean with FIT-only per-tree bandwidth MH under prespecified prior",
+    "Same actual learned-bandwidth bank last-draw decoder control",
+    "Same actual learned-bandwidth bank predictive-mixture median",
+    "Raw22 independent direct dual soft posterior mean"
+  ],
+  "required_mechanism_controls": [
+    "Actual V20 hard control must reproduce full events, retained bank, selected step and predictions exactly; do not replace it with a new run loosely called BART.",
+    "Fixed and learned bandwidth use identical declared topology priors, supported cuts, leaf and variance priors, initial gate width and total sweep budgets; accepted tau movement separately reported.",
+    "Soft route uses FIT-only affine scale while cut locations remain in raw coordinates, avoiding an unpaired quantile-transform treatment.",
+    "Topology feasibility may retain FIT hard-cell min-support/depth truncation as a declared structural prior; it is not the effective soft observation support and does not assert full SBART prior.",
+    "Last draw/mean/mixture median share one actual retained bank; no decoder-specific sampling, optimization or query-adaptive bank."
+  ],
+  "necessary_engineering_checks": [
+    "Leaf path mass sums1, probabilities finite, large/small bandwidth limits and hard routing equivalence away from exact cut boundaries.",
+    "Joint Gaussian integrated likelihood and posterior mean/covariance match dense Gaussian observation-space calculations and analytic tiny cases; Cholesky draw covariance correct.",
+    "Zero-bandwidth hard-design joint marginal equals actual scalar hard-leaf marginal; correlated off-diagonal terms are retained for soft W.",
+    "Grow/prune boundary/reverse probabilities and bandwidth log-walk proposal Jacobian satisfy tiny detailed-balance checks for the declared prior.",
+    "Actual topology, leaf and tau movement recorded; partial sum invariant and finite likelihood valid; numerical failure preserved as implementation failure.",
+    "FIT-only scale/cuts/prior/posterior; fixed ignores selection; query/selection label and query feature perturbations do not change trained sampler state.",
+    "Saved posterior bank inference exact, predictive median CDF checked, legal OOF offset and oldIron exact, raw22 direct ignores NaN parent slots."
+  ],
+  "constraints": [
+    "One prespecified finite prior and compute budget, no failed hard-tree treecount/depth/sweeps/seed grid.",
+    "Own inner chooses only complete frozen graph/decoder states, then independently frozen label-blind outer refit; original689 excluded.",
+    "Repeated dev folds, related replay worlds, uncalibrated noise floor and finite-chain/no author-theorem claims remain explicit.",
+    "Only official FIT data and locally trained models; no external pretrained model, paid API, online inference, test-label inversion or automatic upload."
+  ],
+  "external_data_or_weights": false,
+  "official_score_used": false,
+  "noise_floor_calibrated": false,
+  "scientific_promotion": false,
+  "new_submission_created": false,
+  "historical_homology": "D:\\AI+钢铁\\research\\bold_search_20261002\\SOFT_POSTERIOR_HOMOLOGY.json",
+  "next_action": "Verify equations and historical mechanism, implement coupled soft posterior, engineering-test and independently freeze a finite parallel stage. Not currently training."
+}

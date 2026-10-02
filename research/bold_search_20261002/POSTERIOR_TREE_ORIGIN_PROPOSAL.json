@@ -1,9 +1,9 @@
 {
-  "status": "causal_proposal_not_implemented",
-  "implemented": false,
-  "engineering_checked": false,
-  "independently_frozen": false,
-  "training_started": false,
+  "status": "complete_independently_reviewed_not_promoted",
+  "implemented": true,
+  "engineering_checked": true,
+  "independently_frozen": true,
+  "training_started": true,
   "created": "2026-10-02T08:23:10.091622+08:00",
   "mechanism": "Posterior topology and function integration via Bayesian additive tree backfitting",
   "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\disjoint_origin_v19\\FEEDBACK_REVIEW.json",
@@ -105,5 +105,115 @@
   "noise_floor_calibrated": false,
   "scientific_promotion": false,
   "new_submission_created": false,
-  "next_action": "Audit full sampler equations/historical homology, implement paired posterior mechanism, test and independently freeze a finite parallel stage. Not currently training."
+  "next_action": "Change function representation; no hard-tree parameter sweep.",
+  "actual_phase": "D:\\AI+钢铁\\research\\bold_search_20261002\\posterior_origin_v20",
+  "actual_graph_configs": [
+    {
+      "id": "T_actual_T2",
+      "method": "t2_control",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "posterior_trees"
+    },
+    {
+      "id": "T_magnitude_time",
+      "method": "honest_forest",
+      "target_scope": "time",
+      "max_steps": 32,
+      "line": "posterior_trees"
+    },
+    {
+      "id": "T_magnitude_dual",
+      "method": "honest_forest",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "posterior_trees"
+    },
+    {
+      "method": "posterior_additive_trees",
+      "max_steps": 1,
+      "id": "B_time_mean",
+      "origin": "residual",
+      "decoder": "mean",
+      "topology": "moving",
+      "line": "posterior_trees"
+    },
+    {
+      "method": "posterior_additive_trees",
+      "max_steps": 1,
+      "id": "B_time_last",
+      "origin": "residual",
+      "decoder": "last",
+      "topology": "moving",
+      "line": "posterior_trees"
+    },
+    {
+      "method": "posterior_additive_trees",
+      "max_steps": 1,
+      "id": "B_time_fixed",
+      "origin": "residual",
+      "decoder": "mean",
+      "topology": "fixed_after_burn",
+      "line": "posterior_trees"
+    },
+    {
+      "method": "posterior_additive_trees",
+      "max_steps": 1,
+      "id": "B_time_predictive_median",
+      "origin": "residual",
+      "decoder": "predictive_median",
+      "topology": "moving",
+      "line": "posterior_trees"
+    },
+    {
+      "method": "posterior_additive_trees",
+      "max_steps": 1,
+      "id": "B_direct_mean",
+      "origin": "direct",
+      "decoder": "mean",
+      "topology": "moving",
+      "line": "posterior_trees"
+    },
+    {
+      "method": "posterior_additive_trees",
+      "max_steps": 1,
+      "id": "B_direct_predictive_median",
+      "origin": "direct",
+      "decoder": "predictive_median",
+      "topology": "moving",
+      "line": "posterior_trees"
+    }
+  ],
+  "engineering_tests": {
+    "passed": true,
+    "tests": 30,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 0.9673920000204816,
+    "scope": "tiny engineering isolation/numerical/replay checks, not competition scores"
+  },
+  "actual_control_gate_sha256": "57c15375fc3ea7015418ebe8e65f874fea78ad5ff50cc619c5ff198344d86345",
+  "frozen_session_sha256": "4a59029ae77e6bedf277f285a6c3bf11ac73ccec63de0b7ef07b007664f4f708",
+  "driver": {
+    "pid": 17444,
+    "created": 1790901610.434178,
+    "exe": "D:\\python\\python.exe",
+    "cmdline": [
+      "D:\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "D:\\AI+钢铁\\research\\bold_search_20261002\\posterior_origin_v20\\controller.py",
+      "run"
+    ]
+  },
+  "historical_homology_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\POSTERIOR_TREE_HOMOLOGY.json",
+  "completed_counts": {
+    "inner": 27,
+    "unique_blind_outer": 23,
+    "failed": 0
+  },
+  "feedback_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\posterior_origin_v20\\FEEDBACK_REVIEW.json",
+  "feedback_review_sha256": "a94a26bca273a4667c44c20e94b7c5b191db06317b03220dae0a55ec446eaf7d",
+  "driver_normal_ended": true
 }
