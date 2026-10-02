@@ -1,0 +1,243 @@
+{
+  "review_id": "attention_equilibrium_two_fold",
+  "created_at": "2026-10-02T18:01:02.477579+00:00",
+  "family": "attention_equilibrium",
+  "job_ids": [
+    "MECH_A0_AttentionNoInference_dev0",
+    "MECH_A0_AttentionNoInference_dev1",
+    "MECH_A1_AttentionExactJointPC_dev0",
+    "MECH_A1_AttentionExactJointPC_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "b733f004868b190333b4cdbec70c8eef1435ce446cbd52061bb4c52ed46e5649",
+  "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+  "decision": "reject_recipe",
+  "delta_vs_matched_parent": -0.7425898563810023,
+  "seconds": 347.28862509998726,
+  "causal_diagnosis": "Joint inference is active; trained same-checkpoint solver/coupling cuts sharply worsen output. It does not improve the separately trained feedforward control, and both are behind W07. Retire this recipe while preserving budget for a genuinely new PC representation.",
+  "metrics": [
+    {
+      "job_id": "MECH_A0_AttentionNoInference_dev0",
+      "local": {
+        "wmape_iron": 0.04464940968408281,
+        "wmape_time": 0.044603828048907,
+        "score": 95.53733811335051,
+        "mae": [
+          24.061071350142292,
+          5.764551396648078
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03153605871331383,
+        "wmape_time": 0.030154493197176835,
+        "score": 96.91547240447547,
+        "mae": [
+          16.879755298635118,
+          3.839615770738112
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04133368681737512,
+        "wmape_time": 0.041486540342542746,
+        "score": 95.8589886420041,
+        "mae": [
+          21.997402770394586,
+          5.228341906545443
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 4,
+        "width": 24,
+        "layers": 2,
+        "latent1": 12,
+        "latent2": 8,
+        "use_joint": false,
+        "clamped_weight": 0.025,
+        "measurement_weight": 0.4,
+        "lr": 0.0015,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 130,
+        "patience": 22,
+        "epochs": 86,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "architecture_inspired_not_exact_paper_reproduction": true
+      }
+    },
+    {
+      "job_id": "MECH_A0_AttentionNoInference_dev1",
+      "local": {
+        "wmape_iron": 0.04049033791681608,
+        "wmape_time": 0.04273255063068307,
+        "score": 95.83885557262504,
+        "mae": [
+          21.7313104799918,
+          5.433359935216147
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03261891455102527,
+        "wmape_time": 0.03384534035273574,
+        "score": 96.67678725481196,
+        "mae": [
+          17.49505782827255,
+          4.344981567243806
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04412193854236126,
+        "wmape_time": 0.04620838500722925,
+        "score": 95.48348382252047,
+        "mae": [
+          23.46458421509143,
+          5.820014248023879
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 4,
+        "width": 24,
+        "layers": 2,
+        "latent1": 12,
+        "latent2": 8,
+        "use_joint": false,
+        "clamped_weight": 0.025,
+        "measurement_weight": 0.4,
+        "lr": 0.0015,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 130,
+        "patience": 22,
+        "epochs": 73,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "architecture_inspired_not_exact_paper_reproduction": true
+      }
+    },
+    {
+      "job_id": "MECH_A1_AttentionExactJointPC_dev0",
+      "local": {
+        "wmape_iron": 0.04264412760770231,
+        "wmape_time": 0.04669757567955105,
+        "score": 95.53291483563733,
+        "mae": [
+          22.980447094226243,
+          6.035145118227845
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03509129357211865,
+        "wmape_time": 0.040191934635106216,
+        "score": 96.23583858963876,
+        "mae": [
+          18.782703761261722,
+          5.117697885762421
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.041019078009937406,
+        "wmape_time": 0.04522838591986108,
+        "score": 95.68762680351007,
+        "mae": [
+          21.829970896173005,
+          5.6999080549440215
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 4,
+        "width": 24,
+        "layers": 2,
+        "latent1": 12,
+        "latent2": 8,
+        "use_joint": true,
+        "clamped_weight": 0.025,
+        "measurement_weight": 0.4,
+        "lr": 0.0015,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 130,
+        "patience": 22,
+        "epochs": 48,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "architecture_inspired_not_exact_paper_reproduction": true
+      }
+    },
+    {
+      "job_id": "MECH_A1_AttentionExactJointPC_dev1",
+      "local": {
+        "wmape_iron": 0.04290060431965203,
+        "wmape_time": 0.045544471859093764,
+        "score": 95.57774619106272,
+        "mae": [
+          23.024909156474262,
+          5.79089020003634
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.037976231878614555,
+        "wmape_time": 0.038427790574934784,
+        "score": 96.17979887732254,
+        "mae": [
+          20.368439047134572,
+          4.933265258314968
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04163621284338976,
+        "wmape_time": 0.043407523381420385,
+        "score": 95.7478131887595,
+        "mae": [
+          22.142645018264556,
+          5.467241595043243
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 4,
+        "width": 24,
+        "layers": 2,
+        "latent1": 12,
+        "latent2": 8,
+        "use_joint": true,
+        "clamped_weight": 0.025,
+        "measurement_weight": 0.4,
+        "lr": 0.0015,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 130,
+        "patience": 22,
+        "epochs": 38,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "architecture_inspired_not_exact_paper_reproduction": true
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}

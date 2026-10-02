@@ -1,0 +1,116 @@
+{
+  "time": "2026-10-02T17:57:22.938390+00:00",
+  "source_directory": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism",
+  "source_files": {
+    "target_separable_local_affine.py": "aa5c04f7cd6aab8eff9982a9a36d7d6a9399c3a49ecd9b73f775f07a3cd5f6ec",
+    "paired_local_affine.py": "8845e143e1135d9fa10abd64a7035aeeb4f54246fe4a3b92dd4188b215c2a6d3",
+    "mechanism_core.py": "bf09a93e541253949880d5c93a3e442f6412d290ed46358d76874d64a204c12e",
+    "model_common.py": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+  },
+  "source_hash": "d51414d74a25d636afae269de2443dedce516ca4eb5a30e6020092c002cc1606",
+  "candidates": [
+    {
+      "experiment_id": "MECH_C1_SeparateIronDifferenceTimePoint",
+      "family": "target_separable_local_affine",
+      "module": "target_separable_local_affine.py",
+      "config": {
+        "iron_pair_supervision": true
+      },
+      "exact_control": "MECH_C0_SeparatePointRisk",
+      "hypothesis": "Fit-only independent target checkpoint selection preserves Iron true-difference supervision while removing Time damage without outer-selected head splicing."
+    },
+    {
+      "experiment_id": "MECH_C0_SeparatePointRisk",
+      "family": "target_separable_local_affine",
+      "module": "target_separable_local_affine.py",
+      "config": {
+        "iron_pair_supervision": false
+      },
+      "exact_control": "MECH_C1_SeparateIronDifferenceTimePoint",
+      "hypothesis": "Same scalar target optimizers, clipping, independent internal checkpoints, initial weights and budget; remove only Iron neighbor-difference supervision."
+    }
+  ],
+  "code_ancestry": {
+    "actual_source_parent": "paired_local_affine.py",
+    "actual_source_parent_sha256": "8845e143e1135d9fa10abd64a7035aeeb4f54246fe4a3b92dd4188b215c2a6d3",
+    "experiment_feedback_parents": [
+      "MECH_B1_LocalAffineTrueDifference",
+      "MECH_B0_LocalAffinePointRisk"
+    ],
+    "comparison_parent": "matched legal fold-local W07",
+    "mechanism_change": "Replace globally shared epoch/gradient clipping with independent optimizers, clipping and internal per-target epoch selection. Pair supervision only on Iron; Time remains pointwise supervised. Refit both target epoch budgets on current fit. No outer-label head stitching."
+  },
+  "feedback": {
+    "diagnostics_path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\PILOT_CAUSAL_DIAGNOSTICS.json",
+    "diagnostics_sha256": "80c7f413c09fccb31f6d2fbdbde7e67926b710388aa8210494c7f479c0c71011",
+    "comparisons": [
+      {
+        "fold": "dev0",
+        "active": "MECH_A1_AttentionExactJointPC",
+        "control": "MECH_A0_AttentionNoInference",
+        "score_delta_vs_exact_control": -0.004423277713186735,
+        "Iron_WMAPE_delta": -0.002005282076380503,
+        "Time_WMAPE_delta": 0.002093747630644051
+      },
+      {
+        "fold": "dev0",
+        "active": "MECH_B1_LocalAffineTrueDifference",
+        "control": "MECH_B0_LocalAffinePointRisk",
+        "score_delta_vs_exact_control": 0.025073472905461358,
+        "Iron_WMAPE_delta": -0.0009231937310807958,
+        "Time_WMAPE_delta": 0.00042172427297168524
+      },
+      {
+        "fold": "dev1",
+        "active": "MECH_A1_AttentionExactJointPC",
+        "control": "MECH_A0_AttentionNoInference",
+        "score_delta_vs_exact_control": -0.26110938156232066,
+        "Iron_WMAPE_delta": 0.0024102664028359463,
+        "Time_WMAPE_delta": 0.002811921228410695
+      },
+      {
+        "fold": "dev1",
+        "active": "MECH_B1_LocalAffineTrueDifference",
+        "control": "MECH_B0_LocalAffinePointRisk",
+        "score_delta_vs_exact_control": -0.011866555618269103,
+        "Iron_WMAPE_delta": -0.0005329976051638291,
+        "Time_WMAPE_delta": 0.0007703287175293491
+      }
+    ],
+    "why_child": "Both completed reused pilot folds show Iron benefit but Time damage under global true-difference supervision. Ancestor already had target-specific model parameters; decoupling stopping/optimizer intervention is testable. Absolute models remain far below W07."
+  },
+  "resource": {
+    "threads": 1,
+    "estimated_ram_mb": 1100,
+    "pilot_expected_seconds": 120,
+    "actual_child_ram_or_training_time_measured": false
+  },
+  "schedule": {
+    "folds": [
+      "dev0",
+      "dev1"
+    ],
+    "same_seed_across_pair": true,
+    "structural_change_not_parameter_seed_sweep": true,
+    "target_epochs_selected_only_using_internal_target_labels": true,
+    "selected_settings_epochs_is_max_for_metadata_only": true,
+    "refit_must_use_selected_settings_target_epochs": true,
+    "no_training_or_daemon_launched": true
+  },
+  "tests": {
+    "run": 5,
+    "passed": 5,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 3.0658188999805134,
+    "synthetic_fixture_only": true,
+    "competition_training_started": false
+  },
+  "retirement": "Retire if Iron supervision fails to improve separable control in both pilots, or remains strongly below matched W07 without new structural evidence. Do not select mixture/head/epoch using outer labels or scan pair weights.",
+  "limitations": [
+    "Repeated development folds give conditional exploratory evidence, not independent confirmation.",
+    "Two independent targets improve training/selection separation but do not guarantee predictive benefit.",
+    "Initializers remain original fit-local ridge/farthest-point initializers, not warm/deployment teachers.",
+    "Attention exact PC is mechanistically active but currently has no matched-control predictive benefit; no unsupported new Attention child proposed."
+  ]
+}

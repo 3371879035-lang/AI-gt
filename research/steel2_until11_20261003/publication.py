@@ -11,12 +11,15 @@ def collect():
     for line in ('line_history','line_mechanism'):
         paths+=list((ROOT/line).rglob('*.py'))
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
-                 'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md'):
+                 'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
+                 'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
-    paths+=list((ROOT/'proposals').glob('*.json'))+list((ROOT/'reviews').glob('*.json'))
+    paths+=list((ROOT/'proposals').glob('*.json'))+list((ROOT/'reviews').glob('*.json'))+list((ROOT/'feedback_snapshots').glob('*.json'))
     approved_names={'HISTORY_STRUCTURE_PLAN.md','MECHANISM_TEST_REPORT.json','PILOT_CONFIGS.json',
                     'FROZEN_PROPOSALS.json','MECHANISM_NOTES.json','TEST_REPORT.json',
-                    'CHILD_PROPOSAL.json','CHILD_TEST_REPORT.json'}
+                    'CHILD_PROPOSAL.json','CHILD_PROPOSAL.md','CHILD_TEST_REPORT.json',
+                    'CHILD_EVIDENCE.json','FROZEN_CHILD_PROPOSALS.json',
+                    'PILOT_CAUSAL_REVIEW.json','PILOT_CAUSAL_DIAGNOSTICS.json'}
     for line in ('line_history','line_mechanism'):
         for p in (ROOT/line).rglob('*'):
             if p.is_file() and p.name in approved_names:paths.append(p)

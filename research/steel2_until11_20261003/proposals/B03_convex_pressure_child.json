@@ -1,0 +1,54 @@
+{
+  "batch": "B03_convex_pressure_child",
+  "created_at": "2026-10-02T17:55:08.443894+00:00",
+  "source_hash": "6e671eba029e4e27aa35297a0b21195eac75f98ab67acdbce06e20edb1f30756",
+  "candidates": [
+    {
+      "experiment_id": "HIST_C0_ConvexPhysicalAllFields",
+      "module": "pressure_lad_child.py",
+      "config": {
+        "arm": "solver_control"
+      },
+      "family": "empirical_orthogonal_hierarchical_surface",
+      "stage": "structural_child",
+      "exact_control": "HIST_C0_ConvexPhysicalAllFields",
+      "order": 200,
+      "estimated_seconds": 180,
+      "research_parent": "HIST_A2_OrthogonalHierarchical",
+      "causal_change": "Independent convex physical-target LAD with targetwise selection; schema/pressure controls separate solver and representation"
+    },
+    {
+      "experiment_id": "HIST_C1_TargetSchemaRawPressure",
+      "module": "pressure_lad_child.py",
+      "config": {
+        "arm": "schema_control"
+      },
+      "family": "empirical_orthogonal_hierarchical_surface",
+      "stage": "structural_child",
+      "exact_control": "HIST_C0_ConvexPhysicalAllFields",
+      "order": 201,
+      "estimated_seconds": 180,
+      "research_parent": "HIST_A2_OrthogonalHierarchical",
+      "causal_change": "Independent convex physical-target LAD with targetwise selection; schema/pressure controls separate solver and representation"
+    },
+    {
+      "experiment_id": "HIST_C2_TargetSchemaPressureCoordinates",
+      "module": "pressure_lad_child.py",
+      "config": {
+        "arm": "pressure_child"
+      },
+      "family": "empirical_orthogonal_hierarchical_surface",
+      "stage": "structural_child",
+      "exact_control": "HIST_C1_TargetSchemaRawPressure",
+      "order": 202,
+      "estimated_seconds": 180,
+      "research_parent": "HIST_A2_OrthogonalHierarchical",
+      "causal_change": "Independent convex physical-target LAD with targetwise selection; schema/pressure controls separate solver and representation"
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

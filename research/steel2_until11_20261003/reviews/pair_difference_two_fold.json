@@ -1,0 +1,227 @@
+{
+  "review_id": "pair_difference_two_fold",
+  "created_at": "2026-10-02T18:01:02.510226+00:00",
+  "family": "paired_local_affine",
+  "job_ids": [
+    "MECH_B0_LocalAffinePointRisk_dev0",
+    "MECH_B0_LocalAffinePointRisk_dev1",
+    "MECH_B1_LocalAffineTrueDifference_dev0",
+    "MECH_B1_LocalAffineTrueDifference_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "22d659c069207d7661bb9df401f5c4ab8be10213d6b5711868bf5d7ae1852ce8",
+  "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+  "decision": "mechanism_depth",
+  "delta_vs_matched_parent": -0.6666817063744546,
+  "seconds": 88.46532890005619,
+  "causal_diagnosis": "Neighbor-difference supervision consistently helps Iron and hurts Time on these reused folds; an independently trained and internally selected scalar-target child was frozen. No outer-selected head splicing. Absolute model is weak.",
+  "metrics": [
+    {
+      "job_id": "MECH_B0_LocalAffinePointRisk_dev0",
+      "local": {
+        "wmape_iron": 0.04482402415275488,
+        "wmape_time": 0.04338194311591217,
+        "score": 95.58970163656664,
+        "mae": [
+          24.155169149401292,
+          5.606636284758681
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.030099743648912814,
+        "wmape_time": 0.035346605094982296,
+        "score": 96.72768256280524,
+        "mae": [
+          16.11096402261568,
+          4.500734980929889
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.044493260495863315,
+        "wmape_time": 0.04632836697819702,
+        "score": 95.45891862629698,
+        "mae": [
+          23.67889842539205,
+          5.838533185316884
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 6,
+        "prototypes": 16,
+        "pair_weight": 0.0,
+        "target_schema": "time_recipe",
+        "lr": 0.003,
+        "weight_decay": 0.002,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 90,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "architecture_inspired_not_exact_paper_reproduction": true
+      }
+    },
+    {
+      "job_id": "MECH_B0_LocalAffinePointRisk_dev1",
+      "local": {
+        "wmape_iron": 0.04304614181751818,
+        "wmape_time": 0.04376248272529569,
+        "score": 95.6595687728593,
+        "mae": [
+          23.103019656789375,
+          5.564313779446623
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03247094164911437,
+        "wmape_time": 0.03754900200034192,
+        "score": 96.49900281752718,
+        "mae": [
+          17.415693002324744,
+          4.820448542090047
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04261935617957145,
+        "wmape_time": 0.04772349451902221,
+        "score": 95.48285746507031,
+        "mae": [
+          22.665492616748757,
+          6.010844525787796
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 6,
+        "prototypes": 16,
+        "pair_weight": 0.0,
+        "target_schema": "time_recipe",
+        "lr": 0.003,
+        "weight_decay": 0.002,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 62,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "architecture_inspired_not_exact_paper_reproduction": true
+      }
+    },
+    {
+      "job_id": "MECH_B1_LocalAffineTrueDifference_dev0",
+      "local": {
+        "wmape_iron": 0.043900830421674086,
+        "wmape_time": 0.04380366738888385,
+        "score": 95.6147751094721,
+        "mae": [
+          23.657670293521505,
+          5.661139482199351
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.031994550141326523,
+        "wmape_time": 0.036777466347026194,
+        "score": 96.56139917558237,
+        "mae": [
+          17.12516399671408,
+          4.682928639206997
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04479648379043678,
+        "wmape_time": 0.04610489799526147,
+        "score": 95.45493091071509,
+        "mae": [
+          23.840271035814364,
+          5.810370503187978
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 6,
+        "prototypes": 16,
+        "pair_weight": 0.25,
+        "target_schema": "time_recipe",
+        "lr": 0.003,
+        "weight_decay": 0.002,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 48,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "architecture_inspired_not_exact_paper_reproduction": true
+      }
+    },
+    {
+      "job_id": "MECH_B1_LocalAffineTrueDifference_dev1",
+      "local": {
+        "wmape_iron": 0.04251314421235435,
+        "wmape_time": 0.04453281144282504,
+        "score": 95.64770221724103,
+        "mae": [
+          22.816957918635868,
+          5.662259563842772
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.033331413146943455,
+        "wmape_time": 0.0387696432617544,
+        "score": 96.39494717956511,
+        "mae": [
+          17.877204331604304,
+          4.977151465617474
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04206491271293302,
+        "wmape_time": 0.04734433847150152,
+        "score": 95.52953744077827,
+        "mae": [
+          22.37063282941294,
+          5.963089262355637
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 6,
+        "prototypes": 16,
+        "pair_weight": 0.25,
+        "target_schema": "time_recipe",
+        "lr": 0.003,
+        "weight_decay": 0.002,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 50,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "architecture_inspired_not_exact_paper_reproduction": true
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}

@@ -1,0 +1,337 @@
+{
+  "review_id": "convex_pressure_two_fold",
+  "created_at": "2026-10-02T18:01:02.548706+00:00",
+  "family": "empirical_orthogonal_hierarchical_surface",
+  "job_ids": [
+    "HIST_C0_ConvexPhysicalAllFields_dev0",
+    "HIST_C0_ConvexPhysicalAllFields_dev1",
+    "HIST_C1_TargetSchemaRawPressure_dev0",
+    "HIST_C1_TargetSchemaRawPressure_dev1",
+    "HIST_C2_TargetSchemaPressureCoordinates_dev0",
+    "HIST_C2_TargetSchemaPressureCoordinates_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "01c1c77ef09373a1b67ae2271afe47b767dd58b20d67a85d152407bf0a2bbfa7",
+  "source_hash": "6e671eba029e4e27aa35297a0b21195eac75f98ab67acdbce06e20edb1f30756",
+  "decision": "reject_recipe",
+  "delta_vs_matched_parent": -0.621162321239332,
+  "seconds": 31.821606899960898,
+  "causal_diagnosis": "Target-schema control improves all-field convex surface. Pressure-coordinate replacement worsens that schema control on both folds and full model still loses to W07. Stop this pressure recipe; reuse lawful strong historical representation in a different full-function mechanism. C0 is a compound solver/link/selection control; its mistakenly self-named exact_control field is corrected separately.",
+  "metrics": [
+    {
+      "job_id": "HIST_C0_ConvexPhysicalAllFields_dev0",
+      "local": {
+        "wmape_iron": 0.046782027920538725,
+        "wmape_time": 0.048952680643727806,
+        "score": 95.21326457178668,
+        "mae": [
+          25.210315649519288,
+          6.326592490336341
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.0319097281809441,
+        "wmape_time": 0.037401440389457516,
+        "score": 96.53444157147992,
+        "mae": [
+          17.07976282758823,
+          4.762380167647038
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.044961338256048436,
+        "wmape_time": 0.05239229207549737,
+        "score": 95.13231848342271,
+        "mae": [
+          23.928005045475302,
+          6.602739442155723
+        ]
+      },
+      "selected_settings": {
+        "arm": "solver_control",
+        "max_epochs": 35,
+        "smooth_absolute": 0.05,
+        "regularization": 0.0005,
+        "epochs": 35,
+        "target_epochs": [
+          35,
+          2
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_used": false,
+        "independent_target_selection": true,
+        "convex_smooth_physical_LAD_fit": true,
+        "positive_floor_is_fixed_fit_minimum_not_query_calibration": true,
+        "official_scores_used": false,
+        "query_labels_only_inner_selection": true,
+        "seed_unused_deterministic_solver": true
+      }
+    },
+    {
+      "job_id": "HIST_C0_ConvexPhysicalAllFields_dev1",
+      "local": {
+        "wmape_iron": 0.04523956536995456,
+        "wmape_time": 0.04936339783384887,
+        "score": 95.26985183980983,
+        "mae": [
+          24.28023799292792,
+          6.276459141757592
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03383605548057043,
+        "wmape_time": 0.037602256011378926,
+        "score": 96.42808442540253,
+        "mae": [
+          18.147867746709295,
+          4.827285161072928
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04719205788426491,
+        "wmape_time": 0.04877970447137345,
+        "score": 95.20141188221808,
+        "mae": [
+          25.097311067727674,
+          6.143875727173152
+        ]
+      },
+      "selected_settings": {
+        "arm": "solver_control",
+        "max_epochs": 35,
+        "smooth_absolute": 0.05,
+        "regularization": 0.0005,
+        "epochs": 2,
+        "target_epochs": [
+          2,
+          2
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_used": false,
+        "independent_target_selection": true,
+        "convex_smooth_physical_LAD_fit": true,
+        "positive_floor_is_fixed_fit_minimum_not_query_calibration": true,
+        "official_scores_used": false,
+        "query_labels_only_inner_selection": true,
+        "seed_unused_deterministic_solver": true
+      }
+    },
+    {
+      "job_id": "HIST_C1_TargetSchemaRawPressure_dev0",
+      "local": {
+        "wmape_iron": 0.04248745989191232,
+        "wmape_time": 0.04427790948897567,
+        "score": 95.6617315309556,
+        "mae": [
+          22.896020600918526,
+          5.722430027877092
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03584869482728068,
+        "wmape_time": 0.04082070262006439,
+        "score": 96.16653012763274,
+        "mae": [
+          19.188104701380368,
+          5.197759833923654
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.041828234548922094,
+        "wmape_time": 0.04889930890830739,
+        "score": 95.46362282713852,
+        "mae": [
+          22.260596462457176,
+          6.162536182951924
+        ]
+      },
+      "selected_settings": {
+        "arm": "schema_control",
+        "max_epochs": 35,
+        "smooth_absolute": 0.05,
+        "regularization": 0.0005,
+        "epochs": 8,
+        "target_epochs": [
+          8,
+          3
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_used": false,
+        "independent_target_selection": true,
+        "convex_smooth_physical_LAD_fit": true,
+        "positive_floor_is_fixed_fit_minimum_not_query_calibration": true,
+        "official_scores_used": false,
+        "query_labels_only_inner_selection": true,
+        "seed_unused_deterministic_solver": true
+      }
+    },
+    {
+      "job_id": "HIST_C1_TargetSchemaRawPressure_dev1",
+      "local": {
+        "wmape_iron": 0.04128065383681329,
+        "wmape_time": 0.04384241879764534,
+        "score": 95.74384636827706,
+        "mae": [
+          22.15547588631722,
+          5.574477494143571
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03670661476003614,
+        "wmape_time": 0.04060030981836402,
+        "score": 96.13465377108,
+        "mae": [
+          19.687483680745903,
+          5.212167936462198
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04251186550019687,
+        "wmape_time": 0.046582264103109255,
+        "score": 95.5452935198347,
+        "mae": [
+          22.608327764481434,
+          5.867104871613505
+        ]
+      },
+      "selected_settings": {
+        "arm": "schema_control",
+        "max_epochs": 35,
+        "smooth_absolute": 0.05,
+        "regularization": 0.0005,
+        "epochs": 35,
+        "target_epochs": [
+          4,
+          35
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_used": false,
+        "independent_target_selection": true,
+        "convex_smooth_physical_LAD_fit": true,
+        "positive_floor_is_fixed_fit_minimum_not_query_calibration": true,
+        "official_scores_used": false,
+        "query_labels_only_inner_selection": true,
+        "seed_unused_deterministic_solver": true
+      }
+    },
+    {
+      "job_id": "HIST_C2_TargetSchemaPressureCoordinates_dev0",
+      "local": {
+        "wmape_iron": 0.04253393370357167,
+        "wmape_time": 0.04510580425500436,
+        "score": 95.6180131020712,
+        "mae": [
+          22.921064822245537,
+          5.829426268750306
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03589514240676423,
+        "wmape_time": 0.04200574653194226,
+        "score": 96.10495555306467,
+        "mae": [
+          19.212965885938136,
+          5.348653210353852
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04197867307190136,
+        "wmape_time": 0.04759911265678379,
+        "score": 95.52111071356575,
+        "mae": [
+          22.340658441848937,
+          5.998678929673004
+        ]
+      },
+      "selected_settings": {
+        "arm": "pressure_child",
+        "max_epochs": 35,
+        "smooth_absolute": 0.05,
+        "regularization": 0.0005,
+        "epochs": 16,
+        "target_epochs": [
+          16,
+          2
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_used": false,
+        "independent_target_selection": true,
+        "convex_smooth_physical_LAD_fit": true,
+        "positive_floor_is_fixed_fit_minimum_not_query_calibration": true,
+        "official_scores_used": false,
+        "query_labels_only_inner_selection": true,
+        "seed_unused_deterministic_solver": true
+      }
+    },
+    {
+      "job_id": "HIST_C2_TargetSchemaPressureCoordinates_dev1",
+      "local": {
+        "wmape_iron": 0.04151796094225787,
+        "wmape_time": 0.04377197915949844,
+        "score": 95.73550299491218,
+        "mae": [
+          22.282839466194442,
+          5.565521232415452
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03668791080625918,
+        "wmape_time": 0.041005025361276086,
+        "score": 96.11535319162324,
+        "mae": [
+          19.677451870753167,
+          5.264124322647212
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04261611939168308,
+        "wmape_time": 0.046773259401535615,
+        "score": 95.53053106033906,
+        "mae": [
+          22.663771253533493,
+          5.891161011164217
+        ]
+      },
+      "selected_settings": {
+        "arm": "pressure_child",
+        "max_epochs": 35,
+        "smooth_absolute": 0.05,
+        "regularization": 0.0005,
+        "epochs": 35,
+        "target_epochs": [
+          4,
+          35
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_used": false,
+        "independent_target_selection": true,
+        "convex_smooth_physical_LAD_fit": true,
+        "positive_floor_is_fixed_fit_minimum_not_query_calibration": true,
+        "official_scores_used": false,
+        "query_labels_only_inner_selection": true,
+        "seed_unused_deterministic_solver": true
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}

@@ -163,5 +163,85 @@
     "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
     "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B02_history.json",
     "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "HIST_C0_ConvexPhysicalAllFields",
+    "module": "pressure_lad_child.py",
+    "config": {
+      "arm": "solver_control"
+    },
+    "family": "empirical_orthogonal_hierarchical_surface",
+    "stage": "structural_child",
+    "exact_control": "HIST_C0_ConvexPhysicalAllFields",
+    "order": 200,
+    "estimated_seconds": 180,
+    "research_parent": "HIST_A2_OrthogonalHierarchical",
+    "causal_change": "Independent convex physical-target LAD with targetwise selection; schema/pressure controls separate solver and representation",
+    "source_hash": "6e671eba029e4e27aa35297a0b21195eac75f98ab67acdbce06e20edb1f30756",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B03_convex_pressure_child.json"
+  },
+  {
+    "experiment_id": "HIST_C1_TargetSchemaRawPressure",
+    "module": "pressure_lad_child.py",
+    "config": {
+      "arm": "schema_control"
+    },
+    "family": "empirical_orthogonal_hierarchical_surface",
+    "stage": "structural_child",
+    "exact_control": "HIST_C0_ConvexPhysicalAllFields",
+    "order": 201,
+    "estimated_seconds": 180,
+    "research_parent": "HIST_A2_OrthogonalHierarchical",
+    "causal_change": "Independent convex physical-target LAD with targetwise selection; schema/pressure controls separate solver and representation",
+    "source_hash": "6e671eba029e4e27aa35297a0b21195eac75f98ab67acdbce06e20edb1f30756",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B03_convex_pressure_child.json"
+  },
+  {
+    "experiment_id": "HIST_C2_TargetSchemaPressureCoordinates",
+    "module": "pressure_lad_child.py",
+    "config": {
+      "arm": "pressure_child"
+    },
+    "family": "empirical_orthogonal_hierarchical_surface",
+    "stage": "structural_child",
+    "exact_control": "HIST_C1_TargetSchemaRawPressure",
+    "order": 202,
+    "estimated_seconds": 180,
+    "research_parent": "HIST_A2_OrthogonalHierarchical",
+    "causal_change": "Independent convex physical-target LAD with targetwise selection; schema/pressure controls separate solver and representation",
+    "source_hash": "6e671eba029e4e27aa35297a0b21195eac75f98ab67acdbce06e20edb1f30756",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B03_convex_pressure_child.json"
+  },
+  {
+    "experiment_id": "MECH_C1_SeparateIronDifferenceTimePoint",
+    "family": "target_separable_local_affine",
+    "module": "target_separable_local_affine.py",
+    "config": {
+      "iron_pair_supervision": true
+    },
+    "exact_control": "MECH_C0_SeparatePointRisk",
+    "hypothesis": "Fit-only independent target checkpoint selection preserves Iron true-difference supervision while removing Time damage without outer-selected head splicing.",
+    "research_parent": "MECH_B1_LocalAffineTrueDifference",
+    "order": 300,
+    "estimated_seconds": 120,
+    "stage": "structural_child",
+    "source_hash": "9f4922ad7c6d6668dc48edf9c581334f9e225e2fd6aa36b0c43bd801102bf073",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B04_target_separable_child.json"
+  },
+  {
+    "experiment_id": "MECH_C0_SeparatePointRisk",
+    "family": "target_separable_local_affine",
+    "module": "target_separable_local_affine.py",
+    "config": {
+      "iron_pair_supervision": false
+    },
+    "exact_control": "MECH_C1_SeparateIronDifferenceTimePoint",
+    "hypothesis": "Same scalar target optimizers, clipping, independent internal checkpoints, initial weights and budget; remove only Iron neighbor-difference supervision.",
+    "research_parent": "MECH_B1_LocalAffineTrueDifference",
+    "order": 301,
+    "estimated_seconds": 120,
+    "stage": "structural_child",
+    "source_hash": "9f4922ad7c6d6668dc48edf9c581334f9e225e2fd6aa36b0c43bd801102bf073",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B04_target_separable_child.json"
   }
 ]

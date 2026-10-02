@@ -1,0 +1,38 @@
+{
+  "batch": "B04_target_separable_child",
+  "created_at": "2026-10-02T18:01:01.793610+00:00",
+  "source_hash": "9f4922ad7c6d6668dc48edf9c581334f9e225e2fd6aa36b0c43bd801102bf073",
+  "candidates": [
+    {
+      "experiment_id": "MECH_C1_SeparateIronDifferenceTimePoint",
+      "family": "target_separable_local_affine",
+      "module": "target_separable_local_affine.py",
+      "config": {
+        "iron_pair_supervision": true
+      },
+      "exact_control": "MECH_C0_SeparatePointRisk",
+      "hypothesis": "Fit-only independent target checkpoint selection preserves Iron true-difference supervision while removing Time damage without outer-selected head splicing.",
+      "research_parent": "MECH_B1_LocalAffineTrueDifference",
+      "order": 300,
+      "estimated_seconds": 120
+    },
+    {
+      "experiment_id": "MECH_C0_SeparatePointRisk",
+      "family": "target_separable_local_affine",
+      "module": "target_separable_local_affine.py",
+      "config": {
+        "iron_pair_supervision": false
+      },
+      "exact_control": "MECH_C1_SeparateIronDifferenceTimePoint",
+      "hypothesis": "Same scalar target optimizers, clipping, independent internal checkpoints, initial weights and budget; remove only Iron neighbor-difference supervision.",
+      "research_parent": "MECH_B1_LocalAffineTrueDifference",
+      "order": 301,
+      "estimated_seconds": 120
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

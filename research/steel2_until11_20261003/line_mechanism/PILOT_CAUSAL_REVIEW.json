@@ -1,0 +1,235 @@
+{
+  "time": "2026-10-02T17:57:22.938390+00:00",
+  "training_started": false,
+  "paired_comparisons": [
+    {
+      "fold": "dev0",
+      "active": "MECH_A1_AttentionExactJointPC",
+      "control": "MECH_A0_AttentionNoInference",
+      "score_delta_vs_exact_control": -0.004423277713186735,
+      "Iron_WMAPE_delta": -0.002005282076380503,
+      "Time_WMAPE_delta": 0.002093747630644051
+    },
+    {
+      "fold": "dev0",
+      "active": "MECH_B1_LocalAffineTrueDifference",
+      "control": "MECH_B0_LocalAffinePointRisk",
+      "score_delta_vs_exact_control": 0.025073472905461358,
+      "Iron_WMAPE_delta": -0.0009231937310807958,
+      "Time_WMAPE_delta": 0.00042172427297168524
+    },
+    {
+      "fold": "dev1",
+      "active": "MECH_A1_AttentionExactJointPC",
+      "control": "MECH_A0_AttentionNoInference",
+      "score_delta_vs_exact_control": -0.26110938156232066,
+      "Iron_WMAPE_delta": 0.0024102664028359463,
+      "Time_WMAPE_delta": 0.002811921228410695
+    },
+    {
+      "fold": "dev1",
+      "active": "MECH_B1_LocalAffineTrueDifference",
+      "control": "MECH_B0_LocalAffinePointRisk",
+      "score_delta_vs_exact_control": -0.011866555618269103,
+      "Iron_WMAPE_delta": -0.0005329976051638291,
+      "Time_WMAPE_delta": 0.0007703287175293491
+    }
+  ],
+  "Attention": {
+    "finding": "Joint equilibrium is active and used; training complete model is inferior to no-inference control on dev1 and nearly tied dev0. Both are substantially worse than W07.",
+    "selected_checkpoints": [
+      {
+        "job_id": "MECH_A1_AttentionExactJointPC_dev0",
+        "mechanism": {
+          "exact_stationarity_max": 1.1324882507324219e-06,
+          "energy_before": 2.1321628093719482,
+          "energy_after": 1.9821429252624512,
+          "energy_increase_max": -0.01550447940826416,
+          "target_movement_mean_abs": 0.24133235216140747,
+          "target_latent_coupling_norm": 0.3384525179862976,
+          "coupling_cut_prediction_change": 0.7527794241905212,
+          "measurement_target_operator_norm": 0.3306460678577423,
+          "minimum_eigenvalue": 0.10330533981323242,
+          "exact_solve_deployed": true,
+          "no_query_labels": true
+        },
+        "readonly": {
+          "fit_only_encoder_gradient_conflicts": [
+            {
+              "batch": 0,
+              "encoder_gradient_cosine": 0.2510403096675873,
+              "Iron_encoder_gradient_norm": 0.16774563491344452,
+              "Time_encoder_gradient_norm": 0.5377331376075745,
+              "fit_risk": [
+                0.035135574638843536,
+                0.03968942537903786
+              ]
+            },
+            {
+              "batch": 1,
+              "encoder_gradient_cosine": 0.3106106221675873,
+              "Iron_encoder_gradient_norm": 0.20821280777454376,
+              "Time_encoder_gradient_norm": 0.6810775399208069,
+              "fit_risk": [
+                0.03632580488920212,
+                0.03883141279220581
+              ]
+            },
+            {
+              "batch": 2,
+              "encoder_gradient_cosine": 0.11501603573560715,
+              "Iron_encoder_gradient_norm": 0.14400580525398254,
+              "Time_encoder_gradient_norm": 0.7055695056915283,
+              "fit_risk": [
+                0.03406675532460213,
+                0.03824350982904434
+              ]
+            },
+            {
+              "batch": 3,
+              "encoder_gradient_cosine": 0.2212154120206833,
+              "Iron_encoder_gradient_norm": 0.23069337010383606,
+              "Time_encoder_gradient_norm": 1.0359691381454468,
+              "fit_risk": [
+                0.03342756628990173,
+                0.041010502725839615
+              ]
+            }
+          ],
+          "negative_cosine_batches": 0,
+          "batches": 4,
+          "average_gradient_cosine": 0.22447059489786625,
+          "same_checkpoint_outer_diagnostics": {
+            "exact": {
+              "wmape": [
+                0.04264412760770231,
+                0.04669757567955105
+              ],
+              "score": 95.53291483563733
+            },
+            "feedforward_same_checkpoint": {
+              "wmape": [
+                0.06519554854912313,
+                0.08544954365046097
+              ],
+              "score": 92.4677453900208
+            },
+            "coupling_cut_same_checkpoint": {
+              "wmape": [
+                0.1698296499427667,
+                0.14717130862929018
+              ],
+              "score": 84.14995207139715
+            }
+          },
+          "outer_diagnostics_not_used_for_variant_selection": true,
+          "no_optimizer_step": true,
+          "model_artifact_sha256": "2334509eff9030e12f9b1acb4bac5471cf9f8d08f0ffefa45bf1ac6d44a259d0"
+        }
+      },
+      {
+        "job_id": "MECH_A1_AttentionExactJointPC_dev1",
+        "mechanism": {
+          "exact_stationarity_max": 9.5367431640625e-07,
+          "energy_before": 2.1802327632904053,
+          "energy_after": 2.0214405059814453,
+          "energy_increase_max": -0.008815586566925049,
+          "target_movement_mean_abs": 0.2592158019542694,
+          "target_latent_coupling_norm": 0.33946043252944946,
+          "coupling_cut_prediction_change": 0.7654698491096497,
+          "measurement_target_operator_norm": 0.34270718693733215,
+          "minimum_eigenvalue": 0.10152040421962738,
+          "exact_solve_deployed": true,
+          "no_query_labels": true
+        },
+        "readonly": {
+          "fit_only_encoder_gradient_conflicts": [
+            {
+              "batch": 0,
+              "encoder_gradient_cosine": 0.4795098602771759,
+              "Iron_encoder_gradient_norm": 0.40888234972953796,
+              "Time_encoder_gradient_norm": 0.36968785524368286,
+              "fit_risk": [
+                0.03396281972527504,
+                0.039425767958164215
+              ]
+            },
+            {
+              "batch": 1,
+              "encoder_gradient_cosine": 0.4478038549423218,
+              "Iron_encoder_gradient_norm": 0.25280216336250305,
+              "Time_encoder_gradient_norm": 0.32914087176322937,
+              "fit_risk": [
+                0.036780085414648056,
+                0.0360061451792717
+              ]
+            },
+            {
+              "batch": 2,
+              "encoder_gradient_cosine": 0.4671907424926758,
+              "Iron_encoder_gradient_norm": 0.4022819995880127,
+              "Time_encoder_gradient_norm": 0.6131387948989868,
+              "fit_risk": [
+                0.03846893087029457,
+                0.035499826073646545
+              ]
+            },
+            {
+              "batch": 3,
+              "encoder_gradient_cosine": 0.4850471019744873,
+              "Iron_encoder_gradient_norm": 0.3055070638656616,
+              "Time_encoder_gradient_norm": 0.6857879161834717,
+              "fit_risk": [
+                0.040273379534482956,
+                0.03772726655006409
+              ]
+            }
+          ],
+          "negative_cosine_batches": 0,
+          "batches": 4,
+          "average_gradient_cosine": 0.4698878899216652,
+          "same_checkpoint_outer_diagnostics": {
+            "exact": {
+              "wmape": [
+                0.04290060431965203,
+                0.045544471859093764
+              ],
+              "score": 95.57774619106272
+            },
+            "feedforward_same_checkpoint": {
+              "wmape": [
+                0.06379954174452923,
+                0.08890816509730905
+              ],
+              "score": 92.36461465790809
+            },
+            "coupling_cut_same_checkpoint": {
+              "wmape": [
+                0.17696721188178252,
+                0.1470708611466835
+              ],
+              "score": 83.7980963485767
+            }
+          },
+          "outer_diagnostics_not_used_for_variant_selection": true,
+          "no_optimizer_step": true,
+          "model_artifact_sha256": "94c7999ab144f5cd07052c189d8b517bf161696a7dfbcde836e3d8c6c1327ed2"
+        }
+      }
+    ],
+    "mechanism_idle": false,
+    "predictive_gain_shown": false,
+    "gradient_conflict_hypothesis": "Falsified on first four fit minibatches of each of two stored checkpoints: all encoder target-gradient cosines are positive. Does not establish absence of conflict throughout training.",
+    "diagnostic_limit": "Same-checkpoint removing solve/coupling causes large damage because weights co-adapted to their deployed mechanism. This verifies dependence, not that PC outperforms independently trained feedforward models.",
+    "child_proposed": false,
+    "reason": "No evidence-grounded new Attention structure currently justifies more unchanged-architecture runs; keep deeper PC expression budget for independent feature-pressure/history hypotheses."
+  },
+  "local_affine": {
+    "finding": "Neighbor-difference supervision reduces Iron WMAPE on both reused development folds, while increasing Time WMAPE on both. Aggregate gains have opposite signs, absolute score about .63/.70 below W07.",
+    "mechanism_supervision_has_observable_effect": true,
+    "predictive_gain_over_W07": false,
+    "child": "Independent target optimizers/checkpoints, Iron-only fixed difference supervision, paired independent-point-risk control."
+  },
+  "child_freeze_path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\FROZEN_CHILD_PROPOSALS.json",
+  "child_source_hash": "d51414d74a25d636afae269de2443dedce516ca4eb5a30e6020092c002cc1606"
+}

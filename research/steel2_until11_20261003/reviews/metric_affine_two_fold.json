@@ -1,0 +1,337 @@
+{
+  "review_id": "metric_affine_two_fold",
+  "created_at": "2026-10-02T18:01:02.435601+00:00",
+  "family": "differentiable_metric_local_affine",
+  "job_ids": [
+    "HIST_B0_FixedMetricAffine_dev0",
+    "HIST_B0_FixedMetricAffine_dev1",
+    "HIST_B1_LearnedMetricConstant_dev0",
+    "HIST_B1_LearnedMetricConstant_dev1",
+    "HIST_B2_LearnedMetricAffine_dev0",
+    "HIST_B2_LearnedMetricAffine_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "4088a4e292125ec69f4338e782fd6f66cfe3cf031d1e9df160b0378de04cdc08",
+  "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
+  "decision": "reject_recipe",
+  "delta_vs_matched_parent": -1.6006747269314232,
+  "seconds": 576.0880864000355,
+  "causal_diagnosis": "Differentiating through learned metric and local affine solve improves its very weak controls, but full models remain more than 1.5 local points below W07 on both folds. Retire this metric recipe; no bandwidth/seed sweep.",
+  "metrics": [
+    {
+      "job_id": "HIST_B0_FixedMetricAffine_dev0",
+      "local": {
+        "wmape_iron": 0.09307441181968883,
+        "wmape_time": 0.11229623481767836,
+        "score": 89.73146766813164,
+        "mae": [
+          50.15676757008536,
+          14.513046201926409
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.09654451664919292,
+        "wmape_time": 0.11760163248303025,
+        "score": 89.29269254338884,
+        "mae": [
+          51.675697057710615,
+          14.974388055331854
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.09996366731120601,
+        "wmape_time": 0.12223233069894623,
+        "score": 88.89020009949239,
+        "mae": [
+          53.19973178211565,
+          15.40433142053735
+        ]
+      },
+      "selected_settings": {
+        "line": "metric_local",
+        "surface_arm": "orthogonal_gate",
+        "metric_arm": "fixed_affine",
+        "max_epochs": 80,
+        "patience": 25,
+        "batch_size": 64,
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "memory_fraction": 1.0,
+        "epochs": 1,
+        "parent_used": false,
+        "fit_only_preprocessing_and_memory": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "direct_physical_L1": true,
+        "no_epoch0_identity": true,
+        "official_scores_used": false,
+        "outer_labels_used": false
+      }
+    },
+    {
+      "job_id": "HIST_B0_FixedMetricAffine_dev1",
+      "local": {
+        "wmape_iron": 0.0945343439090347,
+        "wmape_time": 0.113835196464132,
+        "score": 89.58152298134166,
+        "mae": [
+          50.7369235280291,
+          14.473921789296826
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.09737574153064726,
+        "wmape_time": 0.11828170435219983,
+        "score": 89.21712770585765,
+        "mae": [
+          52.227189426695624,
+          15.184714344612827
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.0945516267203929,
+        "wmape_time": 0.1137180566032021,
+        "score": 89.58651583382024,
+        "mae": [
+          50.283706499533494,
+          14.322956960834663
+        ]
+      },
+      "selected_settings": {
+        "line": "metric_local",
+        "surface_arm": "orthogonal_gate",
+        "metric_arm": "fixed_affine",
+        "max_epochs": 80,
+        "patience": 25,
+        "batch_size": 64,
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "memory_fraction": 1.0,
+        "epochs": 1,
+        "parent_used": false,
+        "fit_only_preprocessing_and_memory": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "direct_physical_L1": true,
+        "no_epoch0_identity": true,
+        "official_scores_used": false,
+        "outer_labels_used": false
+      }
+    },
+    {
+      "job_id": "HIST_B1_LearnedMetricConstant_dev0",
+      "local": {
+        "wmape_iron": 0.055352749200959686,
+        "wmape_time": 0.07002785154002077,
+        "score": 93.73096996295098,
+        "mae": [
+          29.828982227857225,
+          9.050325208784026
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.051880978114000845,
+        "wmape_time": 0.0650933477059917,
+        "score": 94.15128370900037,
+        "mae": [
+          27.76942493604824,
+          8.288431272506509
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.055422849900674344,
+        "wmape_time": 0.07524153986307401,
+        "score": 93.46678051181259,
+        "mae": [
+          29.49552401011005,
+          9.482316258020568
+        ]
+      },
+      "selected_settings": {
+        "line": "metric_local",
+        "surface_arm": "orthogonal_gate",
+        "metric_arm": "learned_constant",
+        "max_epochs": 80,
+        "patience": 25,
+        "batch_size": 64,
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "memory_fraction": 1.0,
+        "epochs": 25,
+        "parent_used": false,
+        "fit_only_preprocessing_and_memory": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "direct_physical_L1": true,
+        "no_epoch0_identity": true,
+        "official_scores_used": false,
+        "outer_labels_used": false
+      }
+    },
+    {
+      "job_id": "HIST_B1_LearnedMetricConstant_dev1",
+      "local": {
+        "wmape_iron": 0.056126848179134735,
+        "wmape_time": 0.0692198954402785,
+        "score": 93.73266281902934,
+        "mae": [
+          30.12348196623917,
+          8.801173837140743
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.05022478200407679,
+        "wmape_time": 0.05992634753597808,
+        "score": 94.49244352299726,
+        "mae": [
+          26.93791248630275,
+          7.693197135038544
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.05642548770751312,
+        "wmape_time": 0.0663117738083643,
+        "score": 93.86313692420613,
+        "mae": [
+          30.00776148852529,
+          8.35206571958829
+        ]
+      },
+      "selected_settings": {
+        "line": "metric_local",
+        "surface_arm": "orthogonal_gate",
+        "metric_arm": "learned_constant",
+        "max_epochs": 80,
+        "patience": 25,
+        "batch_size": 64,
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "memory_fraction": 1.0,
+        "epochs": 76,
+        "parent_used": false,
+        "fit_only_preprocessing_and_memory": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "direct_physical_L1": true,
+        "no_epoch0_identity": true,
+        "official_scores_used": false,
+        "outer_labels_used": false
+      }
+    },
+    {
+      "job_id": "HIST_B2_LearnedMetricAffine_dev0",
+      "local": {
+        "wmape_iron": 0.05158444444676777,
+        "wmape_time": 0.05445308329036932,
+        "score": 94.69812361314314,
+        "mae": [
+          27.798284617267875,
+          7.037458690521173
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.04632312005005498,
+        "wmape_time": 0.04832877388639865,
+        "score": 95.26740530317731,
+        "mae": [
+          24.79456733076526,
+          6.153773541517375
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.048662587356968524,
+        "wmape_time": 0.05636249559184858,
+        "score": 94.74874585255914,
+        "mae": [
+          25.897775310253017,
+          7.103084403453136
+        ]
+      },
+      "selected_settings": {
+        "line": "metric_local",
+        "surface_arm": "orthogonal_gate",
+        "metric_arm": "learned_affine",
+        "max_epochs": 80,
+        "patience": 25,
+        "batch_size": 64,
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "memory_fraction": 1.0,
+        "epochs": 79,
+        "parent_used": false,
+        "fit_only_preprocessing_and_memory": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "direct_physical_L1": true,
+        "no_epoch0_identity": true,
+        "official_scores_used": false,
+        "outer_labels_used": false
+      }
+    },
+    {
+      "job_id": "HIST_B2_LearnedMetricAffine_dev1",
+      "local": {
+        "wmape_iron": 0.05004056494419195,
+        "wmape_time": 0.056032081606686664,
+        "score": 94.69636767245606,
+        "mae": [
+          26.856951790091138,
+          7.124369193865421
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.0460601669543656,
+        "wmape_time": 0.049558636119349984,
+        "score": 95.21905984631422,
+        "mae": [
+          24.704233587723294,
+          6.362215838048543
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04865098593411479,
+        "wmape_time": 0.05556106185252054,
+        "score": 94.78939761066823,
+        "mae": [
+          25.873186770845173,
+          6.997997691683345
+        ]
+      },
+      "selected_settings": {
+        "line": "metric_local",
+        "surface_arm": "orthogonal_gate",
+        "metric_arm": "learned_affine",
+        "max_epochs": 80,
+        "patience": 25,
+        "batch_size": 64,
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "memory_fraction": 1.0,
+        "epochs": 61,
+        "parent_used": false,
+        "fit_only_preprocessing_and_memory": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "direct_physical_L1": true,
+        "no_epoch0_identity": true,
+        "official_scores_used": false,
+        "outer_labels_used": false
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}
