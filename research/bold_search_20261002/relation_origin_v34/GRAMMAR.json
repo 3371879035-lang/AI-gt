@@ -1,0 +1,313 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "relation_graph"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "relation_graph"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "relation_graph"
+  },
+  {
+    "id": "E_direct_learned_periodic_attention",
+    "method": "numerical_embedding",
+    "origin": "direct",
+    "representation": "learned_periodic",
+    "backbone": "attention",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "relation_graph"
+  },
+  {
+    "id": "E_direct_learned_periodic_attention_pc",
+    "method": "numerical_embedding",
+    "origin": "direct",
+    "representation": "learned_periodic",
+    "backbone": "attention_pc",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "relation_graph"
+  },
+  {
+    "id": "M_time_prompt_additive",
+    "method": "arithmetic_attention",
+    "line": "relation_graph",
+    "origin": "time",
+    "mechanism": "prompt_additive",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "M_time_prompt_product",
+    "method": "arithmetic_attention",
+    "line": "relation_graph",
+    "origin": "time",
+    "mechanism": "prompt_product",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_time_unmasked_mean",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "time",
+    "mechanism": "unmasked_mean",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_time_unmasked_readout",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "time",
+    "mechanism": "unmasked_readout",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_time_frozen_graph",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "time",
+    "mechanism": "frozen_graph",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_time_learned_fixed_relation",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "time",
+    "mechanism": "learned_fixed_relation",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_time_learned_graph",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "time",
+    "mechanism": "learned_graph",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_time_learned_graph_pc",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "time",
+    "mechanism": "learned_graph_pc",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_direct_unmasked_mean",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "direct",
+    "mechanism": "unmasked_mean",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_direct_unmasked_readout",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "direct",
+    "mechanism": "unmasked_readout",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_direct_frozen_graph",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "direct",
+    "mechanism": "frozen_graph",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_direct_learned_fixed_relation",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "direct",
+    "mechanism": "learned_fixed_relation",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_direct_learned_graph",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "direct",
+    "mechanism": "learned_graph",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "F_direct_learned_graph_pc",
+    "method": "relation_graph",
+    "line": "relation_graph",
+    "origin": "direct",
+    "mechanism": "learned_graph_pc",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01
+  }
+]
