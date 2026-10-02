@@ -1,0 +1,3899 @@
+{
+  "time": "2026-10-02T05:07:30.864313+00:00",
+  "batch": 23,
+  "status": "COMPLETE:12of12",
+  "observed": [
+    {
+      "job_id": "E290_AttentionConditionalScoreEnergy__dev0",
+      "fold": "dev0",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.05897088891025315,
+        "score": 95.16645004544881,
+        "mae": [
+          20.316170972605804,
+          7.621335093849834
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.05380960169468272,
+        "score": 95.41111016061734,
+        "mae": [
+          20.322572586713456,
+          6.85165537132567
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.061765968862147566,
+        "score": 95.02219084628159,
+        "mae": [
+          20.111599685713596,
+          7.784057208289115
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "shape": "fourier",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 38,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "80126c0e7b83536e9479ec6720e0fbfb683d70a13f2c2118e12c38ce60d2c52b",
+      "curves_sha256": "2e2132a41a6148f92ee0cbf040289632779ebd3a40d2355d4b81c19fbbf6f005",
+      "prediction_sha256": "853ce949a0e1d34beee12c03362a108eaf762ea12f863255fd89072bff9b1841",
+      "delta": -1.077880858717947,
+      "Time_correction": {
+        "mean": -2.8544136531294764,
+        "std": 7.971857361880839,
+        "mean_abs": 5.811552269940751
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4988555908203125,
+            "fit_time_mae": 22.184997726363637,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 22.25516652536232
+          },
+          "middle": {
+            "epoch": 32,
+            "fit_score_derivative_objective": -6.181162357330322,
+            "fit_time_mae": 8.445168191491751,
+            "fit_density": {
+              "response_scale_range": [
+                0.4690967798233032,
+                1.1555947065353394
+              ],
+              "mean_abs_response_coefficients": 0.20691860598897371,
+              "mean_abs_normalized_median_minus_location": 0.3328422831096033,
+              "conservative_tail_mass_bound": 1.258857544838147e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.6774374081412547,
+                  -0.6885782504533177,
+                  -0.6953821550501493,
+                  -0.7043435474077996
+                ],
+                "absolute_mode_movement": 0.09411808496822191,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -2.26615399784512,
+            "selection_time_mae": 8.79585420666839
+          },
+          "last": {
+            "epoch": 63,
+            "fit_score_derivative_objective": -18.328876495361328,
+            "fit_time_mae": 7.700101665847514,
+            "fit_density": {
+              "response_scale_range": [
+                0.37383735179901123,
+                1.2185728549957275
+              ],
+              "mean_abs_response_coefficients": 0.21234213180187908,
+              "mean_abs_normalized_median_minus_location": 0.2551791904364593,
+              "conservative_tail_mass_bound": 4.1749207128921493e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.8411814520640474,
+                  -0.8696495632832785,
+                  -0.8751963846485146,
+                  -0.8828702208178903
+                ],
+                "absolute_mode_movement": 0.1078997629397232,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -13.424532837337917,
+            "selection_time_mae": 8.224530684558184
+          },
+          "chosen": {
+            "epoch": 38,
+            "fit_score_derivative_objective": -9.597204208374023,
+            "fit_time_mae": 7.78386730087037,
+            "fit_density": {
+              "response_scale_range": [
+                0.44352811574935913,
+                1.2456597089767456
+              ],
+              "mean_abs_response_coefficients": 0.20593673360200973,
+              "mean_abs_normalized_median_minus_location": 0.2842973631847179,
+              "conservative_tail_mass_bound": 1.34218287850742e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.8808594234943237,
+                  -0.8948928482060643,
+                  -0.8999322908490485,
+                  -0.9041053274820111
+                ],
+                "absolute_mode_movement": 0.099763768216924,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -6.506074640485975,
+            "selection_time_mae": 7.784057208289118
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.49706992506980896,
+            "fit_time_mae": 22.187492788517442,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 19,
+            "fit_score_derivative_objective": -6.096573829650879,
+            "fit_time_mae": 8.771236148202762,
+            "fit_density": {
+              "response_scale_range": [
+                0.5521387457847595,
+                1.1360670328140259
+              ],
+              "mean_abs_response_coefficients": 0.18150373692569727,
+              "mean_abs_normalized_median_minus_location": 0.2973419520652959,
+              "conservative_tail_mass_bound": 6.961929650792309e-20,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.9158982964505243,
+                  -0.9956845904454773,
+                  -1.1022696128964213,
+                  -1.338624325690718
+                ],
+                "absolute_mode_movement": 0.3382967912200783,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -4.478806582364169
+          },
+          "last": {
+            "epoch": 38,
+            "fit_score_derivative_objective": -12.482373237609863,
+            "fit_time_mae": 6.851655371325673,
+            "fit_density": {
+              "response_scale_range": [
+                0.3865513205528259,
+                1.3116605281829834
+              ],
+              "mean_abs_response_coefficients": 0.2225368646992907,
+              "mean_abs_normalized_median_minus_location": 0.28208534463163853,
+              "conservative_tail_mass_bound": 2.7382925411001723e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -1.0504004582796242,
+                  -1.0708799890710332,
+                  -1.0822789887724158,
+                  -1.1174908720072565
+                ],
+                "absolute_mode_movement": 0.1292559201099589,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -8.816651409322565
+          },
+          "chosen": {
+            "epoch": 38,
+            "fit_score_derivative_objective": -12.482373237609863,
+            "fit_time_mae": 6.851655371325673,
+            "fit_density": {
+              "response_scale_range": [
+                0.3865513205528259,
+                1.3116605281829834
+              ],
+              "mean_abs_response_coefficients": 0.2225368646992907,
+              "mean_abs_normalized_median_minus_location": 0.28208534463163853,
+              "conservative_tail_mass_bound": 2.7382925411001723e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -1.0504004582796242,
+                  -1.0708799890710332,
+                  -1.0822789887724158,
+                  -1.1174908720072565
+                ],
+                "absolute_mode_movement": 0.1292559201099589,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -8.816651409322565
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E290_AttentionConditionalScoreEnergy__dev1",
+      "fold": "dev1",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.05932357769472949,
+        "score": 95.16255357720362,
+        "mae": [
+          20.08632081275903,
+          7.542876460755582
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.05821121015701627,
+        "score": 95.17060067805535,
+        "mae": [
+          20.58326984681991,
+          7.473012015928712
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.06597652087580883,
+        "score": 94.83800421645616,
+        "mae": [
+          19.817127129842564,
+          8.30984011824214
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "shape": "fourier",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 53,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "799ce86cf9af67850d7c7c64a733969575f702e42e892a3f99e3892c0fc1e1e6",
+      "curves_sha256": "50c998cae9a350161e6b320c81c139f682fc5f952a160123ade1da20f824b524",
+      "prediction_sha256": "6a42a8c86f44c135acf8ad8a75abae085069bcf7ebc5e611a9039fee9d6b6fe2",
+      "delta": -1.1889562580916646,
+      "Time_correction": {
+        "mean": 2.4282510194779183,
+        "std": 7.770545312188572,
+        "mean_abs": 6.138994309621948
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4955672323703766,
+            "fit_time_mae": 22.69991367938238,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 20.96385148550725
+          },
+          "middle": {
+            "epoch": 39,
+            "fit_score_derivative_objective": -10.576541900634766,
+            "fit_time_mae": 8.116107114862551,
+            "fit_density": {
+              "response_scale_range": [
+                0.43468934297561646,
+                1.018178105354309
+              ],
+              "mean_abs_response_coefficients": 0.19936185133488118,
+              "mean_abs_normalized_median_minus_location": 0.2965062906572569,
+              "conservative_tail_mass_bound": 1.701126918031388e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.6229215156713784,
+                  -0.6965792595862141,
+                  -0.824100252318743,
+                  -1.0836233069274326
+                ],
+                "absolute_mode_movement": 0.3613959388571744,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -7.865153259701199,
+            "selection_time_mae": 8.986662431265154
+          },
+          "last": {
+            "epoch": 78,
+            "fit_score_derivative_objective": -24.71785545349121,
+            "fit_time_mae": 7.684739071132404,
+            "fit_density": {
+              "response_scale_range": [
+                0.35496029257774353,
+                1.0500574111938477
+              ],
+              "mean_abs_response_coefficients": 0.20181270848568933,
+              "mean_abs_normalized_median_minus_location": 0.285683435502327,
+              "conservative_tail_mass_bound": 4.87183257020507e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.49065056577129046,
+                  -0.6117024996460961,
+                  -0.6362487257518296,
+                  -0.6578264286253043
+                ],
+                "absolute_mode_movement": 0.2331101095606877,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -14.910809622870552,
+            "selection_time_mae": 8.63590602496242
+          },
+          "chosen": {
+            "epoch": 53,
+            "fit_score_derivative_objective": -15.09922981262207,
+            "fit_time_mae": 7.814113262903559,
+            "fit_density": {
+              "response_scale_range": [
+                0.3926234841346741,
+                1.1087305545806885
+              ],
+              "mean_abs_response_coefficients": 0.19629663458304314,
+              "mean_abs_normalized_median_minus_location": 0.26365980804836503,
+              "conservative_tail_mass_bound": 2.8615685718692977e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.7089252495403562,
+                  -0.7571884677270728,
+                  -0.7715509843713719,
+                  -0.7919947871935443
+                ],
+                "absolute_mode_movement": 0.15719118566269705,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -9.55202505323622,
+            "selection_time_mae": 8.309840118242139
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.49551984667778015,
+            "fit_time_mae": 22.347707632534494,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 27,
+            "fit_score_derivative_objective": -7.288497447967529,
+            "fit_time_mae": 8.159628444240951,
+            "fit_density": {
+              "response_scale_range": [
+                0.48864656686782837,
+                1.0986164808273315
+              ],
+              "mean_abs_response_coefficients": 0.21127256948686882,
+              "mean_abs_normalized_median_minus_location": 0.2720662469933291,
+              "conservative_tail_mass_bound": 1.6376652306414106e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.9783751254256187,
+                  -1.1251464252439123,
+                  -1.4019028778433773,
+                  -1.6472841730714975
+                ],
+                "absolute_mode_movement": 0.5121007877843606,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -6.491740833629262
+          },
+          "last": {
+            "epoch": 53,
+            "fit_score_derivative_objective": -9.17673110961914,
+            "fit_time_mae": 7.473012015928711,
+            "fit_density": {
+              "response_scale_range": [
+                0.40423691272735596,
+                1.3143643140792847
+              ],
+              "mean_abs_response_coefficients": 0.22064262564258183,
+              "mean_abs_normalized_median_minus_location": 0.26586576091175773,
+              "conservative_tail_mass_bound": 5.7638380410235e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -1.125178026169925,
+                  -1.1622040224878227,
+                  -1.2036336112283437,
+                  -1.340409537097221
+                ],
+                "absolute_mode_movement": 0.2255607515312939,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -7.801489288156683
+          },
+          "chosen": {
+            "epoch": 53,
+            "fit_score_derivative_objective": -9.17673110961914,
+            "fit_time_mae": 7.473012015928711,
+            "fit_density": {
+              "response_scale_range": [
+                0.40423691272735596,
+                1.3143643140792847
+              ],
+              "mean_abs_response_coefficients": 0.22064262564258183,
+              "mean_abs_normalized_median_minus_location": 0.26586576091175773,
+              "conservative_tail_mass_bound": 5.7638380410235e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -1.125178026169925,
+                  -1.1622040224878227,
+                  -1.2036336112283437,
+                  -1.340409537097221
+                ],
+                "absolute_mode_movement": 0.2255607515312939,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -7.801489288156683
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E290_AttentionConditionalScoreEnergy__dev2",
+      "fold": "dev2",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.06594609317447125,
+        "score": 94.85095692437916,
+        "mae": [
+          19.76921328725627,
+          8.409108898163142
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.05918957541023721,
+        "score": 95.12805142998785,
+        "mae": [
+          20.570412280790972,
+          7.587763057272436
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.05783652852282213,
+        "score": 95.2095606161339,
+        "mae": [
+          20.465313495464855,
+          7.327193444243657
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "shape": "fourier",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 51,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "9c8299d2211b66a0c6157be651bdf7cd983a1ec921e61645787839b2e80a7f74",
+      "curves_sha256": "f4cba892ef4b25afebea912dac7a594d82ab47509162f999ce70235aa8638e2b",
+      "prediction_sha256": "d203f5d1cff3d6741019d1da234a29d33ec87fa18d3ad72408d436607415eab5",
+      "delta": -1.4631831275824396,
+      "Time_correction": {
+        "mean": -4.679770018490861,
+        "std": 8.679659551758785,
+        "mean_abs": 6.83595281647346
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4980085790157318,
+            "fit_time_mae": 21.852013168029064,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 20.860421597826086
+          },
+          "middle": {
+            "epoch": 38,
+            "fit_score_derivative_objective": -9.380731582641602,
+            "fit_time_mae": 8.12808140997126,
+            "fit_density": {
+              "response_scale_range": [
+                0.4306907057762146,
+                1.1631351709365845
+              ],
+              "mean_abs_response_coefficients": 0.20658458701902027,
+              "mean_abs_normalized_median_minus_location": 0.3625327026770783,
+              "conservative_tail_mass_bound": 1.346468047428178e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.6261186183177652,
+                  -0.731369307191751,
+                  -0.758481062467557,
+                  -0.7751602522957468
+                ],
+                "absolute_mode_movement": 0.23535576044073628,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -7.02048381169637,
+            "selection_time_mae": 8.22479911561242
+          },
+          "last": {
+            "epoch": 76,
+            "fit_score_derivative_objective": -21.340940475463867,
+            "fit_time_mae": 7.681038200497842,
+            "fit_density": {
+              "response_scale_range": [
+                0.3499143719673157,
+                1.2365425825119019
+              ],
+              "mean_abs_response_coefficients": 0.23655268677376923,
+              "mean_abs_normalized_median_minus_location": 0.31809726420924805,
+              "conservative_tail_mass_bound": 9.505785697573458e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.5678580153157124,
+                  -0.6614813626100746,
+                  -0.6913786109590808,
+                  -0.7092554474484951
+                ],
+                "absolute_mode_movement": 0.21142459170802352,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -12.304300917519463,
+            "selection_time_mae": 7.609412895082678
+          },
+          "chosen": {
+            "epoch": 51,
+            "fit_score_derivative_objective": -12.94710922241211,
+            "fit_time_mae": 7.672766503078491,
+            "fit_density": {
+              "response_scale_range": [
+                0.3947018086910248,
+                1.2858079671859741
+              ],
+              "mean_abs_response_coefficients": 0.22511365197144376,
+              "mean_abs_normalized_median_minus_location": 0.3578213933926721,
+              "conservative_tail_mass_bound": 3.286983184001767e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.604303832157068,
+                  -0.677865747861431,
+                  -0.7055469423865168,
+                  -0.7256140548052851
+                ],
+                "absolute_mode_movement": 0.19080751048961206,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -9.794565889570448,
+            "selection_time_mae": 7.327193444243658
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4978470504283905,
+            "fit_time_mae": 21.649993009440816,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 26,
+            "fit_score_derivative_objective": -6.612959384918213,
+            "fit_time_mae": 7.528476834558531,
+            "fit_density": {
+              "response_scale_range": [
+                0.4905446171760559,
+                1.1561405658721924
+              ],
+              "mean_abs_response_coefficients": 0.21778649539804976,
+              "mean_abs_normalized_median_minus_location": 0.34658710883494165,
+              "conservative_tail_mass_bound": 1.6141024899905944e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.67973978109331,
+                  -0.7698165152478884,
+                  -0.8571285960507992,
+                  -1.007560476551996
+                ],
+                "absolute_mode_movement": 0.36115121674561634,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -6.11815730008212
+          },
+          "last": {
+            "epoch": 51,
+            "fit_score_derivative_objective": -8.551548957824707,
+            "fit_time_mae": 7.587763057272449,
+            "fit_density": {
+              "response_scale_range": [
+                0.4073632061481476,
+                1.146336317062378
+              ],
+              "mean_abs_response_coefficients": 0.2203012521681046,
+              "mean_abs_normalized_median_minus_location": 0.28002929108583596,
+              "conservative_tail_mass_bound": 3.8649570783244413e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.7720481882023426,
+                  -0.8061589246337598,
+                  -0.8194937878778981,
+                  -0.829988427668453
+                ],
+                "absolute_mode_movement": 0.1368106848969739,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -7.542710282585838
+          },
+          "chosen": {
+            "epoch": 51,
+            "fit_score_derivative_objective": -8.551548957824707,
+            "fit_time_mae": 7.587763057272449,
+            "fit_density": {
+              "response_scale_range": [
+                0.4073632061481476,
+                1.146336317062378
+              ],
+              "mean_abs_response_coefficients": 0.2203012521681046,
+              "mean_abs_normalized_median_minus_location": 0.28002929108583596,
+              "conservative_tail_mass_bound": 3.8649570783244413e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.7720481882023426,
+                  -0.8061589246337598,
+                  -0.8194937878778981,
+                  -0.829988427668453
+                ],
+                "absolute_mode_movement": 0.1368106848969739,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -7.542710282585838
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E291_AttentionQuadraticEnergyControl__dev0",
+      "fold": "dev0",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.04672876315707674,
+        "score": 95.77855633310763,
+        "mae": [
+          20.316170972605804,
+          6.039175754722353
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.04113332632513469,
+        "score": 96.04492392909475,
+        "mae": [
+          20.322572586713456,
+          5.237566668031112
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04799516063677113,
+        "score": 95.71073125755042,
+        "mae": [
+          20.111599685713596,
+          6.048590882650369
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "shape": "quadratic",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 33,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "e3f54f5f1e215ab46294630e9027c0f7f5e866b1ba1cf64118832503c4b4b1e4",
+      "curves_sha256": "0a3b3b5c4c08b89d25c02c6481346837d2a294e85a1021ffa0623161f94a2fc1",
+      "prediction_sha256": "4d83d638ca6ee6d0a0ea8f0236dc1a4f3bcfcfe5d00dc445aafacd00cc295032",
+      "delta": -0.46577457105912856,
+      "Time_correction": {
+        "mean": -2.0502272898143437,
+        "std": 4.659321210066605,
+        "mean_abs": 3.378616623048252
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4988555908203125,
+            "fit_time_mae": 22.184997726363637,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 22.25516652536232
+          },
+          "middle": {
+            "epoch": 29,
+            "fit_score_derivative_objective": -4.128395080566406,
+            "fit_time_mae": 7.818433102139248,
+            "fit_density": {
+              "response_scale_range": [
+                0.23243597149848938,
+                1.1635032892227173
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 4.500997027663794e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -3.7240370180871754,
+            "selection_time_mae": 8.004434394938006
+          },
+          "last": {
+            "epoch": 58,
+            "fit_score_derivative_objective": -12.728700637817383,
+            "fit_time_mae": 4.646259753536058,
+            "fit_density": {
+              "response_scale_range": [
+                0.20859654247760773,
+                1.0814471244812012
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.353116102394997e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -10.091137250264486,
+            "selection_time_mae": 6.054791994269668
+          },
+          "chosen": {
+            "epoch": 33,
+            "fit_score_derivative_objective": -10.340594291687012,
+            "fit_time_mae": 5.059518515496307,
+            "fit_density": {
+              "response_scale_range": [
+                0.22703543305397034,
+                1.0462092161178589
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.902619740873205e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -7.911661518944634,
+            "selection_time_mae": 6.0485908826503705
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.49706992506980896,
+            "fit_time_mae": 22.187492788517442,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 17,
+            "fit_score_derivative_objective": -8.529358863830566,
+            "fit_time_mae": 5.621410820190938,
+            "fit_density": {
+              "response_scale_range": [
+                0.24310500919818878,
+                1.1653012037277222
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 4.362965977200964e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -6.960183837197044
+          },
+          "last": {
+            "epoch": 33,
+            "fit_score_derivative_objective": -10.639169692993164,
+            "fit_time_mae": 5.237566668031117,
+            "fit_density": {
+              "response_scale_range": [
+                0.21717098355293274,
+                1.301308035850525
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.614970034128191e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -9.288410793651234
+          },
+          "chosen": {
+            "epoch": 33,
+            "fit_score_derivative_objective": -10.639169692993164,
+            "fit_time_mae": 5.237566668031117,
+            "fit_density": {
+              "response_scale_range": [
+                0.21717098355293274,
+                1.301308035850525
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.614970034128191e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -9.288410793651234
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E291_AttentionQuadraticEnergyControl__dev1",
+      "fold": "dev1",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.043949554275104274,
+        "score": 95.9312547481849,
+        "mae": [
+          20.08632081275903,
+          5.588099559811883
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.034743491140543745,
+        "score": 96.34398662887897,
+        "mae": [
+          20.58326984681991,
+          4.460283956788719
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.044798130576334666,
+        "score": 95.89692373142987,
+        "mae": [
+          19.817127129842564,
+          5.642390622358079
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "shape": "quadratic",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 75,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "5fe0880928fc915182881482c414c8f72087aa9d8464149cb258f32cc2cccc6d",
+      "curves_sha256": "9c9b0f54edf9864dcd83e9adbc395a4942c80e313f05d857344e608fce0a7d7c",
+      "prediction_sha256": "a9a2b115e1d69b427e46af2209a3f1428b286cf6e30af33e7f70d011ec142b59",
+      "delta": -0.42025508711039095,
+      "Time_correction": {
+        "mean": 1.1739086073290883,
+        "std": 4.207647234938714,
+        "mean_abs": 3.1856163473184766
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4955672323703766,
+            "fit_time_mae": 22.69991367938238,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 20.96385148550725
+          },
+          "middle": {
+            "epoch": 50,
+            "fit_score_derivative_objective": -11.169189453125,
+            "fit_time_mae": 4.94211271026983,
+            "fit_density": {
+              "response_scale_range": [
+                0.2134571224451065,
+                1.1722434759140015
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.682074820281487e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -9.14395030339559,
+            "selection_time_mae": 6.012909964830945
+          },
+          "last": {
+            "epoch": 100,
+            "fit_score_derivative_objective": -15.202411651611328,
+            "fit_time_mae": 4.03522731172363,
+            "fit_density": {
+              "response_scale_range": [
+                0.20261867344379425,
+                1.0364986658096313
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.1190663015018706e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -10.667336675855848,
+            "selection_time_mae": 6.052349206785101
+          },
+          "chosen": {
+            "epoch": 75,
+            "fit_score_derivative_objective": -14.052385330200195,
+            "fit_time_mae": 4.3459153033251745,
+            "fit_density": {
+              "response_scale_range": [
+                0.20606555044651031,
+                1.1245137453079224
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.318942520197417e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -9.972662448883057,
+            "selection_time_mae": 5.642390622358075
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.49551984667778015,
+            "fit_time_mae": 22.347707632534494,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 38,
+            "fit_score_derivative_objective": -10.410359382629395,
+            "fit_time_mae": 5.137264665183052,
+            "fit_density": {
+              "response_scale_range": [
+                0.21379362046718597,
+                1.2745492458343506
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.7929291667080916e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -9.01991553740068
+          },
+          "last": {
+            "epoch": 75,
+            "fit_score_derivative_objective": -12.942684173583984,
+            "fit_time_mae": 4.460283956788719,
+            "fit_density": {
+              "response_scale_range": [
+                0.20490635931491852,
+                1.5011227130889893
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.452833697484776e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -10.242680809714578
+          },
+          "chosen": {
+            "epoch": 75,
+            "fit_score_derivative_objective": -12.942684173583984,
+            "fit_time_mae": 4.460283956788719,
+            "fit_density": {
+              "response_scale_range": [
+                0.20490635931491852,
+                1.5011227130889893
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.452833697484776e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -10.242680809714578
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E291_AttentionQuadraticEnergyControl__dev2",
+      "fold": "dev2",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.05112157366080501,
+        "score": 95.59218290006247,
+        "mae": [
+          19.76921328725627,
+          6.51876190484615
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.03724767013467488,
+        "score": 96.22514669376596,
+        "mae": [
+          20.570412280790972,
+          4.774937030017517
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04050734114637181,
+        "score": 96.07601998495642,
+        "mae": [
+          20.465313495464855,
+          5.131793558016166
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "shape": "quadratic",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 103,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "8e66d00b7cfd7ba268c2e702a9665c5bf513ae3447460652be7396256a146384",
+      "curves_sha256": "d44c76baeb0816020ff53eff3f8630bb1f272b92941b0386c8061efd5120f1fb",
+      "prediction_sha256": "8cb78100f9942992464c6a0fbfdf0ae642dcc3b3379cdd5e201030648e4d90bd",
+      "delta": -0.721957151899133,
+      "Time_correction": {
+        "mean": 2.9270017109938826,
+        "std": 4.997375110072455,
+        "mean_abs": 4.429271154380794
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4980085790157318,
+            "fit_time_mae": 21.852013168029064,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 20.860421597826086
+          },
+          "middle": {
+            "epoch": 64,
+            "fit_score_derivative_objective": -13.22716236114502,
+            "fit_time_mae": 4.392163604561032,
+            "fit_density": {
+              "response_scale_range": [
+                0.20718643069267273,
+                1.2034528255462646
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.579865150651604e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -10.561253547668457,
+            "selection_time_mae": 5.422035994214996
+          },
+          "last": {
+            "epoch": 128,
+            "fit_score_derivative_objective": -16.960256576538086,
+            "fit_time_mae": 3.6209584250067293,
+            "fit_density": {
+              "response_scale_range": [
+                0.20106296241283417,
+                1.3505430221557617
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.2166796412713733e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -14.662073453267416,
+            "selection_time_mae": 5.436434413268908
+          },
+          "chosen": {
+            "epoch": 103,
+            "fit_score_derivative_objective": -15.699994087219238,
+            "fit_time_mae": 3.894124812687758,
+            "fit_density": {
+              "response_scale_range": [
+                0.20215821266174316,
+                1.3842331171035767
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.239349824016712e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -13.207881927490234,
+            "selection_time_mae": 5.1317935580161675
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4978470504283905,
+            "fit_time_mae": 21.649993009440816,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 52,
+            "fit_score_derivative_objective": -11.6226167678833,
+            "fit_time_mae": 4.754597352832276,
+            "fit_density": {
+              "response_scale_range": [
+                0.2108917236328125,
+                1.0546722412109375
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.6140680547178515e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -9.028605634515936
+          },
+          "last": {
+            "epoch": 103,
+            "fit_score_derivative_objective": -11.82602310180664,
+            "fit_time_mae": 4.774937030017513,
+            "fit_density": {
+              "response_scale_range": [
+                0.20232148468494415,
+                1.4958252906799316
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.47672381003285e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -11.992019219831986
+          },
+          "chosen": {
+            "epoch": 103,
+            "fit_score_derivative_objective": -11.82602310180664,
+            "fit_time_mae": 4.774937030017513,
+            "fit_density": {
+              "response_scale_range": [
+                0.20232148468494415,
+                1.4958252906799316
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 3.47672381003285e-17,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -11.992019219831986
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E292_MLPConditionalScoreEnergyControl__dev0",
+      "fold": "dev0",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.06704157823964974,
+        "score": 94.76291557897898,
+        "mae": [
+          20.316170972605804,
+          8.66438241693326
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.061993602994014955,
+        "score": 95.00191009565074,
+        "mae": [
+          20.322572586713456,
+          7.893736239711786
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.06447757966095545,
+        "score": 94.8866103063412,
+        "mae": [
+          20.111599685713596,
+          8.12578800233921
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "shape": "fourier",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 89,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "46accaa3cc63c019802060983589b14820ee5131d544e847332830cdd1995524",
+      "curves_sha256": "9b76fcb51621579be557c980e1ca08e8c3cfad0a1607f3b56bd2a65bcae0a213",
+      "prediction_sha256": "c53420f94dd78795561e40d025666e086b2eb3cc29427224e3d5c7782a3d1fa5",
+      "delta": -1.4814153251877826,
+      "Time_correction": {
+        "mean": -2.4126516791471175,
+        "std": 9.409746949353442,
+        "mean_abs": 7.538003137137804
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4988555908203125,
+            "fit_time_mae": 22.184997726363637,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 22.25516652536232
+          },
+          "middle": {
+            "epoch": 57,
+            "fit_score_derivative_objective": -13.842130661010742,
+            "fit_time_mae": 8.64700955635939,
+            "fit_density": {
+              "response_scale_range": [
+                0.24314160645008087,
+                0.974919855594635
+              ],
+              "mean_abs_response_coefficients": 0.19333560352659995,
+              "mean_abs_normalized_median_minus_location": 0.20162290219950305,
+              "conservative_tail_mass_bound": 9.9614086076999e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.21703300307682102,
+                  -0.41133855766851307,
+                  -0.45574320864981016,
+                  -0.4694946346793171
+                ],
+                "absolute_mode_movement": 0.24919926986478128,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -17.850781016879612,
+            "selection_time_mae": 8.810308981226392
+          },
+          "last": {
+            "epoch": 114,
+            "fit_score_derivative_objective": -40.52559280395508,
+            "fit_time_mae": 8.047885674157607,
+            "fit_density": {
+              "response_scale_range": [
+                0.21017152070999146,
+                1.0045887231826782
+              ],
+              "mean_abs_response_coefficients": 0.22569082345227054,
+              "mean_abs_normalized_median_minus_location": 0.22188413438158106,
+              "conservative_tail_mass_bound": 1.4023313922996305e-17,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.03863675630411969,
+                  -0.29666241198210536,
+                  -0.3716079054080567,
+                  -0.3904934921667499
+                ],
+                "absolute_mode_movement": 0.28098662035460126,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -34.64601026640998,
+            "selection_time_mae": 8.195975403854645
+          },
+          "chosen": {
+            "epoch": 89,
+            "fit_score_derivative_objective": -34.117610931396484,
+            "fit_time_mae": 8.075654460861571,
+            "fit_density": {
+              "response_scale_range": [
+                0.21988297998905182,
+                0.9350316524505615
+              ],
+              "mean_abs_response_coefficients": 0.21302156721212007,
+              "mean_abs_normalized_median_minus_location": 0.21706862095711763,
+              "conservative_tail_mass_bound": 6.00848633563777e-18,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.0990043950088809,
+                  -0.33713599234695163,
+                  -0.4048288730400545,
+                  -0.4217566961292211
+                ],
+                "absolute_mode_movement": 0.26720053823264894,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -38.62708303663466,
+            "selection_time_mae": 8.125788002339212
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.49706992506980896,
+            "fit_time_mae": 22.187492788517442,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 45,
+            "fit_score_derivative_objective": -20.53416633605957,
+            "fit_time_mae": 8.235326989695988,
+            "fit_density": {
+              "response_scale_range": [
+                0.2745685279369354,
+                0.74451744556427
+              ],
+              "mean_abs_response_coefficients": 0.17982332808445112,
+              "mean_abs_normalized_median_minus_location": 0.22118218751963817,
+              "conservative_tail_mass_bound": 3.8788331180384906e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.4279228080504994,
+                  0.13087562099900865,
+                  0.05765932571864846,
+                  0.027278353459223192
+                ],
+                "absolute_mode_movement": 0.3650842721258089,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -19.357074564153496
+          },
+          "last": {
+            "epoch": 89,
+            "fit_score_derivative_objective": -39.38580322265625,
+            "fit_time_mae": 7.893736239711778,
+            "fit_density": {
+              "response_scale_range": [
+                0.22533008456230164,
+                0.8993843793869019
+              ],
+              "mean_abs_response_coefficients": 0.2154798843007649,
+              "mean_abs_normalized_median_minus_location": 0.20818405106710403,
+              "conservative_tail_mass_bound": 1.5228323073393583e-18,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.8349456709992368,
+                  0.28576509244043047,
+                  0.19620027733207482,
+                  0.16907490823049837
+                ],
+                "absolute_mode_movement": 0.4334740458243032,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -23.161438551816072
+          },
+          "chosen": {
+            "epoch": 89,
+            "fit_score_derivative_objective": -39.38580322265625,
+            "fit_time_mae": 7.893736239711778,
+            "fit_density": {
+              "response_scale_range": [
+                0.22533008456230164,
+                0.8993843793869019
+              ],
+              "mean_abs_response_coefficients": 0.2154798843007649,
+              "mean_abs_normalized_median_minus_location": 0.20818405106710403,
+              "conservative_tail_mass_bound": 1.5228323073393583e-18,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.8349456709992368,
+                  0.28576509244043047,
+                  0.19620027733207482,
+                  0.16907490823049837
+                ],
+                "absolute_mode_movement": 0.4334740458243032,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -23.161438551816072
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E292_MLPConditionalScoreEnergyControl__dev1",
+      "fold": "dev1",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.05638549005221814,
+        "score": 95.3094579593292,
+        "mae": [
+          20.08632081275903,
+          7.169304384027907
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.05213649109298659,
+        "score": 95.47433663125683,
+        "mae": [
+          20.58326984681991,
+          6.6931545205006895
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.059935442551344704,
+        "score": 95.14005813267936,
+        "mae": [
+          19.817127129842564,
+          7.548957392816685
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "shape": "fourier",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 100,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "e6c1c640b9f1630555633f38c46b056c8e4fcfd696ef11beb8841d695f424f25",
+      "curves_sha256": "e25631eb3dc0f733e4d18cd20d29b8c5584680905403b5b8febd7a2683c2f1f4",
+      "prediction_sha256": "d429e9acd620b45362791ec44aecec52452f09b2fd5c81c5f27f1503c478e375",
+      "delta": -1.042051875966095,
+      "Time_correction": {
+        "mean": -0.6806040647069285,
+        "std": 7.28375048179582,
+        "mean_abs": 5.445804946914307
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4955672323703766,
+            "fit_time_mae": 22.69991367938238,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 20.96385148550725
+          },
+          "middle": {
+            "epoch": 63,
+            "fit_score_derivative_objective": -13.799976348876953,
+            "fit_time_mae": 7.389766646082558,
+            "fit_density": {
+              "response_scale_range": [
+                0.2780689299106598,
+                0.9796841144561768
+              ],
+              "mean_abs_response_coefficients": 0.1758391689430438,
+              "mean_abs_normalized_median_minus_location": 0.22954556380859464,
+              "conservative_tail_mass_bound": 4.026865259153531e-19,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.11034289392831469,
+                  -0.3333116374352852,
+                  -0.3694364047916137,
+                  -0.38144156441997285
+                ],
+                "absolute_mode_movement": 0.2977152893045756,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -18.962571885850693,
+            "selection_time_mae": 7.8646109390414844
+          },
+          "last": {
+            "epoch": 125,
+            "fit_score_derivative_objective": -47.61354446411133,
+            "fit_time_mae": 7.250731995469234,
+            "fit_density": {
+              "response_scale_range": [
+                0.21304816007614136,
+                1.2608193159103394
+              ],
+              "mean_abs_response_coefficients": 0.22957406452195367,
+              "mean_abs_normalized_median_minus_location": 0.21569019521760624,
+              "conservative_tail_mass_bound": 3.1404568941572525e-18,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.4757019835650087,
+                  -0.03149263431537104,
+                  -0.09150079761320286,
+                  -0.10066314799561207
+                ],
+                "absolute_mode_movement": 0.3978987080745141,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -44.83896700541178,
+            "selection_time_mae": 7.759606629436562
+          },
+          "chosen": {
+            "epoch": 100,
+            "fit_score_derivative_objective": -25.13453483581543,
+            "fit_time_mae": 7.352304632332715,
+            "fit_density": {
+              "response_scale_range": [
+                0.22584299743175507,
+                1.0958715677261353
+              ],
+              "mean_abs_response_coefficients": 0.20065644761961762,
+              "mean_abs_normalized_median_minus_location": 0.21737419558892196,
+              "conservative_tail_mass_bound": 1.928587779118742e-18,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.39533592274198504,
+                  -0.06431585568582256,
+                  -0.11501588322642328,
+                  -0.1245718514999466
+                ],
+                "absolute_mode_movement": 0.38539694671357233,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -34.610511779785156,
+            "selection_time_mae": 7.548957392816679
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.49551984667778015,
+            "fit_time_mae": 22.347707632534494,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 50,
+            "fit_score_derivative_objective": -15.5856294631958,
+            "fit_time_mae": 6.852980534787827,
+            "fit_density": {
+              "response_scale_range": [
+                0.2967090904712677,
+                0.7741079330444336
+              ],
+              "mean_abs_response_coefficients": 0.21549268222610243,
+              "mean_abs_normalized_median_minus_location": 0.24943425787084317,
+              "conservative_tail_mass_bound": 6.0901768818182786e-18,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.6154239556489682,
+                  -0.6928246141030668,
+                  -0.7511738825440855,
+                  -0.7988495921862623
+                ],
+                "absolute_mode_movement": 0.2392071327235067,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -10.69695776159113
+          },
+          "last": {
+            "epoch": 100,
+            "fit_score_derivative_objective": -40.54472732543945,
+            "fit_time_mae": 6.6931545205006895,
+            "fit_density": {
+              "response_scale_range": [
+                0.22866545617580414,
+                0.8122658729553223
+              ],
+              "mean_abs_response_coefficients": 0.2243180132238152,
+              "mean_abs_normalized_median_minus_location": 0.2323480071356827,
+              "conservative_tail_mass_bound": 4.360633656498424e-18,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.19841610224850828,
+                  0.0008483975729509065,
+                  -0.09206645652813968,
+                  -0.12901402177028962
+                ],
+                "absolute_mode_movement": 0.30809868871084817,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -29.589367606423117
+          },
+          "chosen": {
+            "epoch": 100,
+            "fit_score_derivative_objective": -40.54472732543945,
+            "fit_time_mae": 6.6931545205006895,
+            "fit_density": {
+              "response_scale_range": [
+                0.22866545617580414,
+                0.8122658729553223
+              ],
+              "mean_abs_response_coefficients": 0.2243180132238152,
+              "mean_abs_normalized_median_minus_location": 0.2323480071356827,
+              "conservative_tail_mass_bound": 4.360633656498424e-18,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.19841610224850828,
+                  0.0008483975729509065,
+                  -0.09206645652813968,
+                  -0.12901402177028962
+                ],
+                "absolute_mode_movement": 0.30809868871084817,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -29.589367606423117
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E292_MLPConditionalScoreEnergyControl__dev2",
+      "fold": "dev2",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.06066985656309253,
+        "score": 95.1147687549481,
+        "mae": [
+          19.76921328725627,
+          7.73631016056128
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.05693557935706776,
+        "score": 95.24075123264633,
+        "mae": [
+          20.570412280790972,
+          7.298813730217136
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.06008720377779856,
+        "score": 95.09702685338507,
+        "mae": [
+          20.465313495464855,
+          7.612326964435439
+        ]
+      },
+      "selected_settings": {
+        "backbone": "mlp",
+        "shape": "fourier",
+        "origin": "direct",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 180,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "0dbde09330e8b90e49f08b17fb87ff28b068127c0e349687fdf804e4c4ede0c0",
+      "curves_sha256": "a576fef479a3dbc245521e3a471d809109cbae6839b6b79096a3846f4fb662d9",
+      "prediction_sha256": "d0508a0e32b393156620258828736c0364ce81d3a815e8d1beb7dcc20e40886e",
+      "delta": -1.1993712970134993,
+      "Time_correction": {
+        "mean": -1.6890706208085302,
+        "std": 7.776841620928752,
+        "mean_abs": 6.101590633085594
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4980085790157318,
+            "fit_time_mae": 21.852013168029064,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 20.860421597826086
+          },
+          "middle": {
+            "epoch": 90,
+            "fit_score_derivative_objective": -21.229663848876953,
+            "fit_time_mae": 7.978343304564282,
+            "fit_density": {
+              "response_scale_range": [
+                0.24300460517406464,
+                0.6359109282493591
+              ],
+              "mean_abs_response_coefficients": 0.23924303920341397,
+              "mean_abs_normalized_median_minus_location": 0.25103643473503195,
+              "conservative_tail_mass_bound": 2.0133523569459223e-17,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.05774016022860038,
+                  -0.17684220573963189,
+                  -0.2352469013343104,
+                  -0.2494876771886252
+                ],
+                "absolute_mode_movement": 0.28608078304166684,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -23.733859009212917,
+            "selection_time_mae": 8.174838390763016
+          },
+          "last": {
+            "epoch": 180,
+            "fit_score_derivative_objective": -51.19209671020508,
+            "fit_time_mae": 7.667576426137177,
+            "fit_density": {
+              "response_scale_range": [
+                0.2042081654071808,
+                0.6187107563018799
+              ],
+              "mean_abs_response_coefficients": 0.3076422895235623,
+              "mean_abs_normalized_median_minus_location": 0.23584270028138546,
+              "conservative_tail_mass_bound": 8.970028365432607e-17,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.8132257344569354,
+                  0.2761992954109796,
+                  0.15629210168392385,
+                  0.10144202922891594
+                ],
+                "absolute_mode_movement": 0.4194462653853264,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -77.50560718112521,
+            "selection_time_mae": 7.612326964435439
+          },
+          "chosen": {
+            "epoch": 180,
+            "fit_score_derivative_objective": -51.19209671020508,
+            "fit_time_mae": 7.667576426137177,
+            "fit_density": {
+              "response_scale_range": [
+                0.2042081654071808,
+                0.6187107563018799
+              ],
+              "mean_abs_response_coefficients": 0.3076422895235623,
+              "mean_abs_normalized_median_minus_location": 0.23584270028138546,
+              "conservative_tail_mass_bound": 8.970028365432607e-17,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.8132257344569354,
+                  0.2761992954109796,
+                  0.15629210168392385,
+                  0.10144202922891594
+                ],
+                "absolute_mode_movement": 0.4194462653853264,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -77.50560718112521,
+            "selection_time_mae": 7.612326964435439
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4978470504283905,
+            "fit_time_mae": 21.649993009440816,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 90,
+            "fit_score_derivative_objective": -24.769460678100586,
+            "fit_time_mae": 7.493153132705138,
+            "fit_density": {
+              "response_scale_range": [
+                0.23214265704154968,
+                1.003995418548584
+              ],
+              "mean_abs_response_coefficients": 0.20854058570800946,
+              "mean_abs_normalized_median_minus_location": 0.24665182183931667,
+              "conservative_tail_mass_bound": 1.645582761481247e-17,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.1893120542907658,
+                  -0.3331183115193641,
+                  -0.3778783714076929,
+                  -0.39619863356965185
+                ],
+                "absolute_mode_movement": 0.23316866950656542,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -32.33749762448397
+          },
+          "last": {
+            "epoch": 180,
+            "fit_score_derivative_objective": -53.724830627441406,
+            "fit_time_mae": 7.298813730217132,
+            "fit_density": {
+              "response_scale_range": [
+                0.20204678177833557,
+                1.315332055091858
+              ],
+              "mean_abs_response_coefficients": 0.25339646620370354,
+              "mean_abs_normalized_median_minus_location": 0.24724621115385678,
+              "conservative_tail_mass_bound": 6.86640176037858e-17,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.22254121462060092,
+                  -0.023876655097190707,
+                  -0.09335158975442752,
+                  -0.11965949641822614
+                ],
+                "absolute_mode_movement": 0.30805072882701523,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -67.71285559914328
+          },
+          "chosen": {
+            "epoch": 180,
+            "fit_score_derivative_objective": -53.724830627441406,
+            "fit_time_mae": 7.298813730217132,
+            "fit_density": {
+              "response_scale_range": [
+                0.20204678177833557,
+                1.315332055091858
+              ],
+              "mean_abs_response_coefficients": 0.25339646620370354,
+              "mean_abs_normalized_median_minus_location": 0.24724621115385678,
+              "conservative_tail_mass_bound": 6.86640176037858e-17,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.22254121462060092,
+                  -0.023876655097190707,
+                  -0.09335158975442752,
+                  -0.11965949641822614
+                ],
+                "absolute_mode_movement": 0.30805072882701523,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -67.71285559914328
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E293_AttentionOOFResidualScoreEnergy__dev0",
+      "fold": "dev0",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.037667024474168025,
+        "score": 96.23164326725306,
+        "mae": [
+          20.316170972605804,
+          4.868046265043913
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.036876924398256565,
+        "score": 96.25774402543865,
+        "mae": [
+          20.322572586713456,
+          4.695592778495757
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.039533061564959754,
+        "score": 96.13383621114099,
+        "mae": [
+          20.111599685713596,
+          4.982154712528909
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "shape": "fourier",
+        "origin": "residual",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 3,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "867bf9be39528c9edc0900aa90208b39906f4e56e27956b428524b1e42f283f1",
+      "curves_sha256": "9573754c81d879d75179a113ac5cd329f81be3641009e04e48f8f89a7435a75d",
+      "prediction_sha256": "8682ac5b0c0c2fa4501127685b9f666bbe8cdf6b71e4f791523abc1c7a7b61a4",
+      "delta": -0.012687636913696565,
+      "Time_correction": {
+        "mean": -0.29193778358947553,
+        "std": 0.23106927153296603,
+        "mean_abs": 0.32886612986963937
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.498634934425354,
+            "fit_time_mae": 4.637962493290035,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 5.003891989344808
+          },
+          "middle": {
+            "epoch": 14,
+            "fit_score_derivative_objective": -1.9230446815490723,
+            "fit_time_mae": 4.63604657914748,
+            "fit_density": {
+              "response_scale_range": [
+                0.6452448964118958,
+                1.1972386837005615
+              ],
+              "mean_abs_response_coefficients": 0.07279266796364771,
+              "mean_abs_normalized_median_minus_location": 0.10029788481873472,
+              "conservative_tail_mass_bound": 4.825288231208005e-22,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.17614037575718777,
+                  -0.055565991819481436,
+                  -0.08999807475238086,
+                  -0.10152493215923268
+                ],
+                "absolute_mode_movement": 0.3088068058800758,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -1.407762626806895,
+            "selection_time_mae": 5.067371615835226
+          },
+          "last": {
+            "epoch": 28,
+            "fit_score_derivative_objective": -4.880037307739258,
+            "fit_time_mae": 4.627765814761863,
+            "fit_density": {
+              "response_scale_range": [
+                0.5082764029502869,
+                1.2141265869140625
+              ],
+              "mean_abs_response_coefficients": 0.11670894001007086,
+              "mean_abs_normalized_median_minus_location": 0.17693400639459583,
+              "conservative_tail_mass_bound": 5.2421176763698305e-21,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.2838360439065648,
+                  -0.13563857590840908,
+                  -0.2790334831564472,
+                  -0.3050383416215362
+                ],
+                "absolute_mode_movement": 0.39581996598319735,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -3.9064169459872775,
+            "selection_time_mae": 5.136130229140208
+          },
+          "chosen": {
+            "epoch": 3,
+            "fit_score_derivative_objective": -0.5457958579063416,
+            "fit_time_mae": 4.642387291872885,
+            "fit_density": {
+              "response_scale_range": [
+                0.9907991886138916,
+                1.0592105388641357
+              ],
+              "mean_abs_response_coefficients": 0.027325434376397093,
+              "mean_abs_normalized_median_minus_location": 0.06620066090447091,
+              "conservative_tail_mass_bound": 4.547835822143888e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.07348388612608356,
+                  -0.07468838136163516,
+                  -0.0755157652157093,
+                  -0.07609409501576414
+                ],
+                "absolute_mode_movement": 0.037042136701302734,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1100,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.5186505251460605,
+            "selection_time_mae": 4.982154712528911
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4989872872829437,
+            "fit_time_mae": 4.692265885104291,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 2,
+            "fit_score_derivative_objective": -0.5389344096183777,
+            "fit_time_mae": 4.696750975540182,
+            "fit_density": {
+              "response_scale_range": [
+                0.9637214541435242,
+                1.0875040292739868
+              ],
+              "mean_abs_response_coefficients": 0.028126433157934852,
+              "mean_abs_normalized_median_minus_location": 0.03755480867882949,
+              "conservative_tail_mass_bound": 4.8046980859445503e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.18421926478786613,
+                  -0.18472058841243302,
+                  -0.18496455148119464,
+                  -0.18508471087149836
+                ],
+                "absolute_mode_movement": 0.018507066895192634,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.4874613637273962
+          },
+          "last": {
+            "epoch": 3,
+            "fit_score_derivative_objective": -0.5925108194351196,
+            "fit_time_mae": 4.695592778495757,
+            "fit_density": {
+              "response_scale_range": [
+                0.8992729187011719,
+                1.1026992797851562
+              ],
+              "mean_abs_response_coefficients": 0.03644332938583394,
+              "mean_abs_normalized_median_minus_location": 0.052403437565666136,
+              "conservative_tail_mass_bound": 7.205797503973496e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.09110168002206233,
+                  -0.10784996492950107,
+                  -0.12294800779937694,
+                  -0.13524885826692754
+                ],
+                "absolute_mode_movement": 0.14512981190953542,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.5378450859676708
+          },
+          "chosen": {
+            "epoch": 3,
+            "fit_score_derivative_objective": -0.5925108194351196,
+            "fit_time_mae": 4.695592778495757,
+            "fit_density": {
+              "response_scale_range": [
+                0.8992729187011719,
+                1.1026992797851562
+              ],
+              "mean_abs_response_coefficients": 0.03644332938583394,
+              "mean_abs_normalized_median_minus_location": 0.052403437565666136,
+              "conservative_tail_mass_bound": 7.205797503973496e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.09110168002206233,
+                  -0.10784996492950107,
+                  -0.12294800779937694,
+                  -0.13524885826692754
+                ],
+                "absolute_mode_movement": 0.14512981190953542,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1376,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.5378450859676708
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E293_AttentionOOFResidualScoreEnergy__dev1",
+      "fold": "dev1",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03554974145745267,
+        "score": 96.35124538906747,
+        "mae": [
+          20.08632081275903,
+          4.520079847598095
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03798374692953355,
+        "score": 96.18197383942947,
+        "mae": [
+          20.58326984681991,
+          4.876260027041998
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03739466303163431,
+        "score": 96.26709710866488,
+        "mae": [
+          19.817127129842564,
+          4.709912965149385
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "shape": "fourier",
+        "origin": "residual",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 4,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "851cc12eb1ff8a5a399c429610de068c6d18e6d955f92615bbd991f08c99949a",
+      "curves_sha256": "a4460059668d3479cd6fcfb9e932a077fbd0f18a110c1e33d237f808b8fa687b",
+      "prediction_sha256": "f02324e8b076abff406101b83b197cdbd936abf98850fbfad246bb965720fa05",
+      "delta": -0.00026444622781696125,
+      "Time_correction": {
+        "mean": -0.1129479285866178,
+        "std": 0.2496483518749916,
+        "mean_abs": 0.22906434823298616
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4993228018283844,
+            "fit_time_mae": 4.880649733587661,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 4.710858978442348
+          },
+          "middle": {
+            "epoch": 15,
+            "fit_score_derivative_objective": -2.8476531505584717,
+            "fit_time_mae": 4.863990258264511,
+            "fit_density": {
+              "response_scale_range": [
+                0.6590072512626648,
+                1.2234907150268555
+              ],
+              "mean_abs_response_coefficients": 0.0828363266283989,
+              "mean_abs_normalized_median_minus_location": 0.11544464991405895,
+              "conservative_tail_mass_bound": 6.049257153006492e-22,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.061495914008871985,
+                  -0.09520308567052535,
+                  -0.19236362549566063,
+                  -0.2395958132431286
+                ],
+                "absolute_mode_movement": 0.3125300647024175,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -2.084162804815504,
+            "selection_time_mae": 4.792046745089779
+          },
+          "last": {
+            "epoch": 29,
+            "fit_score_derivative_objective": -6.550641059875488,
+            "fit_time_mae": 4.885675355613852,
+            "fit_density": {
+              "response_scale_range": [
+                0.5184044241905212,
+                1.287168264389038
+              ],
+              "mean_abs_response_coefficients": 0.12820106625211133,
+              "mean_abs_normalized_median_minus_location": 0.20228318798615538,
+              "conservative_tail_mass_bound": 9.821159023466645e-21,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.06644127195010335,
+                  -0.24545595021867248,
+                  -0.38613248701669606,
+                  -0.4431508205115232
+                ],
+                "absolute_mode_movement": 0.32899809905522703,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -4.781129625108507,
+            "selection_time_mae": 4.931282612575931
+          },
+          "chosen": {
+            "epoch": 4,
+            "fit_score_derivative_objective": -0.7945879101753235,
+            "fit_time_mae": 4.881068303648394,
+            "fit_density": {
+              "response_scale_range": [
+                0.8469027280807495,
+                1.1121368408203125
+              ],
+              "mean_abs_response_coefficients": 0.03418371498679784,
+              "mean_abs_normalized_median_minus_location": 0.0533102777510726,
+              "conservative_tail_mass_bound": 1.1208955948850822e-22,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.021849900822255203,
+                  -0.03690365554688224,
+                  -0.04333657958618347,
+                  -0.046569494168335626
+                ],
+                "absolute_mode_movement": 0.10127849352497736,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.6243579718801711,
+            "selection_time_mae": 4.709912965149381
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4990542531013489,
+            "fit_time_mae": 4.867852557258188,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 2,
+            "fit_score_derivative_objective": -0.609286904335022,
+            "fit_time_mae": 4.866206041218691,
+            "fit_density": {
+              "response_scale_range": [
+                0.9422915577888489,
+                1.0619875192642212
+              ],
+              "mean_abs_response_coefficients": 0.028629864515271858,
+              "mean_abs_normalized_median_minus_location": 0.057325053173909984,
+              "conservative_tail_mass_bound": 5.913200878773627e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.015157213740759007,
+                  -0.02099323368826189,
+                  -0.025498612520423184,
+                  -0.028928783898355428
+                ],
+                "absolute_mode_movement": 0.07633209574969935,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.528544011441144
+          },
+          "last": {
+            "epoch": 4,
+            "fit_score_derivative_objective": -0.7088302969932556,
+            "fit_time_mae": 4.876260027041992,
+            "fit_density": {
+              "response_scale_range": [
+                0.8954324722290039,
+                1.0868475437164307
+              ],
+              "mean_abs_response_coefficients": 0.04837625157205044,
+              "mean_abs_normalized_median_minus_location": 0.074840647786494,
+              "conservative_tail_mass_bound": 1.2451243664538574e-22,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.16076968071215927,
+                  -0.1678405397102397,
+                  -0.17414711984443793,
+                  -0.18002078496965201
+                ],
+                "absolute_mode_movement": 0.08365256491552266,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.6254468722776934
+          },
+          "chosen": {
+            "epoch": 4,
+            "fit_score_derivative_objective": -0.7088302969932556,
+            "fit_time_mae": 4.876260027041992,
+            "fit_density": {
+              "response_scale_range": [
+                0.8954324722290039,
+                1.0868475437164307
+              ],
+              "mean_abs_response_coefficients": 0.04837625157205044,
+              "mean_abs_normalized_median_minus_location": 0.074840647786494,
+              "conservative_tail_mass_bound": 1.2451243664538574e-22,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.16076968071215927,
+                  -0.1678405397102397,
+                  -0.17414711984443793,
+                  -0.18002078496965201
+                ],
+                "absolute_mode_movement": 0.08365256491552266,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.6254468722776934
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    },
+    {
+      "job_id": "E293_AttentionOOFResidualScoreEnergy__dev2",
+      "fold": "dev2",
+      "source_hash": "21e9b4690a8a7c4eacad6c8ac5e7cd4a63953b19031c990be2780125a512063c",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036673302098236715,
+        "score": 96.3145964781909,
+        "mae": [
+          19.76921328725627,
+          4.676392128088792
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.03762061352044784,
+        "score": 96.20649952447732,
+        "mae": [
+          20.570412280790972,
+          4.822746226576355
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.035598529734263355,
+        "score": 96.32146055556184,
+        "mae": [
+          20.465313495464855,
+          4.509906115659788
+        ]
+      },
+      "selected_settings": {
+        "backbone": "attention",
+        "shape": "fourier",
+        "origin": "residual",
+        "n_bins": 4,
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "current_fit_response_transform": true,
+        "objective": "conditional Hyvarinen score matching, no query labels/no noise targets",
+        "output_statistic": "continuous conditional density median via finite piecewise-linear quadrature",
+        "mode_steps_diagnostic_only": true,
+        "full_joint_predictive_coding": false
+      },
+      "result_sha256": "7b0950a3680ed181ec9c1e9816673fe6b8d053212243e692a6c7f87008f462be",
+      "curves_sha256": "48eec12bbbc242e9791be29ce3ff90fab6256853dc3db67c9d94340f78dbcaba",
+      "prediction_sha256": "ae34b1e0cf8cbfa8b368cf2f1b3e07ec43545623d740c8e27b9d68cc61663b17",
+      "delta": 0.000456426229291651,
+      "Time_correction": {
+        "mean": 0.06097244626311347,
+        "std": 0.032461596056426185,
+        "mean_abs": 0.061925775283778815
+      },
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4990234971046448,
+            "fit_time_mae": 4.847217993835161,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "selection_time_mae": 4.511870014963027
+          },
+          "middle": {
+            "epoch": 13,
+            "fit_score_derivative_objective": -2.6643152236938477,
+            "fit_time_mae": 4.84448697340447,
+            "fit_density": {
+              "response_scale_range": [
+                0.6393234133720398,
+                1.2576420307159424
+              ],
+              "mean_abs_response_coefficients": 0.07768295166368494,
+              "mean_abs_normalized_median_minus_location": 0.09518213661479846,
+              "conservative_tail_mass_bound": 4.839742815357046e-22,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.1544427794952331,
+                  0.005474123918750114,
+                  -0.08005664323514462,
+                  -0.13073294817099895
+                ],
+                "absolute_mode_movement": 0.31917439191588337,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -1.9299192428588867,
+            "selection_time_mae": 4.5359240842721675
+          },
+          "last": {
+            "epoch": 26,
+            "fit_score_derivative_objective": -5.407050132751465,
+            "fit_time_mae": 4.834992486566637,
+            "fit_density": {
+              "response_scale_range": [
+                0.5580695867538452,
+                1.1780219078063965
+              ],
+              "mean_abs_response_coefficients": 0.12974626814645113,
+              "mean_abs_normalized_median_minus_location": 0.19206919805702824,
+              "conservative_tail_mass_bound": 8.71352592257552e-21,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.5916649840829804,
+                  0.236655911021099,
+                  0.004036600405793991,
+                  -0.10674646325446918
+                ],
+                "absolute_mode_movement": 0.4397019298520692,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -4.194103823767768,
+            "selection_time_mae": 4.598239073117856
+          },
+          "chosen": {
+            "epoch": 1,
+            "fit_score_derivative_objective": -0.5756080746650696,
+            "fit_time_mae": 4.850802307722095,
+            "fit_density": {
+              "response_scale_range": [
+                0.9514425992965698,
+                1.0487967729568481
+              ],
+              "mean_abs_response_coefficients": 0.01959584470310458,
+              "mean_abs_normalized_median_minus_location": 0.029919570405144275,
+              "conservative_tail_mass_bound": 3.68810797722695e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.13348589208227704,
+                  -0.13472600591874276,
+                  -0.13549275475748937,
+                  -0.1359707338316837
+                ],
+                "absolute_mode_movement": 0.03177696500688311,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1101,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.4920518663194444,
+            "selection_time_mae": 4.509906115659791
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_score_derivative_objective": -0.4989756643772125,
+            "fit_time_mae": 4.820330407873998,
+            "fit_density": {
+              "response_scale_range": [
+                1.0,
+                1.0
+              ],
+              "mean_abs_response_coefficients": 0.0,
+              "mean_abs_normalized_median_minus_location": 1.3914582123358836e-16,
+              "conservative_tail_mass_bound": 1.523970604832119e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "absolute_mode_movement": 0.0,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true
+          },
+          "middle": {
+            "epoch": 1,
+            "fit_score_derivative_objective": -0.4645330309867859,
+            "fit_time_mae": 4.82274622657635,
+            "fit_density": {
+              "response_scale_range": [
+                0.9806460738182068,
+                1.0224485397338867
+              ],
+              "mean_abs_response_coefficients": 0.016896816754992106,
+              "mean_abs_normalized_median_minus_location": 0.03237507483401351,
+              "conservative_tail_mass_bound": 2.878418609107306e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.15733207658282355,
+                  -0.16388414177802238,
+                  -0.16549862267781562,
+                  -0.16589718430425734
+                ],
+                "absolute_mode_movement": 0.06891872594988707,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.49630095200105145
+          },
+          "last": {
+            "epoch": 1,
+            "fit_score_derivative_objective": -0.4645330309867859,
+            "fit_time_mae": 4.82274622657635,
+            "fit_density": {
+              "response_scale_range": [
+                0.9806460738182068,
+                1.0224485397338867
+              ],
+              "mean_abs_response_coefficients": 0.016896816754992106,
+              "mean_abs_normalized_median_minus_location": 0.03237507483401351,
+              "conservative_tail_mass_bound": 2.878418609107306e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.15733207658282355,
+                  -0.16388414177802238,
+                  -0.16549862267781562,
+                  -0.16589718430425734
+                ],
+                "absolute_mode_movement": 0.06891872594988707,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.49630095200105145
+          },
+          "chosen": {
+            "epoch": 1,
+            "fit_score_derivative_objective": -0.4645330309867859,
+            "fit_time_mae": 4.82274622657635,
+            "fit_density": {
+              "response_scale_range": [
+                0.9806460738182068,
+                1.0224485397338867
+              ],
+              "mean_abs_response_coefficients": 0.016896816754992106,
+              "mean_abs_normalized_median_minus_location": 0.03237507483401351,
+              "conservative_tail_mass_bound": 2.878418609107306e-23,
+              "mode_inference": {
+                "normalized_response_energy": [
+                  -0.15733207658282355,
+                  -0.16388414177802238,
+                  -0.16549862267781562,
+                  -0.16589718430425734
+                ],
+                "absolute_mode_movement": 0.06891872594988707,
+                "diagnostic_only_not_median_or_step_selection": true
+              }
+            },
+            "fit_rows": 1377,
+            "query_labels_used_for_energy_fit": false,
+            "energy_descent_mode_not_deployment_median": true,
+            "training_dropout_score_objective": -0.49630095200105145
+          },
+          "all_mode_energy_nonincreasing": true,
+          "mode_not_deployment_median": true
+        }
+      ]
+    }
+  ],
+  "exact_controls": [
+    {
+      "fold": "dev0",
+      "experiment": "E290_AttentionConditionalScoreEnergy",
+      "control": "E291_AttentionQuadraticEnergyControl",
+      "delta": -0.6121062876588184,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.6121062876588205,
+      "mean_absolute_output_motion": [
+        0.0,
+        4.226637900807324
+      ]
+    },
+    {
+      "fold": "dev0",
+      "experiment": "E290_AttentionConditionalScoreEnergy",
+      "control": "E292_MLPConditionalScoreEnergyControl",
+      "delta": 0.4035344664698357,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.40353446646982927,
+      "mean_absolute_output_motion": [
+        0.0,
+        6.258106285582814
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E290_AttentionConditionalScoreEnergy",
+      "control": "E291_AttentionQuadraticEnergyControl",
+      "delta": -0.7687011709812737,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.7687011709812609,
+      "mean_absolute_output_motion": [
+        0.0,
+        4.907632682804417
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E290_AttentionConditionalScoreEnergy",
+      "control": "E292_MLPConditionalScoreEnergyControl",
+      "delta": -0.14690438212556955,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.14690438212556745,
+      "mean_absolute_output_motion": [
+        0.0,
+        6.8639973417284725
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E290_AttentionConditionalScoreEnergy",
+      "control": "E291_AttentionQuadraticEnergyControl",
+      "delta": -0.7412259756833066,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.7412259756833122,
+      "mean_absolute_output_motion": [
+        0.0,
+        8.265470067390707
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E290_AttentionConditionalScoreEnergy",
+      "control": "E292_MLPConditionalScoreEnergyControl",
+      "delta": -0.2638118305689403,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.2638118305689361,
+      "mean_absolute_output_motion": [
+        0.0,
+        7.600013308726253
+      ]
+    }
+  ],
+  "findings": [
+    "Attention continuous score-energy loses matching W07 by1.078/1.189/1.463points; loses exact quadratic response control by.612/.769/.741points. Shape coefficients activate(meanabs .220-.223) and median shifts .266-.282 normalized units, but fitMAE6.85-7.59s/query7.54-8.41s. Representation is active; scalar density curvature learning is not adequate median learning.",
+    "Quadratic control still losesW07 by.466/.420/.722points withfit4.46-5.24s/query5.59-6.52s; smaller response scale often approaches.2lowerbound. Attention versus MLP shape control mixed(+.404/-.147/-.264); MLPscore objective falls to-39..-54 despite query7.17-8.66s. A decreasing derivative objective is not a useful median or better calibrated density. Do not extend this frequency/scale/coefficient/seed recipe.",
+    "Residual shape selects3/4/1epochs and losesW07-.012688/-.000264/+.000456. Later derivative fit improves sharply(-4.88/-6.55/-5.41) while innerMAE worsens5.136/4.931/4.598. No stable candidate; the tiny dev2gain is not threefold transfer.",
+    "All separate response-mode energy trajectories are nonincreasing, including active nonlinear shapes, but modes are not deployed medians, full joint-PC states or an outer-selectedK. Keep this distinction; no invalid-run claim.",
+    "Next mechanism directly supervises ordered conditional quantiles instead of target density curvature: noncrossing positive increments around learned median, joint latent/quantile predictive-coding inference with analytic decoder Jacobian and fit-label pinball losses. Same initialized no-inference and median-only controls test actual inference/distribution supervision; MLP and lawful residual origins test different starting points. This changes learned response states and their supervision, not Fourier frequencies or another failed PC parameter rotation."
+  ],
+  "limitations": {
+    "LOCAL_ONLY": true,
+    "reused_dev": true,
+    "no_untouched_confirm": true,
+    "official_scores_used": false,
+    "density_shape_or_energy_descent_not_accuracy": true
+  }
+}

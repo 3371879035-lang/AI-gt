@@ -1,0 +1,33 @@
+{
+  "time": "2026-10-02T05:14:42.482614+00:00",
+  "batch": 24,
+  "jobs": 15,
+  "new_configurations_and_controls": 5,
+  "source_hash": "0f8fa02f08c91ad9c4bc545e6c7ed5c2d600fa2f9d712a23b998f0c468ae6f89",
+  "feedback_sha256": "a7e5d079d158459572d9578656071c166dc940efb6dc4c9dad95c03f26500ff6",
+  "policy_sha256": "fec0ccc999ba81f328c14362439c97f986d03b08047909182d698b47131a9f65",
+  "selected_policy": "prefix_exploitation",
+  "causal_rationale": "Attention response-score energy activates shape but loses exact quadratic response control. Derivative objective improves sharply while median MAE stalls/worsens; learned modes descend but are not deployment medians. Residual selects3/4/1 with negative2/3. Change supervised states from response curvature to nine ordered quantiles and actual latent/quantile joint inference; do not rotate Fourier frequencies/scale/steps/seeds.",
+  "mechanism": "Encoder fieldAttention or MLP anchors32latent units. A direct readout and a distinct tanh16hidden decoder each output median plus8positive softplus increments; this guarantees ordered tau=.1..9 states. Fit-label pinball loss explicitly supervises all quantiles, with tau=.5 as Time output. Decoder is nonlinear so independent readout/decoder learning is not a duplicated linear head that stays an inactive symmetry.",
+  "joint_PC": "Free label-free energy=.5mean(z-anchor)^2+.5mean(q-decoder(z))^2. Analytic decoder Jacobian gives partial gradients with z,q treated as independent states; unrolled updates preserve training gradients through explicit algebra. Both z and q move, dimension-preconditioned .2step with atmost16halving backtracking perrow, three fixed steps. q remains an ordered convex blend of ordered readout/currentdecoder, while z is genuinely corrected. Per-row energy nonincrease tolerance1e-8, not an optimality or accuracy guarantee.",
+  "controls": [
+    "E294Attention orderedQuantileJointPC versus E295same initialized no-inference control: same parameters,9states,quantile supervision and initial/final losses; control fixessteps0, retains learned decoder consistency energy. This isolates iterative inference, not all decoder learning.",
+    "E294 versus E296AttentionMedianSupervisionControl: same initialized states/decoder/PC3, but only median pinball is supervised. Other response states still participate in consistency energy; not an otherwise unrelated single-output network.",
+    "E297MLPQuantileJointPC versus E294Attention: different feature encoder/parameter count, same decoder/ordered response representation/pinball/PC. Explicit representation contrast, not a matched one-scalar ablation.",
+    "E298AttentionOOFResidualQuantilePC versus E294direct: changes target/modeling origin using lawful fitOOF/currentqueryparent. All five arms preserve exact matched W07Iron; no full-data deployment teacher."
+  ],
+  "objective": "Current-fit normalized physicalTime or physicalOOF residual. Average nine pinball losses (or median-only control) +.2same loss on initial readout +.01final jointenergy. No derivative-density loss, fake responses, artificial sequence, label-bearing query contexts, NLL tail coverage or RL. Inner physicalTimeMAE chooses epoch0..180/25stale, fixedPC3 or0; not outerK selection.",
+  "refit": "Rebuild current-fit input/category moments, Time median/std and nine empirical-quantile head initialization for eachstage. Fromscratch weights with exact internal selectedepochs. Query labels never decoder/energy/teacher/refit/memory/epoch/calibration; official scores onlyarchive. Reuseddev/seed are not independentworlds or untouchedconfirmation.",
+  "diagnostic": "Worker records samecheckpointK0/K1/K3 actual predictions/energy/movement, onlydiagnostic. Curves include latent/quantile motion, energytrajectory, pinball, physicalMAE and minimumquantilegap. Energyagreement/noncrossing/empiricaltargetquantiles do not prove calibration or generalization.",
+  "source_inspiration": "Primary authors abstract https://arxiv.org/abs/2111.06581 on incremental noncrossing quantile functions. Borrow positiveincrement representation only. Custom static tabular ninelevel pinball and jointPC, not their timeseries/sequence/CRPS tail extrapolation or complete paper. No external weights/data or RL.",
+  "tests_passed": 7,
+  "tests_sha256": "2cbfe2d1c118a022e6d6e9aa81d66ba24bc18d4319f1c6a3a41f931ea8adc161",
+  "resource": "1.5GB admission plus observedRSS/5GBreserve, eachworker1thread, same verified existingdaemon; no foreign files/processes/Gitindex/HEAD changed.",
+  "status": "tested/frozen; dispatch after aggregate publication; effect unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "code_designed_by_Codex": true
+}
