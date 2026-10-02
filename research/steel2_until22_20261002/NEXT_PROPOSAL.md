@@ -1,7 +1,11 @@
-# Batch29: target-specific ordered trend deviations
+# Batch30: change output learning while keeping lawful expert bases
 
-Dense NTP conditioning beat its fixedscale control in all3folds, but did not beat matchedW07. Almost-zero late training error with6+second query error shows noise-fitting. Retire unchanged capacity/rate/seed rotation (REVIEW_28, compact REVIEW_28_PUBLIC).
+REVIEW_29.json reads all fifteen completed native Ordered/Plain/risk/OOF outcomes: none beats the matched local W07 parent. Ordered Iron loses .259/.285/.246 points; Time also loses. No tree depth/rate/iteration/seed continuation.
 
-Change both modeling origin and learner: dedicated Iron fit-local trend plus native ordered oblivious-tree deviations, plainboosting and median-risk controls, plus lawfulIronOOFresidual. One independent Time arm uses its historical10field schema. CatBoost installedCPU fromscratch; noexternaldata/weights, noquerylabels/nativeeval_set, noofficialreward. Algorithmic permutations are not actual row chronology. Fit-local supervisedtrend means no full unbiased-gradient guarantee is claimed for the composition.
+warm_convex_readout.py fits separate anchored physical LAD correction heads on thirteen lawful current-fit W07 expert hidden/median bases. All encoder parameters stay frozen. The current fit alone defines normalization, target scale and convex objectives. ADMM records actual objective, primal/dual/stationarity residuals and finite-budget convergence. Selection labels do not choose solver iterations or penalties; each outer fit rebuilds its own representation and heads.
 
-Seven tests passed before independentfreeze. All nonmodeled target outputs exactlyparent. InnerMAE chooses only treeprefix; outerfit rebuilds trend/statistics/treeborders. Existing verifieddaemon alone admitsworkers using realresources/5GBreserve. NoPC is attached to this branch; priorAttention/PCfailedrecipes retained as evidence rather than unchanged continuation. Effectsunknown and reuseddev is localonly.
+Controls are identical-basis squared risk, exact frozen thirteen-expert median subset, the same LAD heads aggregated by mean, and lawful OOF parent residual origin. The thirteen-expert subset is not the full nineteen-member W07 parent; improvements must be reported against each separately. In-fit supervised representations may overfit.
+
+Seven substantive engineering contracts pass, cumulative217. Source snapshot cb27c0a9cd4ca57e1569 independently freezes fifteen jobs. Publication precedes dispatch once to the existing verified owned daemon; scientific effects remain unknown. Read all head optimization traces and exact same-fold controls on completion. Attention and joint-PC opportunities remain under changed learning mechanisms.
+
+Prefix replay uses184/185 known nodes; protected-new and stall policies tie. This is finite scheduling evidence, not a full paper simulator or independent world. Official scores stay archive-only; other AI files/processes/Git remain untouched.

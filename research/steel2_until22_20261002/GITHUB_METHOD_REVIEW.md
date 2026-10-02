@@ -20,3 +20,8 @@ The finite history-prefix policy replay regulates branch order, budget and stall
 ## Native ordered boosting origin
 
 Read the primary [CatBoost paper](https://arxiv.org/abs/1706.09516) and [official parameter documentation](https://catboost.ai/docs/en/references/training-parameters/common). The installed CPU package trains from scratch on each fit. Batch29 uses native ordered symmetric-tree boosting after a supervised fit-local lineartrend, with plainboosting/medianrisk controls and an OOFparentresidual origin. Because fittrend residuals share fitlabels, the wholecomposition is not claimed to inherit fullyunbiased ordered-gradient theory. Algorithmic permutations do not assert sampletime. No eval_set or query truth reaches native tree fitting; prefix selection staysinner. No externaldata/checkpoint downloaded. Seven engineering tests passed; effectsunknown before results.
+
+
+## Feedback: native boost to convex expert output learning
+
+REVIEW_29 binds fifteen native outcomes; none establishes W07 gains. No tree-budget extension. The new custom mechanism keeps current-fit expert hidden bases and solves separate anchored physical LAD heads with convex ADMM. Same-basis ridge and frozen subset controls distinguish risk and representation; mean uses identical learned heads. This is Codex-authored, with no downloaded implementation/data/weights. Seven engineering contracts pass; predictive benefit remains unknown. Finite-budget convergence must be reported; supervised current-fit features are not label-independent. Not full Dream-RSI/RRSI or PC.
