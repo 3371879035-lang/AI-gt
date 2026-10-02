@@ -7,9 +7,20 @@ ROOT=Path(__file__).resolve().parent
 BRANCH='codex/steel2-until11-20261003'
 PREFIX='research/steel2_until11_20261003/'
 def collect():
-    paths=list(ROOT.glob('*.py'))+list((ROOT/'snapshots').rglob('*.py'))
+    paths=list(ROOT.glob('*.py'))+list((ROOT/'snapshots').rglob('*.py'))+list((ROOT/'snapshots').rglob('bindings.json'))
     for line in ('line_history','line_mechanism'):
-        paths+=list((ROOT/line).rglob('*.py'))
+        paths+=[p for p in (ROOT/line).rglob('*.py') if 'context_reset' not in p.parts]
+    # New full19 implementation is local until root review/freeze; the completed
+    # independent read-only replay and its aggregate provenance may be published.
+    for name in ('replay_full_parent.py','FULL_PARENT_REPLAY.json'):
+        p=ROOT/'line_parent_audit'/name
+        if p.is_file():paths.append(p)
+    full19=ROOT/'line_parent_audit/full19'
+    # Root has personally reviewed this completed implementation and its gates.
+    paths+=list(full19.glob('*.py'))
+    for name in ('FULL19_ENGINEERING_REPORT.json','TRAINED_COLD_LOAD_TEST.json','FIT_METRIC_TEST_REPORT.json'):
+        p=full19/name
+        if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
                  'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):
@@ -26,7 +37,14 @@ def collect():
                     'NEXT_PROPOSAL.md','COMPLETE_PRESSURE_FEEDBACK.json',
                     'FROZEN_DECODER_PROPOSALS.json','DECODER_TEST_REPORT.json',
                     'DECODER_PROPOSAL.md','B05_FEEDBACK.json','B06_CAUSAL_REVIEW.json',
-                    'DIAGNOSIS.json','ENGINEERING_TEST_REPORT.json','FROZEN_DEPTH2_PROPOSALS.json'}
+                    'DIAGNOSIS.json','ENGINEERING_TEST_REPORT.json','FROZEN_DEPTH2_PROPOSALS.json',
+                    'FROZEN_COMMON_EXP_PROPOSALS.json','COMMON_EXP_PROPOSAL.md',
+                    'COMMON_EXP_TEST_REPORT.json','HISTORY_COVERAGE_AUDIT.json',
+                    'FIT_ONLY_FUNCTION_DIAGNOSTIC.json','FIT_ONLY_DIAGNOSTICS.json',
+                    'FROZEN_DEPTH3_PROPOSALS.json',
+                    'DIAGNOSTIC_PROPOSAL.json','ADAM_FIRST_UPDATE_AGGREGATE.json',
+                    'FIT_METRIC_PROTOTYPE_AGGREGATE.json','FIT_METRIC_TEST_REPORT.json',
+                    'CONTEXT_HISTORY_AUDIT.json','NO_NEW_PROPOSAL.json'}
     for line in ('line_history','line_mechanism'):
         for p in (ROOT/line).rglob('*'):
             if p.is_file() and p.name in approved_names:paths.append(p)

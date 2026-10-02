@@ -1,0 +1,54 @@
+{
+  "batch": "B10_full19_covariance",
+  "created_at": "2026-10-02T19:41:19.347548+00:00",
+  "source_hash": "5ec9cf900024c26c99a7b5cbe1a34b830d6d2532e2d738449f55eda078aec61e",
+  "candidates": [
+    {
+      "experiment_id": "FULL_G0_FrozenW07",
+      "module": "full19_decoder.py",
+      "config": {
+        "arm": "frozen_function"
+      },
+      "family": "full_parent_function_covariance_decoder",
+      "requires_warm_experts": true,
+      "exact_control": null,
+      "research_parent": "EXP_F2_CrossHidden",
+      "order": 900,
+      "estimated_seconds": 180,
+      "causal_change": "Restore actual complete19 W07 function and original role coefficients; full fit covariance direction plus actual raw-risk acceptance; fixed real X baseline and original heads migrated to full common hidden decoder. Three connectivity controls; 13 warm manifest used only for verified stage partitions."
+    },
+    {
+      "experiment_id": "FULL_G1_BlockCovariance",
+      "module": "full19_decoder.py",
+      "config": {
+        "arm": "block_diagonal"
+      },
+      "family": "full_parent_function_covariance_decoder",
+      "requires_warm_experts": true,
+      "exact_control": "FULL_G0_FrozenW07",
+      "research_parent": "EXP_F2_CrossHidden",
+      "order": 901,
+      "estimated_seconds": 180,
+      "causal_change": "Restore actual complete19 W07 function and original role coefficients; full fit covariance direction plus actual raw-risk acceptance; fixed real X baseline and original heads migrated to full common hidden decoder. Three connectivity controls; 13 warm manifest used only for verified stage partitions."
+    },
+    {
+      "experiment_id": "FULL_G2_CrossCovariance",
+      "module": "full19_decoder.py",
+      "config": {
+        "arm": "cross_hidden"
+      },
+      "family": "full_parent_function_covariance_decoder",
+      "requires_warm_experts": true,
+      "exact_control": "FULL_G1_BlockCovariance",
+      "research_parent": "EXP_F2_CrossHidden",
+      "order": 902,
+      "estimated_seconds": 180,
+      "causal_change": "Restore actual complete19 W07 function and original role coefficients; full fit covariance direction plus actual raw-risk acceptance; fixed real X baseline and original heads migrated to full common hidden decoder. Three connectivity controls; 13 warm manifest used only for verified stage partitions."
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

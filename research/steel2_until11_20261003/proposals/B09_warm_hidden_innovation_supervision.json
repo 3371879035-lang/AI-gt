@@ -1,0 +1,76 @@
+{
+  "batch": "B09_warm_hidden_innovation_supervision",
+  "created_at": "2026-10-02T19:18:24.552180+00:00",
+  "source_hash": "fc0f470bb9534a5d1cbc7ce850ee0fc3de97de99fa1024bb3b4c792f8e4e1ce3",
+  "candidates": [
+    {
+      "experiment_id": "INNOV_F1_JointInnovation",
+      "module": "hidden_innovation_supervision.py",
+      "family": "warm_hidden_innovation_supervision",
+      "config": {
+        "arm": "innovation_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "INNOV_F2_DetachedInnovation",
+      "dispatch_priority": 0,
+      "requires_warm_experts": true,
+      "research_parent": "B07 staged frozen-rate product supervision target-mismatch diagnosis",
+      "order": 700,
+      "estimated_seconds": 150,
+      "causal_change": "Independent signed auxiliary decoder learns legal OOF Iron innovations from actual post-message hidden; product Time pseudolabel removed; detached and direct-label controls"
+    },
+    {
+      "experiment_id": "INNOV_F2_DetachedInnovation",
+      "module": "hidden_innovation_supervision.py",
+      "family": "warm_hidden_innovation_supervision",
+      "config": {
+        "arm": "innovation_detached",
+        "required_expert_count": 13
+      },
+      "exact_control": "INNOV_F0_TimeOnly",
+      "dispatch_priority": 0,
+      "requires_warm_experts": true,
+      "research_parent": "B07 staged frozen-rate product supervision target-mismatch diagnosis",
+      "order": 700,
+      "estimated_seconds": 150,
+      "causal_change": "Independent signed auxiliary decoder learns legal OOF Iron innovations from actual post-message hidden; product Time pseudolabel removed; detached and direct-label controls"
+    },
+    {
+      "experiment_id": "INNOV_F0_TimeOnly",
+      "module": "hidden_innovation_supervision.py",
+      "family": "warm_hidden_innovation_supervision",
+      "config": {
+        "arm": "time_only",
+        "required_expert_count": 13
+      },
+      "exact_control": "INNOV_F2_DetachedInnovation",
+      "dispatch_priority": 1,
+      "requires_warm_experts": true,
+      "research_parent": "B07 staged frozen-rate product supervision target-mismatch diagnosis",
+      "order": 701,
+      "estimated_seconds": 150,
+      "causal_change": "Independent signed auxiliary decoder learns legal OOF Iron innovations from actual post-message hidden; product Time pseudolabel removed; detached and direct-label controls"
+    },
+    {
+      "experiment_id": "INNOV_F3_DirectIronJoint",
+      "module": "hidden_innovation_supervision.py",
+      "family": "warm_hidden_innovation_supervision",
+      "config": {
+        "arm": "direct_Iron_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "INNOV_F1_JointInnovation",
+      "dispatch_priority": 1,
+      "requires_warm_experts": true,
+      "research_parent": "B07 staged frozen-rate product supervision target-mismatch diagnosis",
+      "order": 701,
+      "estimated_seconds": 150,
+      "causal_change": "Independent signed auxiliary decoder learns legal OOF Iron innovations from actual post-message hidden; product Time pseudolabel removed; detached and direct-label controls"
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

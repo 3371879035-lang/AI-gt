@@ -465,5 +465,186 @@
     "stage": "structural_child",
     "source_hash": "018ee28ee0d515dcb435a6fa6afea8afa9c913b1045f52ce744632af6670f14a",
     "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B07_staged_clamped_rate_supervision.json"
+  },
+  {
+    "experiment_id": "EXP_F0_FrozenFunction",
+    "module": "common_exp_decoder.py",
+    "config": {
+      "arm": "frozen_function",
+      "required_expert_count": 13
+    },
+    "family": "function_preserving_common_exp_decoder",
+    "research_parent": "DEC_E1_FrozenCommonHidden",
+    "exact_control": null,
+    "requires_warm_experts": true,
+    "estimated_seconds": 120,
+    "causal_change": "Complete13 nonlinear function initialization; frozen bodies; same migrated common decoder, off-diagonal hidden->logbranch connectivity is arm boundary.",
+    "order": 600,
+    "stage": "structural_child",
+    "source_hash": "329f8a483b8a54e5fbde8d6fc7e1d5782a075fb207954bf190fed3b317c5bd00",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B08_function_preserving_common_exp_decoder.json"
+  },
+  {
+    "experiment_id": "EXP_F1_BlockDiagonal",
+    "module": "common_exp_decoder.py",
+    "config": {
+      "arm": "block_diagonal",
+      "required_expert_count": 13
+    },
+    "family": "function_preserving_common_exp_decoder",
+    "research_parent": "DEC_E1_FrozenCommonHidden",
+    "exact_control": "EXP_F0_FrozenFunction",
+    "requires_warm_experts": true,
+    "estimated_seconds": 120,
+    "causal_change": "Complete13 nonlinear function initialization; frozen bodies; same migrated common decoder, off-diagonal hidden->logbranch connectivity is arm boundary.",
+    "order": 601,
+    "stage": "structural_child",
+    "source_hash": "329f8a483b8a54e5fbde8d6fc7e1d5782a075fb207954bf190fed3b317c5bd00",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B08_function_preserving_common_exp_decoder.json"
+  },
+  {
+    "experiment_id": "EXP_F2_CrossHidden",
+    "module": "common_exp_decoder.py",
+    "config": {
+      "arm": "cross_hidden",
+      "required_expert_count": 13
+    },
+    "family": "function_preserving_common_exp_decoder",
+    "research_parent": "DEC_E1_FrozenCommonHidden",
+    "exact_control": "EXP_F1_BlockDiagonal",
+    "requires_warm_experts": true,
+    "estimated_seconds": 120,
+    "causal_change": "Complete13 nonlinear function initialization; frozen bodies; same migrated common decoder, off-diagonal hidden->logbranch connectivity is arm boundary.",
+    "order": 602,
+    "stage": "structural_child",
+    "source_hash": "329f8a483b8a54e5fbde8d6fc7e1d5782a075fb207954bf190fed3b317c5bd00",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B08_function_preserving_common_exp_decoder.json"
+  },
+  {
+    "experiment_id": "INNOV_F1_JointInnovation",
+    "module": "hidden_innovation_supervision.py",
+    "family": "warm_hidden_innovation_supervision",
+    "config": {
+      "arm": "innovation_joint",
+      "required_expert_count": 13
+    },
+    "exact_control": "INNOV_F2_DetachedInnovation",
+    "dispatch_priority": 0,
+    "requires_warm_experts": true,
+    "research_parent": "B07 staged frozen-rate product supervision target-mismatch diagnosis",
+    "order": 700,
+    "estimated_seconds": 150,
+    "causal_change": "Independent signed auxiliary decoder learns legal OOF Iron innovations from actual post-message hidden; product Time pseudolabel removed; detached and direct-label controls",
+    "stage": "structural_child",
+    "source_hash": "fc0f470bb9534a5d1cbc7ce850ee0fc3de97de99fa1024bb3b4c792f8e4e1ce3",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B09_warm_hidden_innovation_supervision.json"
+  },
+  {
+    "experiment_id": "INNOV_F2_DetachedInnovation",
+    "module": "hidden_innovation_supervision.py",
+    "family": "warm_hidden_innovation_supervision",
+    "config": {
+      "arm": "innovation_detached",
+      "required_expert_count": 13
+    },
+    "exact_control": "INNOV_F0_TimeOnly",
+    "dispatch_priority": 0,
+    "requires_warm_experts": true,
+    "research_parent": "B07 staged frozen-rate product supervision target-mismatch diagnosis",
+    "order": 700,
+    "estimated_seconds": 150,
+    "causal_change": "Independent signed auxiliary decoder learns legal OOF Iron innovations from actual post-message hidden; product Time pseudolabel removed; detached and direct-label controls",
+    "stage": "structural_child",
+    "source_hash": "fc0f470bb9534a5d1cbc7ce850ee0fc3de97de99fa1024bb3b4c792f8e4e1ce3",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B09_warm_hidden_innovation_supervision.json"
+  },
+  {
+    "experiment_id": "INNOV_F0_TimeOnly",
+    "module": "hidden_innovation_supervision.py",
+    "family": "warm_hidden_innovation_supervision",
+    "config": {
+      "arm": "time_only",
+      "required_expert_count": 13
+    },
+    "exact_control": "INNOV_F2_DetachedInnovation",
+    "dispatch_priority": 1,
+    "requires_warm_experts": true,
+    "research_parent": "B07 staged frozen-rate product supervision target-mismatch diagnosis",
+    "order": 701,
+    "estimated_seconds": 150,
+    "causal_change": "Independent signed auxiliary decoder learns legal OOF Iron innovations from actual post-message hidden; product Time pseudolabel removed; detached and direct-label controls",
+    "stage": "structural_child",
+    "source_hash": "fc0f470bb9534a5d1cbc7ce850ee0fc3de97de99fa1024bb3b4c792f8e4e1ce3",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B09_warm_hidden_innovation_supervision.json"
+  },
+  {
+    "experiment_id": "INNOV_F3_DirectIronJoint",
+    "module": "hidden_innovation_supervision.py",
+    "family": "warm_hidden_innovation_supervision",
+    "config": {
+      "arm": "direct_Iron_joint",
+      "required_expert_count": 13
+    },
+    "exact_control": "INNOV_F1_JointInnovation",
+    "dispatch_priority": 1,
+    "requires_warm_experts": true,
+    "research_parent": "B07 staged frozen-rate product supervision target-mismatch diagnosis",
+    "order": 701,
+    "estimated_seconds": 150,
+    "causal_change": "Independent signed auxiliary decoder learns legal OOF Iron innovations from actual post-message hidden; product Time pseudolabel removed; detached and direct-label controls",
+    "stage": "structural_child",
+    "source_hash": "fc0f470bb9534a5d1cbc7ce850ee0fc3de97de99fa1024bb3b4c792f8e4e1ce3",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B09_warm_hidden_innovation_supervision.json"
+  },
+  {
+    "experiment_id": "FULL_G0_FrozenW07",
+    "module": "full19_decoder.py",
+    "config": {
+      "arm": "frozen_function"
+    },
+    "family": "full_parent_function_covariance_decoder",
+    "requires_warm_experts": true,
+    "exact_control": null,
+    "research_parent": "EXP_F2_CrossHidden",
+    "order": 900,
+    "estimated_seconds": 180,
+    "causal_change": "Restore actual complete19 W07 function and original role coefficients; full fit covariance direction plus actual raw-risk acceptance; fixed real X baseline and original heads migrated to full common hidden decoder. Three connectivity controls; 13 warm manifest used only for verified stage partitions.",
+    "stage": "structural_child",
+    "source_hash": "5ec9cf900024c26c99a7b5cbe1a34b830d6d2532e2d738449f55eda078aec61e",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B10_full19_covariance.json"
+  },
+  {
+    "experiment_id": "FULL_G1_BlockCovariance",
+    "module": "full19_decoder.py",
+    "config": {
+      "arm": "block_diagonal"
+    },
+    "family": "full_parent_function_covariance_decoder",
+    "requires_warm_experts": true,
+    "exact_control": "FULL_G0_FrozenW07",
+    "research_parent": "EXP_F2_CrossHidden",
+    "order": 901,
+    "estimated_seconds": 180,
+    "causal_change": "Restore actual complete19 W07 function and original role coefficients; full fit covariance direction plus actual raw-risk acceptance; fixed real X baseline and original heads migrated to full common hidden decoder. Three connectivity controls; 13 warm manifest used only for verified stage partitions.",
+    "stage": "structural_child",
+    "source_hash": "5ec9cf900024c26c99a7b5cbe1a34b830d6d2532e2d738449f55eda078aec61e",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B10_full19_covariance.json"
+  },
+  {
+    "experiment_id": "FULL_G2_CrossCovariance",
+    "module": "full19_decoder.py",
+    "config": {
+      "arm": "cross_hidden"
+    },
+    "family": "full_parent_function_covariance_decoder",
+    "requires_warm_experts": true,
+    "exact_control": "FULL_G1_BlockCovariance",
+    "research_parent": "EXP_F2_CrossHidden",
+    "order": 902,
+    "estimated_seconds": 180,
+    "causal_change": "Restore actual complete19 W07 function and original role coefficients; full fit covariance direction plus actual raw-risk acceptance; fixed real X baseline and original heads migrated to full common hidden decoder. Three connectivity controls; 13 warm manifest used only for verified stage partitions.",
+    "stage": "structural_child",
+    "source_hash": "5ec9cf900024c26c99a7b5cbe1a34b830d6d2532e2d738449f55eda078aec61e",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B10_full19_covariance.json"
   }
 ]

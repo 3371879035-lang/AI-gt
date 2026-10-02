@@ -1,0 +1,102 @@
+{
+  "time": "2026-10-02T19:08:59.265949+00:00",
+  "source_directory": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\depth3",
+  "source_files": {
+    "hidden_innovation_supervision.py": "7737030310a454a3317eceeb067a4594a344e872fc8b3f1ff9d18013eee887d7",
+    "sealed_warm_backbone.py": "cf401202db28f89bcb75007f2c7e520b9f8c557247e3b520b3551c27b0874bc4",
+    "model_common.py": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+  },
+  "source_hash": "58bb6f2713008fac20f8679dc046df28d40c0b4d8cb43780a7c8e313739816f0",
+  "candidates": [
+    {
+      "experiment_id": "INNOV_F1_JointInnovation",
+      "module": "hidden_innovation_supervision.py",
+      "family": "warm_hidden_innovation_supervision",
+      "config": {
+        "arm": "innovation_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "INNOV_F2_DetachedInnovation",
+      "dispatch_priority": 0
+    },
+    {
+      "experiment_id": "INNOV_F2_DetachedInnovation",
+      "module": "hidden_innovation_supervision.py",
+      "family": "warm_hidden_innovation_supervision",
+      "config": {
+        "arm": "innovation_detached",
+        "required_expert_count": 13
+      },
+      "exact_control": "INNOV_F0_TimeOnly",
+      "dispatch_priority": 0
+    },
+    {
+      "experiment_id": "INNOV_F0_TimeOnly",
+      "module": "hidden_innovation_supervision.py",
+      "family": "warm_hidden_innovation_supervision",
+      "config": {
+        "arm": "time_only",
+        "required_expert_count": 13
+      },
+      "exact_control": "INNOV_F2_DetachedInnovation",
+      "dispatch_priority": 1
+    },
+    {
+      "experiment_id": "INNOV_F3_DirectIronJoint",
+      "module": "hidden_innovation_supervision.py",
+      "family": "warm_hidden_innovation_supervision",
+      "config": {
+        "arm": "direct_Iron_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "INNOV_F1_JointInnovation",
+      "dispatch_priority": 1
+    }
+  ],
+  "review_path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\depth3\\DIAGNOSIS.json",
+  "review_sha256": "31582fecf9e9059c18f78267bc2e483998ae0a1ecf9953686e4fa74de14be23a",
+  "tests": {
+    "run": 5,
+    "passed": 5,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 1.6087296000041533,
+    "synthetic_only": true,
+    "competition_training_started": false
+  },
+  "smoke_status": "PASS",
+  "smoke_sha256": "18267db1137a9e0915aeaf07fe1e44e4e76641de32a8fb5c79189244f10d2635",
+  "resource": {
+    "threads": 1,
+    "estimated_ram_mb": 1800,
+    "estimated_pilot_seconds": 150,
+    "measured_bounded_four_arm_seconds": 18.769287700008135,
+    "full_budget_time_and_peak_not_measured": true
+  },
+  "schedule": {
+    "folds": [
+      "dev0",
+      "dev1"
+    ],
+    "same_seed_across_arms": true,
+    "requires_warm_manifest": true,
+    "requires_legal_parent_predictions": true,
+    "auxiliary_and_Time_epoch0_eligible": true,
+    "default_epochs": {
+      "auxiliary_max_epochs": 60,
+      "max_epochs": 40
+    },
+    "no_formal_job_or_daemon_launched": true
+  },
+  "source_ancestry": {
+    "sealed_B05_body_sha256": "cf401202db28f89bcb75007f2c7e520b9f8c557247e3b520b3551c27b0874bc4",
+    "feedback_parent": "B07 rate learned but objective target mismatch",
+    "deployment_origin": "Complete13 function; unchanged parent Iron"
+  },
+  "limitations": [
+    "OOF auxiliary targets and full-fit query parents have different predictor fitting sets; this inherited innovation dependency is declared.",
+    "No proof that shared OOF residual correlation is an input-predictable common function rather than correlated noise.",
+    "Retains13, not full19 W07. Architecture-inspired original implementation, not official PC or named-paper reproduction.",
+    "Repeated development feedback designed this research intervention; no outer targets enter fitting, readiness, checkpoint selection or calibration."
+  ]
+}

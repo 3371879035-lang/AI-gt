@@ -156,7 +156,7 @@ def fit_predict(config,x,y,parent,query_x,query_parent,names,seed,selection_y=No
   curves.append(row)
   if c['arm']=='frozen_function' or (selection_y is not None and stale>=c['patience']):break
  if state is not None:model.net.load_state_dict(state)
- settings={**c,'epochs':chosen if selection_y is not None else len(curves),stored_expert_count=len(checkpoints),full19_W07=False,
+ settings={**c,'epochs':chosen if selection_y is not None else len(curves),'stored_expert_count':len(checkpoints),'full19_W07':False,
   'frozen_bodies':True,'parent_Time_used':False,'query_labels_used_for_fit':False,'official_scores_used':False,'target_order':['Iron','Time']}
  diagnostics={**model.diagnostics(),'initial_function_migration_fit_max_absolute_error':mismatch,'initial_complete13_function_fit_Time_WMAPE':initial_fit_risk}
  return dict(model=model,prediction=model.predict(query_x,query_parent),train_prediction=model.predict(x,parent),selected_settings=settings,diagnostics=diagnostics,curves=curves)

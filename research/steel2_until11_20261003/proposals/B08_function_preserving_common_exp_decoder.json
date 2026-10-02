@@ -1,0 +1,57 @@
+{
+  "batch": "B08_function_preserving_common_exp_decoder",
+  "created_at": "2026-10-02T19:18:23.427783+00:00",
+  "source_hash": "329f8a483b8a54e5fbde8d6fc7e1d5782a075fb207954bf190fed3b317c5bd00",
+  "candidates": [
+    {
+      "experiment_id": "EXP_F0_FrozenFunction",
+      "module": "common_exp_decoder.py",
+      "config": {
+        "arm": "frozen_function",
+        "required_expert_count": 13
+      },
+      "family": "function_preserving_common_exp_decoder",
+      "research_parent": "DEC_E1_FrozenCommonHidden",
+      "exact_control": null,
+      "requires_warm_experts": true,
+      "estimated_seconds": 120,
+      "causal_change": "Complete13 nonlinear function initialization; frozen bodies; same migrated common decoder, off-diagonal hidden->logbranch connectivity is arm boundary.",
+      "order": 600
+    },
+    {
+      "experiment_id": "EXP_F1_BlockDiagonal",
+      "module": "common_exp_decoder.py",
+      "config": {
+        "arm": "block_diagonal",
+        "required_expert_count": 13
+      },
+      "family": "function_preserving_common_exp_decoder",
+      "research_parent": "DEC_E1_FrozenCommonHidden",
+      "exact_control": "EXP_F0_FrozenFunction",
+      "requires_warm_experts": true,
+      "estimated_seconds": 120,
+      "causal_change": "Complete13 nonlinear function initialization; frozen bodies; same migrated common decoder, off-diagonal hidden->logbranch connectivity is arm boundary.",
+      "order": 601
+    },
+    {
+      "experiment_id": "EXP_F2_CrossHidden",
+      "module": "common_exp_decoder.py",
+      "config": {
+        "arm": "cross_hidden",
+        "required_expert_count": 13
+      },
+      "family": "function_preserving_common_exp_decoder",
+      "research_parent": "DEC_E1_FrozenCommonHidden",
+      "exact_control": "EXP_F1_BlockDiagonal",
+      "requires_warm_experts": true,
+      "estimated_seconds": 120,
+      "causal_change": "Complete13 nonlinear function initialization; frozen bodies; same migrated common decoder, off-diagonal hidden->logbranch connectivity is arm boundary.",
+      "order": 602
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

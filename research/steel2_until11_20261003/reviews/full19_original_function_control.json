@@ -1,0 +1,99 @@
+{
+  "review_id": "full19_original_function_control",
+  "created_at": "2026-10-02T19:43:54.844199+00:00",
+  "family": "full_parent_function_covariance_decoder",
+  "job_ids": [
+    "FULL_G0_FrozenW07_dev0",
+    "FULL_G0_FrozenW07_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "6ced885aab245742acf67358add8b999e9f55badd5ac3a49297afd3f091e6833",
+  "source_hash": "5ec9cf900024c26c99a7b5cbe1a34b830d6d2532e2d738449f55eda078aec61e",
+  "decision": "baseline_verified",
+  "delta_vs_matched_parent": -1.867745424988243e-08,
+  "seconds": 56.32427430001553,
+  "causal_diagnosis": "Complete19 frozen function formal controls select epoch0 with no learned decoder weights or body gradients. Same-fold W07 score discrepancies are -0.00000005752/+0.00000002017, consistent with documented floating-point head migration, not gains. All4192 hidden coordinates, actual X baseline and fit-only trace calibration are present; deployment parent predictions are never a Time input. Full-model train predictions are in-fit inference, not newly claimed OOF. The two trainable control arms remain separate formal experiments, to be judged from their own complete results and curves.",
+  "metrics": [
+    {
+      "job_id": "FULL_G0_FrozenW07_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.0374132728863205,
+        "score": 96.24433084664544,
+        "mae": [
+          20.316170972605804,
+          4.835251679150428
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03380805096301604,
+        "wmape_time": 0.029880586760760205,
+        "score": 96.81556811381118,
+        "mae": [
+          18.095844904632013,
+          3.804738863137807
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.03959480423356119,
+        "score": 96.13074907771092,
+        "mae": [
+          20.111599685713596,
+          4.9899358333214705
+        ]
+      },
+      "selected_settings": {
+        "arm": "frozen_function",
+        "max_epochs": 30,
+        "patience": 10,
+        "penalty_weight": 0.0003,
+        "epochs": 0,
+        "full19_W07": true,
+        "outer_labels_used": false
+      }
+    },
+    {
+      "job_id": "FULL_G0_FrozenW07_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03554445212956811,
+        "score": 96.3515098554617,
+        "mae": [
+          20.08632081275903,
+          4.519407319939716
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.034081732588591825,
+        "wmape_time": 0.030810630714518707,
+        "score": 96.75538183484447,
+        "mae": [
+          18.279635933084524,
+          3.955393006379347
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.0374058099262984,
+        "score": 96.26653976393168,
+        "mae": [
+          19.817127129842564,
+          4.711316932973755
+        ]
+      },
+      "selected_settings": {
+        "arm": "frozen_function",
+        "max_epochs": 30,
+        "patience": 10,
+        "penalty_weight": 0.0003,
+        "epochs": 0,
+        "full19_W07": true,
+        "outer_labels_used": false
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}

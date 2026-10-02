@@ -1,0 +1,325 @@
+{
+  "review_id": "common_exp_adam_two_fold",
+  "created_at": "2026-10-02T19:34:39.046404+00:00",
+  "family": "function_preserving_common_exp_decoder",
+  "job_ids": [
+    "EXP_F0_FrozenFunction_dev0",
+    "EXP_F0_FrozenFunction_dev1",
+    "EXP_F1_BlockDiagonal_dev0",
+    "EXP_F1_BlockDiagonal_dev1",
+    "EXP_F2_CrossHidden_dev0",
+    "EXP_F2_CrossHidden_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "608bfa1e5486b4ae8642a13b051fd970eec9dd09a045e49be27949f25e4540f9",
+  "source_hash": "329f8a483b8a54e5fbde8d6fc7e1d5782a075fb207954bf190fed3b317c5bd00",
+  "decision": "reject_recipe",
+  "delta_vs_matched_parent": -0.47156307516225837,
+  "seconds": 30.381225699966308,
+  "causal_diagnosis": "Complete13 original exp functions migrate within 0.0000212 physical units; initialization is intact. Cross-hidden loses 0.19957287/0.74355328 points to matched W07 and 0.15893301/0.72313044 to block control. Actual first-batch Adam updates raise whole-fit Time risk from 0.033351/0.034980 to 0.216961/0.171624; first-epoch deterioration reproduces formal curves. Correlated hidden directions amplify small coordinate steps into 27.44/21.64 physical Time MAE movements, despite negative full-fit directional derivative and inactive gradient clipping. Reject this diagonal-Adam recipe without seed/lr/rank scans. A fit-only complete covariance-metric direction and actual raw-risk acceptance prototype repairs the observed numerical failure, but has no query/generalization evidence. Full19 W07 function coverage is being restored as a separate lawful modeling starting point. Frozen13 dev1 advantage is preexisting, not learned gain.",
+  "metrics": [
+    {
+      "job_id": "EXP_F0_FrozenFunction_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03776883641592913,
+        "score": 96.226552670165,
+        "mae": [
+          20.316170972605804,
+          4.88120433233874
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03410586760489131,
+        "score": 96.39629686510692,
+        "mae": [
+          20.322572586713456,
+          4.34275005963977
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.040132483888082146,
+        "score": 96.10386509498487,
+        "mae": [
+          20.111599685713596,
+          5.057696920334698
+        ]
+      },
+      "selected_settings": {
+        "arm": "frozen_function",
+        "required_expert_count": 13,
+        "max_epochs": 60,
+        "patience": 25,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 1,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "frozen_bodies": true,
+        "parent_Time_used": false,
+        "query_labels_used_for_fit": false,
+        "official_scores_used": false,
+        "target_order": [
+          "Iron",
+          "Time"
+        ]
+      }
+    },
+    {
+      "job_id": "EXP_F0_FrozenFunction_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.035509345989577355,
+        "score": 96.35326516246124,
+        "mae": [
+          20.08632081275903,
+          4.514943643147887
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03529949626746237,
+        "score": 96.31618637253304,
+        "mae": [
+          20.58326984681991,
+          4.531662527740488
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03751663182884233,
+        "score": 96.26099866880448,
+        "mae": [
+          19.817127129842564,
+          4.72527511505906
+        ]
+      },
+      "selected_settings": {
+        "arm": "frozen_function",
+        "required_expert_count": 13,
+        "max_epochs": 60,
+        "patience": 25,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 1,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "frozen_bodies": true,
+        "parent_Time_used": false,
+        "query_labels_used_for_fit": false,
+        "official_scores_used": false,
+        "target_order": [
+          "Iron",
+          "Time"
+        ]
+      }
+    },
+    {
+      "job_id": "EXP_F1_BlockDiagonal_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03822606891126238,
+        "score": 96.20369104539834,
+        "mae": [
+          20.316170972605804,
+          4.940296574750673
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03367693878394183,
+        "score": 96.41774330615439,
+        "mae": [
+          20.322572586713456,
+          4.288133924834497
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.03927324092779007,
+        "score": 96.14682724299946,
+        "mae": [
+          20.111599685713596,
+          4.949410812596945
+        ]
+      },
+      "selected_settings": {
+        "arm": "block_diagonal",
+        "required_expert_count": 13,
+        "max_epochs": 60,
+        "patience": 25,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 47,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "frozen_bodies": true,
+        "parent_Time_used": false,
+        "query_labels_used_for_fit": false,
+        "official_scores_used": false,
+        "target_order": [
+          "Iron",
+          "Time"
+        ]
+      }
+    },
+    {
+      "job_id": "EXP_F1_BlockDiagonal_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03595290937251346,
+        "score": 96.33108699331443,
+        "mae": [
+          20.08632081275903,
+          4.571341856640987
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03608025011482314,
+        "score": 96.277148680165,
+        "mae": [
+          20.58326984681991,
+          4.631893786755231
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.0367762878609432,
+        "score": 96.29801586719944,
+        "mae": [
+          19.817127129842564,
+          4.632027700310907
+        ]
+      },
+      "selected_settings": {
+        "arm": "block_diagonal",
+        "required_expert_count": 13,
+        "max_epochs": 60,
+        "patience": 25,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 1,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "frozen_bodies": true,
+        "parent_Time_used": false,
+        "query_labels_used_for_fit": false,
+        "official_scores_used": false,
+        "target_order": [
+          "Iron",
+          "Time"
+        ]
+      }
+    },
+    {
+      "job_id": "EXP_F2_CrossHidden_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.04140472918328844,
+        "score": 96.04475803179704,
+        "mae": [
+          20.316170972605804,
+          5.351103254627707
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03934958688296618,
+        "score": 96.13411090120317,
+        "mae": [
+          20.322572586713456,
+          5.01044051312432
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04318823885683445,
+        "score": 95.95107734654725,
+        "mae": [
+          20.111599685713596,
+          5.442798488875924
+        ]
+      },
+      "selected_settings": {
+        "arm": "cross_hidden",
+        "required_expert_count": 13,
+        "max_epochs": 60,
+        "patience": 25,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 7,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "frozen_bodies": true,
+        "parent_Time_used": false,
+        "query_labels_used_for_fit": false,
+        "official_scores_used": false,
+        "target_order": [
+          "Iron",
+          "Time"
+        ]
+      }
+    },
+    {
+      "job_id": "EXP_F2_CrossHidden_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0504155180919923,
+        "score": 95.60795655734049,
+        "mae": [
+          20.08632081275903,
+          6.410234167429034
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.05115468092605937,
+        "score": 95.52342713960319,
+        "mae": [
+          20.58326984681991,
+          6.567112145586693
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.04311638862876082,
+        "score": 95.98101082880856,
+        "mae": [
+          19.817127129842564,
+          5.43057274352834
+        ]
+      },
+      "selected_settings": {
+        "arm": "cross_hidden",
+        "required_expert_count": 13,
+        "max_epochs": 60,
+        "patience": 25,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 33,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "frozen_bodies": true,
+        "parent_Time_used": false,
+        "query_labels_used_for_fit": false,
+        "official_scores_used": false,
+        "target_order": [
+          "Iron",
+          "Time"
+        ]
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}

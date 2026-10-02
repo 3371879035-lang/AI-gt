@@ -1,0 +1,443 @@
+{
+  "review_id": "hidden_innovation_two_fold",
+  "created_at": "2026-10-02T19:34:39.067052+00:00",
+  "family": "warm_hidden_innovation_supervision",
+  "job_ids": [
+    "INNOV_F0_TimeOnly_dev0",
+    "INNOV_F0_TimeOnly_dev1",
+    "INNOV_F1_JointInnovation_dev0",
+    "INNOV_F1_JointInnovation_dev1",
+    "INNOV_F2_DetachedInnovation_dev0",
+    "INNOV_F2_DetachedInnovation_dev1",
+    "INNOV_F3_DirectIronJoint_dev0",
+    "INNOV_F3_DirectIronJoint_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "80dbe51172ce6730d26203753905c4db283b5d85e21b614cc3e06e726cea1835",
+  "source_hash": "fc0f470bb9534a5d1cbc7ce850ee0fc3de97de99fa1024bb3b4c792f8e4e1ce3",
+  "decision": "reject_recipe",
+  "delta_vs_matched_parent": -0.012334133594229968,
+  "seconds": 68.80694900004892,
+  "causal_diagnosis": "Detached auxiliary and Time-only outer predictions are bitwise identical on both reused folds. Joint innovation loses 0.00006606 points to detached on dev0; dev1 selects epoch0 and all Time arms retain the old frozen function. Innovation prelearning has only tiny fit improvement and early inner selection, despite exploratory OOF residual correlation. Direct Iron is learnable but its shared gradient is nearly orthogonal to Time; its small dev0 difference does not beat matched W07, and dev1 again chooses epoch0. Reject this innovation transfer recipe without auxiliary weight/lr/seed scans. Audit conditional support-label information and actual historical coverage before proposing another learning-information boundary; no new deployment or official benefit claim.",
+  "metrics": [
+    {
+      "job_id": "INNOV_F0_TimeOnly_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.0379404195577214,
+        "score": 96.21797351307539,
+        "mae": [
+          20.316170972605804,
+          4.9033795554737445
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03417101900640519,
+        "score": 96.39303929503123,
+        "mae": [
+          20.322572586713456,
+          4.351045882988638
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04007018115586582,
+        "score": 96.10698023159568,
+        "mae": [
+          20.111599685713596,
+          5.049845217516161
+        ]
+      },
+      "selected_settings": {
+        "arm": "time_only",
+        "required_expert_count": 13,
+        "auxiliary_max_epochs": 60,
+        "auxiliary_patience": 10,
+        "auxiliary_learning_rate": 0.001,
+        "max_epochs": 40,
+        "patience": 10,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 1,
+        "auxiliary_epochs": 2,
+        "auxiliary_ready": true,
+        "auxiliary_enabled": false,
+        "outer_labels_used": false,
+        "parent_Time_used": false,
+        "parent_Iron_unchanged": true,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "auxiliary_label_origin": "legal_OOF_Iron_innovation"
+      }
+    },
+    {
+      "job_id": "INNOV_F0_TimeOnly_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03550934894880509,
+        "score": 96.35326501449985,
+        "mae": [
+          20.08632081275903,
+          4.514944019407885
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.035299496370012055,
+        "score": 96.31618636740555,
+        "mae": [
+          20.58326984681991,
+          4.531662540905563
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03751662972876677,
+        "score": 96.26099877380825,
+        "mae": [
+          19.817127129842564,
+          4.725274850551446
+        ]
+      },
+      "selected_settings": {
+        "arm": "time_only",
+        "required_expert_count": 13,
+        "auxiliary_max_epochs": 60,
+        "auxiliary_patience": 10,
+        "auxiliary_learning_rate": 0.001,
+        "max_epochs": 40,
+        "patience": 10,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 0,
+        "auxiliary_epochs": 1,
+        "auxiliary_ready": true,
+        "auxiliary_enabled": false,
+        "outer_labels_used": false,
+        "parent_Time_used": false,
+        "parent_Iron_unchanged": true,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "auxiliary_label_origin": "legal_OOF_Iron_innovation"
+      }
+    },
+    {
+      "job_id": "INNOV_F1_JointInnovation_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.037941740663754796,
+        "score": 96.21790745777373,
+        "mae": [
+          20.316170972605804,
+          4.903550293815341
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.034171667302271155,
+        "score": 96.39300688023792,
+        "mae": [
+          20.322572586713456,
+          4.35112843145048
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04006710727681596,
+        "score": 96.10713392554817,
+        "mae": [
+          20.111599685713596,
+          5.049457831860009
+        ]
+      },
+      "selected_settings": {
+        "arm": "innovation_joint",
+        "required_expert_count": 13,
+        "auxiliary_max_epochs": 60,
+        "auxiliary_patience": 10,
+        "auxiliary_learning_rate": 0.001,
+        "max_epochs": 40,
+        "patience": 10,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 1,
+        "auxiliary_epochs": 2,
+        "auxiliary_ready": true,
+        "auxiliary_enabled": true,
+        "outer_labels_used": false,
+        "parent_Time_used": false,
+        "parent_Iron_unchanged": true,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "auxiliary_label_origin": "legal_OOF_Iron_innovation"
+      }
+    },
+    {
+      "job_id": "INNOV_F1_JointInnovation_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03550934894880509,
+        "score": 96.35326501449985,
+        "mae": [
+          20.08632081275903,
+          4.514944019407885
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.035299496370012055,
+        "score": 96.31618636740555,
+        "mae": [
+          20.58326984681991,
+          4.531662540905563
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03751662972876677,
+        "score": 96.26099877380825,
+        "mae": [
+          19.817127129842564,
+          4.725274850551446
+        ]
+      },
+      "selected_settings": {
+        "arm": "innovation_joint",
+        "required_expert_count": 13,
+        "auxiliary_max_epochs": 60,
+        "auxiliary_patience": 10,
+        "auxiliary_learning_rate": 0.001,
+        "max_epochs": 40,
+        "patience": 10,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 0,
+        "auxiliary_epochs": 1,
+        "auxiliary_ready": true,
+        "auxiliary_enabled": true,
+        "outer_labels_used": false,
+        "parent_Time_used": false,
+        "parent_Iron_unchanged": true,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "auxiliary_label_origin": "legal_OOF_Iron_innovation"
+      }
+    },
+    {
+      "job_id": "INNOV_F2_DetachedInnovation_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.0379404195577214,
+        "score": 96.21797351307539,
+        "mae": [
+          20.316170972605804,
+          4.9033795554737445
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03417101900640519,
+        "score": 96.39303929503123,
+        "mae": [
+          20.322572586713456,
+          4.351045882988638
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04007018115586582,
+        "score": 96.10698023159568,
+        "mae": [
+          20.111599685713596,
+          5.049845217516161
+        ]
+      },
+      "selected_settings": {
+        "arm": "innovation_detached",
+        "required_expert_count": 13,
+        "auxiliary_max_epochs": 60,
+        "auxiliary_patience": 10,
+        "auxiliary_learning_rate": 0.001,
+        "max_epochs": 40,
+        "patience": 10,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 1,
+        "auxiliary_epochs": 2,
+        "auxiliary_ready": true,
+        "auxiliary_enabled": true,
+        "outer_labels_used": false,
+        "parent_Time_used": false,
+        "parent_Iron_unchanged": true,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "auxiliary_label_origin": "legal_OOF_Iron_innovation"
+      }
+    },
+    {
+      "job_id": "INNOV_F2_DetachedInnovation_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03550934894880509,
+        "score": 96.35326501449985,
+        "mae": [
+          20.08632081275903,
+          4.514944019407885
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.035299496370012055,
+        "score": 96.31618636740555,
+        "mae": [
+          20.58326984681991,
+          4.531662540905563
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03751662972876677,
+        "score": 96.26099877380825,
+        "mae": [
+          19.817127129842564,
+          4.725274850551446
+        ]
+      },
+      "selected_settings": {
+        "arm": "innovation_detached",
+        "required_expert_count": 13,
+        "auxiliary_max_epochs": 60,
+        "auxiliary_patience": 10,
+        "auxiliary_learning_rate": 0.001,
+        "max_epochs": 40,
+        "patience": 10,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 0,
+        "auxiliary_epochs": 1,
+        "auxiliary_ready": true,
+        "auxiliary_enabled": true,
+        "outer_labels_used": false,
+        "parent_Time_used": false,
+        "parent_Iron_unchanged": true,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "auxiliary_label_origin": "legal_OOF_Iron_innovation"
+      }
+    },
+    {
+      "job_id": "INNOV_F3_DirectIronJoint_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03781082366319447,
+        "score": 96.22445330780175,
+        "mae": [
+          20.316170972605804,
+          4.886630719612035
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03412057066415257,
+        "score": 96.39556171214386,
+        "mae": [
+          20.322572586713456,
+          4.344622221703596
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.040049221367645084,
+        "score": 96.10802822100672,
+        "mae": [
+          20.111599685713596,
+          5.04720375987226
+        ]
+      },
+      "selected_settings": {
+        "arm": "direct_Iron_joint",
+        "required_expert_count": 13,
+        "auxiliary_max_epochs": 60,
+        "auxiliary_patience": 10,
+        "auxiliary_learning_rate": 0.001,
+        "max_epochs": 40,
+        "patience": 10,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 2,
+        "auxiliary_epochs": 12,
+        "auxiliary_ready": true,
+        "auxiliary_enabled": true,
+        "outer_labels_used": false,
+        "parent_Time_used": false,
+        "parent_Iron_unchanged": true,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "auxiliary_label_origin": "direct_Iron"
+      }
+    },
+    {
+      "job_id": "INNOV_F3_DirectIronJoint_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03550934894880509,
+        "score": 96.35326501449985,
+        "mae": [
+          20.08632081275903,
+          4.514944019407885
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.035299496370012055,
+        "score": 96.31618636740555,
+        "mae": [
+          20.58326984681991,
+          4.531662540905563
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03751662972876677,
+        "score": 96.26099877380825,
+        "mae": [
+          19.817127129842564,
+          4.725274850551446
+        ]
+      },
+      "selected_settings": {
+        "arm": "direct_Iron_joint",
+        "required_expert_count": 13,
+        "auxiliary_max_epochs": 60,
+        "auxiliary_patience": 10,
+        "auxiliary_learning_rate": 0.001,
+        "max_epochs": 40,
+        "patience": 10,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0003,
+        "epochs": 0,
+        "auxiliary_epochs": 17,
+        "auxiliary_ready": true,
+        "auxiliary_enabled": true,
+        "outer_labels_used": false,
+        "parent_Time_used": false,
+        "parent_Iron_unchanged": true,
+        "stored_expert_count": 13,
+        "full19_W07": false,
+        "auxiliary_label_origin": "direct_Iron"
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}

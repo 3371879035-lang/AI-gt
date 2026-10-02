@@ -1,0 +1,96 @@
+{
+  "status": "PROPOSAL_TESTED_AWAITING_ROOT_FREEZE_NOT_FORMAL_JOB",
+  "candidates": [
+    {
+      "experiment_id": "EXP_F0_FrozenFunction",
+      "module": "common_exp_decoder.py",
+      "config": {
+        "arm": "frozen_function",
+        "required_expert_count": 13
+      },
+      "family": "function_preserving_common_exp_decoder",
+      "research_parent": "DEC_E1_FrozenCommonHidden",
+      "exact_control": null,
+      "requires_warm_experts": true,
+      "estimated_seconds": 120,
+      "causal_change": "Complete13 nonlinear function initialization; frozen bodies; same migrated common decoder, off-diagonal hidden->logbranch connectivity is arm boundary."
+    },
+    {
+      "experiment_id": "EXP_F1_BlockDiagonal",
+      "module": "common_exp_decoder.py",
+      "config": {
+        "arm": "block_diagonal",
+        "required_expert_count": 13
+      },
+      "family": "function_preserving_common_exp_decoder",
+      "research_parent": "DEC_E1_FrozenCommonHidden",
+      "exact_control": "EXP_F0_FrozenFunction",
+      "requires_warm_experts": true,
+      "estimated_seconds": 120,
+      "causal_change": "Complete13 nonlinear function initialization; frozen bodies; same migrated common decoder, off-diagonal hidden->logbranch connectivity is arm boundary."
+    },
+    {
+      "experiment_id": "EXP_F2_CrossHidden",
+      "module": "common_exp_decoder.py",
+      "config": {
+        "arm": "cross_hidden",
+        "required_expert_count": 13
+      },
+      "family": "function_preserving_common_exp_decoder",
+      "research_parent": "DEC_E1_FrozenCommonHidden",
+      "exact_control": "EXP_F1_BlockDiagonal",
+      "requires_warm_experts": true,
+      "estimated_seconds": 120,
+      "causal_change": "Complete13 nonlinear function initialization; frozen bodies; same migrated common decoder, off-diagonal hidden->logbranch connectivity is arm boundary."
+    }
+  ],
+  "source_files": {
+    "common_exp_decoder.py": "fcfbd9372f02ef97d87c00f70b33ebfb9a0e2317fc76ab47e6e9eee798d31593",
+    "warm_scope.py": "dfccda6908ba5d3161222eb743cf53648bf8af218811c78daf60b6fc040645ae",
+    "model_common.py": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+  },
+  "tests": {
+    "status": "PASS",
+    "passed": 9,
+    "run": 9,
+    "report": "COMMON_EXP_TEST_REPORT.json",
+    "report_sha256": "9bf9537fa3c6efbb97d1f31985b4a8615feef8dcf8d624724ed8acfe7d389e5e",
+    "source_sha256": "fcfbd9372f02ef97d87c00f70b33ebfb9a0e2317fc76ab47e6e9eee798d31593"
+  },
+  "live_smoke": {
+    "status": "PASS",
+    "report": "LIVE_TRAINING_SMOKE.json",
+    "report_sha256": "baa3620f7bd2a66442e3c02ef646dd0932f3975e9de84c05f2600be39829f80f",
+    "source_sha256": "fcfbd9372f02ef97d87c00f70b33ebfb9a0e2317fc76ab47e6e9eee798d31593",
+    "cold_process_bitwise_reload": true,
+    "seconds": 5.4435356999747455
+  },
+  "fit_only_diagnostic": {
+    "status": "PASS",
+    "report": "FIT_ONLY_FUNCTION_DIAGNOSTIC.json",
+    "report_sha256": "4ac9173c655a98d49a6cc44ce125b70e8cb487f7ca4019405f988eaf1e152ae9"
+  },
+  "history_coverage": {
+    "status": "PASS_PROJECT_COMBINATION_DISTINCT_NOT_GLOBAL_NOVELTY",
+    "report": "HISTORY_COVERAGE_AUDIT.json",
+    "report_sha256": "d58685cdae07c44b5b2fda2d64b9765c000fe2a43200261e5ef87914c15d9eff"
+  },
+  "rejected_parent_review": {
+    "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_until11\\line_history\\decoder\\B06_CAUSAL_REVIEW.json",
+    "sha256": "2274f93a3527155fd1deef0e7cdb00548c5e5164ea2cb06680b9df887ddaf637"
+  },
+  "runtime_dependencies": [
+    "numpy",
+    "torch",
+    "threadpoolctl"
+  ],
+  "warm_expert_count": 13,
+  "full19_W07": false,
+  "bodies_frozen_in_all_arms": true,
+  "function_migration_tolerance_absolute": 0.001,
+  "save_load_requires_bitwise": true,
+  "query_labels_only_inner_epoch_selection": true,
+  "outer_labels_used_for_fit": false,
+  "no_rank_lr_seed_scan": true,
+  "scientific_completion": false
+}

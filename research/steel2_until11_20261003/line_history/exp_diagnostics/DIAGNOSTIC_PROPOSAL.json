@@ -1,0 +1,41 @@
+{
+  "status": "DIAGNOSTICS_AND_FIT_ONLY_PROTOTYPE_COMPLETE_PENDING_ROOT_REVIEW",
+  "frozen_parent_source_sha256": "fcfbd9372f02ef97d87c00f70b33ebfb9a0e2317fc76ab47e6e9eee798d31593",
+  "snapshot_sha256": "329f8a483b8a54e5fbde8d6fc7e1d5782a075fb207954bf190fed3b317c5bd00",
+  "current_diagnostic_source_files": {
+    "audit_first_update.py": "a49bfce25aa6e915557e047b74ab35571285c8daed9537c5b9d4e6dd51f0dfc2",
+    "fit_metric_update.py": "2d24091e069c91e62310faba4f701a51359616fd1534948e36fcbe3b26bee8e7",
+    "test_fit_metric_update.py": "83f43dc3381ebd668a33374fc725941e95b00aed95b83a4a0e8d7f3045d75a13",
+    "prototype_fit_only.py": "7a8121bcca754772a6964b6b9c7243946bc563bf44f6bc88563d6ebdeab5d75e",
+    "package_diagnostics.py": "e1c60249b40340957f38cfa721f98d956463453ba0d8d4a734d3196d144387d2"
+  },
+  "reports": {
+    "ADAM_FIRST_UPDATE_AGGREGATE.json": "f9d5bd894951da0a04e70a904ea1b65310b6917665415259159a0cdd111dbfa4",
+    "FIT_METRIC_PROTOTYPE_AGGREGATE.json": "7dc548ae45dc9e7b3af3548253adf06b5fb1974d90f0a271e83c8dc910aa9852",
+    "FIT_METRIC_TEST_REPORT.json": "a1fa1f98394ff6607e29cc533f822942b19ebda47096160ddb9f2bfe511225c6",
+    "README.md": "1d20ad4e0e7d6c327a8f4163dfe0edf67b47ae76ee78c6e367dccfa739904b7f"
+  },
+  "numerical_tests": {
+    "status": "PASS",
+    "passed": 4,
+    "run": 4
+  },
+  "prototype_status": "FIT_ONLY_NUMERICAL_PROTOTYPE_PASS_PENDING_ROOT_REVIEW_NOT_WORKER_MODEL",
+  "formal_results_read_once": 6,
+  "rejection": "B08 diagonal-Adam common cross-hidden recipe; severe actual first-batch/epoch complete-fit deterioration cannot be hidden by engineering PASS.",
+  "diagnosis": "Function migration intact. Strong hidden covariance amplifies Adam parameter sign steps into large common branch/function changes; gradient first-order descent does not prevent finite-step actual risk explosion.",
+  "proposed_one_numerical_mechanism": "Full-fit full-hidden covariance-metric gradient + actual complete raw-Time-risk Armijo acceptance with same function-preserving initial decoder and masks.",
+  "exact_controls": [
+    "cross_identity_metric_accept",
+    "cross_covariance_metric_accept",
+    "block_covariance_metric_accept"
+  ],
+  "query_labels_used_for_update_or_step_choice": false,
+  "rank_lr_seed_scan": false,
+  "actual_experts": 13,
+  "full19_W07": false,
+  "new_worker_model": false,
+  "new_selection_refit_cold_load_verified": false,
+  "formal_job_or_daemon_started": false,
+  "scope_limit": "Actual two-step selection-train-only functional diagnosis and standalone numerical prototype. Root must review before worker implementation/freeze. No generalization result from prototype."
+}

@@ -1,0 +1,111 @@
+{
+  "status": "PASS_PROJECT_COMBINATION_DISTINCT_NOT_GLOBAL_NOVELTY",
+  "source_evidence": [
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261002_structural_reset\\joint_experts.py",
+      "sha256": "2101aa8aabf92b8c7a23b958a03351851e33a8a8cec1c21a4b1be505db303614",
+      "actual_coverage": "13body prediction-level coupling",
+      "difference": "Original coupling consumes13 final physical outputs; result is parent + trained minus anchor function + scalar coupling. Our cross paths consume2944 full hidden coordinates before exponentiation; no parent delta.",
+      "source_markers": [
+        {
+          "line": 95,
+          "text": "        self.coupling = nn.Sequential(nn.Linear(len(checkpoints), 32), nn.GELU(), nn.Linear(32, 1))"
+        },
+        {
+          "line": 116,
+          "text": "    def delta(self, inputs, anchor, scale):"
+        },
+        {
+          "line": 120,
+          "text": "        return base + self.coupling(values / scale).squeeze(1).double() * scale"
+        },
+        {
+          "line": 149,
+          "text": "            out[:, 1] += self.network.delta(inputs, anchor, self.loss_scale).numpy()"
+        }
+      ]
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261002_until22\\warm_sharpness.py",
+      "sha256": "9a04c1994d89260079e1fd770929c782894a870aff590a44c338211cb6b793ce",
+      "actual_coverage": "E235 warm joint SAM",
+      "difference": "Shared pooled/member physical risk updates original body/head plus prediction coupling; no full-hidden common cross-branch matrix.",
+      "source_markers": [
+        {
+          "line": 91,
+          "text": "        self.coupling = nn.Sequential(nn.Linear(len(checkpoints), 32), nn.GELU(), nn.Linear(32, 1))"
+        },
+        {
+          "line": 112,
+          "text": "    def delta(self, inputs, anchor, scale):"
+        },
+        {
+          "line": 116,
+          "text": "        return base + self.coupling(values / scale).squeeze(1).double() * scale"
+        },
+        {
+          "line": 145,
+          "text": "            out[:, 1] += self.network.delta(inputs, anchor, self.loss_scale).numpy()"
+        }
+      ]
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261002_until22\\warm_convex_readout.py",
+      "sha256": "ed93c4f44ec5386d9d0624e9a63a936ff3707715ca7d0bd3e13e39f6980e58f0",
+      "actual_coverage": "Frozen member anchored convex physical readout",
+      "difference": "Each own group fits a physical delta / per-member readout. Does not initialize and optimize a shared13exp function with hidden paths between every expert and every logbranch.",
+      "source_markers": [
+        {
+          "line": 58,
+          "text": "            delta=design(g,c,s)@w*self.target_scale"
+        }
+      ]
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261002_until22\\expert_residual_gp.py",
+      "sha256": "735a846993aef878c0ed042c91646d165b1bc791f23faddefa304fda96860fba",
+      "actual_coverage": "Warm hidden residual GP",
+      "difference": "Supervised hidden geometry predicts parent physical residual via kernel; no common multi-exponential complete decoder.",
+      "source_markers": [
+        {
+          "line": 95,
+          "text": "            out=np.asarray(parent,float).copy();out[:,1]+=delta"
+        },
+        {
+          "line": 125,
+          "text": "    z=features.transform(x);residual=y[:,1]-parent[:,1]"
+        }
+      ]
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_until11\\line_history\\next\\warm_full_function.py",
+      "sha256": "cf401202db28f89bcb75007f2c7e520b9f8c557247e3b520b3551c27b0874bc4",
+      "actual_coverage": "B05 hidden messages retained medianhead",
+      "difference": "Hidden token attention/lift injects low-width messages into own body geometry before unchanged original medianhead. Rejected B05 recipe, distinct from dense complete readout paths on frozen full hidden.",
+      "source_markers": [
+        {
+          "line": 104,
+          "text": "        values=torch.cat([(e.log_center+e.median_head(h)).clamp(-25,25).exp() for e,h in zip(self.experts,hidden)],1)"
+        }
+      ]
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_until11\\line_history\\decoder\\common_hidden_decoder.py",
+      "sha256": "e4ef605d073695e9de7e9c175171bfa14d112785af907537bfe2e446074306af",
+      "actual_coverage": "B06 compressed physical-linear decoder",
+      "difference": "Deletes original exp function and compresses each body to9 axes. Rejected fit-poor recipe motivates preserving original full nonlinear function class.",
+      "source_markers": [
+        {
+          "line": 54,
+          "text": "        self.decoder=nn.Linear(len(basis['feature_center']),1)"
+        }
+      ]
+    }
+  ],
+  "honest_limit": "Source audit covers these actual project implementations, not all algorithms or literature. Block-diagonal arm deliberately reproduces a known independent-head adaptation family; only opening off-diagonal hidden->logbranch connectivity is proposed as the new structural boundary.",
+  "scalar_prediction_coupling": false,
+  "parent_residual": false,
+  "old_body_training": false,
+  "not_parameter_count_matched": true,
+  "causal_scope": "Same complete initialization, fit data, fixed13 mixture coefficients, body states, optimizer, stopping protocol and regularization; cross arm adds off-diagonal decoder parameters. Generalization attribution includes extra connectivity and capacity, not an equal-capacity theorem."
+}
