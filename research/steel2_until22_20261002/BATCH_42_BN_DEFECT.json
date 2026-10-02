@@ -1,0 +1,48 @@
+{
+  "time": "2026-10-02T12:42:07.906858+00:00",
+  "status": "IMPLEMENTATION_DEFECT: shared GhostBN running statistics across initial/masked computational stages",
+  "source_sha256": "77267ce11c5e0886255605c713c53c3ca44813e8f0d85c303fc722cb94d48442",
+  "source_hash": "db1aeb046259b1db22dd59e48f8bc17feeb03ade54dca5836d3d1e28b61bedbd",
+  "cause": "Original42 shares GLU objects containing both FC and BN across five distinct input-stage distributions. This mixes running statistics and affine parameters, whereas original-author architecture shares FC but creates separate BN stages. This can cause fit-batch/inference mismatch and prevents treating this prototype as faithful architecture evidence.",
+  "reference": "https://raw.githubusercontent.com/google-research/google-research/master/tabnet/tabnet_model.py",
+  "reference_observation": "Author FC layers named Transform_f1/f2 with reuse across computational loop; unnamed batch_normalization instances are distinct per stage.",
+  "measured_fit_diagnostics": [
+    {
+      "job_id": "E382_SequentialSparseTime__dev0",
+      "model_sha256": "9130ce3350de1dbf050f7f2358874bb2fe4f99f21e6e3ad48168457344eed5ae",
+      "fit_only_batch_mode_MAE": 8.088704799819945,
+      "frozen_eval_fit_MAE": 11.604382479475154,
+      "diagnostic_only_not_valid_query_serving": true,
+      "artifact_not_saved_or_mutated": true
+    },
+    {
+      "job_id": "E382_SequentialSparseTime__dev1",
+      "model_sha256": "34a747d03829f613a6970a8ad758d60e8872bf6aed6338bf49bf355c5523f11e",
+      "fit_only_batch_mode_MAE": 7.491557157086142,
+      "frozen_eval_fit_MAE": 10.092563238611735,
+      "diagnostic_only_not_valid_query_serving": true,
+      "artifact_not_saved_or_mutated": true
+    },
+    {
+      "job_id": "E385_SequentialOpenTime__dev0",
+      "model_sha256": "136029b47742e0eaf53d35de6e848b536877d87f5fa1217f889a54f314d24ab6",
+      "fit_only_batch_mode_MAE": 5.942400396189135,
+      "frozen_eval_fit_MAE": 16.803518139556886,
+      "diagnostic_only_not_valid_query_serving": true,
+      "artifact_not_saved_or_mutated": true
+    },
+    {
+      "job_id": "E385_SequentialOpenTime__dev1",
+      "model_sha256": "9ec20d9be5e13a8f5d0ca3b238d7c1814cfa8ee65b3f1905d0aaf6abeb40e686",
+      "fit_only_batch_mode_MAE": 7.322680272915886,
+      "frozen_eval_fit_MAE": 16.87030862508014,
+      "diagnostic_only_not_valid_query_serving": true,
+      "artifact_not_saved_or_mutated": true
+    }
+  ],
+  "limits": "Fit-batch mode differs from frozen eval in BN statistics and batching, so supports a mismatch but does not isolate all predictive failure. Never deploy query-derived BN. Original data boundaries are unchanged. All metrics/artifacts remain numerical evidence of the defective custom prototype; they are not faithful TabNet/Attention negative evidence.",
+  "old_artifacts_and_source_unchanged": true,
+  "query_labels_used_for_diagnostic": false,
+  "original_engineering_tests_insufficient_for_shared_FC_BN_contract": true,
+  "repair": "sequential_field_attention_v2.py plus exact EMA/control and optional fit-only precise population BN; source independently frozen only after tests"
+}

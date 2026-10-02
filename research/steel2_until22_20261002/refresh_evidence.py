@@ -9,9 +9,12 @@ def refresh():
     rows=[json.loads(p.read_text('utf-8')) for p in sorted((ROOT/'results').glob('*.json'))]
     groups=defaultdict(list)
     for v in rows:groups[v['experiment_id']].append(v)
+    exclusions=json.loads((ROOT/'EVIDENCE_EXCLUSIONS.json').read_text('utf8'))['excluded_jobs'] if (ROOT/'EVIDENCE_EXCLUSIONS.json').exists() else {}
     summaries=[]
     for key,values in groups.items():
         summaries.append(dict(experiment_id=key,completed_folds=len(values),
+          invalid_faithful_architecture_evidence=any(v['job_id'] in exclusions for v in values),
+          algorithm_policy_eligible=all(v['job_id'] not in exclusions for v in values),
           mean_score_delta_vs_matched_local_W07=sum(v['score_delta_vs_same_local_parent'] for v in values)/len(values),
           fold_deltas=[dict(fold=v['fold'],score_delta=v['score_delta_vs_same_local_parent'],
              iron_delta=50*(v['parent_metrics']['wmape_iron']-v['metrics']['wmape_iron']),
@@ -29,6 +32,7 @@ def refresh():
 
 Last verified UTC: {s['time']} (Beijing UTC+8).
 
+- REVIEW_42 completes16/16,500reviewed, with verified shared-BN stage-mixing implementation defect (BATCH_42_BN_DEFECT). Original numerical scores/source/artifacts preserved, excluded from algorithm-policy replay; not faithful TabNet/Attention failure evidence. Open-mask fit-batch5.94/7.32s versus frozen-eval16.80/16.87s supports mismatch, not all-cause attribution. Direct prototypes and OOF mixed tiny results are not candidates. New sequential_field_attention_v2.py source9ff67c51848b656da2173 shares FC only and gives each stage separate BN; optional fit-only precise population calibration compared with localEMA/open/dense/OOF/Iron controls.11 contracts pass (8 retargeted plus3newdistinct),310cumulative;12 frozen pilots x2reuseddevs,1.2GBfuturepeak/actualRSS/1thread/5GBreserve/sameexactPID2228. Actual dispatch BATCH_43_DISPATCH when present. Corrections independently frozen/published before queue; no query BN or labels for fit/calibration, no foreignAI changes. Corrected predictive gain unknown, no96.53/official/candidate/fullpaper/fullDream/untouchedworld claim. Finite eligible242prefix242suffix policy replay only; earlier42 unknown wording below is historical and superseded.
 - Completed this session: {c['completed']} configuration-by-fold runs, {c['failed']} failed. These are reused development folds, not independent worlds.
 - REVIEW_41A/41B completes all20 hard conditional-tree pilots,484reviewed. Soft branches improve hardTime+.559030/+.326158 and declaredTimeschema+.495841/+.288286, but neitherwinsW07. HardIron improvesfrozen+.057946/+.127230 butW07-.869961/-.813101 andfit19kg/query29kg. ActualIronthresholdmotion without chosenfeaturechanges. TimeOOF1/identity; IronOOFhard/frozenallidentity. No unchanged tree/depth/ridge/temperature/seed continuation. Earlierpartial/unknown wording below retains chronology and is superseded here.
 - Batch42 sequential_field_attention.py sourcedb1aeb046259b1db22dd5: four computational decisionsteps with sample-specific sparsemax wholefieldmasks,usageprior,shared/step-specificGLU learning and fit-onlyGhostBN. Sparse/no-prior/dense/open/allschema/TimeOOF/directIron/IronOOF eightarms x2reuseddevs16pilots. Eight contracts307cumulative verifyactualsupport/gradients/prior/GLUlearning/queryBNfreeze/labels/refit/reload/identity/cancel.1.2GBestimatedfuturepeak+observedRSS/thread1/reserve5GB/existing2228daemon; actual dispatch inBATCH42 when present. Unknownpredictivegain, nofullTabNet/Dream/PC/arbitrary-autocode/unseenworldclaim. OriginalTabNetpaper/authorREADMEarchitectureonly; alltrainingfromofficialcurrentfit. KANalreadytestedearlier andnotrelaunched. InneractualtargetMAEonly; querycannotupdateBN orfit.242prefix242suffixknownreplayonly.

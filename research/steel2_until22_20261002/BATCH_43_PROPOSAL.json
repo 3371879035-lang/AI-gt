@@ -1,0 +1,43 @@
+{
+  "time": "2026-10-02T12:44:10.821069+00:00",
+  "batch": 43,
+  "jobs": 12,
+  "source_hash": "9ff67c51848b656da217384bcc9d329a9efd8d351702446ee12dac2226371424",
+  "status": "tested repaired architecture; effects unknown",
+  "feedback_sha256": "81424a05f2ccfea37c69e354f455756a866e922134067178cb88fd02a5908b43",
+  "defect_sha256": "cac2153159966d6dadd0e2fadc169d8cd0d2695b2d91d12ac44e67c15e30ffc3",
+  "selected_policy": "stall_escape",
+  "rationale": "Batch42 all16 metrics verified, but original shared GLU reuses BN buffers/affine across initial and four masked contexts. Original-author architecture instead shares FC only and separate BN. Open-mask fit batch-mode MAE5.94/7.32s versus frozen eval16.80/16.87s supports inference mismatch, not all-cause attribution. Exclude16 from algorithm-policy replay, preserve numerical sources/artifacts/history. Implementation fault must be corrected rather than used to reject adaptive field attention.",
+  "mechanism": "Two shared FC tensors; each initial/decision stage owns independent BN affine and population buffers. Four computational sparse-mask/prior/GLU decision stages unchanged. Added optional fit-population precise BN calibration: before inner checkpoint evaluation and final fixed refit, forward entire current-fit features once in DAG order, each BN measures its own full-fit input population mean and biased variance, stores them, and serves with those frozen moments. No labels/selection/query population enters this operation; network parameters unchanged. Intermediate layers use already calibrated earlier-stage moments. Train still uses fit minibatch GhostBN. This is fit-statistics learning correction, not query adaptation.",
+  "controls": [
+    "E390 corrected sparseTime+fitprecise versus E391 samearchitecture stage-localEMA: precise population statistics mechanism; all width/steps/optimizer/seed budgets identical.",
+    "E392 openuniformTime and E393 denseTime versus E390: masks normalization/removal, same corrected FC/BN stages. Open attentive parameter gradients intentionally absent; not same effective gradient path.",
+    "E394 current-fit lawfulTimeOOF innovation origin with preciseBN and explicit inner parentidentity; E395 directIron all22fields with Iron target-MAE checkpoints. Every arm dev0/dev1 only, reused development evidence."
+  ],
+  "primary_source": "https://raw.githubusercontent.com/google-research/google-research/master/tabnet/tabnet_model.py",
+  "attribution": "Author source read only as architecture evidence, independentlywritten custom correction; no imported external implementation/data/weights. Custom wholefieldnominal/logphysicalL1/OOF/fitpopulation BN not full TabNet reproduction. No PC/Ksteps added or full Dream/RRSI/arbitraryautocode/untouchedworlds claim.",
+  "data_boundary": "All preprocessing/nominal/log or OOF target statistics and parameters freshly rebuild on currentfit. BN calibration uses exactly currentfit features, never selection/query features or any labels. Innerselection actualtargetMAE only; fixed outerrefit never receives querytruth. Parent19member lawful currentfit recipe bound. Other target exactparent. Noofficialscore/reward/calibration/testreverseengineering/rowedit/externalweights.",
+  "tests": {
+    "passed": 11,
+    "new_distinct_contracts": 3,
+    "prior_8_scope_contracts_retargeted": true,
+    "source_sha256": "5b231443566b8337c4127dae0fc696b3b613be46c7c479e2059213978bfc8786",
+    "tests_sha256": "2c4295716d6a56a6b8e2dda457e65a700c1c159a62c44621f760c512ce0bc580",
+    "time": "2026-10-02T12:42:07.945980+00:00",
+    "engineering_only": true,
+    "first_test_run_fixture_key_error_corrected_no_model_change": true
+  },
+  "engineering_only": true,
+  "derivation_sha256": "dacec21740a0a5ac2b3c71959a89b79f085acb0386d533b704677e733bac68e0",
+  "resource": "Same exactverifiedPID2228 daemon. 1.2GB conservativefuturepeak plusactualRSS, worker1thread,5GBreserve/CPUheadroom.1377rowallfields4step2epochpreciseBN fixture~.294GB isengineeringonly, not scientificgain/fullbudgetmemorybound. OtherAI files/processes/indices/HEAD untouched.",
+  "next_review": "Read selected fit/query targetMAE, stage-localBN counters/fullfitprecise counters/mask support, samefold localEMA/open/dense controls and OOFidentity. Corrected effects unknown until actualresults; meaningful failure then change learnedrepresentation/supervision/origin, no unchanged gamma/width/rate/seedgrid.",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "official_scores_used": false,
+  "no_untouched_confirm": true,
+  "source_designed_by_Codex": true,
+  "full_Dream_RSI_RRSI": false,
+  "finite_prefix_policy_diagnostic_only": true,
+  "invalid_old_results_preserved": true,
+  "not_candidate_or_official_gain": true
+}

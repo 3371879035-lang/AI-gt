@@ -72,7 +72,13 @@ def analyze(jobs):
   full_paper_implementation=False,finite_handwritten_policy_space=True)
 
 def update():
- jobs=[json.loads(p.read_text('utf-8')) for p in (ROOT/'results').glob('*.json')];state=analyze(jobs)
+ jobs=[json.loads(p.read_text('utf-8')) for p in (ROOT/'results').glob('*.json')]
+ exclusions=json.loads((ROOT/'EVIDENCE_EXCLUSIONS.json').read_text('utf-8')) if (ROOT/'EVIDENCE_EXCLUSIONS.json').exists() else {'excluded_jobs':{}}
+ excluded=exclusions['excluded_jobs']
+ eligible=[j for j in jobs if j['job_id'] not in excluded]
+ state=analyze(eligible)
+ state['invalid_evidence_excluded_job_ids']=sorted(j['job_id'] for j in jobs if j['job_id'] in excluded)
+ state['excluded_numeric_records_preserved']=True
  if state.get('status'):return state
  stamp=datetime.now(timezone.utc).isoformat();state['time']=stamp
  save(ROOT/'POLICY_STATE.json',state);save(ROOT/'policy_history'/(stamp.replace(':','-')+'.json'),state)
