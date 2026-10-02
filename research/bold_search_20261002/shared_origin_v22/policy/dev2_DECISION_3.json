@@ -1,0 +1,55 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_F_direct_uniform_dev2",
+    "inner_F_time_last_dev2",
+    "inner_F_time_shared_dev2",
+    "inner_F_time_uniform_dev2",
+    "inner_S_time_fixed_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.0045580407340789705,
+    -0.004558040734080393,
+    -0.28071113415956483,
+    0.17631029639326273,
+    -0.05648734188656993,
+    -0.0479134958797327,
+    -0.10440083776630217,
+    -0.0312519533528976,
+    -0.010088531691094737,
+    0.008681982350628037
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_soft_and_uniform_field_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "shared_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "F_direct_shared",
+        "origin": "direct",
+        "decoder": "mean",
+        "fields": "shared_after_burn",
+        "line": "shared_fields"
+      },
+      "expected": -0.46080392697169104,
+      "uncertainty": 0.5103639671025727,
+      "ucb": 0.049560040130881666
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "F_direct_shared"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

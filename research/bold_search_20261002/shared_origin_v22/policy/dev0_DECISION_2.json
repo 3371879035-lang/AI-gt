@@ -1,0 +1,69 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_F_direct_uniform_dev0",
+    "inner_F_time_last_dev0",
+    "inner_F_time_uniform_dev0",
+    "inner_S_time_fixed_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.006011425971817884,
+    -0.006011425971818142,
+    -0.33399639815479776,
+    0.2141034183579201,
+    -0.07896576341146787,
+    -0.040927216385411865,
+    -0.11989297979687843,
+    -0.03671002801216091,
+    -0.04092721638541176,
+    0.009660064807291644
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_soft_and_uniform_field_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "shared_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "F_time_shared",
+        "origin": "residual",
+        "decoder": "mean",
+        "fields": "shared_after_burn",
+        "line": "shared_fields"
+      },
+      "expected": -0.037705393179473995,
+      "uncertainty": 0.826922010975932,
+      "ucb": 0.789216617796458
+    },
+    {
+      "config": {
+        "method": "shared_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "F_direct_shared",
+        "origin": "direct",
+        "decoder": "mean",
+        "fields": "shared_after_burn",
+        "line": "shared_fields"
+      },
+      "expected": -0.5858052096921919,
+      "uncertainty": 0.9304685548698304,
+      "ucb": 0.3446633451776385
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "F_time_shared"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
