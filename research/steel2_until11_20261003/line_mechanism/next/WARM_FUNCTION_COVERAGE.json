@@ -1,0 +1,59 @@
+{
+  "audit_scope": "Read-only source review of 20261002_until22; no claim of exhaustive historical absence across every project or exact paper reproduction",
+  "training_or_queue_started": false,
+  "covered": [
+    {
+      "source": "D:/AI+钢铁2/research/20261002_until22/member_objective.py",
+      "mechanism": "Fit-bound 13 transferable Time expert bodies and median heads jointly update under pooled/individual/bootstrap supervision. A common nonlinear coupling head consumes the 13 median predictions. Final prediction is original full parent plus weighted expert changes and zero-initialized coupling.",
+      "boundary": "Joint expert training and cross-expert prediction coupling were already tried; cannot relabel them new. This does not replace the whole full-parent function with a new hidden-level common decoder. The remaining parent components stay fixed."
+    },
+    {
+      "source": "D:/AI+钢铁2/research/20261002_until22/warm_sharpness.py",
+      "mechanism": "Same fit-bound expert joint/prediction-level graph with SAM-style optimizer; retains exact parent at epoch zero.",
+      "boundary": "A new shared objective/optimizer over expert bodies alone repeats an already tested mechanism."
+    },
+    {
+      "source": "D:/AI+钢铁2/research/20261002_until22/label_clamped_pc.py",
+      "mechanism": "Concatenate every frozen expert hidden representation and median prediction, standardize on current fit, pass through a common nonlinear encoder and label-clamped/free-state PC heads.",
+      "boundary": "A common hidden-level new module has already been used, but all expert bodies are frozen and the warm branch predicts a Time residual. Simply concatenating hidden vectors and adding PC is covered."
+    },
+    {
+      "source": "D:/AI+钢铁2/research/20261002_until22/expert_residual_gp.py",
+      "mechanism": "Frozen fit-bound expert hidden+prediction geometry enters a cross-expert kernel predictor.",
+      "boundary": "A joint function over frozen hidden features is covered at kernel level, but it fits parent Time residuals and does not learn expert hidden geometry end to end."
+    },
+    {
+      "source": "D:/AI+钢铁2/research/20261002_until22/warm_convex_readout.py",
+      "mechanism": "Frozen hidden+prediction packets get per-expert convex LAD/ridge readouts; physical outputs aggregate by median/mean, including full-Time origin member arms.",
+      "boundary": "New full-Time prediction from frozen warm bases and per-expert heads is already covered. Cannot describe all historical warm experiments as small residual-only. These heads do not share all hidden packets and bodies remain frozen."
+    },
+    {
+      "source": "D:/AI+钢铁2/research/20261002_until22/sparse_expert_readout.py",
+      "mechanism": "Frozen per-expert hidden or prediction packets get sparse-LAD LP readouts; median aggregation; full-Time and residual origins.",
+      "boundary": "Sparse selection over frozen per-expert warm basis was already tested."
+    }
+  ],
+  "most_fundamental_uncovered_combination_in_reviewed_sources": {
+    "proposal_only": true,
+    "mechanism": "A complete Time function whose final head consumes a learned common basis of all 13 hidden packets, while the absolute-target WMAPE gradient directly traverses this new common decoder into the original 13 expert bodies. The original expert median heads and original parent Time are not the deployed output path.",
+    "why_it_is_more_than_old_joint_expert_refinement": "Old joint fine-tuning only allows a scalar output from each expert into the cross-expert head. Hidden-level mixing before scalar compression lets complementary latent channels interact and receives the final target gradient through that interaction. Dropping the parent/additive expert-change bypass makes the new decoder responsible for the whole function.",
+    "exact_controls_needed": [
+      "Identical new common decoder with all original expert bodies frozen versus jointly trainable; this isolates hidden-geometry learning rather than claiming an arbitrary gain from a new head.",
+      "Identical target supervision and budget using only scalar expert predictions versus hidden packets, so hidden information access has an explicit control."
+    ],
+    "causal_contracts": [
+      "Changing unused original median-head parameters cannot change the new full-function predictions.",
+      "The final absolute-risk gradient is nonzero in at least one actual parameter block of each trainable expert body and the common basis, with zero gradients for the intentionally frozen control.",
+      "Fit/selection/refit use exactly their own scoped experts, source hashes, preprocessing and hidden statistics; no deployment/full-data teachers evaluate query.",
+      "Current-fit full-function decoder is saved/loaded and deployed identically. No outer-label selection of body thawing, readout combination, epochs or output shifts."
+    ],
+    "scientific_limit": "This is a combination gap in the reviewed local implementations, not a claim of algorithmic novelty or evidence that it will beat W07. Previous hidden and joint fine-tuning failures remain relevant counterevidence.",
+    "expert_count_limit": "The supplied transferable canonical warm pool is 13 Time experts. W07 comparison has 19 members. No statement that all 19 experts or all seven T2 networks are jointly trained is justified."
+  },
+  "not_recommended_now": [
+    "Repeating complete shared BatchEnsemble with renamed source.",
+    "Opening a new branch by only changing PLR bins, feature-factor initialization, width, seed or learning rate.",
+    "Calling a frozen hidden readout the first whole-function warm-basis model.",
+    "Claiming energy descent or nonzero coupled gradients establishes predictive benefit."
+  ]
+}

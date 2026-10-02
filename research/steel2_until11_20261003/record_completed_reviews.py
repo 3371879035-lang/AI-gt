@@ -40,5 +40,8 @@ def main():
     record('convex_pressure_two_fold','empirical_orthogonal_hierarchical_surface',
         ['HIST_C0_ConvexPhysicalAllFields','HIST_C1_TargetSchemaRawPressure','HIST_C2_TargetSchemaPressureCoordinates'],
         'reject_recipe','Target-schema control improves all-field convex surface. Pressure-coordinate replacement worsens that schema control on both folds and full model still loses to W07. Stop this pressure recipe; reuse lawful strong historical representation in a different full-function mechanism. C0 is a compound solver/link/selection control; its mistakenly self-named exact_control field is corrected separately.','HIST_C2_TargetSchemaPressureCoordinates')
+    record('separate_pair_two_fold','paired_local_affine',
+        ['MECH_C0_SeparatePointRisk','MECH_C1_SeparateIronDifferenceTimePoint'],
+        'reject_recipe','Separate target optimizers and internally selected epochs remove the earlier Time harm: Time is exactly equal between these two arms. The Iron pair loss nevertheless worsens outer Iron WMAPE by 0.00032313/0.00038065 on the two reused folds, despite lower inner Iron risk. Curves show falling training risk with inner plateau and outer generalization gap. Stop this pair-supervision recipe; no neighbor-weight, seed or epoch sweep. Neither independent model beats matched W07.','MECH_C1_SeparateIronDifferenceTimePoint')
     print('Reviewed',len(read(ROOT/'reviewed_jobs.json',[])),'completed jobs as family-depth events')
 if __name__=='__main__':main()

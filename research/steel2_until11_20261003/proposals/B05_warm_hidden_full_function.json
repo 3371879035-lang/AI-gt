@@ -1,0 +1,92 @@
+{
+  "batch": "B05_warm_hidden_full_function",
+  "created_at": "2026-10-02T18:09:48.217384+00:00",
+  "source_hash": "ad0ce53769c1fc82b96b2940b9ba0d6c33f8b359309f6d6a42fdd07c712de188",
+  "candidates": [
+    {
+      "experiment_id": "WARM_D0_FrozenSubsetFunction",
+      "module": "warm_full_function.py",
+      "config": {
+        "arm": "frozen_function",
+        "required_expert_count": 13,
+        "max_epochs": 60
+      },
+      "family": "warm_hidden_full_function",
+      "requires_warm_experts": true,
+      "exact_control": null,
+      "research_parent": "historical fold-trained 13-Time-expert subset; reviewed member_objective and frozen hidden readout implementations",
+      "causal_change": "Complete subset Time function with hidden messages before median scalar compression; original median heads retained, no parent Time delta, matching Iron retained",
+      "order": 400,
+      "estimated_seconds": 600
+    },
+    {
+      "experiment_id": "WARM_D1_JointBodyControl",
+      "module": "warm_full_function.py",
+      "config": {
+        "arm": "body_control",
+        "required_expert_count": 13,
+        "max_epochs": 60
+      },
+      "family": "warm_hidden_full_function",
+      "requires_warm_experts": true,
+      "exact_control": "WARM_D0_FrozenSubsetFunction",
+      "research_parent": "historical fold-trained 13-Time-expert subset; reviewed member_objective and frozen hidden readout implementations",
+      "causal_change": "Complete subset Time function with hidden messages before median scalar compression; original median heads retained, no parent Time delta, matching Iron retained",
+      "order": 401,
+      "estimated_seconds": 600
+    },
+    {
+      "experiment_id": "WARM_D2_HiddenMessages",
+      "module": "warm_full_function.py",
+      "config": {
+        "arm": "message_time",
+        "required_expert_count": 13,
+        "max_epochs": 60
+      },
+      "family": "warm_hidden_full_function",
+      "requires_warm_experts": true,
+      "exact_control": "WARM_D1_JointBodyControl",
+      "research_parent": "historical fold-trained 13-Time-expert subset; reviewed member_objective and frozen hidden readout implementations",
+      "causal_change": "Complete subset Time function with hidden messages before median scalar compression; original median heads retained, no parent Time delta, matching Iron retained",
+      "order": 402,
+      "estimated_seconds": 600
+    },
+    {
+      "experiment_id": "WARM_D3_DetachedIronAuxiliary",
+      "module": "warm_full_function.py",
+      "config": {
+        "arm": "message_aux_detached",
+        "required_expert_count": 13,
+        "max_epochs": 60
+      },
+      "family": "warm_hidden_full_function",
+      "requires_warm_experts": true,
+      "exact_control": "WARM_D2_HiddenMessages",
+      "research_parent": "historical fold-trained 13-Time-expert subset; reviewed member_objective and frozen hidden readout implementations",
+      "causal_change": "Complete subset Time function with hidden messages before median scalar compression; original median heads retained, no parent Time delta, matching Iron retained",
+      "order": 403,
+      "estimated_seconds": 600
+    },
+    {
+      "experiment_id": "WARM_D4_JointIronSupervision",
+      "module": "warm_full_function.py",
+      "config": {
+        "arm": "message_joint",
+        "required_expert_count": 13,
+        "max_epochs": 60
+      },
+      "family": "warm_hidden_full_function",
+      "requires_warm_experts": true,
+      "exact_control": "WARM_D3_DetachedIronAuxiliary",
+      "research_parent": "historical fold-trained 13-Time-expert subset; reviewed member_objective and frozen hidden readout implementations",
+      "causal_change": "Complete subset Time function with hidden messages before median scalar compression; original median heads retained, no parent Time delta, matching Iron retained",
+      "order": 404,
+      "estimated_seconds": 600
+    }
+  ],
+  "stage": "pilot",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

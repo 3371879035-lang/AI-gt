@@ -1,0 +1,267 @@
+{
+  "review_id": "separate_pair_two_fold",
+  "created_at": "2026-10-02T18:07:27.441768+00:00",
+  "family": "paired_local_affine",
+  "job_ids": [
+    "MECH_C0_SeparatePointRisk_dev0",
+    "MECH_C0_SeparatePointRisk_dev1",
+    "MECH_C1_SeparateIronDifferenceTimePoint_dev0",
+    "MECH_C1_SeparateIronDifferenceTimePoint_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "0bf38fea2f21fe045b3452c09a5a28b626dc9a2f949daf1a806c42d442c8b783",
+  "source_hash": "9f4922ad7c6d6668dc48edf9c581334f9e225e2fd6aa36b0c43bd801102bf073",
+  "decision": "reject_recipe",
+  "delta_vs_matched_parent": -0.6271305938226135,
+  "seconds": 106.6713441000029,
+  "causal_diagnosis": "Separate target optimizers and internally selected epochs remove the earlier Time harm: Time is exactly equal between these two arms. The Iron pair loss nevertheless worsens outer Iron WMAPE by 0.00032313/0.00038065 on the two reused folds, despite lower inner Iron risk. Curves show falling training risk with inner plateau and outer generalization gap. Stop this pair-supervision recipe; no neighbor-weight, seed or epoch sweep. Neither independent model beats matched W07.",
+  "metrics": [
+    {
+      "job_id": "MECH_C0_SeparatePointRisk_dev0",
+      "local": {
+        "wmape_iron": 0.04339809655937921,
+        "wmape_time": 0.04275531140689041,
+        "score": 95.69232960168652,
+        "mae": [
+          23.38675259457773,
+          5.525651067761955
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03243250133619242,
+        "wmape_time": 0.03476005261347415,
+        "score": 96.64037230251667,
+        "mae": [
+          17.359578482978346,
+          4.426048394634514
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.0440515081331472,
+        "wmape_time": 0.046259436025117166,
+        "score": 95.48445279208678,
+        "mae": [
+          23.443801936410203,
+          5.829846160858593
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 6,
+        "prototypes": 16,
+        "iron_pair_supervision": false,
+        "target_schema": "time_recipe",
+        "lr": 0.003,
+        "weight_decay": 0.002,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 111,
+        "target_epochs": [
+          46,
+          111
+        ],
+        "independent_target_optimizers": true,
+        "independent_target_checkpoint_selection": true,
+        "fixed_pair_weights": [
+          0.0,
+          0.0
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "outer_labels_used_to_splice_heads": false
+      }
+    },
+    {
+      "job_id": "MECH_C0_SeparatePointRisk_dev1",
+      "local": {
+        "wmape_iron": 0.04223001239182587,
+        "wmape_time": 0.044081210399641656,
+        "score": 95.68443886042662,
+        "mae": [
+          22.66500004880257,
+          5.604839377625931
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03384627642293107,
+        "wmape_time": 0.03854163276976723,
+        "score": 96.38060454036508,
+        "mae": [
+          18.153349718752818,
+          4.947880039344392
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04251149043093027,
+        "wmape_time": 0.04777171050620169,
+        "score": 95.4858399531434,
+        "mae": [
+          22.608128298078018,
+          6.016917400490583
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 6,
+        "prototypes": 16,
+        "iron_pair_supervision": false,
+        "target_schema": "time_recipe",
+        "lr": 0.003,
+        "weight_decay": 0.002,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 50,
+        "target_epochs": [
+          46,
+          50
+        ],
+        "independent_target_optimizers": true,
+        "independent_target_checkpoint_selection": true,
+        "fixed_pair_weights": [
+          0.0,
+          0.0
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "outer_labels_used_to_splice_heads": false
+      }
+    },
+    {
+      "job_id": "MECH_C1_SeparateIronDifferenceTimePoint_dev0",
+      "local": {
+        "wmape_iron": 0.04372122325139437,
+        "wmape_time": 0.04275531140689041,
+        "score": 95.67617326708576,
+        "mae": [
+          23.560881982776202,
+          5.525651067761955
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.034456617594475415,
+        "wmape_time": 0.03476005261347415,
+        "score": 96.53916648960252,
+        "mae": [
+          18.442991836765053,
+          4.426048394634514
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04401056799608387,
+        "wmape_time": 0.046259436025117166,
+        "score": 95.48649979893995,
+        "mae": [
+          23.422013977149852,
+          5.829846160858593
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 6,
+        "prototypes": 16,
+        "iron_pair_supervision": true,
+        "target_schema": "time_recipe",
+        "lr": 0.003,
+        "weight_decay": 0.002,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 111,
+        "target_epochs": [
+          24,
+          111
+        ],
+        "independent_target_optimizers": true,
+        "independent_target_checkpoint_selection": true,
+        "fixed_pair_weights": [
+          0.25,
+          0.0
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "outer_labels_used_to_splice_heads": false
+      }
+    },
+    {
+      "job_id": "MECH_C1_SeparateIronDifferenceTimePoint_dev1",
+      "local": {
+        "wmape_iron": 0.04261066390573713,
+        "wmape_time": 0.044081210399641656,
+        "score": 95.66540628473106,
+        "mae": [
+          22.869297089999872,
+          5.604839377625931
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.034044457416881856,
+        "wmape_time": 0.03854163276976723,
+        "score": 96.37069549066754,
+        "mae": [
+          18.259643505574264,
+          4.947880039344392
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04195746313436103,
+        "wmape_time": 0.04777171050620169,
+        "score": 95.51354131797187,
+        "mae": [
+          22.313489835052938,
+          6.016917400490583
+        ]
+      },
+      "selected_settings": {
+        "n_bins": 6,
+        "prototypes": 16,
+        "iron_pair_supervision": true,
+        "target_schema": "time_recipe",
+        "lr": 0.003,
+        "weight_decay": 0.002,
+        "batch_size": 128,
+        "max_epochs": 180,
+        "patience": 25,
+        "epochs": 50,
+        "target_epochs": [
+          46,
+          50
+        ],
+        "independent_target_optimizers": true,
+        "independent_target_checkpoint_selection": true,
+        "fixed_pair_weights": [
+          0.25,
+          0.0
+        ],
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "current_fit_only": true,
+        "parent_used": false,
+        "fit_serve_same_function": true,
+        "query_labels_used_for_inference": false,
+        "outer_labels_used_to_splice_heads": false
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}

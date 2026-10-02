@@ -41,6 +41,13 @@ def freeze(candidates, files, batch, stage='pilot'):
                 feedback_sha256=feedback_hash,created_at=datetime.now(timezone.utc).isoformat(),
                 family=c['family'],stage=stage,recipe_hash=recipe,estimated_seconds=c.get('estimated_seconds',600),
                 exact_control=c.get('exact_control'),research_parent=c.get('research_parent','historical_structural_diagnosis'))
+            if c.get('requires_warm_experts'):
+                manifest=ROOT/'data/warm_experts'/fold/'manifest.json'
+                warm=json.loads(manifest.read_text('utf-8'))
+                for stage_name in ('selection','refit'):
+                    if len(warm[stage_name]['entries'])!=c['config']['required_expert_count']:
+                        raise ValueError('Stored expert subset cardinality differs')
+                job.update(requires_warm_experts=True,warm_manifest_sha256=sha(manifest))
             p=ROOT/'jobs'/(jid+'.json')
             if not p.exists():put(p,job)
             else:assert json.loads(p.read_text('utf-8'))['source_hash']==digest
@@ -93,6 +100,24 @@ def main(batch):
         candidates=[{**c,'research_parent':'MECH_B1_LocalAffineTrueDifference',
                      'order':300+i,'estimated_seconds':120} for i,c in enumerate(m['candidates'])]
         freeze(candidates,{n:d/n for n in m['source_files']},'B04_target_separable_child','structural_child')
+    elif batch=='warm_function':
+        d=ROOT/'line_history/next';report=json.loads((d/'NEXT_TEST_REPORT.json').read_text('utf-8'))
+        assert report['status']=='PASS' and sha(d/'warm_full_function.py')==report['source_sha256']
+        smoke=json.loads((d/'LIVE_TRAINING_SMOKE.json').read_text('utf-8'))
+        assert smoke['status']=='PASS' and smoke['source_sha256']==report['source_sha256']
+        arms=[('WARM_D0_FrozenSubsetFunction','frozen_function',None),
+              ('WARM_D1_JointBodyControl','body_control','WARM_D0_FrozenSubsetFunction'),
+              ('WARM_D2_HiddenMessages','message_time','WARM_D1_JointBodyControl'),
+              ('WARM_D3_DetachedIronAuxiliary','message_aux_detached','WARM_D2_HiddenMessages'),
+              ('WARM_D4_JointIronSupervision','message_joint','WARM_D3_DetachedIronAuxiliary')]
+        candidates=[dict(experiment_id=eid,module='warm_full_function.py',
+            config=dict(arm=arm,required_expert_count=13,max_epochs=60),
+            family='warm_hidden_full_function',requires_warm_experts=True,exact_control=control,
+            research_parent='historical fold-trained 13-Time-expert subset; reviewed member_objective and frozen hidden readout implementations',
+            causal_change='Complete subset Time function with hidden messages before median scalar compression; original median heads retained, no parent Time delta, matching Iron retained',
+            order=400+i,estimated_seconds=600) for i,(eid,arm,control) in enumerate(arms)]
+        freeze(candidates,{'warm_full_function.py':d/'warm_full_function.py',
+            'model_common.py':d/'model_common.py'},'B05_warm_hidden_full_function')
     else:raise ValueError(batch)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child']);main(p.parse_args().batch)
+    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function']);main(p.parse_args().batch)
