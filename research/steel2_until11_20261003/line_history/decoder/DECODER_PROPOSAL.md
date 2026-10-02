@@ -1,0 +1,35 @@
+# 真实覆盖范围与完整公共hidden decoder
+
+原B05十job已逐条读取结果、selection全曲线，绑定在B05_FEEDBACK.json。两个fold的hidden-message+保留原medianhead配方都不优于body_control；joint辅助不优于detached；detached与Time-only预测逐位相同的机制隔离已经验证。该冻结配方终止，不重扫学习率/seed/epoch。辅助fit总目标下降不是Time泛化证据。
+
+历史实际覆盖包括：低维直接曲面、原专家输出混合/门控、匹配父加anchor差的身体共同WMAPE/SAM、member-wise冻结hidden的anchored LAD读出、warm hidden几何上的父残差GP、B05 medianhead前消息但保留原输出head。它们不能证明所有强hidden的完整公共decoder都已覆盖。此处是该项目一个尚未覆盖的组合，不声称全球算法新颖、完整论文复现或保证官方收益。
+
+## 完整函数路径
+
+common_hidden_decoder.py仅使用当前manifest实际的13个官方阶段自训Time专家，不冒称19。仍经warm_scope.py验证checkpoint/source/meta SHA256、ordered fit_idx、inner训练/stop只属于当前fit、原预处理统计精确对应阶段fit X。cached权重是本阶段合法fit监督学习所得，不是标签无关表示。
+
+hidden两臂仅调用`expert.backbone`取得全部末层hidden，不调用旧expert.forward/median_head/log_center，不使用13原scalar predictions或parent Time，不生成parent residual。13组hidden共同生成一个新的物理Time decoder，预测Iron保留匹配父。旧heads仅留在checkpoint provenance中，参数冻结且无计算路径。
+
+每个hidden组的fit均值/尺度仅用本阶段fit行。先以本阶段Time fit标签建立ridge保护方向，再保留与该方向正交的8个fit内hidden PCA方向，合成13×9=117维公共基底。保护方向是监督学习，PCA针对已受监督hidden，不称无标签PCA或label-free表示。原medianhead参数完全不参与轴构造。query输入也不参加hidden统计、保护方向、PCA或初始decoder拟合。
+
+公共decoder先对当前fit完整Time目标做ridge初始化，再8步平滑物理LAD warm-start，每步检查同fit目标不增加。它不是冻结任一旧专家函数或复制old-head权重。之后训练真实原始单位Time绝对风险/fit Time均值，hidden函数及新decoder可共同更新。初始warm-start和受监督基底在outer refit根据outer train自身数据重新建立，内selection valid不参加保护方向或head初拟合；只用于epoch选择。
+
+输出正数floor固定为fit最小Time的0.1倍，记录触发数量；此数值域处理与raw训练风险有差异，需要实际观察。限时smoke fit floor0。不能以广泛floor后的结果掩饰函数失败。
+
+## 三个精确控制
+
+- `scalar_only`：只有原13个scalar Time输出形成14维带截距的公共物理decoder，身体/旧head冻结；明确是信息控制，输出head参与此臂。其维数与hidden臂不同，因此对照的结论是额外hidden信息与该配方整体的贡献，不是相同参数量实验。
+- `frozen_hidden`：所有13个hidden共同基底、新完整decoder，冻结原身体/旧heads，真实Time目标只更新新decoder。
+- `joint_hidden`：完全相同基底、初始完整decoder和Time目标，允许所有13个身体共同更新；旧heads继续无路径。
+
+frozen_hidden与joint_hidden在相同seed/fit上的初始化逐位相同，是身体共同学习的精确控制。预声明basis_rank8和warm_irls_steps8固定，不做基底参数搜索。开发query只选epoch，outer query仅用于完成后的评价。部署Iron仍匹配父，不声称新模型重建了Iron或完整19W07。
+
+## 工程与真实限时smoke
+
+DECODER_TEST_REPORT.json九项synthetic检查PASS：包括旧medianhead/logcenter扰动完全不影响hidden两臂输出、新完整风险梯度穿过每个身体参数但不穿原head、原parent Time无影响、frozen/joint初始一致、query不更改统计/PCA、保护方向正交性、warmstart目标下降，以及未注册worker模块save/load。
+
+根授权的bounded smoke实际调用worker.learning_calls：dev0 selection_train1100行、inner selection276行；2epoch选择2；outer refit1376行重建全新基底并训练2；689query由独立Python进程cold-load逐位一致。16.39秒完成，Time正数且有限、Iron逐位等父、decoder117维、fitfloor0。RSS起301.04MB/结束424.58MB，未测峰值。未登记正式job/result，没有开启daemon，没有改任何已冻结source。
+
+冻结源码依赖common_hidden_decoder.py、warm_scope.py、model_common.py和根worker；Python运行依赖numpy、torch、sklearn、threadpoolctl，以及已封存distribution源码的标准库。每个正式job仍需requires_warm_experts=True和当前fold的warm_manifest_sha256。API与根worker一致，返回model/prediction/train_prediction/selected_settings（epochs）/diagnostics/curves；模型支持save/load/predict(x,parent)。FROZEN_DECODER_PROPOSALS.json保存三臂及所有测试/源码/限时smoke哈希。
+
+正式反馈要比较scalar→frozen隐藏的表示收益，以及frozen→joint的身体更新收益；必须对完整新Time函数与匹配W07比较。即使弱对照内部改善，也不等于强父或官方提升。已有dev均重复使用，跨fold只称探索复核。若共同decoder只改善fit、selection退化，应依据真实曲线剪掉相应配方，不能再次以seed/学习率微调延长它。

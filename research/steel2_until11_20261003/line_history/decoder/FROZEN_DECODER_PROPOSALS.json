@@ -1,0 +1,79 @@
+{
+  "status": "READY_FOR_ROOT_FREEZE_NOT_FORMAL_JOB",
+  "candidates": [
+    {
+      "experiment_id": "DEC_E0_ScalarInformation",
+      "module": "common_hidden_decoder.py",
+      "config": {
+        "arm": "scalar_only",
+        "required_expert_count": 13
+      },
+      "family": "fit_supervised_common_hidden_decoder",
+      "exact_control": null,
+      "research_parent": "WARM_D2_HiddenMessages",
+      "requires_warm_experts": true,
+      "estimated_seconds": 300,
+      "causal_change": "Remove old median heads; shared complete physicalTime decoder. Current-fit supervised protected axes rebuilt each stage. Scalar/frozen/joint controls."
+    },
+    {
+      "experiment_id": "DEC_E1_FrozenCommonHidden",
+      "module": "common_hidden_decoder.py",
+      "config": {
+        "arm": "frozen_hidden",
+        "required_expert_count": 13
+      },
+      "family": "fit_supervised_common_hidden_decoder",
+      "exact_control": "DEC_E0_ScalarInformation",
+      "research_parent": "WARM_D2_HiddenMessages",
+      "requires_warm_experts": true,
+      "estimated_seconds": 300,
+      "causal_change": "Remove old median heads; shared complete physicalTime decoder. Current-fit supervised protected axes rebuilt each stage. Scalar/frozen/joint controls."
+    },
+    {
+      "experiment_id": "DEC_E2_JointCommonHidden",
+      "module": "common_hidden_decoder.py",
+      "config": {
+        "arm": "joint_hidden",
+        "required_expert_count": 13
+      },
+      "family": "fit_supervised_common_hidden_decoder",
+      "exact_control": "DEC_E1_FrozenCommonHidden",
+      "research_parent": "WARM_D2_HiddenMessages",
+      "requires_warm_experts": true,
+      "estimated_seconds": 300,
+      "causal_change": "Remove old median heads; shared complete physicalTime decoder. Current-fit supervised protected axes rebuilt each stage. Scalar/frozen/joint controls."
+    }
+  ],
+  "source_files": {
+    "common_hidden_decoder.py": "e4ef605d073695e9de7e9c175171bfa14d112785af907537bfe2e446074306af",
+    "warm_scope.py": "dfccda6908ba5d3161222eb743cf53648bf8af218811c78daf60b6fc040645ae",
+    "model_common.py": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+  },
+  "tests": {
+    "status": "PASS",
+    "passed": 9,
+    "run": 9,
+    "failures": [],
+    "report": "DECODER_TEST_REPORT.json",
+    "report_sha256": "953d9b650f022fb0846b4a7d579982c040b228df369855e39acc449aa4d99fa6"
+  },
+  "live_smoke": {
+    "status": "PASS",
+    "source_sha256": "e4ef605d073695e9de7e9c175171bfa14d112785af907537bfe2e446074306af",
+    "report": "LIVE_TRAINING_SMOKE.json",
+    "report_sha256": "7acab7c45845106b5d65eec0245c54139a3417bf925bfcda21b570e56ce5fffe",
+    "cold_process_bitwise_reload": true,
+    "seconds": 16.388994400011143
+  },
+  "runtime_dependencies": [
+    "numpy",
+    "torch",
+    "scikit-learn",
+    "threadpoolctl"
+  ],
+  "warm_expert_count": 13,
+  "full19_W07": false,
+  "protection_axes_use_only_this_stage_fit_targets": true,
+  "not_label_free_representation": true,
+  "official_feedback_used_for_training": false
+}

@@ -23,7 +23,10 @@ def collect():
                     'TABM_HISTORY_AUDIT.json','WARM_FUNCTION_COVERAGE.json',
                     'WARM_FULL_FUNCTION_REVIEW.json','LIVE_WARM_BOUNDARY_AUDIT.json',
                     'NEXT_TEST_REPORT.json','LIVE_TRAINING_SMOKE.json',
-                    'NEXT_PROPOSAL.md','COMPLETE_PRESSURE_FEEDBACK.json'}
+                    'NEXT_PROPOSAL.md','COMPLETE_PRESSURE_FEEDBACK.json',
+                    'FROZEN_DECODER_PROPOSALS.json','DECODER_TEST_REPORT.json',
+                    'DECODER_PROPOSAL.md','B05_FEEDBACK.json','B06_CAUSAL_REVIEW.json',
+                    'DIAGNOSIS.json','ENGINEERING_TEST_REPORT.json','FROZEN_DEPTH2_PROPOSALS.json'}
     for line in ('line_history','line_mechanism'):
         for p in (ROOT/line).rglob('*'):
             if p.is_file() and p.name in approved_names:paths.append(p)
@@ -59,7 +62,7 @@ def main(dry_run):
     pc=transport.api('git/commits/'+parent)
     tree=transport.api('git/trees',dict(base_tree=pc['tree']['sha'],tree=entries))
     if tree['sha']==pc['tree']['sha']:return dict(status='unchanged',branch=BRANCH,commit=parent)
-    commit=transport.api('git/commits',dict(message='Start isolated CPU mechanism-depth research with causal controls and prefix policy replay',tree=tree['sha'],parents=[parent]))
+    commit=transport.api('git/commits',dict(message='Update isolated CPU mechanism-depth evidence and causal controlled source snapshots',tree=tree['sha'],parents=[parent]))
     if ref:
         if transport.api('git/ref/heads/'+BRANCH)['object']['sha']!=parent:raise RuntimeError('Remote changed; refuse overwrite')
         transport.api('git/refs/heads/'+BRANCH,dict(sha=commit['sha'],force=False),method='PATCH')

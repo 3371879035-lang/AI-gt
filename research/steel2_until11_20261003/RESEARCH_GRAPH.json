@@ -338,5 +338,132 @@
     "stage": "pilot",
     "source_hash": "ad0ce53769c1fc82b96b2940b9ba0d6c33f8b359309f6d6a42fdd07c712de188",
     "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B05_warm_hidden_full_function.json"
+  },
+  {
+    "experiment_id": "DEC_E0_ScalarInformation",
+    "module": "common_hidden_decoder.py",
+    "config": {
+      "arm": "scalar_only",
+      "required_expert_count": 13
+    },
+    "family": "fit_supervised_common_hidden_decoder",
+    "exact_control": null,
+    "research_parent": "WARM_D2_HiddenMessages",
+    "requires_warm_experts": true,
+    "estimated_seconds": 300,
+    "causal_change": "Remove old median heads; shared complete physicalTime decoder. Current-fit supervised protected axes rebuilt each stage. Scalar/frozen/joint controls.",
+    "stage": "structural_child",
+    "source_hash": "360a9d4e0be9d634d03947388c69873f435caaace9bfc888075d971844eb118d",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B06_common_hidden_decoder.json"
+  },
+  {
+    "experiment_id": "DEC_E1_FrozenCommonHidden",
+    "module": "common_hidden_decoder.py",
+    "config": {
+      "arm": "frozen_hidden",
+      "required_expert_count": 13
+    },
+    "family": "fit_supervised_common_hidden_decoder",
+    "exact_control": "DEC_E0_ScalarInformation",
+    "research_parent": "WARM_D2_HiddenMessages",
+    "requires_warm_experts": true,
+    "estimated_seconds": 300,
+    "causal_change": "Remove old median heads; shared complete physicalTime decoder. Current-fit supervised protected axes rebuilt each stage. Scalar/frozen/joint controls.",
+    "stage": "structural_child",
+    "source_hash": "360a9d4e0be9d634d03947388c69873f435caaace9bfc888075d971844eb118d",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B06_common_hidden_decoder.json"
+  },
+  {
+    "experiment_id": "DEC_E2_JointCommonHidden",
+    "module": "common_hidden_decoder.py",
+    "config": {
+      "arm": "joint_hidden",
+      "required_expert_count": 13
+    },
+    "family": "fit_supervised_common_hidden_decoder",
+    "exact_control": "DEC_E1_FrozenCommonHidden",
+    "research_parent": "WARM_D2_HiddenMessages",
+    "requires_warm_experts": true,
+    "estimated_seconds": 300,
+    "causal_change": "Remove old median heads; shared complete physicalTime decoder. Current-fit supervised protected axes rebuilt each stage. Scalar/frozen/joint controls.",
+    "stage": "structural_child",
+    "source_hash": "360a9d4e0be9d634d03947388c69873f435caaace9bfc888075d971844eb118d",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B06_common_hidden_decoder.json"
+  },
+  {
+    "experiment_id": "RATE_E1_ClampedRateJoint",
+    "family": "staged_clamped_rate_supervision",
+    "module": "rate_solved_first.py",
+    "config": {
+      "arm": "solved_rate_joint",
+      "required_expert_count": 13
+    },
+    "exact_control": "RATE_E0_ClampedRateTimeOnly",
+    "dispatch_priority": 0,
+    "requires_warm_experts": true,
+    "research_parent": "WARM_D4_JointIronSupervision fit-only gradient diagnosis",
+    "order": 500,
+    "estimated_seconds": 300,
+    "causal_change": "Prelearn label-clamped input-only rate, freeze nuisance before full Time training; optional exact AdamW proposal direction guard",
+    "stage": "structural_child",
+    "source_hash": "018ee28ee0d515dcb435a6fa6afea8afa9c913b1045f52ce744632af6670f14a",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B07_staged_clamped_rate_supervision.json"
+  },
+  {
+    "experiment_id": "RATE_E0_ClampedRateTimeOnly",
+    "family": "staged_clamped_rate_supervision",
+    "module": "rate_solved_first.py",
+    "config": {
+      "arm": "solved_rate_time_only",
+      "required_expert_count": 13
+    },
+    "exact_control": "RATE_E1_ClampedRateJoint",
+    "dispatch_priority": 0,
+    "requires_warm_experts": true,
+    "research_parent": "WARM_D4_JointIronSupervision fit-only gradient diagnosis",
+    "order": 500,
+    "estimated_seconds": 300,
+    "causal_change": "Prelearn label-clamped input-only rate, freeze nuisance before full Time training; optional exact AdamW proposal direction guard",
+    "stage": "structural_child",
+    "source_hash": "018ee28ee0d515dcb435a6fa6afea8afa9c913b1045f52ce744632af6670f14a",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B07_staged_clamped_rate_supervision.json"
+  },
+  {
+    "experiment_id": "RATE_E2_ClampedRateGuardedJoint",
+    "family": "staged_clamped_rate_supervision",
+    "module": "rate_solved_first.py",
+    "config": {
+      "arm": "solved_rate_guarded_joint",
+      "required_expert_count": 13
+    },
+    "exact_control": "RATE_E1_ClampedRateJoint",
+    "dispatch_priority": 1,
+    "requires_warm_experts": true,
+    "research_parent": "WARM_D4_JointIronSupervision fit-only gradient diagnosis",
+    "order": 501,
+    "estimated_seconds": 300,
+    "causal_change": "Prelearn label-clamped input-only rate, freeze nuisance before full Time training; optional exact AdamW proposal direction guard",
+    "stage": "structural_child",
+    "source_hash": "018ee28ee0d515dcb435a6fa6afea8afa9c913b1045f52ce744632af6670f14a",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B07_staged_clamped_rate_supervision.json"
+  },
+  {
+    "experiment_id": "RATE_E3_ConstantFrozenRateJoint",
+    "family": "staged_clamped_rate_supervision",
+    "module": "rate_solved_first.py",
+    "config": {
+      "arm": "constant_rate_joint",
+      "required_expert_count": 13
+    },
+    "exact_control": "RATE_E1_ClampedRateJoint",
+    "dispatch_priority": 2,
+    "requires_warm_experts": true,
+    "research_parent": "WARM_D4_JointIronSupervision fit-only gradient diagnosis",
+    "order": 502,
+    "estimated_seconds": 300,
+    "causal_change": "Prelearn label-clamped input-only rate, freeze nuisance before full Time training; optional exact AdamW proposal direction guard",
+    "stage": "structural_child",
+    "source_hash": "018ee28ee0d515dcb435a6fa6afea8afa9c913b1045f52ce744632af6670f14a",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B07_staged_clamped_rate_supervision.json"
   }
 ]

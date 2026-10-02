@@ -76,6 +76,8 @@ def run(path):
     if not np.array_equal(loaded.predict(x[va],pv),pred):
         raise ValueError('Save/load prediction differs')
     save(output/'curves.json',dict(selection=selected['curves'],refit=final['curves'],
+        selection_diagnostics=selected.get('diagnostics',{}),
+        refit_diagnostics=final.get('diagnostics',{}),
         selected_settings=selected['selected_settings'],outer_labels_used_for_selection=False))
     np.savez_compressed(output/'predictions.npz',valid_idx=va,pred=pred,parent=pv,truth=y[va])
     ablation={}

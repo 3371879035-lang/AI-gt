@@ -1,0 +1,76 @@
+{
+  "batch": "B07_staged_clamped_rate_supervision",
+  "created_at": "2026-10-02T18:52:24.882955+00:00",
+  "source_hash": "018ee28ee0d515dcb435a6fa6afea8afa9c913b1045f52ce744632af6670f14a",
+  "candidates": [
+    {
+      "experiment_id": "RATE_E1_ClampedRateJoint",
+      "family": "staged_clamped_rate_supervision",
+      "module": "rate_solved_first.py",
+      "config": {
+        "arm": "solved_rate_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "RATE_E0_ClampedRateTimeOnly",
+      "dispatch_priority": 0,
+      "requires_warm_experts": true,
+      "research_parent": "WARM_D4_JointIronSupervision fit-only gradient diagnosis",
+      "order": 500,
+      "estimated_seconds": 300,
+      "causal_change": "Prelearn label-clamped input-only rate, freeze nuisance before full Time training; optional exact AdamW proposal direction guard"
+    },
+    {
+      "experiment_id": "RATE_E0_ClampedRateTimeOnly",
+      "family": "staged_clamped_rate_supervision",
+      "module": "rate_solved_first.py",
+      "config": {
+        "arm": "solved_rate_time_only",
+        "required_expert_count": 13
+      },
+      "exact_control": "RATE_E1_ClampedRateJoint",
+      "dispatch_priority": 0,
+      "requires_warm_experts": true,
+      "research_parent": "WARM_D4_JointIronSupervision fit-only gradient diagnosis",
+      "order": 500,
+      "estimated_seconds": 300,
+      "causal_change": "Prelearn label-clamped input-only rate, freeze nuisance before full Time training; optional exact AdamW proposal direction guard"
+    },
+    {
+      "experiment_id": "RATE_E2_ClampedRateGuardedJoint",
+      "family": "staged_clamped_rate_supervision",
+      "module": "rate_solved_first.py",
+      "config": {
+        "arm": "solved_rate_guarded_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "RATE_E1_ClampedRateJoint",
+      "dispatch_priority": 1,
+      "requires_warm_experts": true,
+      "research_parent": "WARM_D4_JointIronSupervision fit-only gradient diagnosis",
+      "order": 501,
+      "estimated_seconds": 300,
+      "causal_change": "Prelearn label-clamped input-only rate, freeze nuisance before full Time training; optional exact AdamW proposal direction guard"
+    },
+    {
+      "experiment_id": "RATE_E3_ConstantFrozenRateJoint",
+      "family": "staged_clamped_rate_supervision",
+      "module": "rate_solved_first.py",
+      "config": {
+        "arm": "constant_rate_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "RATE_E1_ClampedRateJoint",
+      "dispatch_priority": 2,
+      "requires_warm_experts": true,
+      "research_parent": "WARM_D4_JointIronSupervision fit-only gradient diagnosis",
+      "order": 502,
+      "estimated_seconds": 300,
+      "causal_change": "Prelearn label-clamped input-only rate, freeze nuisance before full Time training; optional exact AdamW proposal direction guard"
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

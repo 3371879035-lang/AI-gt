@@ -1,0 +1,90 @@
+{
+  "time": "2026-10-02T18:29:45.093027+00:00",
+  "source_directory": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\depth2",
+  "source_files": {
+    "rate_solved_first.py": "1c5197661c5fe1425d2fef1254256b2f072b469865d20b5e0b4b2274527f79a2",
+    "sealed_warm_backbone.py": "cf401202db28f89bcb75007f2c7e520b9f8c557247e3b520b3551c27b0874bc4",
+    "model_common.py": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+  },
+  "source_hash": "75dbcffcd061afb94d38d20e05750e6373ae8300fe26b2f9eff685f5ad745c5a",
+  "candidates": [
+    {
+      "experiment_id": "RATE_E1_ClampedRateJoint",
+      "family": "staged_clamped_rate_supervision",
+      "module": "rate_solved_first.py",
+      "config": {
+        "arm": "solved_rate_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "RATE_E0_ClampedRateTimeOnly",
+      "dispatch_priority": 0
+    },
+    {
+      "experiment_id": "RATE_E0_ClampedRateTimeOnly",
+      "family": "staged_clamped_rate_supervision",
+      "module": "rate_solved_first.py",
+      "config": {
+        "arm": "solved_rate_time_only",
+        "required_expert_count": 13
+      },
+      "exact_control": "RATE_E1_ClampedRateJoint",
+      "dispatch_priority": 0
+    },
+    {
+      "experiment_id": "RATE_E2_ClampedRateGuardedJoint",
+      "family": "staged_clamped_rate_supervision",
+      "module": "rate_solved_first.py",
+      "config": {
+        "arm": "solved_rate_guarded_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "RATE_E1_ClampedRateJoint",
+      "dispatch_priority": 1
+    },
+    {
+      "experiment_id": "RATE_E3_ConstantFrozenRateJoint",
+      "family": "staged_clamped_rate_supervision",
+      "module": "rate_solved_first.py",
+      "config": {
+        "arm": "constant_rate_joint",
+        "required_expert_count": 13
+      },
+      "exact_control": "RATE_E1_ClampedRateJoint",
+      "dispatch_priority": 2
+    }
+  ],
+  "causal_review_path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\depth2\\DIAGNOSIS.json",
+  "causal_review_sha256": "352d573d71304e469e836f79e32be6822c28dd96581b85ff856e3381d492bf00",
+  "resource": {
+    "threads": 1,
+    "estimated_ram_mb": 1800,
+    "pilot_expected_seconds": 150,
+    "actual_competition_training_resources_measured": false,
+    "guard_per_batch_clones_optimizer_moments": true
+  },
+  "schedule": {
+    "folds": [
+      "dev0",
+      "dev1"
+    ],
+    "same_seed_across_arms": true,
+    "requires_warm_manifest": true,
+    "internal_selection_only": true,
+    "rate_and_Time_epoch0_eligible": true,
+    "epochs_default": {
+      "rate_max_epochs": 60,
+      "max_epochs": 40
+    },
+    "no_training_or_daemon_launched": true
+  },
+  "tests": {
+    "run": 5,
+    "passed": 5,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 3.360209100006614,
+    "synthetic_only": true,
+    "competition_training_started": false
+  },
+  "limitations": "Same 13 normalized-subset expert backbones, cross-expert hidden messages and original median heads as B05. Not 19 experts, not new common decoder, not a full dual-target deployment, and not predictive coding."
+}

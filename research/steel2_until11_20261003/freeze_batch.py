@@ -131,6 +131,21 @@ def main(batch):
             assert c['requires_warm_experts'] and c['config']['required_expert_count']==13
         freeze(m['candidates'],{n:d/n for n in m['source_files']},
             'B06_common_hidden_decoder','structural_child')
+    elif batch=='clamped_rate':
+        d=ROOT/'line_mechanism/depth2'
+        m=json.loads((d/'FROZEN_DEPTH2_PROPOSALS.json').read_text('utf-8'))
+        assert m['tests']['passed']==m['tests']['run'] and not m['tests']['failures'] and not m['tests']['errors']
+        smoke=json.loads((d/'LIVE_TRAINING_SMOKE.json').read_text('utf-8'))
+        assert smoke['status']=='PASS'
+        for name,digest in m['source_files'].items():
+            assert sha(d/name)==digest and smoke['source_files'][name]==digest
+        candidates=[{**c,'requires_warm_experts':True,
+            'research_parent':'WARM_D4_JointIronSupervision fit-only gradient diagnosis',
+            'order':500+c.get('dispatch_priority',0),
+            'estimated_seconds':300,
+            'causal_change':'Prelearn label-clamped input-only rate, freeze nuisance before full Time training; optional exact AdamW proposal direction guard'} for c in m['candidates']]
+        freeze(candidates,{n:d/n for n in m['source_files']},
+            'B07_staged_clamped_rate_supervision','structural_child')
     else:raise ValueError(batch)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function','common_decoder']);main(p.parse_args().batch)
+    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function','common_decoder','clamped_rate']);main(p.parse_args().batch)

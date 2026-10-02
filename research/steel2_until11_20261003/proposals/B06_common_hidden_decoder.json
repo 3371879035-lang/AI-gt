@@ -1,0 +1,54 @@
+{
+  "batch": "B06_common_hidden_decoder",
+  "created_at": "2026-10-02T18:46:11.158985+00:00",
+  "source_hash": "360a9d4e0be9d634d03947388c69873f435caaace9bfc888075d971844eb118d",
+  "candidates": [
+    {
+      "experiment_id": "DEC_E0_ScalarInformation",
+      "module": "common_hidden_decoder.py",
+      "config": {
+        "arm": "scalar_only",
+        "required_expert_count": 13
+      },
+      "family": "fit_supervised_common_hidden_decoder",
+      "exact_control": null,
+      "research_parent": "WARM_D2_HiddenMessages",
+      "requires_warm_experts": true,
+      "estimated_seconds": 300,
+      "causal_change": "Remove old median heads; shared complete physicalTime decoder. Current-fit supervised protected axes rebuilt each stage. Scalar/frozen/joint controls."
+    },
+    {
+      "experiment_id": "DEC_E1_FrozenCommonHidden",
+      "module": "common_hidden_decoder.py",
+      "config": {
+        "arm": "frozen_hidden",
+        "required_expert_count": 13
+      },
+      "family": "fit_supervised_common_hidden_decoder",
+      "exact_control": "DEC_E0_ScalarInformation",
+      "research_parent": "WARM_D2_HiddenMessages",
+      "requires_warm_experts": true,
+      "estimated_seconds": 300,
+      "causal_change": "Remove old median heads; shared complete physicalTime decoder. Current-fit supervised protected axes rebuilt each stage. Scalar/frozen/joint controls."
+    },
+    {
+      "experiment_id": "DEC_E2_JointCommonHidden",
+      "module": "common_hidden_decoder.py",
+      "config": {
+        "arm": "joint_hidden",
+        "required_expert_count": 13
+      },
+      "family": "fit_supervised_common_hidden_decoder",
+      "exact_control": "DEC_E1_FrozenCommonHidden",
+      "research_parent": "WARM_D2_HiddenMessages",
+      "requires_warm_experts": true,
+      "estimated_seconds": 300,
+      "causal_change": "Remove old median heads; shared complete physicalTime decoder. Current-fit supervised protected axes rebuilt each stage. Scalar/frozen/joint controls."
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

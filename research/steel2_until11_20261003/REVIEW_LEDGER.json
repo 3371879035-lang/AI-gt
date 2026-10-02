@@ -3131,5 +3131,803 @@
     ],
     "official_scores_used_in_numeric_reward": false,
     "proposer": "Codex after reading actual results and curves"
+  },
+  {
+    "review_id": "common_hidden_decoder_two_fold",
+    "created_at": "2026-10-02T18:52:23.681382+00:00",
+    "family": "fit_supervised_common_hidden_decoder",
+    "job_ids": [
+      "DEC_E0_ScalarInformation_dev0",
+      "DEC_E0_ScalarInformation_dev1",
+      "DEC_E1_FrozenCommonHidden_dev0",
+      "DEC_E1_FrozenCommonHidden_dev1",
+      "DEC_E2_JointCommonHidden_dev0",
+      "DEC_E2_JointCommonHidden_dev1"
+    ],
+    "valid_evidence": true,
+    "evidence_scope": "two reused development folds, one family-depth decision event",
+    "recipe_hash": "76e6751328c296082ea315073089c9b200e3a40b880b3f5ea3f744e491f0fd52",
+    "source_hash": "360a9d4e0be9d634d03947388c69873f435caaace9bfc888075d971844eb118d",
+    "decision": "reject_recipe",
+    "delta_vs_matched_parent": -0.2234822063530828,
+    "seconds": 93.98945109997294,
+    "causal_diagnosis": "Removing old exp/median heads and replacing their complete functions with a physical-linear common decoder loses before outer evaluation: frozen/joint fit Time WMAPE is about 0.0388-0.0402 versus scalar control 0.0338-0.0350. Frozen hidden loses 0.18108561/0.20069497 local points to scalar control, and thawing all bodies additionally loses 0.00487926/0.02553262. Internal selection chooses early epochs; curves do not show the proposed common representation fitting the strong function successfully. Reject this compressed physical-linear source recipe, without rank, learning-rate or seed sweep. Diagnose loss of original function/link and fit-only compression before another representation boundary. These are 13 lawful stored Time experts, not a complete19 W07 or evidence that every hidden decoder fails.",
+    "metrics": [
+      {
+        "job_id": "DEC_E0_ScalarInformation_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03793015814951762,
+          "score": 96.21848658348559,
+          "mae": [
+            20.316170972605804,
+            4.902053381968462
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03379499833710211,
+          "score": 96.41184032849638,
+          "mae": [
+            20.322572586713456,
+            4.303166620600146
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.03986940543417977,
+          "score": 96.11701901767998,
+          "mae": [
+            20.111599685713596,
+            5.024542453997179
+          ]
+        },
+        "selected_settings": {
+          "arm": "scalar_only",
+          "required_expert_count": 13,
+          "basis_rank": 8,
+          "max_epochs": 80,
+          "patience": 25,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "warm_irls_steps": 8,
+          "epochs": 2,
+          "full19_W07": false,
+          "stored_expert_count": 13,
+          "parent_Time_used": false,
+          "old_median_heads_used": true,
+          "all_body_gradients_enabled": false,
+          "common_basis_rebuilt_on_current_fit": true,
+          "parent_Iron_unchanged": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "DEC_E0_ScalarInformation_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03572300523351875,
+          "score": 96.34258220026416,
+          "mae": [
+            20.08632081275903,
+            4.542109996634546
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03499056633112702,
+          "score": 96.3316328693498,
+          "mae": [
+            20.58326984681991,
+            4.492002862186602
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03748340464878353,
+          "score": 96.26266002780743,
+          "mae": [
+            19.817127129842564,
+            4.721090102721286
+          ]
+        },
+        "selected_settings": {
+          "arm": "scalar_only",
+          "required_expert_count": 13,
+          "basis_rank": 8,
+          "max_epochs": 80,
+          "patience": 25,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "warm_irls_steps": 8,
+          "epochs": 57,
+          "full19_W07": false,
+          "stored_expert_count": 13,
+          "parent_Time_used": false,
+          "old_median_heads_used": true,
+          "all_body_gradients_enabled": false,
+          "common_basis_rebuilt_on_current_fit": true,
+          "parent_Iron_unchanged": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "DEC_E1_FrozenCommonHidden_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.041551870340971915,
+          "score": 96.03740097391287,
+          "mae": [
+            20.316170972605804,
+            5.370119621678056
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03882759145687717,
+          "score": 96.16021067250763,
+          "mae": [
+            20.322572586713456,
+            4.943974071219332
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.045771685794600066,
+          "score": 95.82190499965897,
+          "mae": [
+            20.111599685713596,
+            5.76837743029962
+          ]
+        },
+        "selected_settings": {
+          "arm": "frozen_hidden",
+          "required_expert_count": 13,
+          "basis_rank": 8,
+          "max_epochs": 80,
+          "patience": 25,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "warm_irls_steps": 8,
+          "epochs": 11,
+          "full19_W07": false,
+          "stored_expert_count": 13,
+          "parent_Time_used": false,
+          "old_median_heads_used": false,
+          "all_body_gradients_enabled": false,
+          "common_basis_rebuilt_on_current_fit": true,
+          "parent_Iron_unchanged": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "DEC_E1_FrozenCommonHidden_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.039736904574078746,
+          "score": 96.14188723323616,
+          "mae": [
+            20.08632081275903,
+            5.052469419114931
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03981799626021157,
+          "score": 96.09026137289558,
+          "mae": [
+            20.58326984681991,
+            5.111736445611418
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.042909438999300435,
+          "score": 95.99135831028158,
+          "mae": [
+            19.817127129842564,
+            5.4045071324516
+          ]
+        },
+        "selected_settings": {
+          "arm": "frozen_hidden",
+          "required_expert_count": 13,
+          "basis_rank": 8,
+          "max_epochs": 80,
+          "patience": 25,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "warm_irls_steps": 8,
+          "epochs": 3,
+          "full19_W07": false,
+          "stored_expert_count": 13,
+          "parent_Time_used": false,
+          "old_median_heads_used": false,
+          "all_body_gradients_enabled": false,
+          "common_basis_rebuilt_on_current_fit": true,
+          "parent_Iron_unchanged": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "DEC_E2_JointCommonHidden_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.04164945554386694,
+          "score": 96.03252171376812,
+          "mae": [
+            20.316170972605804,
+            5.382731429727892
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03878619091318145,
+          "score": 96.16228069969242,
+          "mae": [
+            20.322572586713456,
+            4.938702479372247
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.04570827985587046,
+          "score": 95.82507529659544,
+          "mae": [
+            20.111599685713596,
+            5.7603866958626995
+          ]
+        },
+        "selected_settings": {
+          "arm": "joint_hidden",
+          "required_expert_count": 13,
+          "basis_rank": 8,
+          "max_epochs": 80,
+          "patience": 25,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "warm_irls_steps": 8,
+          "epochs": 8,
+          "full19_W07": false,
+          "stored_expert_count": 13,
+          "parent_Time_used": false,
+          "old_median_heads_used": false,
+          "all_body_gradients_enabled": true,
+          "common_basis_rebuilt_on_current_fit": true,
+          "parent_Iron_unchanged": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "DEC_E2_JointCommonHidden_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.0402475569790469,
+          "score": 96.11635461298776,
+          "mae": [
+            20.08632081275903,
+            5.117397870073895
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.04016754371314355,
+          "score": 96.07278400024899,
+          "mae": [
+            20.58326984681991,
+            5.156610488065647
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.04279487592294173,
+          "score": 95.99708646409951,
+          "mae": [
+            19.817127129842564,
+            5.390077744006175
+          ]
+        },
+        "selected_settings": {
+          "arm": "joint_hidden",
+          "required_expert_count": 13,
+          "basis_rank": 8,
+          "max_epochs": 80,
+          "patience": 25,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "warm_irls_steps": 8,
+          "epochs": 3,
+          "full19_W07": false,
+          "stored_expert_count": 13,
+          "parent_Time_used": false,
+          "old_median_heads_used": false,
+          "all_body_gradients_enabled": true,
+          "common_basis_rebuilt_on_current_fit": true,
+          "parent_Iron_unchanged": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      }
+    ],
+    "official_scores_used_in_numeric_reward": false,
+    "proposer": "Codex after reading actual results and curves"
+  },
+  {
+    "review_id": "staged_rate_supervision_two_fold",
+    "created_at": "2026-10-02T18:56:38.190567+00:00",
+    "family": "staged_clamped_rate_supervision",
+    "job_ids": [
+      "RATE_E0_ClampedRateTimeOnly_dev0",
+      "RATE_E0_ClampedRateTimeOnly_dev1",
+      "RATE_E1_ClampedRateJoint_dev0",
+      "RATE_E1_ClampedRateJoint_dev1",
+      "RATE_E2_ClampedRateGuardedJoint_dev0",
+      "RATE_E2_ClampedRateGuardedJoint_dev1",
+      "RATE_E3_ConstantFrozenRateJoint_dev0",
+      "RATE_E3_ConstantFrozenRateJoint_dev1"
+    ],
+    "valid_evidence": true,
+    "evidence_scope": "two reused development folds, one family-depth decision event",
+    "recipe_hash": "9153d8c7ffa88c97ae2aefe3d2fb6e12b97ea6146e241c49e8488d444ca072c5",
+    "source_hash": "018ee28ee0d515dcb435a6fa6afea8afa9c913b1045f52ce744632af6670f14a",
+    "decision": "reject_recipe",
+    "delta_vs_matched_parent": -0.032957507676414366,
+    "seconds": 177.79165790005936,
+    "causal_diagnosis": "Rate prelearning successfully learns input variation: refit clamped fit Iron risk falls about 0.169 to 0.0546 and 0.165 to 0.0534, with rate standard deviation about0.82. It is no longer a constant nuisance. But E1 joint supervision versus E0 Time-only improves dev0 by0.01939604 points and harms dev1 by0.00730556; full E1 is below matched W07 on both folds. Time internally chooses1/3 epochs while later combined fit descent accompanies worse selection Time risk. Actual AdamW displacement guard is active but loses0.01921326/0.03419005 to E1, so first-order primary-direction protection does not protect generalization. Constant auxiliary chooses epoch0 both folds; dev1 E0 also chooses epoch0 and its small parent advantage is the preexisting frozen subset, not new learning. Retire these source recipes without seed/lr/weight scans. Diagnose supervision target mismatch and representation learning before a distinct child; no candidate or official gain claim.",
+    "metrics": [
+      {
+        "job_id": "RATE_E0_ClampedRateTimeOnly_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03794041916634985,
+          "score": 96.21797353264398,
+          "mae": [
+            20.316170972605804,
+            4.903379504893301
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03417101903031392,
+          "score": 96.39303929383578,
+          "mae": [
+            20.322572586713456,
+            4.3510458860329715
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.040070181430159356,
+          "score": 96.106980217881,
+          "mae": [
+            20.111599685713596,
+            5.049845252084008
+          ]
+        },
+        "selected_settings": {
+          "arm": "solved_rate_time_only",
+          "required_expert_count": 13,
+          "rate_max_epochs": 60,
+          "rate_patience": 10,
+          "rate_learning_rate": 0.001,
+          "max_epochs": 40,
+          "patience": 10,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "rate_epochs": 36,
+          "rate_ready": true,
+          "auxiliary_enabled": false,
+          "outer_labels_used": false,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "rate_uses_raw_inputs_only": true
+        }
+      },
+      {
+        "job_id": "RATE_E0_ClampedRateTimeOnly_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03550934894880509,
+          "score": 96.35326501449985,
+          "mae": [
+            20.08632081275903,
+            4.514944019407885
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.035299496370012055,
+          "score": 96.31618636740555,
+          "mae": [
+            20.58326984681991,
+            4.531662540905563
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03751662972876677,
+          "score": 96.26099877380825,
+          "mae": [
+            19.817127129842564,
+            4.725274850551446
+          ]
+        },
+        "selected_settings": {
+          "arm": "solved_rate_time_only",
+          "required_expert_count": 13,
+          "rate_max_epochs": 60,
+          "rate_patience": 10,
+          "rate_learning_rate": 0.001,
+          "max_epochs": 40,
+          "patience": 10,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 0,
+          "rate_epochs": 47,
+          "rate_ready": true,
+          "auxiliary_enabled": false,
+          "outer_labels_used": false,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "rate_uses_raw_inputs_only": true
+        }
+      },
+      {
+        "job_id": "RATE_E1_ClampedRateJoint_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03755249833629721,
+          "score": 96.23736957414661,
+          "mae": [
+            20.316170972605804,
+            4.853245028538113
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.034322773533503784,
+          "score": 96.38545156867629,
+          "mae": [
+            20.322572586713456,
+            4.370369009121735
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.04003047298009663,
+          "score": 96.10896564038414,
+          "mae": [
+            20.111599685713596,
+            5.044840994033259
+          ]
+        },
+        "selected_settings": {
+          "arm": "solved_rate_joint",
+          "required_expert_count": 13,
+          "rate_max_epochs": 60,
+          "rate_patience": 10,
+          "rate_learning_rate": 0.001,
+          "max_epochs": 40,
+          "patience": 10,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "rate_epochs": 36,
+          "rate_ready": true,
+          "auxiliary_enabled": true,
+          "outer_labels_used": false,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "rate_uses_raw_inputs_only": true
+        }
+      },
+      {
+        "job_id": "RATE_E1_ClampedRateJoint_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03565546012454795,
+          "score": 96.3459594557127,
+          "mae": [
+            20.08632081275903,
+            4.53352176860965
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.035727766212719565,
+          "score": 96.29477287527018,
+          "mae": [
+            20.58326984681991,
+            4.5866427701772166
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03739736700646483,
+          "score": 96.26696190992335,
+          "mae": [
+            19.817127129842564,
+            4.710253534767594
+          ]
+        },
+        "selected_settings": {
+          "arm": "solved_rate_joint",
+          "required_expert_count": 13,
+          "rate_max_epochs": 60,
+          "rate_patience": 10,
+          "rate_learning_rate": 0.001,
+          "max_epochs": 40,
+          "patience": 10,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 3,
+          "rate_epochs": 47,
+          "rate_ready": true,
+          "auxiliary_enabled": true,
+          "outer_labels_used": false,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "rate_uses_raw_inputs_only": true
+        }
+      },
+      {
+        "job_id": "RATE_E2_ClampedRateGuardedJoint_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03793676354431928,
+          "score": 96.21815631374551,
+          "mae": [
+            20.316170972605804,
+            4.902907056181975
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.034161242240932255,
+          "score": 96.39352813330487,
+          "mae": [
+            20.322572586713456,
+            4.349800993125915
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.03997653490638336,
+          "score": 96.1116625440698,
+          "mae": [
+            20.111599685713596,
+            5.038043447435615
+          ]
+        },
+        "selected_settings": {
+          "arm": "solved_rate_guarded_joint",
+          "required_expert_count": 13,
+          "rate_max_epochs": 60,
+          "rate_patience": 10,
+          "rate_learning_rate": 0.001,
+          "max_epochs": 40,
+          "patience": 10,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "rate_epochs": 36,
+          "rate_ready": true,
+          "auxiliary_enabled": true,
+          "outer_labels_used": false,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "rate_uses_raw_inputs_only": true
+        }
+      },
+      {
+        "job_id": "RATE_E2_ClampedRateGuardedJoint_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.036339261031527924,
+          "score": 96.31176941036371,
+          "mae": [
+            20.08632081275903,
+            4.620465711735332
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03656993132958435,
+          "score": 96.25266461942694,
+          "mae": [
+            20.58326984681991,
+            4.694757856957764
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.037430022330500905,
+          "score": 96.26532914372156,
+          "mae": [
+            19.817127129842564,
+            4.7143665209958305
+          ]
+        },
+        "selected_settings": {
+          "arm": "solved_rate_guarded_joint",
+          "required_expert_count": 13,
+          "rate_max_epochs": 60,
+          "rate_patience": 10,
+          "rate_learning_rate": 0.001,
+          "max_epochs": 40,
+          "patience": 10,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 14,
+          "rate_epochs": 47,
+          "rate_ready": true,
+          "auxiliary_enabled": true,
+          "outer_labels_used": false,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "rate_uses_raw_inputs_only": true
+        }
+      },
+      {
+        "job_id": "RATE_E3_ConstantFrozenRateJoint_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.037768835101619554,
+          "score": 96.22655273588049,
+          "mae": [
+            20.316170972605804,
+            4.881204162478765
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.0341058666394705,
+          "score": 96.39629691337795,
+          "mae": [
+            20.322572586713456,
+            4.342749936711326
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.04013248307090247,
+          "score": 96.10386513584385,
+          "mae": [
+            20.111599685713596,
+            5.0576968173496155
+          ]
+        },
+        "selected_settings": {
+          "arm": "constant_rate_joint",
+          "required_expert_count": 13,
+          "rate_max_epochs": 60,
+          "rate_patience": 10,
+          "rate_learning_rate": 0.001,
+          "max_epochs": 40,
+          "patience": 10,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 0,
+          "rate_epochs": 0,
+          "rate_ready": false,
+          "auxiliary_enabled": true,
+          "outer_labels_used": false,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "rate_uses_raw_inputs_only": true
+        }
+      },
+      {
+        "job_id": "RATE_E3_ConstantFrozenRateJoint_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03550934894880509,
+          "score": 96.35326501449985,
+          "mae": [
+            20.08632081275903,
+            4.514944019407885
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.035299496370012055,
+          "score": 96.31618636740555,
+          "mae": [
+            20.58326984681991,
+            4.531662540905563
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03751662972876677,
+          "score": 96.26099877380825,
+          "mae": [
+            19.817127129842564,
+            4.725274850551446
+          ]
+        },
+        "selected_settings": {
+          "arm": "constant_rate_joint",
+          "required_expert_count": 13,
+          "rate_max_epochs": 60,
+          "rate_patience": 10,
+          "rate_learning_rate": 0.001,
+          "max_epochs": 40,
+          "patience": 10,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 0,
+          "rate_epochs": 0,
+          "rate_ready": false,
+          "auxiliary_enabled": true,
+          "outer_labels_used": false,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "rate_uses_raw_inputs_only": true
+        }
+      }
+    ],
+    "official_scores_used_in_numeric_reward": false,
+    "proposer": "Codex after reading actual results and curves"
   }
 ]
