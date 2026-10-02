@@ -1,0 +1,63 @@
+{
+  "status": "method_gap_review_and_design_only_not_implemented_or_launched",
+  "checked_client_date": "2026-10-02",
+  "user_instruction_confirmed": "The user repeatedly requested Dream-RSI and RRSI, including model-led feedback, exploration and deepening alongside Codex-led mechanism design.",
+  "finding": "The implemented own-fold Bayesian finite-grammar ranking and diagnostic historical replay are partial inspirations. They do not implement the full Dream-RSI policy-development/replay/selection/redeployment loop or the complete RRSI regularized harness evolution.",
+  "implementation_evidence": [
+    {
+      "path": "correction_risk_origin_v44/controller.py",
+      "line": 150,
+      "excerpt": "stop_after_feedback_wave=2",
+      "implication": "Feedback-wave budget is hard-coded; the learner is not deciding how deeply to continue from convergence evidence."
+    },
+    {
+      "path": "correction_risk_origin_v44/controller.py",
+      "line": 333,
+      "excerpt": "used_for_policy_reward=False,not_independent_historical_worlds=True",
+      "implication": "Replay is diagnostic and does not select/deploy revised exploration policy code."
+    },
+    {
+      "path": "correction_risk_origin_v44/controller.py",
+      "line": 60,
+      "excerpt": "finite_grammar=True,noise_floor_calibrated=False",
+      "implication": "Open harness edits and calibrated gain-over-noise selection have not been implemented."
+    }
+  ],
+  "verified_primary_sources": [
+    {
+      "method": "Dream-RSI",
+      "url": "https://github.com/zhengkid/Dream-RSI",
+      "paper": "https://www.dream-rsi.com/assets/dream-rsi.pdf",
+      "current_release_state": "Official repository release plan says full codebase and reproduction scripts are being prepared; a complete runnable official implementation cannot be claimed available.",
+      "needed_mechanism": "Develop executable search-policy revisions, evaluate them over recorded discovery trees, retain incumbent, select and redeploy policy; replay cannot invent unseen branch outcomes."
+    },
+    {
+      "method": "RRSI",
+      "url": "https://github.com/google-research/rrsi",
+      "paper": "https://arxiv.org/abs/2609.24972",
+      "needed_mechanism": "History-conditioned open harness edits, annealed edit budget, critic, calibrated noise-adjusted acceptance, cost rule and pruning.",
+      "default_runner_boundary": "Repository default orchestrator uses LLM API configuration. Do not execute paid APIs or assume the default runner meets this task's restrictions. Core local mechanisms can be adapted separately."
+    },
+    {
+      "method": "Hyperband",
+      "url": "https://optuna.readthedocs.io/en/stable/reference/generated/optuna.pruners.HyperbandPruner.html",
+      "needed_mechanism": "Explicit multi-fidelity resource brackets to balance number of mechanisms explored against training budget per mechanism.",
+      "limitation": "It allocates resources within a supplied search space; it does not create scientific hypotheses, replace Dream-RSI/RRSI or prove generalization. Short grace periods can still misjudge slow-learning models."
+    }
+  ],
+  "specific_design_changes_required": [
+    "Represent actions explicitly: continue a checkpoint, deepen a scientific mechanism, create a genuinely new branch, allocate workers, or stop with a recorded reason. Distinguish undertraining from validation degradation.",
+    "Add checkpoint and optimizer-state continuation, with predeclared maximum resource and sufficiently long minimum training budget; do not prune a cold direct model by comparing its early score to an already-trained residual model.",
+    "Evaluate policy revisions on observed historical trees using score-versus-budget rather than final maximum after exhaustive exposure. Mark requested unseen continuation results unsupported; never fabricate them.",
+    "Select deployable revised policy code from replay results with the incumbent retained. Verify improvement on subsequent real search traces; related dev-fold trees are not independent worlds.",
+    "Calibrate local selection uncertainty and apply gain-over-noise and measured-cost acceptance; preserve query/outer isolation and never use official leaderboard scores as a reward.",
+    "Store hypothesis, component diff, parent, evidence, acceptance and pruning; remove mechanisms that no longer help instead of continually accumulating them."
+  ],
+  "training_budget_evidence": "TRAINING_BUDGET_DIAGNOSTIC_2100.json",
+  "current_phase_source_or_frozen_selections_changed": false,
+  "new_training_started": false,
+  "external_API_or_weights_used": false,
+  "automatic_next_day_extension": false,
+  "deadline_boundary": "At this point after 21:00, this file records a correction design only. Finish the existing finite audit and 22:00 delivery; do not open a new exploration run without changed user authorization.",
+  "claimed_official_score_gain": false
+}
