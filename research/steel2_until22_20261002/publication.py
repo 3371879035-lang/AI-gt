@@ -25,8 +25,9 @@ def collect():
                  'REVIEW_14C.json','REVIEW_15A.json','REVIEW_15B.json','REVIEW_15C.json','REVIEW_15D.json','REVIEW_15E.json','REVIEW_16A.json','REVIEW_16B.json','REVIEW_16C.json','REVIEW_16D.json','EXPERT_KERNEL_RESOURCE_SMOKE.json','EXPERT_ADMISSION_UPDATE.json','JOINT_GP_RESOURCE_SMOKE.json','LOCAL_RESULTS_SUMMARY.json','BATCH_01_PROPOSAL.json','BATCH_02_PROPOSAL.json','BATCH_03_PROPOSAL.json',
                  'BATCH_04_PROPOSAL.json','BATCH_05_PROPOSAL.json','BATCH_06_PROPOSAL.json','BATCH_07_PROPOSAL.json','BATCH_08_PROPOSAL.json','BATCH_09_PROPOSAL.json','BATCH_10_PROPOSAL.json','BATCH_11_PROPOSAL.json','BATCH_12_PROPOSAL.json','BATCH_13_PROPOSAL.json','BATCH_14_PROPOSAL.json','BATCH_15_PROPOSAL.json','BATCH_16_PROPOSAL.json','BATCH_17_PROPOSAL.json','ENCODER_FREEZE_CLARIFICATION.json','POLICY_STATE.json','CURRENT_STATE.md','TEST_REPORT.json','INPUT_AUDIT.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
-    for name in ('REVIEW_16E.json','REVIEW_17.json','REVIEW_18.json','REVIEW_19.json',
-                 'BATCH_18_PROPOSAL.json','BATCH_19_PROPOSAL.json','BATCH_20_PROPOSAL.json','BATCH_20_DISPATCH.json'):
+    for name in ('REVIEW_16E.json','REVIEW_17.json','REVIEW_18.json','REVIEW_19.json','REVIEW_20.json',
+                 'BATCH_18_PROPOSAL.json','BATCH_19_PROPOSAL.json','BATCH_20_PROPOSAL.json','BATCH_20_DISPATCH.json',
+                 'BATCH_21_PROPOSAL.json','BATCH_21_DISPATCH.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
     for path in sorted(set(paths)):

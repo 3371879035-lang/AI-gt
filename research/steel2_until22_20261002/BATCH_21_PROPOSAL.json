@@ -1,0 +1,31 @@
+{
+  "time": "2026-10-02T03:45:08.190488+00:00",
+  "batch": 21,
+  "jobs": 12,
+  "new_configurations_and_controls": 4,
+  "source_hash": "3e412c84479d9005edaf533ef66cac887a49e40b04ce599839ae78dca57e7ab0",
+  "feedback_sha256": "7fcac7bf11353d341790169228b971c112ec001f3f5f59ccf694f1507054e073",
+  "earlier_leaf_history_sha256": "f656a1520e2c735b1cfdbd35d1807b62706768d667319c71e0313fb8befe61a9",
+  "policy_sha256": "4653c30c9d28d2e689a1c4f50f43ae7ead61a3eaf9aeeba9d96be07c3224cc72",
+  "selected_policy": "prefix_exploitation",
+  "causal_rationale": "Warm/raw global Gaussian residual covariance converges but suppresses signal to1e-6: effective df about.001, sample-dependent motion below4.5e-5s, two query-fold losses. Local affine rawTime regions also underfit direct targets. Change origin, supervised splitting objective, field representation and distribution aggregation rather than relaxing covariance bounds, rotating noise or growing the same affine forest.",
+  "mechanism": "From-scratch full official row-field forest: each tree fits31 current-fit cumulative Time indicators, scaled by sqrt(integration interval width), shared splits approximately minimizing a discretized integrated Brier/CDF squared risk. Keep every current-fit leaf response and average leaf membership distributions before taking their lower .5-quantile. This is a mixture CDF median, not an average of point predictions or of per-tree medians.",
+  "controls": [
+    "E282CDFmedian versus E283CDFmean: identical fit subsets/tree random states and CDF splits before inner prefix selection; readout statistic alone differs. Selected prefix can differ legitimately, retain actual settings.",
+    "E284point-split median versus E282CDF-split median: same full row representation/subsampling/tree budget and distribution readout, scalar squared target partition criterion replaces cumulative multivariate criterion. Tree paths differ, not identical partitions.",
+    "E285CDFresidual median versus E282direct: current-fit lawful W07OOF residual target instead of physical Time target. Thresholds/memory/splits all rebuilt; same deployment parent required only in residual readout. Origin contrast, not independent world."
+  ],
+  "objective": "31 quantile-derived current-fit thresholds, interval-weighted binary cumulative squared split risk. Four arms use32 max trees,.8 sampling without replacement,minleaf12 and random sqrt feature subset. Inner physicalTimeMAE chooses prefix0..32; no hyperparameter grid. Query targets never choose prefix. Median readout matches empirical L1 optimum but does not guarantee competition gain.",
+  "scope": "Only current-fit labels and inputs define thresholds, category levels, moments, splits, sampled leaf membership and empirical response bank. All21 numeric fields plus nominalspout; no fictitious sequence, external data/weights or official receipts. Training bank readout removes each fit row own label but split structure still saw labels: not honest/OOB-independent fit accuracy. Fullfit empirical memory kept local in model.pt, never published.",
+  "source_inspiration": "https://www.jmlr.org/papers/v7/meinshausen06a.html and https://jmlr.org/papers/volume7/meinshausen06a/meinshausen06a.pdf, primary QRF source read. Borrowed fit-leaf empirical distribution weights. Added discretizedCDF split criterion/sampling/inner prefix are custom; no paper exact replication, consistency proof or uncertainty coverage claim.",
+  "tests_passed": 7,
+  "tests_sha256": "2eaa214a4c7aed46e25d6c8432d3122727ffc23fbb2fa33834733b3f278fa90a",
+  "resource": "1.1GB admission plus observedRSS/5GB reserve, everyworker1thread. Existing daemon, no foreign files/process/Git actions.",
+  "status": "tested frozen; dispatch after publication; actual predictive effects unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "code_designed_by_Codex": true
+}
