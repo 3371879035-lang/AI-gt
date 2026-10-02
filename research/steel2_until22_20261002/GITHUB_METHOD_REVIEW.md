@@ -25,3 +25,8 @@ Read the primary [CatBoost paper](https://arxiv.org/abs/1706.09516) and [officia
 ## Feedback: native boost to convex expert output learning
 
 REVIEW_29 binds fifteen native outcomes; none establishes W07 gains. No tree-budget extension. The new custom mechanism keeps current-fit expert hidden bases and solves separate anchored physical LAD heads with convex ADMM. Same-basis ridge and frozen subset controls distinguish risk and representation; mean uses identical learned heads. This is Codex-authored, with no downloaded implementation/data/weights. Seven engineering contracts pass; predictive benefit remains unknown. Finite-budget convergence must be reported; supervised current-fit features are not label-independent. Not full Dream-RSI/RRSI or PC.
+
+
+## Sparse expert support learning after incomplete quadratic LAD solves
+
+REVIEW_30 preserves all finite-budget outcomes. Quadratic LAD objectives moved, but none of its234 executed head-stage calls met its convergence criterion; mean controls repeat identical heads. A mathematical family cannot be rejected as fully optimized from that evidence. The new custom sparse coefficient readout changes the objective to L1 support selection, using already-installed native SciPy HiGHS LP certificates. Dense absolute-risk, prediction-only, OOF and raw Time controls separate learning origins. It is not an exact solver for the old quadratic objective, not downloaded weights/data and not a full autonomous paper system. Seven engineering contracts pass; actual accuracy remains unknown.

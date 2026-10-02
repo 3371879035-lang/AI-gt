@@ -21,6 +21,7 @@ def collect():
     transport_copy=ROOT/'git_transport_source.py'
     if not transport_copy.exists():transport_copy.write_bytes(source.read_bytes())
     paths.append(transport_copy)
+    paths.extend(ROOT.glob("CONTROLLER_RECOVERY_*.json"))
     for name in ('RESEARCH_PLAN.md','NEXT_PROPOSAL.md','SUPERVISOR.txt','SETTINGS.json','HISTORY_REVIEW.json','REVIEW_01.json','REVIEW_02.json','REVIEW_03.json','REVIEW_04.json','REVIEW_05.json','REVIEW_06.json','REVIEW_07.json','REVIEW_08.json','REVIEW_09.json','REVIEW_09_CLARIFICATION.json','REVIEW_10.json','REVIEW_11.json','REVIEW_12.json','REVIEW_13A.json','REVIEW_13B.json','REVIEW_14A.json','REVIEW_14B.json',
                  'REVIEW_14C.json','REVIEW_15A.json','REVIEW_15B.json','REVIEW_15C.json','REVIEW_15D.json','REVIEW_15E.json','REVIEW_16A.json','REVIEW_16B.json','REVIEW_16C.json','REVIEW_16D.json','EXPERT_KERNEL_RESOURCE_SMOKE.json','EXPERT_ADMISSION_UPDATE.json','JOINT_GP_RESOURCE_SMOKE.json','LOCAL_RESULTS_SUMMARY.json','BATCH_01_PROPOSAL.json','BATCH_02_PROPOSAL.json','BATCH_03_PROPOSAL.json',
                  'BATCH_04_PROPOSAL.json','BATCH_05_PROPOSAL.json','BATCH_06_PROPOSAL.json','BATCH_07_PROPOSAL.json','BATCH_08_PROPOSAL.json','BATCH_09_PROPOSAL.json','BATCH_10_PROPOSAL.json','BATCH_11_PROPOSAL.json','BATCH_12_PROPOSAL.json','BATCH_13_PROPOSAL.json','BATCH_14_PROPOSAL.json','BATCH_15_PROPOSAL.json','BATCH_16_PROPOSAL.json','BATCH_17_PROPOSAL.json','ENCODER_FREEZE_CLARIFICATION.json','POLICY_STATE.json','CURRENT_STATE.md','TEST_REPORT.json','INPUT_AUDIT.json'):
@@ -36,7 +37,8 @@ def collect():
                  'BATCH_27_PROPOSAL.json','BATCH_27_DISPATCH.json','RANKED_SOURCE_DERIVATION.json','GITHUB_METHOD_REVIEW.md',
                  'REVIEW_27.json','BATCH_28_PROPOSAL.json','BATCH_28_DISPATCH.json',
                  'REVIEW_28_PUBLIC.json','BATCH_29_PROPOSAL.json','BATCH_29_DISPATCH.json',
-                 'REVIEW_29.json','BATCH_30_PROPOSAL.json','BATCH_30_DISPATCH.json'):
+                 'REVIEW_29.json','BATCH_30_PROPOSAL.json','BATCH_30_DISPATCH.json',
+                 'REVIEW_30.json','BATCH_31_PROPOSAL.json','BATCH_31_DISPATCH.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
     for path in sorted(set(paths)):

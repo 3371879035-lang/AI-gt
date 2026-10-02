@@ -1,11 +1,13 @@
-# Batch30: change output learning while keeping lawful expert bases
+# Batch31: sparse support selection with certified absolute-risk fitting
 
-REVIEW_29.json reads all fifteen completed native Ordered/Plain/risk/OOF outcomes: none beats the matched local W07 parent. Ordered Iron loses .259/.285/.246 points; Time also loses. No tree depth/rate/iteration/seed continuation.
+REVIEW_30.json binds all fifteen completed convex-head outcomes and exact controls. Member quadratic LAD remains below full W07 on three folds. Thirteen-expert subset gains are not W07 gains. All executed LAD head solves reached the fixed cap without their declared convergence criterion; identical mean controls repeat heads, rather than create independent evidence. The old quadratic optimum remains unresolved.
 
-warm_convex_readout.py fits separate anchored physical LAD correction heads on thirteen lawful current-fit W07 expert hidden/median bases. All encoder parameters stay frozen. The current fit alone defines normalization, target scale and convex objectives. ADMM records actual objective, primal/dual/stationarity residuals and finite-budget convergence. Selection labels do not choose solver iterations or penalties; each outer fit rebuilds its own representation and heads.
+sparse_expert_readout.py now changes coefficient learning to sparse L1 support selection and solves physical absolute-risk heads with the existing native SciPy HiGHS implementation. Optimal status, objective equality, primal feasibility, duality gap, stationarity and complementarity must pass. This is a new linear objective, not an exact repair of the previous quadratic objective or an ADMM iteration grid.
 
-Controls are identical-basis squared risk, exact frozen thirteen-expert median subset, the same LAD heads aggregated by mean, and lawful OOF parent residual origin. The thirteen-expert subset is not the full nineteen-member W07 parent; improvements must be reported against each separately. In-fit supervised representations may overfit.
+Five three-fold arms compare sparse hidden bases, identical bases without L1 penalty, prediction-only bases, lawful OOF residual origin and an independent raw Time schema. All transformations/checkpoints/targets are current-fit only and rebuilt for outer refit. Inner selection labels deliberately do not optimize or choose LP settings. Iron remains exactly the lawful parent. Optimality is engineering evidence, not predictive benefit.
 
-Seven substantive engineering contracts pass, cumulative217. Source snapshot cb27c0a9cd4ca57e1569 independently freezes fifteen jobs. Publication precedes dispatch once to the existing verified owned daemon; scientific effects remain unknown. Read all head optimization traces and exact same-fold controls on completion. Attention and joint-PC opportunities remain under changed learning mechanisms.
+Seven focused tests pass, cumulative224. Snapshot b5a267ef8a3c4694e15a is frozen for fifteen tasks; publication precedes single dispatch to the existing owned controller. Predictive effects are unknown. Estimated1.8GB per worker plus observed admission,5GB reserve and CPU headroom.
 
-Prefix replay uses184/185 known nodes; protected-new and stall policies tie. This is finite scheduling evidence, not a full paper simulator or independent world. Official scores stay archive-only; other AI files/processes/Git remain untouched.
+The controller was restored once after PID16676 disappeared with every training result already complete; exact identity and dated empty logs were checked. Cause is unknown. Current PID2228 is verified; no other AI was signalled or modified, and no training was duplicated.
+
+Finite policy replay uses192/192 already observed nodes and selects stall_escape with a small serial proxy difference. No independent-world or full Dream-RSI/RRSI claim; official scores remain archive-only. Future Attention/PC must change a real learning mechanism, not retry failed seeds/K settings.
