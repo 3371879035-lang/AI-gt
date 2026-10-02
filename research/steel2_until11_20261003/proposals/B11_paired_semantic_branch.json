@@ -1,0 +1,54 @@
+{
+  "batch": "B11_paired_semantic_branch",
+  "created_at": "2026-10-02T20:30:07.860174+00:00",
+  "source_hash": "5d9e629736162f45755827a2ee55dd701c7fa7dc82290b62347144d665251225",
+  "candidates": [
+    {
+      "experiment_id": "PAIR_H0_FrozenW07",
+      "module": "paired_decoder.py",
+      "config": {
+        "arm": "frozen"
+      },
+      "family": "semantic_branch_supervision_boundary",
+      "requires_warm_experts": true,
+      "exact_control": null,
+      "research_parent": "FULL_G2_CrossCovariance",
+      "order": 1000,
+      "estimated_seconds": 180,
+      "causal_change": "Same raw22/log19 design and798 parameters; original19 branch-log shifts with actual baseline; in-fit versus row-excluding OOF supervised components, same full-current-fit serving. Joint teacher-size/self-inclusion boundary, not hidden-neuron alignment or generic new19 OOF gating."
+    },
+    {
+      "experiment_id": "PAIR_H1_InFitBranch",
+      "module": "paired_decoder.py",
+      "config": {
+        "arm": "in_fit"
+      },
+      "family": "semantic_branch_supervision_boundary",
+      "requires_warm_experts": true,
+      "exact_control": "PAIR_H0_FrozenW07",
+      "research_parent": "FULL_G2_CrossCovariance",
+      "order": 1001,
+      "estimated_seconds": 180,
+      "causal_change": "Same raw22/log19 design and798 parameters; original19 branch-log shifts with actual baseline; in-fit versus row-excluding OOF supervised components, same full-current-fit serving. Joint teacher-size/self-inclusion boundary, not hidden-neuron alignment or generic new19 OOF gating."
+    },
+    {
+      "experiment_id": "PAIR_H2_OOFBranch",
+      "module": "paired_decoder.py",
+      "config": {
+        "arm": "oof"
+      },
+      "family": "semantic_branch_supervision_boundary",
+      "requires_warm_experts": true,
+      "exact_control": "PAIR_H1_InFitBranch",
+      "research_parent": "FULL_G2_CrossCovariance",
+      "order": 1002,
+      "estimated_seconds": 180,
+      "causal_change": "Same raw22/log19 design and798 parameters; original19 branch-log shifts with actual baseline; in-fit versus row-excluding OOF supervised components, same full-current-fit serving. Joint teacher-size/self-inclusion boundary, not hidden-neuron alignment or generic new19 OOF gating."
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

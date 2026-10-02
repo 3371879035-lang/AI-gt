@@ -44,7 +44,7 @@ def main(prefix):
             ('epochs','auxiliary_epochs','auxiliary_ready','auxiliary_enabled')}
         slim['diagnostics']=row['diagnostics']
         slim['representative_curves']=row['representative_curves']
-        if prefix=='FULL_':
+        if prefix in ('FULL_','PAIR_'):
             compact={}
             for stage,parts in slim['representative_curves'].items():
                 compact[stage]={}
@@ -59,4 +59,4 @@ def main(prefix):
     if isolation:print(json.dumps(dict(isolation=isolation)))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('prefix',choices=['EXP_','INNOV_','FULL_']);main(p.parse_args().prefix)
+    p=argparse.ArgumentParser();p.add_argument('prefix',choices=['EXP_','INNOV_','FULL_','PAIR_']);main(p.parse_args().prefix)

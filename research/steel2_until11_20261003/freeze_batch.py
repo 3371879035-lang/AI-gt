@@ -66,7 +66,40 @@ def freeze(candidates, files, batch, stage='pilot'):
     print(json.dumps(dict(batch=batch,source_hash=digest,jobs=jobs,new_jobs=new_jobs),ensure_ascii=False))
 
 def main(batch):
-    if batch=='full19_covariance':
+    if batch=='paired_branch':
+        d=ROOT/'line_parent_audit/honest_information/paired_branch'
+        r=json.loads((d/'PAIRED_CAUSAL_ENGINEERING_REPORT.json').read_text('utf-8'))
+        assert r['status']=='PAIRED_CAUSAL_ENGINEERING_PASS_NOT_FROZEN_OR_FORMALLY_QUEUED'
+        for name,h in r['source_hashes'].items():assert sha(d/name)==h
+        assert sha(d/'worker_template.py')==sha(ROOT/'worker_template.py')
+        assert len(r['smokes'])==6 and all(s['cold_bitwise_equal'] for s in r['smokes'])
+        assert {(s['fold'],s['arm']) for s in r['smokes']}=={(f,a) for f in ('dev0','dev1') for a in ('frozen','in_fit','oof')}
+        assert set(r['negative_scope_tests'])=={'overlap','fit_order','query_order'}
+        assert {'reject_changed_source_hash','reject_changed_path_hash'}<=set(r['integrity_rejection_tests'])
+        assert sha(r['teacher_trace_proof_path'])==r['teacher_trace_proof_sha256']
+        for entry in r['history_source_hashes']:assert sha(entry['path'])==entry['sha256']
+        components=json.loads((d/'component_hashes.json').read_text('utf-8'))
+        assert len(components)==4 and components==r['component_hashes']
+        for name,h in components.items():assert sha(d/name)==h
+        for s in r['smokes']:
+            assert not s['curves']['outer_labels_used_for_selection']
+            if s['arm']=='frozen':assert abs(s['bounded_local_delta_only'])<1e-8 and s['epochs']==0
+            for stage in ('selection','refit'):
+                assert s['curves'][stage][0]['epoch']==0
+                for row in s['curves'][stage][1:]:
+                    u=row['update'];assert u['raw_fit_after']<=u['raw_fit_before']+1e-13
+        arms=[('PAIR_H0_FrozenW07','frozen'),('PAIR_H1_InFitBranch','in_fit'),('PAIR_H2_OOFBranch','oof')]
+        candidates=[dict(experiment_id=eid,module='paired_decoder.py',config=dict(arm=arm),
+            family='semantic_branch_supervision_boundary',requires_warm_experts=True,
+            exact_control=None if i==0 else arms[i-1][0],research_parent='FULL_G2_CrossCovariance',
+            order=1000+i,estimated_seconds=180,
+            causal_change='Same raw22/log19 design and798 parameters; original19 branch-log shifts with actual baseline; in-fit versus row-excluding OOF supervised components, same full-current-fit serving. Joint teacher-size/self-inclusion boundary, not hidden-neuron alignment or generic new19 OOF gating.') for i,(eid,arm) in enumerate(arms)]
+        names=('paired_decoder.py','full19_decoder.py','common_exp_decoder.py','fit_metric_update.py',
+               'model_common.py','bindings.json','component_hashes.json')
+        files={n:d/n for n in names}
+        files.update({n:d/n for n in components})
+        freeze(candidates,files,'B11_paired_semantic_branch','structural_child')
+    elif batch=='full19_covariance':
         d=ROOT/'line_parent_audit/full19';r=json.loads((d/'FULL19_ENGINEERING_REPORT.json').read_text('utf-8'))
         assert r['status']=='ENGINEERING_PASS_PENDING_ROOT_REVIEW_NOT_FORMAL_QUEUE'
         for name,h in r['source_hashes'].items():assert sha(d/name)==h
@@ -210,4 +243,4 @@ def main(batch):
             'B09_warm_hidden_innovation_supervision','structural_child')
     else:raise ValueError(batch)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function','common_decoder','clamped_rate','common_exp','hidden_innovation','full19_covariance']);main(p.parse_args().batch)
+    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function','common_decoder','clamped_rate','common_exp','hidden_innovation','full19_covariance','paired_branch']);main(p.parse_args().batch)

@@ -21,6 +21,13 @@ def collect():
     for name in ('FULL19_ENGINEERING_REPORT.json','TRAINED_COLD_LOAD_TEST.json','FIT_METRIC_TEST_REPORT.json'):
         p=full19/name
         if p.is_file():paths.append(p)
+    paired=ROOT/'line_parent_audit/honest_information/paired_branch'
+    # Reviewed B11 source and aggregate engineering evidence only. Component
+    # NPZs contain fit targets/functions and deliberately remain local.
+    paths+=list(paired.glob('*.py'))
+    for name in ('PAIRED_CAUSAL_ENGINEERING_REPORT.json','component_hashes.json'):
+        p=paired/name
+        if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
                  'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):
