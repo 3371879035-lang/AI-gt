@@ -1,0 +1,85 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_R_direct_disjoint_estimate_dev0",
+    "inner_R_direct_self_estimate_dev0",
+    "inner_R_dual_disjoint_estimate_dev0",
+    "inner_R_dual_disjoint_estimate_pc_dev0",
+    "inner_R_dual_self_estimate_dev0",
+    "inner_R_time_disjoint_estimate_dev0",
+    "inner_R_time_self_estimate_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0",
+    "inner_W_direct_deleted_risk_dev0",
+    "inner_W_time_deleted_risk_dev0"
+  ],
+  "posterior": [
+    -0.06445513152495701,
+    -0.0644551315249539,
+    -2.485551104970514,
+    0.2524215717132856,
+    0.2726161339028617,
+    -0.12869610683837338,
+    -0.13876798070306692,
+    0.05068879416649595,
+    -0.06445513152497426
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "self_and_disjoint_same_source_representation_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "R_time_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "expected": -0.029023009398170527,
+      "uncertainty": 0.37804732520897,
+      "ucb": 0.34902431581079946
+    },
+    {
+      "config": {
+        "id": "R_direct_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "expected": -2.7669956860819704,
+      "uncertainty": 0.3864545775545952,
+      "ucb": -2.380541108527375
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "R_time_disjoint_estimate_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "whole_support"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "whole_support"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "whole_support"
+  },
+  {
+    "id": "A_time_alternating_thinking",
+    "method": "axial_context",
+    "origin": "time",
+    "mechanism": "alternating_thinking",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "whole_support"
+  },
+  {
+    "id": "A_direct_alternating_thinking",
+    "method": "axial_context",
+    "origin": "direct",
+    "mechanism": "alternating_thinking",
+    "max_steps": 320,
+    "checkpoints": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "context_size": 96,
+    "query_batch": 32,
+    "evaluation_panels": 2,
+    "line": "whole_support"
+  },
+  {
+    "id": "W_time_fixed_features",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "time",
+    "mechanism": "fixed_features",
+    "max_steps": 1,
+    "checkpoints": [
+      0,
+      1
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_time_fit_risk",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "time",
+    "mechanism": "fit_risk",
+    "max_steps": 400,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_time_deleted_risk",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "time",
+    "mechanism": "deleted_risk",
+    "max_steps": 400,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_time_deleted_risk_pc",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "time",
+    "mechanism": "deleted_risk_pc",
+    "max_steps": 400,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_dual_fixed_features",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "dual",
+    "mechanism": "fixed_features",
+    "max_steps": 1,
+    "checkpoints": [
+      0,
+      1
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_dual_fit_risk",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "dual",
+    "mechanism": "fit_risk",
+    "max_steps": 400,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_dual_deleted_risk",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "dual",
+    "mechanism": "deleted_risk",
+    "max_steps": 400,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_dual_deleted_risk_pc",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "dual",
+    "mechanism": "deleted_risk_pc",
+    "max_steps": 400,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_direct_fixed_features",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "direct",
+    "mechanism": "fixed_features",
+    "max_steps": 1,
+    "checkpoints": [
+      0,
+      1
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_direct_fit_risk",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "direct",
+    "mechanism": "fit_risk",
+    "max_steps": 400,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_direct_deleted_risk",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "direct",
+    "mechanism": "deleted_risk",
+    "max_steps": 400,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  },
+  {
+    "id": "W_direct_deleted_risk_pc",
+    "method": "whole_support",
+    "line": "whole_support",
+    "origin": "direct",
+    "mechanism": "deleted_risk_pc",
+    "max_steps": 400,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ridge": 0.01,
+    "auxiliary_weight": 0.01
+  }
+]

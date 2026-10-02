@@ -1,0 +1,105 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_R_direct_disjoint_estimate_dev1",
+    "inner_R_direct_self_estimate_dev1",
+    "inner_R_dual_disjoint_estimate_dev1",
+    "inner_R_dual_self_estimate_dev1",
+    "inner_R_time_disjoint_estimate_dev1",
+    "inner_R_time_self_estimate_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1",
+    "inner_W_direct_deleted_risk_dev1",
+    "inner_W_time_deleted_risk_dev1"
+  ],
+  "posterior": [
+    -0.06969437903168625,
+    -0.06969437903167626,
+    -2.6095134642580047,
+    0.2513730218259915,
+    0.26609240299173653,
+    -0.13849045492030532,
+    -0.07634969934865718,
+    0.0,
+    -0.06969437903167633
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "self_and_disjoint_same_source_representation_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "R_dual_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "expected": -0.019340433451959488,
+      "uncertainty": 1.026233425883541,
+      "ucb": 1.0068929924315815
+    },
+    {
+      "config": {
+        "id": "R_time_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "expected": -0.03405981461770449,
+      "uncertainty": 1.0249147160532839,
+      "ucb": 0.9908549014355794
+    },
+    {
+      "config": {
+        "id": "R_direct_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "expected": -2.894946300701701,
+      "uncertainty": 1.0262334258835413,
+      "ucb": -1.8687128748181596
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "R_dual_disjoint_estimate_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

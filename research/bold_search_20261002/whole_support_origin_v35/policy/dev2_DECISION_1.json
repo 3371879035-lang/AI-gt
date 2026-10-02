@@ -1,0 +1,118 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_A_direct_alternating_thinking_dev2",
+    "inner_A_time_alternating_thinking_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2",
+    "inner_W_direct_deleted_risk_dev2",
+    "inner_W_direct_fit_risk_dev2",
+    "inner_W_direct_fixed_features_dev2",
+    "inner_W_dual_deleted_risk_dev2",
+    "inner_W_dual_fit_risk_dev2",
+    "inner_W_dual_fixed_features_dev2",
+    "inner_W_time_deleted_risk_dev2",
+    "inner_W_time_fit_risk_dev2",
+    "inner_W_time_fixed_features_dev2"
+  ],
+  "posterior": [
+    -0.079624398069492,
+    -0.07962439806946771,
+    -2.9779531470626877,
+    0.25317344960857163,
+    0.2564233573005327,
+    -0.3173091650724761,
+    0.11060072262862788,
+    0.11663201444759468,
+    0.0,
+    -0.07962439806948159
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "W_dual_deleted_risk_pc",
+        "method": "whole_support",
+        "line": "whole_support",
+        "origin": "dual",
+        "mechanism": "deleted_risk_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "expected": 0.1341821775396861,
+      "uncertainty": 1.0238105001020184,
+      "ucb": 1.1579926776417044
+    },
+    {
+      "config": {
+        "id": "W_time_deleted_risk_pc",
+        "method": "whole_support",
+        "line": "whole_support",
+        "origin": "time",
+        "mechanism": "deleted_risk_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "expected": 0.13093226984772505,
+      "uncertainty": 1.0229898545196028,
+      "ucb": 1.1539221243673279
+    },
+    {
+      "config": {
+        "id": "W_direct_deleted_risk_pc",
+        "method": "whole_support",
+        "line": "whole_support",
+        "origin": "direct",
+        "mechanism": "deleted_risk_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -3.1001943268235346,
+      "uncertainty": 1.0238105001020184,
+      "ucb": -2.076383826721516
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "W_dual_deleted_risk_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

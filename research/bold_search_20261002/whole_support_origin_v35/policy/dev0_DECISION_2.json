@@ -1,0 +1,95 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_A_direct_alternating_thinking_dev0",
+    "inner_A_time_alternating_thinking_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0",
+    "inner_W_direct_deleted_risk_dev0",
+    "inner_W_direct_fit_risk_dev0",
+    "inner_W_direct_fixed_features_dev0",
+    "inner_W_dual_deleted_risk_dev0",
+    "inner_W_dual_deleted_risk_pc_dev0",
+    "inner_W_dual_fit_risk_dev0",
+    "inner_W_dual_fixed_features_dev0",
+    "inner_W_time_deleted_risk_dev0",
+    "inner_W_time_fit_risk_dev0",
+    "inner_W_time_fixed_features_dev0"
+  ],
+  "posterior": [
+    -0.06586689975478746,
+    -0.06586689975478749,
+    -2.6466551175125916,
+    0.31050892107040867,
+    0.3318679819631313,
+    -0.5580727793048139,
+    -0.012596146818263612,
+    -0.021462468264649294,
+    -0.10596762020550603,
+    -0.06586689975481563
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_dynamic_label_difference_and_input_only_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "W_time_deleted_risk_pc",
+        "method": "whole_support",
+        "line": "whole_support",
+        "origin": "time",
+        "mechanism": "deleted_risk_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -0.014521866664137226,
+      "uncertainty": 0.36256605619375554,
+      "ucb": 0.3480441895296183
+    },
+    {
+      "config": {
+        "id": "W_direct_deleted_risk_pc",
+        "method": "whole_support",
+        "line": "whole_support",
+        "origin": "direct",
+        "mechanism": "deleted_risk_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -2.971685905247138,
+      "uncertainty": 0.3678376401693348,
+      "ucb": -2.6038482650778034
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "W_time_deleted_risk_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
