@@ -1,0 +1,74 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_E_cubic_dev0",
+    "inner_E_piecewise_dev0",
+    "inner_E_shared_dev0",
+    "inner_F_full_delta_dev0",
+    "inner_J_affine_dev0",
+    "inner_N_continue_dev0",
+    "inner_N_field_expand_dev0",
+    "inner_N_hidden_block_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.0011150299675307725,
+    -0.0011150299675308116,
+    0.0020461367263053818,
+    0.0020843001617628855,
+    -0.0002529473593709377,
+    0.0022748648650318696,
+    0.0003122605467586712,
+    0.000871474194457097,
+    -0.0004760972669142861,
+    -0.00036842650817311105,
+    -0.0008223527828618354,
+    0.0009719699505940963,
+    -0.001115029967530791
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_same_start_continuation_and_field_expansion_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "J_cubic",
+        "method": "correction_risk",
+        "kind": "continue",
+        "parameter_class": "cubic",
+        "risk_weight": 1.0,
+        "max_steps": 16,
+        "line": "correction_risk"
+      },
+      "expected": -0.0016673796844601043,
+      "uncertainty": 0.3023994380760657,
+      "ucb": 0.30073205839160555
+    },
+    {
+      "config": {
+        "id": "J_shared",
+        "method": "correction_risk",
+        "kind": "continue",
+        "parameter_class": "shared",
+        "risk_weight": 1.0,
+        "max_steps": 16,
+        "line": "correction_risk"
+      },
+      "expected": -0.0021213059591488285,
+      "uncertainty": 0.3023994380760656,
+      "ucb": 0.3002781321169168
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "J_cubic"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 2,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
