@@ -1,0 +1,74 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_F_direct_uniform_dev0",
+    "inner_F_time_shared_dev0",
+    "inner_F_time_uniform_dev0",
+    "inner_R_direct_uniform_dev0",
+    "inner_R_time_last_dev0",
+    "inner_R_time_uniform_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.005766565323336779,
+    -0.005766565323335472,
+    -0.3313910169411022,
+    0.21710651199754658,
+    -0.05064101445675628,
+    -0.0636434904867989,
+    -0.11428450494355571,
+    -0.06812834240610019,
+    -0.04615616253745629,
+    0.00919366357208806,
+    0.02111555787365555
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "rank_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "R_time_shared",
+        "origin": "residual",
+        "decoder": "mean",
+        "fields": "shared_after_burn",
+        "coordinates": "FIT_rank",
+        "line": "rank_geometry"
+      },
+      "expected": 0.015607257286761593,
+      "uncertainty": 0.4069099347788356,
+      "ucb": 0.4225171920655972
+    },
+    {
+      "config": {
+        "method": "rank_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "R_direct_shared",
+        "origin": "direct",
+        "decoder": "mean",
+        "fields": "shared_after_burn",
+        "coordinates": "FIT_rank",
+        "line": "rank_geometry"
+      },
+      "expected": -0.5328902716518871,
+      "uncertainty": 0.5046835181560699,
+      "ucb": -0.02820675349581714
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "R_time_shared"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

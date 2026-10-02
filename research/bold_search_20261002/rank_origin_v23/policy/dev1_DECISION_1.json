@@ -1,0 +1,89 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_F_direct_uniform_dev1",
+    "inner_F_time_shared_dev1",
+    "inner_F_time_uniform_dev1",
+    "inner_R_direct_uniform_dev1",
+    "inner_R_time_uniform_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.004293640851304954,
+    -0.0042936408513074035,
+    -0.2993753111558108,
+    0.2059616065261276,
+    -0.09341370462967903,
+    0.0,
+    -0.093413704629678,
+    -0.07760035315847194,
+    -0.015813351471206386,
+    0.0032472467522535182,
+    0.09823383728055558
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "rank_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "R_time_last",
+        "origin": "residual",
+        "decoder": "last",
+        "fields": "shared_after_burn",
+        "coordinates": "FIT_rank",
+        "line": "rank_geometry"
+      },
+      "expected": 0.18638110600318644,
+      "uncertainty": 1.3585410694965092,
+      "ucb": 1.5449221754996956
+    },
+    {
+      "config": {
+        "method": "rank_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "R_time_shared",
+        "origin": "residual",
+        "decoder": "mean",
+        "fields": "shared_after_burn",
+        "coordinates": "FIT_rank",
+        "line": "rank_geometry"
+      },
+      "expected": 0.09296740137350741,
+      "uncertainty": 0.425406716874918,
+      "ucb": 0.5183741182484254
+    },
+    {
+      "config": {
+        "method": "rank_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "R_direct_shared",
+        "origin": "direct",
+        "decoder": "mean",
+        "fields": "shared_after_burn",
+        "coordinates": "FIT_rank",
+        "line": "rank_geometry"
+      },
+      "expected": -0.412369516308431,
+      "uncertainty": 0.5179322113953894,
+      "ucb": 0.10556269508695837
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "R_time_last"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

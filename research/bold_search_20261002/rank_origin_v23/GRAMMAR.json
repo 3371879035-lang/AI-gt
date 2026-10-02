@@ -1,0 +1,108 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "rank_geometry"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "rank_geometry"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "rank_geometry"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_time_uniform",
+    "origin": "residual",
+    "decoder": "mean",
+    "fields": "uniform",
+    "line": "rank_geometry"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_time_shared",
+    "origin": "residual",
+    "decoder": "mean",
+    "fields": "shared_after_burn",
+    "line": "rank_geometry"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_direct_uniform",
+    "origin": "direct",
+    "decoder": "mean",
+    "fields": "uniform",
+    "line": "rank_geometry"
+  },
+  {
+    "method": "rank_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "R_time_uniform",
+    "origin": "residual",
+    "decoder": "mean",
+    "fields": "uniform",
+    "coordinates": "FIT_rank",
+    "line": "rank_geometry"
+  },
+  {
+    "method": "rank_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "R_time_shared",
+    "origin": "residual",
+    "decoder": "mean",
+    "fields": "shared_after_burn",
+    "coordinates": "FIT_rank",
+    "line": "rank_geometry"
+  },
+  {
+    "method": "rank_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "R_time_last",
+    "origin": "residual",
+    "decoder": "last",
+    "fields": "shared_after_burn",
+    "coordinates": "FIT_rank",
+    "line": "rank_geometry"
+  },
+  {
+    "method": "rank_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "R_direct_uniform",
+    "origin": "direct",
+    "decoder": "mean",
+    "fields": "uniform",
+    "coordinates": "FIT_rank",
+    "line": "rank_geometry"
+  },
+  {
+    "method": "rank_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "R_direct_shared",
+    "origin": "direct",
+    "decoder": "mean",
+    "fields": "shared_after_burn",
+    "coordinates": "FIT_rank",
+    "line": "rank_geometry"
+  }
+]
