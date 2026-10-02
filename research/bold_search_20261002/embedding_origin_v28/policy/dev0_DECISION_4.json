@@ -1,0 +1,72 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_E_direct_affine_mlp_dev0",
+    "inner_E_direct_fixed_periodic_mlp_dev0",
+    "inner_E_direct_learned_periodic_attention_pc_dev0",
+    "inner_E_direct_learned_periodic_mlp_dev0",
+    "inner_E_time_affine_mlp_dev0",
+    "inner_E_time_fixed_periodic_mlp_dev0",
+    "inner_E_time_learned_periodic_attention_dev0",
+    "inner_E_time_learned_periodic_attention_pc_dev0",
+    "inner_E_time_learned_periodic_mlp_dev0",
+    "inner_S_direct_uniform_dev0",
+    "inner_S_time_uniform_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.1309073392405885,
+    -0.13090733924057607,
+    -0.8913824868480968,
+    0.3882444487257953,
+    0.4378872683454719,
+    0.03816798949161942,
+    0.23434060780669538,
+    -0.2450010585181719,
+    -0.2869056391450835,
+    0.4225665987381206,
+    0.3722306988816865,
+    -0.13090733924058165
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_learned_and_affine_MLP_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "numerical_embedding"
+      },
+      "expected": -1.3366695359082312,
+      "uncertainty": 0.3130521068414857,
+      "ucb": -1.0236174290667455
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "E_direct_learned_periodic_attention"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

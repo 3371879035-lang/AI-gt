@@ -1,0 +1,118 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_E_direct_affine_mlp_dev1",
+    "inner_E_direct_fixed_periodic_mlp_dev1",
+    "inner_E_direct_learned_periodic_mlp_dev1",
+    "inner_E_time_affine_mlp_dev1",
+    "inner_E_time_fixed_periodic_mlp_dev1",
+    "inner_E_time_learned_periodic_attention_pc_dev1",
+    "inner_E_time_learned_periodic_mlp_dev1",
+    "inner_S_direct_uniform_dev1",
+    "inner_S_time_uniform_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.15663177593438798,
+    -0.15663177593437413,
+    -1.096428176996403,
+    0.4972081580235735,
+    0.19844491106647394,
+    -0.12191038553841321,
+    0.08375924336166139,
+    -0.015166060168331167,
+    -0.3109256566001389,
+    0.17545982905806487,
+    0.4425882430384685,
+    -0.15663177593437652
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_fixed_learned_and_affine_MLP_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "E_time_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "time",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "numerical_embedding"
+      },
+      "expected": -0.1998535830180426,
+      "uncertainty": 0.5150559893869169,
+      "ucb": 0.3152024063688743
+    },
+    {
+      "config": {
+        "id": "E_direct_learned_periodic_attention_pc",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "numerical_embedding"
+      },
+      "expected": -1.6180300889799542,
+      "uncertainty": 0.3693138591267167,
+      "ucb": -1.2487162298532375
+    },
+    {
+      "config": {
+        "id": "E_direct_learned_periodic_attention",
+        "method": "numerical_embedding",
+        "origin": "direct",
+        "representation": "learned_periodic",
+        "backbone": "attention",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01,
+        "line": "numerical_embedding"
+      },
+      "expected": -1.793489918038019,
+      "uncertainty": 0.5200665667787623,
+      "ucb": -1.2734233512592568
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "E_time_learned_periodic_attention"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

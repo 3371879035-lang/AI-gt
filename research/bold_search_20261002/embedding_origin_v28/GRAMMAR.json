@@ -1,0 +1,257 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "S_time_uniform",
+    "method": "sequential_attention",
+    "origin": "time",
+    "mode": "uniform",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "width": 32,
+    "decision": 16,
+    "decision_steps": 3,
+    "gamma": 1.5,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "entropy_coefficient": 0.001,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "S_direct_uniform",
+    "method": "sequential_attention",
+    "origin": "direct",
+    "mode": "uniform",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "width": 32,
+    "decision": 16,
+    "decision_steps": 3,
+    "gamma": 1.5,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "entropy_coefficient": 0.001,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_time_affine_mlp",
+    "method": "numerical_embedding",
+    "origin": "time",
+    "representation": "affine",
+    "backbone": "mlp",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_time_fixed_periodic_mlp",
+    "method": "numerical_embedding",
+    "origin": "time",
+    "representation": "fixed_periodic",
+    "backbone": "mlp",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_time_learned_periodic_mlp",
+    "method": "numerical_embedding",
+    "origin": "time",
+    "representation": "learned_periodic",
+    "backbone": "mlp",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_time_learned_periodic_attention",
+    "method": "numerical_embedding",
+    "origin": "time",
+    "representation": "learned_periodic",
+    "backbone": "attention",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_time_learned_periodic_attention_pc",
+    "method": "numerical_embedding",
+    "origin": "time",
+    "representation": "learned_periodic",
+    "backbone": "attention_pc",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_direct_affine_mlp",
+    "method": "numerical_embedding",
+    "origin": "direct",
+    "representation": "affine",
+    "backbone": "mlp",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_direct_fixed_periodic_mlp",
+    "method": "numerical_embedding",
+    "origin": "direct",
+    "representation": "fixed_periodic",
+    "backbone": "mlp",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_direct_learned_periodic_mlp",
+    "method": "numerical_embedding",
+    "origin": "direct",
+    "representation": "learned_periodic",
+    "backbone": "mlp",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_direct_learned_periodic_attention",
+    "method": "numerical_embedding",
+    "origin": "direct",
+    "representation": "learned_periodic",
+    "backbone": "attention",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  },
+  {
+    "id": "E_direct_learned_periodic_attention_pc",
+    "method": "numerical_embedding",
+    "origin": "direct",
+    "representation": "learned_periodic",
+    "backbone": "attention_pc",
+    "max_steps": 120,
+    "checkpoints": [
+      0,
+      20,
+      40,
+      80,
+      120
+    ],
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "auxiliary_weight": 0.01,
+    "line": "numerical_embedding"
+  }
+]

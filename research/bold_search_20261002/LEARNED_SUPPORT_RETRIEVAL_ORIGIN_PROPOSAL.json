@@ -1,0 +1,54 @@
+{
+  "id": "learned_support_retrieval_origin_v29",
+  "status": "proposal_only_source_checks_freeze_training_not_implemented",
+  "parent_actual_review": "D:\\AI+钢铁\\research\\bold_search_20261002\\embedding_origin_v28\\FEEDBACK_REVIEW.json",
+  "parent_actual_review_sha256": "3f53b501d226548ca2e40b9e924db675f7b63292d9a0329abd2b1651baae3915",
+  "homology": "D:\\AI+钢铁\\research\\bold_search_20261002\\LEARNED_SUPPORT_RETRIEVAL_HOMOLOGY.json",
+  "primary_sources": [
+    {
+      "title": "TabR: Tabular Deep Learning Meets Nearest Neighbors in 2023",
+      "url": "https://arxiv.org/pdf/2307.14338",
+      "inspected": "Section3.2 equations4-5, AppendixA.1 and A.3: shared-key L2 similarity, target exclusion and key-difference value adjustment."
+    },
+    {
+      "title": "Author implementation",
+      "url": "https://github.com/yandex-research/tabular-dl-tabr/blob/main/bin/tabr.py",
+      "inspected": "Lines148-175 label-free encode,235-284 neighbor search/exclusion/L2 scores/value correction. No external weights or author training configuration used."
+    }
+  ],
+  "hypothesis": "V28 only re-encodes each row and still loses stronger controls. Change the accessible FIT support: a shared label-free learned key can relocate the actual neighbor set during training, while a key-difference correction can modify label transfer. This does not establish that fixed support caused prior failures.",
+  "mechanism": {
+    "memory": "Only real current-FIT official features and targets. Shared key k(x), softmax of negative squared key distances over actual top-k FIT indices. The support search is discrete; selected similarities and values receive gradients, not the top-k index operation.",
+    "values": "Trainable target embedding plus a small function of k(query)-k(reference), then aggregate into the query state. Test label-only versus difference-corrected values with matched initial tensors and training budget.",
+    "support_control": "Dynamic learned-key top-k versus the same initial key-space neighbor indices frozen throughout training; both use current trained keys in similarities/values. Measure actual neighbor turnover and key movement. An input-only control uses the same row encoder and predictor budget.",
+    "origin": "Raw22 independent direct dual and Time residual with actual lawful row-excluded T2 FIT OOF and same-FIT query teacher. Old Iron exact. No parent channels enter the learned retrieval metric; Time parent is output offset only.",
+    "risk": "Original-unit FIT MAE normalized by FIT target means. No artificial labels, pair interpolation or external weights. Fix compact width and context size before actual FIT; no seed/width/context/epoch sweep.",
+    "label_boundary": "Keys and selected indices must not depend on target values. Every FIT training/evaluation row excludes its own memory row by actual ID. All held-out query IDs absent from the entire memory and upstream teacher FIT. Other FIT labels remain lawful training supervision; this is not the previous episode-level support-teacher honesty protocol.",
+    "FIT_metric": "Training scores must use leave-self-out inference; never include the same row label in its own context. Duplicate features do not bypass actual-ID exclusion.",
+    "preprocessing": "FIT-only continuous stats and category vocabulary; unseen category sentinel. Direct physically ignores parent NaN slots. Query grouping must not alter normalization, search, memory or predictions.",
+    "controller": "Actual strongest same-fold T2/forest and exact historical controls, own-inner feedback only. Freeze graph/config/completed checkpoint before blind outer. Do not reward outer or official scores, and do not reopen original689."
+  },
+  "required_tests": [
+    "Shared-key squared-distance values and derivatives",
+    "Index search matches dense exact top-k and changes after real learned key update",
+    "Matched initial function and exposure for fixed/dynamic support",
+    "Memory keys/search invariant to FIT label perturbation",
+    "Actual-ID self exclusion including duplicate features",
+    "No query labels or query IDs in FIT memory/teachers",
+    "Key-difference branch has real gradient/value motion",
+    "Query-group and permutation invariance with explicit tie rule",
+    "FIT-only preprocessing and unseen category",
+    "Save-load and direct parent NaN blindness",
+    "Residual zero-delta/oldIron and actual historical trajectories"
+  ],
+  "limitations": [
+    "This is a bounded TabR-inspired CPU adaptation, not author benchmark or complete TabPFN reproduction.",
+    "FIT label context can overfit even with correct self exclusion.",
+    "Finite discrete support changes do not imply differentiable top-k.",
+    "Development folds reused; policy replay and controller noise-floor limitations unchanged."
+  ],
+  "no_external_weights_or_data": true,
+  "no_new_model_training_now": true,
+  "no_new_candidate_or_submission": true,
+  "next_action": "Recheck historical learned-support homology; implement and test the exact distinction, then independently freeze a finite dynamically parallel phase. Reject a true existing same implementation rather than rename it."
+}
