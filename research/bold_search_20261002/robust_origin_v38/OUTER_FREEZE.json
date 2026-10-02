@@ -1,0 +1,1270 @@
+{
+  "selected": [
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "robust_conditional"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev0",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "robust_conditional"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "robust_conditional"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "G_time_episodic",
+      "source_job": "inner_G_time_episodic_dev0",
+      "config": {
+        "id": "G_time_episodic",
+        "method": "encoder_meta",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "G_direct_episodic",
+      "source_job": "inner_G_direct_episodic_dev0",
+      "config": {
+        "id": "G_direct_episodic",
+        "method": "encoder_meta",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_time_l2",
+      "source_job": "inner_B_time_l2_dev0",
+      "config": {
+        "id": "B_time_l2",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "l2",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_time_robust_stop_features",
+      "source_job": "inner_B_time_robust_stop_features_dev0",
+      "config": {
+        "id": "B_time_robust_stop_features",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_stop_features",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_time_robust_implicit",
+      "source_job": "inner_B_time_robust_implicit_dev0",
+      "config": {
+        "id": "B_time_robust_implicit",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_implicit",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_time_robust_implicit_pc",
+      "source_job": "inner_B_time_robust_implicit_pc_dev0",
+      "config": {
+        "id": "B_time_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_dual_l2",
+      "source_job": "inner_B_dual_l2_dev0",
+      "config": {
+        "id": "B_dual_l2",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "l2",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_dual_robust_stop_features",
+      "source_job": "inner_B_dual_robust_stop_features_dev0",
+      "config": {
+        "id": "B_dual_robust_stop_features",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_stop_features",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_dual_robust_implicit",
+      "source_job": "inner_B_dual_robust_implicit_dev0",
+      "config": {
+        "id": "B_dual_robust_implicit",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_implicit",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_dual_robust_implicit_pc",
+      "source_job": "inner_B_dual_robust_implicit_pc_dev0",
+      "config": {
+        "id": "B_dual_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_direct_l2",
+      "source_job": "inner_B_direct_l2_dev0",
+      "config": {
+        "id": "B_direct_l2",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "l2",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 80
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_direct_robust_stop_features",
+      "source_job": "inner_B_direct_robust_stop_features_dev0",
+      "config": {
+        "id": "B_direct_robust_stop_features",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_stop_features",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_direct_robust_implicit",
+      "source_job": "inner_B_direct_robust_implicit_dev0",
+      "config": {
+        "id": "B_direct_robust_implicit",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_implicit",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 80
+    },
+    {
+      "fold": "dev0",
+      "line": "robust_conditional",
+      "role": "B_direct_robust_implicit_pc",
+      "source_job": "inner_B_direct_robust_implicit_pc_dev0",
+      "config": {
+        "id": "B_direct_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 80
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "robust_conditional"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev1",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "robust_conditional"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "robust_conditional"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "G_time_episodic",
+      "source_job": "inner_G_time_episodic_dev1",
+      "config": {
+        "id": "G_time_episodic",
+        "method": "encoder_meta",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "G_direct_episodic",
+      "source_job": "inner_G_direct_episodic_dev1",
+      "config": {
+        "id": "G_direct_episodic",
+        "method": "encoder_meta",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_time_l2",
+      "source_job": "inner_B_time_l2_dev1",
+      "config": {
+        "id": "B_time_l2",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "l2",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_time_robust_stop_features",
+      "source_job": "inner_B_time_robust_stop_features_dev1",
+      "config": {
+        "id": "B_time_robust_stop_features",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_stop_features",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_time_robust_implicit",
+      "source_job": "inner_B_time_robust_implicit_dev1",
+      "config": {
+        "id": "B_time_robust_implicit",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_implicit",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_time_robust_implicit_pc",
+      "source_job": "inner_B_time_robust_implicit_pc_dev1",
+      "config": {
+        "id": "B_time_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_dual_l2",
+      "source_job": "inner_B_dual_l2_dev1",
+      "config": {
+        "id": "B_dual_l2",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "l2",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_dual_robust_stop_features",
+      "source_job": "inner_B_dual_robust_stop_features_dev1",
+      "config": {
+        "id": "B_dual_robust_stop_features",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_stop_features",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_dual_robust_implicit",
+      "source_job": "inner_B_dual_robust_implicit_dev1",
+      "config": {
+        "id": "B_dual_robust_implicit",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_implicit",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_dual_robust_implicit_pc",
+      "source_job": "inner_B_dual_robust_implicit_pc_dev1",
+      "config": {
+        "id": "B_dual_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_direct_l2",
+      "source_job": "inner_B_direct_l2_dev1",
+      "config": {
+        "id": "B_direct_l2",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "l2",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 40
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_direct_robust_stop_features",
+      "source_job": "inner_B_direct_robust_stop_features_dev1",
+      "config": {
+        "id": "B_direct_robust_stop_features",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_stop_features",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_direct_robust_implicit",
+      "source_job": "inner_B_direct_robust_implicit_dev1",
+      "config": {
+        "id": "B_direct_robust_implicit",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_implicit",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev1",
+      "line": "robust_conditional",
+      "role": "B_direct_robust_implicit_pc",
+      "source_job": "inner_B_direct_robust_implicit_pc_dev1",
+      "config": {
+        "id": "B_direct_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "winner",
+      "source_job": "inner_G_time_episodic_dev2",
+      "config": {
+        "id": "G_time_episodic",
+        "method": "encoder_meta",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "robust_conditional"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "previous_winner",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "robust_conditional"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "G_time_episodic",
+      "source_job": "inner_G_time_episodic_dev2",
+      "config": {
+        "id": "G_time_episodic",
+        "method": "encoder_meta",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "G_direct_episodic",
+      "source_job": "inner_G_direct_episodic_dev2",
+      "config": {
+        "id": "G_direct_episodic",
+        "method": "encoder_meta",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_time_l2",
+      "source_job": "inner_B_time_l2_dev2",
+      "config": {
+        "id": "B_time_l2",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "l2",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_time_robust_stop_features",
+      "source_job": "inner_B_time_robust_stop_features_dev2",
+      "config": {
+        "id": "B_time_robust_stop_features",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_stop_features",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_time_robust_implicit",
+      "source_job": "inner_B_time_robust_implicit_dev2",
+      "config": {
+        "id": "B_time_robust_implicit",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_implicit",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_time_robust_implicit_pc",
+      "source_job": "inner_B_time_robust_implicit_pc_dev2",
+      "config": {
+        "id": "B_time_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_dual_l2",
+      "source_job": "inner_B_dual_l2_dev2",
+      "config": {
+        "id": "B_dual_l2",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "l2",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_dual_robust_stop_features",
+      "source_job": "inner_B_dual_robust_stop_features_dev2",
+      "config": {
+        "id": "B_dual_robust_stop_features",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_stop_features",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_dual_robust_implicit",
+      "source_job": "inner_B_dual_robust_implicit_dev2",
+      "config": {
+        "id": "B_dual_robust_implicit",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_implicit",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_dual_robust_implicit_pc",
+      "source_job": "inner_B_dual_robust_implicit_pc_dev2",
+      "config": {
+        "id": "B_dual_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_direct_l2",
+      "source_job": "inner_B_direct_l2_dev2",
+      "config": {
+        "id": "B_direct_l2",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "l2",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 40
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_direct_robust_stop_features",
+      "source_job": "inner_B_direct_robust_stop_features_dev2",
+      "config": {
+        "id": "B_direct_robust_stop_features",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_stop_features",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_direct_robust_implicit",
+      "source_job": "inner_B_direct_robust_implicit_dev2",
+      "config": {
+        "id": "B_direct_robust_implicit",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_implicit",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 40
+    },
+    {
+      "fold": "dev2",
+      "line": "robust_conditional",
+      "role": "B_direct_robust_implicit_pc",
+      "source_job": "inner_B_direct_robust_implicit_pc_dev2",
+      "config": {
+        "id": "B_direct_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 40
+    }
+  ],
+  "source_hashes": {
+    "common.py": "5bfcba16fafb4f28e333af8dce4cf4dc6a6af94d91d26637092362248d932d67",
+    "router.py": "aecf1844569326b70dc05248ab42dd52836f870c82e7fc511615b4d14e2c0d34",
+    "worker.py": "6870029745d0f936e8657724ff1691fce180f8bcf478d75242da4a5e3c27ca6e",
+    "whole_model.py": "366075cdfa2a641cb157b737dd0c8f11e0f6639f6107c04d285b2d723ed6c038",
+    "role_model.py": "aa8d20fe541611b14b4064c21df9ed1b720b90fc0f2b2c23e16d58ec23942c90",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e",
+    "encoder_base.py": "5ced804a1a4a9d52c0c8e088110c2e317addeccbdeddc255391b73e6fbd30105",
+    "meta_model.py": "d03b1cf1a7880826c039b37cc94001cb3e193128672a5a93e8fc17a580929779",
+    "robust_model.py": "b23035adfbdd203e097653188d087c97b2e595dcf86f7895afe5edb00ecc7fe4",
+    "robust_primitive.py": "a9abd747e747306dfe44b07dad2695a7ee2637493b5f2f41b06cefed552f7b9d"
+  },
+  "graph_and_epoch_frozen_before_outer": true,
+  "outer_worker_labels_absent": true
+}

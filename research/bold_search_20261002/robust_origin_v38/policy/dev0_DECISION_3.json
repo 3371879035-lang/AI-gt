@@ -1,0 +1,72 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_B_direct_l2_dev0",
+    "inner_B_direct_robust_implicit_dev0",
+    "inner_B_direct_robust_stop_features_dev0",
+    "inner_B_dual_l2_dev0",
+    "inner_B_dual_robust_implicit_dev0",
+    "inner_B_dual_robust_implicit_pc_dev0",
+    "inner_B_dual_robust_stop_features_dev0",
+    "inner_B_time_l2_dev0",
+    "inner_B_time_robust_implicit_dev0",
+    "inner_B_time_robust_implicit_pc_dev0",
+    "inner_B_time_robust_stop_features_dev0",
+    "inner_G_direct_episodic_dev0",
+    "inner_G_time_episodic_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.09469300641378131,
+    -0.09469300641379819,
+    -2.526129058383273,
+    0.2783877487880819,
+    0.2967838528252452,
+    -0.017152243401132583,
+    -0.4007533479019873,
+    -0.06366447511028818,
+    -0.03647131491500685
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "l2_and_robust_stopped_and_implicit_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "B_direct_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -2.815650861236147,
+      "uncertainty": 0.2864040353538918,
+      "ucb": -2.529246825882255
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "B_direct_robust_implicit_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
