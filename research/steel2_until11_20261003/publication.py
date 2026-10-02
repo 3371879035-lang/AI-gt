@@ -22,7 +22,8 @@ def collect():
                     'PILOT_CAUSAL_REVIEW.json','PILOT_CAUSAL_DIAGNOSTICS.json',
                     'TABM_HISTORY_AUDIT.json','WARM_FUNCTION_COVERAGE.json',
                     'WARM_FULL_FUNCTION_REVIEW.json','LIVE_WARM_BOUNDARY_AUDIT.json',
-                    'NEXT_TEST_REPORT.json','LIVE_TRAINING_SMOKE.json'}
+                    'NEXT_TEST_REPORT.json','LIVE_TRAINING_SMOKE.json',
+                    'NEXT_PROPOSAL.md','COMPLETE_PRESSURE_FEEDBACK.json'}
     for line in ('line_history','line_mechanism'):
         for p in (ROOT/line).rglob('*'):
             if p.is_file() and p.name in approved_names:paths.append(p)

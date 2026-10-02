@@ -2033,5 +2033,1103 @@
     ],
     "official_scores_used_in_numeric_reward": false,
     "proposer": "Codex after reading actual results and curves"
+  },
+  {
+    "review_id": "warm_hidden_function_two_fold",
+    "created_at": "2026-10-02T18:17:48.017957+00:00",
+    "family": "warm_hidden_full_function",
+    "job_ids": [
+      "WARM_D0_FrozenSubsetFunction_dev0",
+      "WARM_D0_FrozenSubsetFunction_dev1",
+      "WARM_D1_JointBodyControl_dev0",
+      "WARM_D1_JointBodyControl_dev1",
+      "WARM_D2_HiddenMessages_dev0",
+      "WARM_D2_HiddenMessages_dev1",
+      "WARM_D3_DetachedIronAuxiliary_dev0",
+      "WARM_D3_DetachedIronAuxiliary_dev1",
+      "WARM_D4_JointIronSupervision_dev0",
+      "WARM_D4_JointIronSupervision_dev1"
+    ],
+    "valid_evidence": true,
+    "evidence_scope": "two reused development folds, one family-depth decision event",
+    "recipe_hash": "6b71117014aa2384826867df49131bb30720752bb649884bbdeec9412d65abd4",
+    "source_hash": "ad0ce53769c1fc82b96b2940b9ba0d6c33f8b359309f6d6a42fdd07c712de188",
+    "decision": "reject_recipe",
+    "delta_vs_matched_parent": -0.017103952643196862,
+    "seconds": 232.36673310003243,
+    "causal_diagnosis": "Hidden messages before retained median heads worsen jointly trainable-body control by 0.00020027/0.00177769 local points, and the trainable controls worsen frozen 13-subset on both reused folds. Internal selection chooses 1/5 epochs, while longer training mostly reduces fit risk without selection improvement. This source recipe is rejected; do not scan its widths, learning rates or seeds. Move to a complete common hidden decoder with original median heads absent, frozen-body and trainable-body controls. That combination is not implemented by B05 and is not a claim of algorithmic novelty.",
+    "metrics": [
+      {
+        "job_id": "WARM_D0_FrozenSubsetFunction_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.037768835101619554,
+          "score": 96.22655273588049,
+          "mae": [
+            20.316170972605804,
+            4.881204162478765
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.0341058666394705,
+          "score": 96.39629691337795,
+          "mae": [
+            20.322572586713456,
+            4.342749936711326
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.04013248307090247,
+          "score": 96.10386513584385,
+          "mae": [
+            20.111599685713596,
+            5.0576968173496155
+          ]
+        },
+        "selected_settings": {
+          "arm": "frozen_function",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": false,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D0_FrozenSubsetFunction_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03550934894880509,
+          "score": 96.35326501449985,
+          "mae": [
+            20.08632081275903,
+            4.514944019407885
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.035299496370012055,
+          "score": 96.31618636740555,
+          "mae": [
+            20.58326984681991,
+            4.531662540905563
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03751662972876677,
+          "score": 96.26099877380825,
+          "mae": [
+            19.817127129842564,
+            4.725274850551446
+          ]
+        },
+        "selected_settings": {
+          "arm": "frozen_function",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": false,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D1_JointBodyControl_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03793641379492706,
+          "score": 96.21817380121512,
+          "mae": [
+            20.316170972605804,
+            4.902861854941731
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.034169671141709636,
+          "score": 96.393106688266,
+          "mae": [
+            20.322572586713456,
+            4.350874257403421
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.04003455351023257,
+          "score": 96.10876161387735,
+          "mae": [
+            20.111599685713596,
+            5.045355242908545
+          ]
+        },
+        "selected_settings": {
+          "arm": "body_control",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D1_JointBodyControl_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03566590931317872,
+          "score": 96.34543699628117,
+          "mae": [
+            20.08632081275903,
+            4.5348503624338905
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03528205526812637,
+          "score": 96.31705842249984,
+          "mae": [
+            20.58326984681991,
+            4.529423495133947
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03752693336552067,
+          "score": 96.26048359197057,
+          "mae": [
+            19.817127129842564,
+            4.7265726087982385
+          ]
+        },
+        "selected_settings": {
+          "arm": "body_control",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 5,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D2_HiddenMessages_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03794041916634985,
+          "score": 96.21797353264398,
+          "mae": [
+            20.316170972605804,
+            4.903379504893301
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03417101903031392,
+          "score": 96.39303929383578,
+          "mae": [
+            20.322572586713456,
+            4.3510458860329715
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.040070181430159356,
+          "score": 96.106980217881,
+          "mae": [
+            20.111599685713596,
+            5.049845252084008
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_time",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D2_HiddenMessages_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03570146320816877,
+          "score": 96.34365930153167,
+          "mae": [
+            20.08632081275903,
+            4.539370970395005
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03524772850649524,
+          "score": 96.31877476058139,
+          "mae": [
+            20.58326984681991,
+            4.5250167098868195
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03756633880804995,
+          "score": 96.2585133198441,
+          "mae": [
+            19.817127129842564,
+            4.731535782406974
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_time",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 5,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D3_DetachedIronAuxiliary_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03794041916634985,
+          "score": 96.21797353264398,
+          "mae": [
+            20.316170972605804,
+            4.903379504893301
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03417101903031392,
+          "score": 96.39303929383578,
+          "mae": [
+            20.322572586713456,
+            4.3510458860329715
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.040070181430159356,
+          "score": 96.106980217881,
+          "mae": [
+            20.111599685713596,
+            5.049845252084008
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_aux_detached",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D3_DetachedIronAuxiliary_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03570146320816877,
+          "score": 96.34365930153167,
+          "mae": [
+            20.08632081275903,
+            4.539370970395005
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03524772850649524,
+          "score": 96.31877476058139,
+          "mae": [
+            20.58326984681991,
+            4.5250167098868195
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03756633880804995,
+          "score": 96.2585133198441,
+          "mae": [
+            19.817127129842564,
+            4.731535782406974
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_aux_detached",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 5,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D4_JointIronSupervision_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03839698434338241,
+          "score": 96.19514527379235,
+          "mae": [
+            20.316170972605804,
+            4.962385503796312
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03569688535176607,
+          "score": 96.31674597776318,
+          "mae": [
+            20.322572586713456,
+            4.545336678903413
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.04119880353669014,
+          "score": 96.05054911255446,
+          "mae": [
+            20.111599685713596,
+            5.192079871011185
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_joint",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D4_JointIronSupervision_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.0365055160408745,
+          "score": 96.30345665989638,
+          "mae": [
+            20.08632081275903,
+            4.641604709840539
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03652562560379418,
+          "score": 96.25487990571645,
+          "mae": [
+            20.58326984681991,
+            4.6890699968306295
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.037542058261232705,
+          "score": 96.25972734718496,
+          "mae": [
+            19.817127129842564,
+            4.728477611722062
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_joint",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      }
+    ],
+    "official_scores_used_in_numeric_reward": false,
+    "proposer": "Codex after reading actual results and curves"
+  },
+  {
+    "review_id": "warm_joint_auxiliary_two_fold",
+    "created_at": "2026-10-02T18:17:48.056441+00:00",
+    "family": "warm_hidden_full_function",
+    "job_ids": [
+      "WARM_D0_FrozenSubsetFunction_dev0",
+      "WARM_D0_FrozenSubsetFunction_dev1",
+      "WARM_D1_JointBodyControl_dev0",
+      "WARM_D1_JointBodyControl_dev1",
+      "WARM_D2_HiddenMessages_dev0",
+      "WARM_D2_HiddenMessages_dev1",
+      "WARM_D3_DetachedIronAuxiliary_dev0",
+      "WARM_D3_DetachedIronAuxiliary_dev1",
+      "WARM_D4_JointIronSupervision_dev0",
+      "WARM_D4_JointIronSupervision_dev1"
+    ],
+    "valid_evidence": true,
+    "evidence_scope": "two reused development folds, one family-depth decision event",
+    "recipe_hash": "991dbd07e4409c983adf1409736e7885a79ed4e12d41479c226f6f95de111ca3",
+    "source_hash": "ad0ce53769c1fc82b96b2940b9ba0d6c33f8b359309f6d6a42fdd07c712de188",
+    "decision": "reject_recipe",
+    "delta_vs_matched_parent": -0.04861940288665778,
+    "seconds": 232.36673310003243,
+    "causal_diagnosis": "Detached auxiliary and Time-only outputs are bitwise equal on both folds, confirming the gradient boundary at the deployed function. Joint Iron product supervision worsens detached control by 0.02282826/0.04020264 points. Auxiliary total fit risk falls about 0.197 to 0.094 but Time selection is worse; loss descent is not predictive improvement. Diagnose fit-only auxiliary gradient magnitude and direction before choosing a different supervision boundary. Iron output remains unchanged throughout, and these are 13 stored Time experts, not all19 W07.",
+    "metrics": [
+      {
+        "job_id": "WARM_D0_FrozenSubsetFunction_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.037768835101619554,
+          "score": 96.22655273588049,
+          "mae": [
+            20.316170972605804,
+            4.881204162478765
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.0341058666394705,
+          "score": 96.39629691337795,
+          "mae": [
+            20.322572586713456,
+            4.342749936711326
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.04013248307090247,
+          "score": 96.10386513584385,
+          "mae": [
+            20.111599685713596,
+            5.0576968173496155
+          ]
+        },
+        "selected_settings": {
+          "arm": "frozen_function",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": false,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D0_FrozenSubsetFunction_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03550934894880509,
+          "score": 96.35326501449985,
+          "mae": [
+            20.08632081275903,
+            4.514944019407885
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.035299496370012055,
+          "score": 96.31618636740555,
+          "mae": [
+            20.58326984681991,
+            4.531662540905563
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03751662972876677,
+          "score": 96.26099877380825,
+          "mae": [
+            19.817127129842564,
+            4.725274850551446
+          ]
+        },
+        "selected_settings": {
+          "arm": "frozen_function",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": false,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D1_JointBodyControl_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03793641379492706,
+          "score": 96.21817380121512,
+          "mae": [
+            20.316170972605804,
+            4.902861854941731
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.034169671141709636,
+          "score": 96.393106688266,
+          "mae": [
+            20.322572586713456,
+            4.350874257403421
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.04003455351023257,
+          "score": 96.10876161387735,
+          "mae": [
+            20.111599685713596,
+            5.045355242908545
+          ]
+        },
+        "selected_settings": {
+          "arm": "body_control",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D1_JointBodyControl_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03566590931317872,
+          "score": 96.34543699628117,
+          "mae": [
+            20.08632081275903,
+            4.5348503624338905
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03528205526812637,
+          "score": 96.31705842249984,
+          "mae": [
+            20.58326984681991,
+            4.529423495133947
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03752693336552067,
+          "score": 96.26048359197057,
+          "mae": [
+            19.817127129842564,
+            4.7265726087982385
+          ]
+        },
+        "selected_settings": {
+          "arm": "body_control",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 5,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D2_HiddenMessages_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03794041916634985,
+          "score": 96.21797353264398,
+          "mae": [
+            20.316170972605804,
+            4.903379504893301
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03417101903031392,
+          "score": 96.39303929383578,
+          "mae": [
+            20.322572586713456,
+            4.3510458860329715
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.040070181430159356,
+          "score": 96.106980217881,
+          "mae": [
+            20.111599685713596,
+            5.049845252084008
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_time",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D2_HiddenMessages_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03570146320816877,
+          "score": 96.34365930153167,
+          "mae": [
+            20.08632081275903,
+            4.539370970395005
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03524772850649524,
+          "score": 96.31877476058139,
+          "mae": [
+            20.58326984681991,
+            4.5250167098868195
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03756633880804995,
+          "score": 96.2585133198441,
+          "mae": [
+            19.817127129842564,
+            4.731535782406974
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_time",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 5,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D3_DetachedIronAuxiliary_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03794041916634985,
+          "score": 96.21797353264398,
+          "mae": [
+            20.316170972605804,
+            4.903379504893301
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03417101903031392,
+          "score": 96.39303929383578,
+          "mae": [
+            20.322572586713456,
+            4.3510458860329715
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.040070181430159356,
+          "score": 96.106980217881,
+          "mae": [
+            20.111599685713596,
+            5.049845252084008
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_aux_detached",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D3_DetachedIronAuxiliary_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.03570146320816877,
+          "score": 96.34365930153167,
+          "mae": [
+            20.08632081275903,
+            4.539370970395005
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03524772850649524,
+          "score": 96.31877476058139,
+          "mae": [
+            20.58326984681991,
+            4.5250167098868195
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.03756633880804995,
+          "score": 96.2585133198441,
+          "mae": [
+            19.817127129842564,
+            4.731535782406974
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_aux_detached",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 5,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D4_JointIronSupervision_dev0",
+        "local": {
+          "wmape_iron": 0.03770011018077062,
+          "wmape_time": 0.03839698434338241,
+          "score": 96.19514527379235,
+          "mae": [
+            20.316170972605804,
+            4.962385503796312
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03796819509297032,
+          "wmape_time": 0.03569688535176607,
+          "score": 96.31674597776318,
+          "mae": [
+            20.322572586713456,
+            4.545336678903413
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03779021421222057,
+          "wmape_time": 0.04119880353669014,
+          "score": 96.05054911255446,
+          "mae": [
+            20.111599685713596,
+            5.192079871011185
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_joint",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      },
+      {
+        "job_id": "WARM_D4_JointIronSupervision_dev1",
+        "local": {
+          "wmape_iron": 0.0374253507611979,
+          "wmape_time": 0.0365055160408745,
+          "score": 96.30345665989638,
+          "mae": [
+            20.08632081275903,
+            4.641604709840539
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.038376776281876836,
+          "wmape_time": 0.03652562560379418,
+          "score": 96.25487990571645,
+          "mae": [
+            20.58326984681991,
+            4.6890699968306295
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.03726339479506804,
+          "wmape_time": 0.037542058261232705,
+          "score": 96.25972734718496,
+          "mae": [
+            19.817127129842564,
+            4.728477611722062
+          ]
+        },
+        "selected_settings": {
+          "arm": "message_joint",
+          "required_expert_count": 13,
+          "max_epochs": 60,
+          "patience": 20,
+          "batch_size": 128,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0003,
+          "epochs": 1,
+          "parent_Time_used": false,
+          "parent_Iron_unchanged": true,
+          "stored_expert_count": 13,
+          "full19_W07": false,
+          "all_expert_bodies_and_median_heads_trainable": true,
+          "new_mechanism_inside_hidden_function_not_parent_delta": true,
+          "official_scores_used": false,
+          "outer_labels_used": false,
+          "target_order": [
+            "Iron",
+            "Time"
+          ]
+        }
+      }
+    ],
+    "official_scores_used_in_numeric_reward": false,
+    "proposer": "Codex after reading actual results and curves"
   }
 ]
