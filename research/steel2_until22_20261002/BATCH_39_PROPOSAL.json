@@ -1,0 +1,46 @@
+{
+  "time": "2026-10-02T10:46:59.556933+00:00",
+  "batch": 39,
+  "jobs": 10,
+  "source_hash": "1791b1cfb9c86328c0e5a965e6db72f8bca4b1265c71118854c03c9176831032",
+  "status": "tested frozen whole-field structural learning pilots; accuracy unknown",
+  "feedback_sha256": {
+    "REVIEW_38A.json": "99d7377d1908d1f22a3067be29b53058c4e2fe43c8eab6f627447dcfc84d1f14",
+    "REVIEW_38B.json": "94364ed7cfd89d7fc1bf2838719908cf29160cb7f5df9fc7633f95a438c722d9"
+  },
+  "selected_policy": "stall_escape",
+  "rationale": "Latent specialization actually changes gradients; MLP beats its task-only control slightly but W07 losses remain.65-.77point. Attention specialization collapses learning near11s ridge initialization while task-only fits4.25-4.83s. Avoid another penalty/width/unit/seed sweep. Learn actual input presence rather than shrink hidden derivatives, and remove direct encoder regularization and an ungated trend bypass.",
+  "mechanism": "All21 numerical inputs plus one nominal-spout group have22 hard-concrete gates. Whole numerical coordinates and the entire category-onehot/unknown block share a field gate. Fit draws one stochastic22-gate structural mask per minibatch, shared among its actual fit examples; sigmoid(logit(uniform)+location divided bytemperature2/3), stretched[-.1,1.1], clipped[0,1]. Learn locations jointly with a two-layer256SiLU MLP or two-blockwidth32 fieldAttention/16tanh readout. Positive Time exponential uses current-fit log-median/std, no ridge or ungated residual bypass. PhysicalTimeL1/current-fitstd plus.003 times expected number of present fields; locationlr.01,bodylr.001 and ordinarybodyweightdecay. Deterministic clippedsigmoid gate estimator at inference, not stochastic query adaptation or gate probability.",
+  "controls": [
+    "E361 learned-field MLP versus E362 sameinitialized body/location, identical fit permutations/uniformdraws and fixed stochastic gates; separates learned field mechanism from generic masking. E363 fully-open MLP also consumes identical draws, separating masking from ordinary task learning.",
+    "E364 learned-field Attention versus E365 sameinitialized fully-open Attention. Initial body and zero-taskhead exact; gate differences change inputs/objective, not capacity or label scope. No attribution penalty on body or reconstruction."
+  ],
+  "primary_sources": [
+    "https://arxiv.org/abs/1712.01312",
+    "https://arxiv.org/html/1712.01312v2",
+    "https://github.com/AMLab-Amsterdam/L0_regularization"
+  ],
+  "attribution": "Louizos/Welling/Kingma ICLR2018 hard-concrete reparameterization Eq10-13 and group sparsity idea. Independently written physical Time whole-field cost adaptation; not paper weights, benchmark datasets, full reproduction or source download/execution.",
+  "no_external_code_execution_weights_data": true,
+  "historical_difference": "Earlier empirical-Bayes ARD learns relevance of fixed polynomial bases; earlier MI ranks fields before fixed feature masking. This jointly learns global whole-field stochastic structural presence under nonlinear physical Time risk. Earlier hiddenJacobian/VIB/PC constrain latent derivatives/distribution/reconstruction, not exact field removal. Body code reuse is declared; mechanism changes input computational graph, not a pretrained model.",
+  "data_boundary": "Only actual current-fit official rows/Time labels supply loss/location/body/statistics/nominal dictionary. No synthetic rows or times created, masking is a training mechanism. Current-fit observed Iron labels do not superviseTime. Epoch0 fit log-median is its own constant predictor, never champion. Inner selectionTimeMAE only; fixed outer refit rebuilds every statistic/location/body fromscratch. ParentTime unused; deployedIron exact parent. No query targets, full deploymentteacher, officialscores, testcalibration or rowedit.",
+  "diagnostics": "Expected active-field count, actual deterministic zeros/ones, perfield locations/probabilities/estimators and sampled zero count; fit physical risk/query gap/same-recipe parent/control. Small presence count alone is not accuracy, causal feature discovery or computational speedup. NoK-step/PC evidence for this mechanism.",
+  "tests": {
+    "passed": 7,
+    "seconds": 1.338,
+    "time": "2026-10-02T10:43:33.405231+00:00",
+    "source_sha256": "41c4dc3e95a4cb9d5f2e163791a303b7ccdb8777c248cc12c8066c04c6a967b3",
+    "tests_sha256": "80def3c944c71afc66eaa8991e93dddbbd26fbc9e7f27494e306ccb8ff0518bb",
+    "scope": "Hard-concrete analytic probability versus uniform-grid empirical frequency, pathwise gradient finite differences, exact wholefield/nominal deletion and no bypass, actual gate/body/Attention learning and frozen gate controls, open estimator/log diagnostics, query/parent isolation, current-fit refit, inner labels only select checkpoint, nominal naming, zero origin, reload, finite budget/cancel. Engineering only, no accuracy.",
+    "preceding_run": "7pass4.000s before correcting open-control active-field diagnostic from20.9 to22; final corrected source7pass1.338s. Numerical learned/frozen mechanism unchanged."
+  },
+  "engineering_only": true,
+  "resource": "10 priority pilots5arms x2reusedfolds; existing verified daemon only,1.5GB futurepeak plus measuredRSS,1thread,5GB reserve/CPUheadroom; otherAI processes/files unaffected.",
+  "stop_rule": "Clear negative changes representation/learning/origin; no unchanged field-cost/temperature/mask/seed grid. Two dev partitions already repeatedly used, not independent worlds or unseen confirmation.",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "source_designed_by_Codex": true
+}
