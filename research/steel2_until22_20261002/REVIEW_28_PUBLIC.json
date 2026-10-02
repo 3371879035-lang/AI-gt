@@ -1,0 +1,2774 @@
+{
+  "time": "2026-10-02T07:09:13.275347+00:00",
+  "batch": 28,
+  "status": "COMPLETE:15of15",
+  "exact_controls": [
+    {
+      "fold": "dev0",
+      "experiment": "E314_RobustNTPLogMSE",
+      "control": "E315_RobustNTPPhysicalL1",
+      "delta": 0.3607840284423105,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.36078402844231977,
+      "mean_absolute_output_motion": [
+        0.0,
+        3.5814295036002735
+      ]
+    },
+    {
+      "fold": "dev0",
+      "experiment": "E314_RobustNTPLogMSE",
+      "control": "E316_FixedInputScaleControl",
+      "delta": 0.41814083418007897,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.4181408341800835,
+      "mean_absolute_output_motion": [
+        0.0,
+        3.5448652614939076
+      ]
+    },
+    {
+      "fold": "dev0",
+      "experiment": "E314_RobustNTPLogMSE",
+      "control": "E317_UnclippedRobustControl",
+      "delta": 0.22923410270004752,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.2292341027000499,
+      "mean_absolute_output_motion": [
+        0.0,
+        2.652140133825078
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E314_RobustNTPLogMSE",
+      "control": "E315_RobustNTPPhysicalL1",
+      "delta": -0.01084362708053277,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.010843627080539542,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.6342774265126476
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E314_RobustNTPLogMSE",
+      "control": "E316_FixedInputScaleControl",
+      "delta": 0.4898615522352543,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.4898615522352448,
+      "mean_absolute_output_motion": [
+        0.0,
+        3.755719737908511
+      ]
+    },
+    {
+      "fold": "dev1",
+      "experiment": "E314_RobustNTPLogMSE",
+      "control": "E317_UnclippedRobustControl",
+      "delta": 0.09622558317424534,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.0962255831742375,
+      "mean_absolute_output_motion": [
+        0.0,
+        1.4349219176109569
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E314_RobustNTPLogMSE",
+      "control": "E315_RobustNTPPhysicalL1",
+      "delta": -0.11277807220251646,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.11277807220250874,
+      "mean_absolute_output_motion": [
+        0.0,
+        3.388630104926106
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E314_RobustNTPLogMSE",
+      "control": "E316_FixedInputScaleControl",
+      "delta": 0.0747154339381666,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.0747154339381724,
+      "mean_absolute_output_motion": [
+        0.0,
+        3.9660189333071076
+      ]
+    },
+    {
+      "fold": "dev2",
+      "experiment": "E314_RobustNTPLogMSE",
+      "control": "E317_UnclippedRobustControl",
+      "delta": -0.05554473225295453,
+      "iron_contribution": 0.0,
+      "time_contribution": -0.055544732252946205,
+      "mean_absolute_output_motion": [
+        0.0,
+        3.0425989147530825
+      ]
+    }
+  ],
+  "findings": [
+    "NewdenseNTP inputconditioning really helps: logMSE learnedscale beats fixedscale3/3 .418141/.489862/.074715; smoothclip versus unclipped gains2/3 .229234/.096226/-.055545. These are matched mechanism gains, not W07 gains. LogMSE losesW07 .327041/.344053/.633809. PhysicalL1 objective comparison is mixed; L1 losses .687825/.333210/.521031.",
+    "Optimization memorizes fit: finalinnerMSETimeMAE .008-.014s yet innerquery6.13-6.37s; finalL1fit .026-.030s/query6.02-6.07s. SelectedMSEepochs21/16/27 stillquery5.68/5.39/6.29s versusfit4.35/4.66/4.20. Capacity/learningrate/lateepoch noise-fit is not a breakthrough or argument to sweep the same recipe.",
+    "PhysicalOOFresidual chooses3/1/6 and W07-.004547/+.000339/-.013013. Latefit residual~.007s versus query5.01-5.52 demonstrates learned memorization rather than missing execution. Exactzero residual initializer remains lawfulparent; no robust candidate.",
+    "Next substantive origin shifts to dedicatedIron modeling plus one independentTime arm: fit-local lineartrend followed by native ordered symmetric-tree boosting of deviations. Compare plain boosting under identicaltrend/structure, median-risk coordinate supervision, and lawfulOOFparentresidual. These task-local permutations are algorithmic sample order, never fictitious sample chronology. Existing ordinaryglobalNN/kernel/forest negatives do not establish this orderedboosting/trend estimator already failed on these exactfolds.",
+    "A fittrend uses currentfitlabels and therefore orderedboosting of its in-fit residuals is not fully label-independent/unbiased end-to-end. No query/official labels enter trend/gradients; do not claim the complete orderedboosting theoretical guarantee for this custom composition."
+  ],
+  "limitations": {
+    "LOCAL_ONLY": true,
+    "reused_dev": true,
+    "no_untouched_confirm": true,
+    "official_scores_used": false,
+    "full_RealMLP": false
+  },
+  "observed": [
+    {
+      "job_id": "E314_RobustNTPLogMSE__dev0",
+      "fold": "dev0",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.043954086923579876,
+        "score": 95.91729014478247,
+        "mae": [
+          20.316170972605804,
+          5.680579543215289
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.034125260390693524,
+        "score": 96.39532722581681,
+        "mae": [
+          20.322572586713456,
+          4.345219371450712
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.0484627479256141,
+        "score": 95.68735189310827,
+        "mae": [
+          20.111599685713596,
+          6.107518578164152
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "coordinate_mse",
+        "smooth_clip": true,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 21,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "e5e6c46fb7a3d01ad2082e39f48aa1632dd64cee07db2c808658582c3b67e9a3",
+      "curves_sha256": "9aa64ef460df55e2813893ff87cc9d001a4088ac042489a3ab4ed35d6cddc1cb",
+      "prediction_sha256": "314d9129d3d28683329495b1f63e1d3ad19184f0d3289513240dcdbe1e64dcbd",
+      "delta": -0.327040759384289,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.2070575689969,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "selection_time_mae": 22.126909212452542
+          },
+          "chosen": {
+            "epoch": 21,
+            "fit_time_mae": 4.940090698393024,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": -1.2123528718948364,
+            "input_scale_max": 4.536137104034424,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.051153766363859175,
+            "base_lr_first": 0.009327253271898654,
+            "base_lr_last": 0.014382551649841696,
+            "selection_time_mae": 6.107518578164152
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.012327077182937303,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": -2.5463335514068604,
+            "input_scale_max": 5.832769393920898,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 3.240983289742871e-07,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 6.223787240091535
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.196322580669353,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse"
+          },
+          "chosen": {
+            "epoch": 21,
+            "fit_time_mae": 4.345219371450713,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": -1.0319032669067383,
+            "input_scale_max": 4.096218585968018,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.04258116458853086,
+            "base_lr_first": 0.009327253271898654,
+            "base_lr_last": 0.014608789165452149
+          },
+          "last": {
+            "epoch": 21,
+            "fit_time_mae": 4.345219371450713,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": -1.0319032669067383,
+            "input_scale_max": 4.096218585968018,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.04258116458853086,
+            "base_lr_first": 0.009327253271898654,
+            "base_lr_last": 0.014608789165452149
+          },
+          "curve_length": 22
+        }
+      ]
+    },
+    {
+      "job_id": "E314_RobustNTPLogMSE__dev1",
+      "fold": "dev1",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04242551640745223,
+        "score": 96.0074566415675,
+        "mae": [
+          20.08632081275903,
+          5.394321136393667
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03631865455824725,
+        "score": 96.2652284579938,
+        "mae": [
+          20.58326984681991,
+          4.662499562954585
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.045199841221709475,
+        "score": 95.87683819916113,
+        "mae": [
+          19.817127129842564,
+          5.692986670657505
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "coordinate_mse",
+        "smooth_clip": true,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 16,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "5ef00ab063c4e3510153f664e1139a033f16358583aa7e9086a6610df2c19fb4",
+      "curves_sha256": "262fbec9369efc561d592939ed082ff692f05a7c3ef51daeb567a357bb8aae9e",
+      "prediction_sha256": "5bc11ac3b370f6ad007e36c44b8319693936a64313a98b1d045f1f4ce1724f17",
+      "delta": -0.3440531937277882,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.701539004548817,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "selection_time_mae": 20.940061021679345
+          },
+          "chosen": {
+            "epoch": 16,
+            "fit_time_mae": 5.166652777268796,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": -2.028688669204712,
+            "input_scale_max": 4.335682392120361,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.054617933183908465,
+            "base_lr_first": 0.0054611276914180076,
+            "base_lr_last": 0.002036238760012312,
+            "selection_time_mae": 5.692986670657507
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.013817043462070107,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": -2.62032413482666,
+            "input_scale_max": 5.804627418518066,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 4.109925896500499e-07,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 6.368915430764016
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.349770672547734,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse"
+          },
+          "chosen": {
+            "epoch": 16,
+            "fit_time_mae": 4.662499562954585,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": -1.2568992376327515,
+            "input_scale_max": 4.353250980377197,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.04522696634133657,
+            "base_lr_first": 0.0054611276914180076,
+            "base_lr_last": 0.0019295356988026087
+          },
+          "last": {
+            "epoch": 16,
+            "fit_time_mae": 4.662499562954585,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": -1.2568992376327515,
+            "input_scale_max": 4.353250980377197,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.04522696634133657,
+            "base_lr_first": 0.0054611276914180076,
+            "base_lr_last": 0.0019295356988026087
+          },
+          "curve_length": 17
+        }
+      ]
+    },
+    {
+      "job_id": "E314_RobustNTPLogMSE__dev2",
+      "fold": "dev2",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.04935861885715455,
+        "score": 95.68033064024499,
+        "mae": [
+          19.76921328725627,
+          6.29395891481587
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.032798695312045364,
+        "score": 96.44759543489745,
+        "mae": [
+          20.570412280790972,
+          4.204604052159311
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.042549522371679485,
+        "score": 95.97391092369104,
+        "mae": [
+          20.465313495464855,
+          5.3905133890331225
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "coordinate_mse",
+        "smooth_clip": true,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 27,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "58ca743cead85c059cfa2c5f3e8b2ce74f39a6bffee2d5a30b805270ecc3a40d",
+      "curves_sha256": "e0c31e7f7462b5b09c9bd8ed79e50d9d7746a9c605d2c361cc4a06ec2a1e9b4c",
+      "prediction_sha256": "d5a1403a4645b879e63a81dcbbf8614a197453091e2d2d30a83b7d8e1cfe1b19",
+      "delta": -0.6338094117166122,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 21.871992837782617,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "selection_time_mae": 20.78871210270298
+          },
+          "chosen": {
+            "epoch": 27,
+            "fit_time_mae": 4.007309212588499,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": -1.910640835762024,
+            "input_scale_max": 4.022495746612549,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.044178036600351335,
+            "base_lr_first": 0.05289028498053363,
+            "base_lr_last": 0.057637529791635805,
+            "selection_time_mae": 5.390513389033123
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.007717329167804546,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": -3.0280253887176514,
+            "input_scale_max": 5.562702655792236,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 1.3058067196425328e-07,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 6.1308243778831635
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 21.66166312994326,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse"
+          },
+          "chosen": {
+            "epoch": 27,
+            "fit_time_mae": 4.204604052159312,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": -2.094231128692627,
+            "input_scale_max": 4.604881286621094,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.03640336108704408,
+            "base_lr_first": 0.05289028498053363,
+            "base_lr_last": 0.057820788914964664
+          },
+          "last": {
+            "epoch": 27,
+            "fit_time_mae": 4.204604052159312,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": -2.094231128692627,
+            "input_scale_max": 4.604881286621094,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.03640336108704408,
+            "base_lr_first": 0.05289028498053363,
+            "base_lr_last": 0.057820788914964664
+          },
+          "curve_length": 28
+        }
+      ]
+    },
+    {
+      "job_id": "E315_RobustNTPPhysicalL1__dev0",
+      "fold": "dev0",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.05116976749242627,
+        "score": 95.55650611634016,
+        "mae": [
+          20.316170972605804,
+          6.61312644155105
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.014354789093522979,
+        "score": 97.38385079067534,
+        "mae": [
+          20.322572586713456,
+          1.8278163134332004
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.047285066640883805,
+        "score": 95.74623595734478,
+        "mae": [
+          20.111599685713596,
+          5.959101275524057
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "physical_l1",
+        "smooth_clip": true,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 64,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "6a7bd2ef9a6198ff8379d3ba5b959ff998de4150e524abf944e33043e71b2753",
+      "curves_sha256": "9706a73ccbf213926cecdac2f6561a4626bde43a2598f5e9d8aa2b5feb88ba75",
+      "prediction_sha256": "c88d44033f9f9a7fa416529dbbb7e25e649a2598a64c908b8055807e3809d7d1",
+      "delta": -0.6878247878265995,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.2070575689969,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "selection_time_mae": 22.126909212452542
+          },
+          "chosen": {
+            "epoch": 64,
+            "fit_time_mae": 1.9284158509514628,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": -2.7322945594787598,
+            "input_scale_max": 5.226451873779297,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 8.851212882995606,
+            "base_lr_first": 0.030617795470888578,
+            "base_lr_last": 0.033760801655407124,
+            "selection_time_mae": 5.959101275524063
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.029860943845763332,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": -2.503878116607666,
+            "input_scale_max": 5.961785793304443,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.14202435612678527,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 6.054544120496629
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.196322580669353,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1"
+          },
+          "chosen": {
+            "epoch": 64,
+            "fit_time_mae": 1.827816313433202,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": -2.846123695373535,
+            "input_scale_max": 5.209285736083984,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 7.881079117457072,
+            "base_lr_first": 0.030617795470888578,
+            "base_lr_last": 0.033891478160870805
+          },
+          "last": {
+            "epoch": 64,
+            "fit_time_mae": 1.827816313433202,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": -2.846123695373535,
+            "input_scale_max": 5.209285736083984,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 7.881079117457072,
+            "base_lr_first": 0.030617795470888578,
+            "base_lr_last": 0.033891478160870805
+          },
+          "curve_length": 65
+        }
+      ]
+    },
+    {
+      "job_id": "E315_RobustNTPPhysicalL1__dev1",
+      "fold": "dev1",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04220864386584144,
+        "score": 96.01830026864803,
+        "mae": [
+          20.08632081275903,
+          5.366746218415555
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03597515878420449,
+        "score": 96.28240324669594,
+        "mae": [
+          20.58326984681991,
+          4.6184024201547995
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.04644097017084322,
+        "score": 95.81478175170443,
+        "mae": [
+          19.817127129842564,
+          5.849308692439119
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "physical_l1",
+        "smooth_clip": true,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 15,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "77f1135ada68dea33dca9a7f81d6bc0ee20d0d70c5aa39c38c167e770ad0cc5d",
+      "curves_sha256": "71ae835bb2a09e316cdcc38cd9dc5ed658a80a958b234d3f24ab46f53cb2c7fe",
+      "prediction_sha256": "9405a0710fcae7fb605a59c9bc02f5e8c0e19ab6080119b8407e6cd3dc8b5c97",
+      "delta": -0.33320956664725543,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.701539004548817,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "selection_time_mae": 20.940061021679345
+          },
+          "chosen": {
+            "epoch": 15,
+            "fit_time_mae": 5.162066284279476,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": -1.642073392868042,
+            "input_scale_max": 4.780289649963379,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 24.908712768554686,
+            "base_lr_first": 0.011988638731070738,
+            "base_lr_last": 0.006572781472536023,
+            "selection_time_mae": 5.849308692439119
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.03017711643692113,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": -2.992806911468506,
+            "input_scale_max": 6.1377272605896,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.1410827875137329,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 6.070654178408797
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.349770672547734,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1"
+          },
+          "chosen": {
+            "epoch": 15,
+            "fit_time_mae": 4.618402420154802,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": -1.5443475246429443,
+            "input_scale_max": 4.508133411407471,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 22.20039717356364,
+            "base_lr_first": 0.011988638731070738,
+            "base_lr_last": 0.00638056050978435
+          },
+          "last": {
+            "epoch": 15,
+            "fit_time_mae": 4.618402420154802,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": -1.5443475246429443,
+            "input_scale_max": 4.508133411407471,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 22.20039717356364,
+            "base_lr_first": 0.011988638731070738,
+            "base_lr_last": 0.00638056050978435
+          },
+          "curve_length": 16
+        }
+      ]
+    },
+    {
+      "job_id": "E315_RobustNTPPhysicalL1__dev2",
+      "fold": "dev2",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.047103057413104374,
+        "score": 95.7931087124475,
+        "mae": [
+          19.76921328725627,
+          6.006341242616017
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.03316489973746007,
+        "score": 96.42928521362671,
+        "mae": [
+          20.570412280790972,
+          4.251549352768627
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.042671666809491894,
+        "score": 95.9678037018004,
+        "mae": [
+          20.465313495464855,
+          5.4059876221319625
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "physical_l1",
+        "smooth_clip": true,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 24,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "b4b05070af4acc9c831b8e8bbb49a5e12d7945f4d5e985016873cc96a3910987",
+      "curves_sha256": "1f7f10f7cf15d1934a7f047c20d9b228d74292bbe2a703c61001feeb5d66a38d",
+      "prediction_sha256": "ebe460b3029f2e9ed82756fd3286f925c64b1ea2b10f0bee9b6aea4b8fb62cb4",
+      "delta": -0.5210313395140957,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 21.871992837782617,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "selection_time_mae": 20.78871210270298
+          },
+          "chosen": {
+            "epoch": 24,
+            "fit_time_mae": 4.521841447699312,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": -1.2156521081924438,
+            "input_scale_max": 4.414032936096191,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 22.21137466430664,
+            "base_lr_first": 0.030879897393821316,
+            "base_lr_last": 0.037141317494872504,
+            "selection_time_mae": 5.405987622131962
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.025589499559433463,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": -2.0954666137695312,
+            "input_scale_max": 5.901291370391846,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.12415286600589752,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 6.017175608308301
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 21.66166312994326,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1"
+          },
+          "chosen": {
+            "epoch": 24,
+            "fit_time_mae": 4.251549352768624,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": -2.2070438861846924,
+            "input_scale_max": 4.3835835456848145,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 20.81355349222819,
+            "base_lr_first": 0.030879897393821316,
+            "base_lr_last": 0.037399447367914056
+          },
+          "last": {
+            "epoch": 24,
+            "fit_time_mae": 4.251549352768624,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": -2.2070438861846924,
+            "input_scale_max": 4.3835835456848145,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 20.81355349222819,
+            "base_lr_first": 0.030879897393821316,
+            "base_lr_last": 0.037399447367914056
+          },
+          "curve_length": 25
+        }
+      ]
+    },
+    {
+      "job_id": "E316_FixedInputScaleControl__dev0",
+      "fold": "dev0",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.052316903607181546,
+        "score": 95.49914931060239,
+        "mae": [
+          20.316170972605804,
+          6.761381095506026
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.02214750334616794,
+        "score": 96.99421507804308,
+        "mae": [
+          20.322572586713456,
+          2.820074029245601
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.051113950702454704,
+        "score": 95.55479175426623,
+        "mae": [
+          20.111599685713596,
+          6.4416364502849826
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "coordinate_mse",
+        "smooth_clip": true,
+        "learned_scale": false,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 45,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "6a5d987eb27f5c60267c5589220a6429b2fdede49e2375e0f43be010a201b364",
+      "curves_sha256": "7b6923acd762bc90565587abce1cf18812c104199948cb74ce0facee91b4977f",
+      "prediction_sha256": "83f7cb4c0792b2c6d0a06fd0fef60c77318609a4a151118b6ebd63d59f6e5849",
+      "delta": -0.745181593564368,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.2070575689969,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "selection_time_mae": 22.126909212452542
+          },
+          "chosen": {
+            "epoch": 45,
+            "fit_time_mae": 2.9413748657744234,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.020229558646678924,
+            "base_lr_first": 0.01639413480327065,
+            "base_lr_last": 0.013034056008797382,
+            "selection_time_mae": 6.441636450284983
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.014600795259579384,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 4.7500562914137847e-07,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 6.912131243205449
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.196322580669353,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse"
+          },
+          "chosen": {
+            "epoch": 45,
+            "fit_time_mae": 2.8200740292456032,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.019585890385011833,
+            "base_lr_first": 0.01639413480327065,
+            "base_lr_last": 0.012901270821492625
+          },
+          "last": {
+            "epoch": 45,
+            "fit_time_mae": 2.8200740292456032,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.019585890385011833,
+            "base_lr_first": 0.01639413480327065,
+            "base_lr_last": 0.012901270821492625
+          },
+          "curve_length": 46
+        }
+      ]
+    },
+    {
+      "job_id": "E316_FixedInputScaleControl__dev1",
+      "fold": "dev1",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.052222747452157124,
+        "score": 95.51759508933225,
+        "mae": [
+          20.08632081275903,
+          6.640019833258569
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03841450966522556,
+        "score": 96.16043570264488,
+        "mae": [
+          20.58326984681991,
+          4.931560287784864
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.0542740733021461,
+        "score": 95.4231265951393,
+        "mae": [
+          19.817127129842564,
+          6.835899585483551
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "coordinate_mse",
+        "smooth_clip": true,
+        "learned_scale": false,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 30,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "77e5fd863280bb9ec220e5c4b654d406a081455bcba4fe5b0039d67db7bd69cb",
+      "curves_sha256": "75dc46882a212605e4eb5eab360a82aa71e4a09e8d04c27be12adc3997b1c89a",
+      "prediction_sha256": "87ca16c9854af2c4a0e08863f226bc5446a4b00466b7b3ff005ad42b40fa5318",
+      "delta": -0.8339147459630425,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.701539004548817,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "selection_time_mae": 20.940061021679345
+          },
+          "chosen": {
+            "epoch": 30,
+            "fit_time_mae": 5.274052671666729,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.06376332938671112,
+            "base_lr_first": 0.06690290542502422,
+            "base_lr_last": 0.06875258775650069,
+            "selection_time_mae": 6.835899585483553
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.016501495660835145,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 6.171033305690798e-07,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 7.058658001462408
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.349770672547734,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse"
+          },
+          "chosen": {
+            "epoch": 30,
+            "fit_time_mae": 4.931560287784864,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.054118104899923004,
+            "base_lr_first": 0.06690290542502422,
+            "base_lr_last": 0.06881157122926135
+          },
+          "last": {
+            "epoch": 30,
+            "fit_time_mae": 4.931560287784864,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.054118104899923004,
+            "base_lr_first": 0.06690290542502422,
+            "base_lr_last": 0.06881157122926135
+          },
+          "curve_length": 31
+        }
+      ]
+    },
+    {
+      "job_id": "E316_FixedInputScaleControl__dev2",
+      "fold": "dev2",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.050852927535918,
+        "score": 95.60561520630682,
+        "mae": [
+          19.76921328725627,
+          6.484505523451914
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.026124896823065655,
+        "score": 96.78128535934643,
+        "mae": [
+          20.570412280790972,
+          3.349061479410893
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04792037474511581,
+        "score": 95.70536830501922,
+        "mae": [
+          20.465313495464855,
+          6.07093587125583
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "coordinate_mse",
+        "smooth_clip": true,
+        "learned_scale": false,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 38,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "a7ae78a8e56b8c32a6174e7393db91bdab0d9c0450f376a34962178a262ac405",
+      "curves_sha256": "1293fd21c0bd772a9482b8d134d0c417df9440e7df806bed8c4e8b74c1124265",
+      "prediction_sha256": "345c92f898ef45207f6d56ec0226524226cd061cb76c109b02af16008f995d4f",
+      "delta": -0.7085248456547788,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 21.871992837782617,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "selection_time_mae": 20.78871210270298
+          },
+          "chosen": {
+            "epoch": 38,
+            "fit_time_mae": 3.964254812223878,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.037779445946216586,
+            "base_lr_first": 0.05308864686284067,
+            "base_lr_last": 0.04895089344161447,
+            "selection_time_mae": 6.070935871255833
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.014903095395256413,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 5.208521656641096e-07,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 7.082839763776953
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 21.66166312994326,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse"
+          },
+          "chosen": {
+            "epoch": 38,
+            "fit_time_mae": 3.3490614794108895,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.0313592292368412,
+            "base_lr_first": 0.05308864686284067,
+            "base_lr_last": 0.04877396122981952
+          },
+          "last": {
+            "epoch": 38,
+            "fit_time_mae": 3.3490614794108895,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.0313592292368412,
+            "base_lr_first": 0.05308864686284067,
+            "base_lr_last": 0.04877396122981952
+          },
+          "curve_length": 39
+        }
+      ]
+    },
+    {
+      "job_id": "E317_UnclippedRobustControl__dev0",
+      "fold": "dev0",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.04853876897758087,
+        "score": 95.68805604208242,
+        "mae": [
+          20.316170972605804,
+          6.27309898590977
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.030444424548187708,
+        "score": 96.5793690179421,
+        "mae": [
+          20.322572586713456,
+          3.8765331541772405
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.05023649509499733,
+        "score": 95.5986645346391,
+        "mae": [
+          20.111599685713596,
+          6.331055093398535
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "coordinate_mse",
+        "smooth_clip": false,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 25,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "6274e96848f2824350f6f89112a63edfbe6f5352757710aca6518d4ae124ca5d",
+      "curves_sha256": "f5ad0f9f6a911e827e949da115ee172ac8d70841fd9705845c596484c07a16fe",
+      "prediction_sha256": "cfd82d08c1695c8ae9139a0ea5baac9edaaea464b7ab5206b1456062a42c48d0",
+      "delta": -0.5562748620843365,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.2070575689969,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "selection_time_mae": 22.126909212452542
+          },
+          "chosen": {
+            "epoch": 25,
+            "fit_time_mae": 4.11589358290575,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": -1.6720359325408936,
+            "input_scale_max": 4.341559410095215,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.051848669350147245,
+            "base_lr_first": 0.038684712437798,
+            "base_lr_last": 0.044684570962472955,
+            "selection_time_mae": 6.331055093398533
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.012506513652585457,
+            "fit_rows": 1100,
+            "fit_target_center": 4.82649994068574,
+            "fit_target_scale": 0.21469367765189404,
+            "input_scale_min": -2.807004690170288,
+            "input_scale_max": 5.663637161254883,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 3.5428419664640387e-07,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 6.441501671899731
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.196322580669353,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse"
+          },
+          "chosen": {
+            "epoch": 25,
+            "fit_time_mae": 3.876533154177242,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": -1.6997605562210083,
+            "input_scale_max": 5.468255996704102,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.039407689745227494,
+            "base_lr_first": 0.038684712437798,
+            "base_lr_last": 0.04492695738805732
+          },
+          "last": {
+            "epoch": 25,
+            "fit_time_mae": 3.876533154177242,
+            "fit_rows": 1376,
+            "fit_target_center": 4.824018452529025,
+            "fit_target_scale": 0.21377613449319618,
+            "input_scale_min": -1.6997605562210083,
+            "input_scale_max": 5.468255996704102,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.039407689745227494,
+            "base_lr_first": 0.038684712437798,
+            "base_lr_last": 0.04492695738805732
+          },
+          "curve_length": 26
+        }
+      ]
+    },
+    {
+      "job_id": "E317_UnclippedRobustControl__dev1",
+      "fold": "dev1",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04435002807093698,
+        "score": 95.91123105839326,
+        "mae": [
+          20.08632081275903,
+          5.6390190168830685
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.036498046723999256,
+        "score": 96.2562588497062,
+        "mae": [
+          20.58326984681991,
+          4.685529488060284
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.047952086247080944,
+        "score": 95.73922594789255,
+        "mae": [
+          19.817127129842564,
+          6.039635991104622
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "coordinate_mse",
+        "smooth_clip": false,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 16,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "a123495c972e37b9f2eecb5fb1a375be3fe9aa2f3e1db82ba90ece5f8ff7b7f2",
+      "curves_sha256": "c7fa20cccce719a0d7c68c046c4b81617b5122f2ec0a6607eca4e528d685a481",
+      "prediction_sha256": "66b887c9c948e7324a4f68e38da70c01ddb97bd0802a9ba397e33fa344ea89c3",
+      "delta": -0.44027877690203354,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.701539004548817,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "selection_time_mae": 20.940061021679345
+          },
+          "chosen": {
+            "epoch": 16,
+            "fit_time_mae": 5.194747127994603,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": -1.3249104022979736,
+            "input_scale_max": 5.205867767333984,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.055424897372722624,
+            "base_lr_first": 0.0054611276914180076,
+            "base_lr_last": 0.002036238760012312,
+            "selection_time_mae": 6.039635991104626
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.009459584756344617,
+            "fit_rows": 1101,
+            "fit_target_center": 4.836602391738669,
+            "fit_target_scale": 0.21576652852303496,
+            "input_scale_min": -2.6365504264831543,
+            "input_scale_max": 6.465837478637695,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 2.1243781134216988e-07,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 6.538587538265181
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 22.349770672547734,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse"
+          },
+          "chosen": {
+            "epoch": 16,
+            "fit_time_mae": 4.685529488060281,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": -1.7638397216796875,
+            "input_scale_max": 4.50751256942749,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.044671705613533653,
+            "base_lr_first": 0.0054611276914180076,
+            "base_lr_last": 0.0019295356988026087
+          },
+          "last": {
+            "epoch": 16,
+            "fit_time_mae": 4.685529488060281,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832257762679958,
+            "fit_target_scale": 0.21372811909403724,
+            "input_scale_min": -1.7638397216796875,
+            "input_scale_max": 4.50751256942749,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.044671705613533653,
+            "base_lr_first": 0.0054611276914180076,
+            "base_lr_last": 0.0019295356988026087
+          },
+          "curve_length": 17
+        }
+      ]
+    },
+    {
+      "job_id": "E317_UnclippedRobustControl__dev2",
+      "fold": "dev2",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.048247724212095625,
+        "score": 95.73587537249794,
+        "mae": [
+          19.76921328725627,
+          6.15230330498358
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.03527495836024902,
+        "score": 96.32378228248726,
+        "mae": [
+          20.570412280790972,
+          4.5220467293034154
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.04386441364185947,
+        "score": 95.90816636018204,
+        "mae": [
+          20.465313495464855,
+          5.5570943187815995
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "link": "log",
+        "objective": "coordinate_mse",
+        "smooth_clip": false,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 22,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "78df07b29b06782a8a81dfad877a0b529c321184e061e30b61d2a62942682e2f",
+      "curves_sha256": "03936b0d60fc48e804c70ede7858a401b86e7bfdcb0cdf28af5115ccd88dbadc",
+      "prediction_sha256": "298369a97a18e8f471b58ab22da52aa3c5792c8f765ee74b8e0dc504553d40d3",
+      "delta": -0.5782646794636577,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 21.871992837782617,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "selection_time_mae": 20.78871210270298
+          },
+          "chosen": {
+            "epoch": 22,
+            "fit_time_mae": 4.529902022672035,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": -2.3538293838500977,
+            "input_scale_max": 4.324388027191162,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.049366197735071185,
+            "base_lr_first": 0.015756076423791666,
+            "base_lr_last": 0.021576031114533732,
+            "selection_time_mae": 5.5570943187815995
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.010346042637535363,
+            "fit_rows": 1101,
+            "fit_target_center": 4.8347617312908415,
+            "fit_target_scale": 0.2090184272334363,
+            "input_scale_min": -3.16241192817688,
+            "input_scale_max": 5.449775695800781,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 2.496178694855189e-07,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 5.986413601404662
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 21.66166312994326,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse"
+          },
+          "chosen": {
+            "epoch": 22,
+            "fit_time_mae": 4.522046729303407,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": -1.7435020208358765,
+            "input_scale_max": 4.421064853668213,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.05145860215028127,
+            "base_lr_first": 0.015756076423791666,
+            "base_lr_last": 0.02182761424750688
+          },
+          "last": {
+            "epoch": 22,
+            "fit_time_mae": 4.522046729303407,
+            "fit_rows": 1377,
+            "fit_target_center": 4.832052156712941,
+            "fit_target_scale": 0.2079916964370067,
+            "input_scale_min": -1.7435020208358765,
+            "input_scale_max": 4.421064853668213,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "coordinate_mse",
+            "training_objective": 0.05145860215028127,
+            "base_lr_first": 0.015756076423791666,
+            "base_lr_last": 0.02182761424750688
+          },
+          "curve_length": 23
+        }
+      ]
+    },
+    {
+      "job_id": "E318_RobustNTPOOFResidual__dev0",
+      "fold": "dev0",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03750422092252684,
+        "score": 96.23978344483513,
+        "mae": [
+          20.316170972605804,
+          4.847005706821792
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.036739106893478056,
+        "score": 96.26463490067758,
+        "mae": [
+          20.322572586713456,
+          4.678044273821141
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.03932136571967912,
+        "score": 96.14442100340501,
+        "mae": [
+          20.111599685713596,
+          4.955475740260225
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "link": "physical",
+        "objective": "physical_l1",
+        "smooth_clip": true,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 3,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "bbe25aa0263a6597e22412d5e02b651b845fe64c96fab1bdfc40b79d902d1023",
+      "curves_sha256": "8823654b09f7a82811feb7e959fb7161847892adebddee542dcf3b66ab3aafe0",
+      "prediction_sha256": "ab2fb86341a2511f5305985b9059c6fca1f3130aae762c46ff22fbb48de12a3b",
+      "delta": -0.004547459331632808,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 4.639264018794911,
+            "fit_rows": 1100,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 5.850341978021814,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "selection_time_mae": 4.989935768899486
+          },
+          "chosen": {
+            "epoch": 3,
+            "fit_time_mae": 4.643031900870885,
+            "fit_rows": 1100,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 5.850341978021814,
+            "input_scale_min": 0.4610186517238617,
+            "input_scale_max": 1.2934094667434692,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.7985528707504272,
+            "base_lr_first": 0.016222178452945043,
+            "base_lr_last": 0.028262131216534973,
+            "selection_time_mae": 4.9554757402602245
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.006659294024513097,
+            "fit_rows": 1100,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 5.850341978021814,
+            "input_scale_min": 1.0,
+            "input_scale_max": 4.5359907150268555,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.0012020931113511323,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 5.517715066379544
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 4.693392584672359,
+            "fit_rows": 1376,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 5.921669948111857,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1"
+          },
+          "chosen": {
+            "epoch": 3,
+            "fit_time_mae": 4.678044273821137,
+            "fit_rows": 1376,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 5.921669948111857,
+            "input_scale_min": 0.5723565220832825,
+            "input_scale_max": 1.4710174798965454,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.7984742720921835,
+            "base_lr_first": 0.016222178452945043,
+            "base_lr_last": 0.028784818381544872
+          },
+          "last": {
+            "epoch": 3,
+            "fit_time_mae": 4.678044273821137,
+            "fit_rows": 1376,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 5.921669948111857,
+            "input_scale_min": 0.5723565220832825,
+            "input_scale_max": 1.4710174798965454,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.7984742720921835,
+            "base_lr_first": 0.016222178452945043,
+            "base_lr_last": 0.028784818381544872
+          },
+          "curve_length": 4
+        }
+      ]
+    },
+    {
+      "job_id": "E318_RobustNTPOOFResidual__dev1",
+      "fold": "dev1",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.03553767414491901,
+        "score": 96.35184875469416,
+        "mae": [
+          20.08632081275903,
+          4.518545512495733
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03791686077273172,
+        "score": 96.18531814726957,
+        "mae": [
+          20.58326984681991,
+          4.867673346707899
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03740425375455754,
+        "score": 96.26661757251873,
+        "mae": [
+          19.817127129842564,
+          4.711120930847674
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "link": "physical",
+        "objective": "physical_l1",
+        "smooth_clip": true,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "bb35d1d3714a64687766785335c94f2ab173a9fdb2c063fba8b8a6ec0e7ebe35",
+      "curves_sha256": "7376b7b64c136307c94000f12e538e7dae629f7d3fa97345df78456bcc02f036",
+      "prediction_sha256": "3f83eed386492d866d1cd6e71dc781896199c1b4b9e954d2eb112bd06b7844c9",
+      "delta": 0.0003389193988709849,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 4.881478125298654,
+            "fit_rows": 1101,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.167093147294712,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "selection_time_mae": 4.711316955400858
+          },
+          "chosen": {
+            "epoch": 1,
+            "fit_time_mae": 4.880454226485869,
+            "fit_rows": 1101,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.167093147294712,
+            "input_scale_min": 0.9768421053886414,
+            "input_scale_max": 1.0205422639846802,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.779018223285675,
+            "base_lr_first": 0.0,
+            "base_lr_last": 0.002974466597160046,
+            "selection_time_mae": 4.711120930847674
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.007068743472241518,
+            "fit_rows": 1101,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.167093147294712,
+            "input_scale_min": 1.0,
+            "input_scale_max": 3.8525948524475098,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.0011294687050394715,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 5.4176077942598155
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 4.86851518715573,
+            "fit_rows": 1377,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.137954851155654,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1"
+          },
+          "chosen": {
+            "epoch": 1,
+            "fit_time_mae": 4.8676733467078925,
+            "fit_rows": 1377,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.137954851155654,
+            "input_scale_min": 0.9695969820022583,
+            "input_scale_max": 1.0263603925704956,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.7830550769964854,
+            "base_lr_first": 0.0,
+            "base_lr_last": 0.0032175929177761012
+          },
+          "last": {
+            "epoch": 1,
+            "fit_time_mae": 4.8676733467078925,
+            "fit_rows": 1377,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.137954851155654,
+            "input_scale_min": 0.9695969820022583,
+            "input_scale_max": 1.0263603925704956,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.7830550769964854,
+            "base_lr_first": 0.0,
+            "base_lr_last": 0.0032175929177761012
+          },
+          "curve_length": 2
+        }
+      ]
+    },
+    {
+      "job_id": "E318_RobustNTPOOFResidual__dev2",
+      "fold": "dev2",
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03694269648253234,
+        "score": 96.30112675897611,
+        "mae": [
+          19.76921328725627,
+          4.710743923700127
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.037113546901611734,
+        "score": 96.23185285541912,
+        "mae": [
+          20.570412280790972,
+          4.757743203133224
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.035270307012297324,
+        "score": 96.33787169166014,
+        "mae": [
+          20.465313495464855,
+          4.4683242393254865
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "link": "physical",
+        "objective": "physical_l1",
+        "smooth_clip": true,
+        "learned_scale": true,
+        "width": 256,
+        "layers": 3,
+        "batch_size": 256,
+        "max_epochs": 256,
+        "base_lr": 0.07,
+        "epochs": 6,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "fit_statistics_rebuilt": true,
+        "ntp_parameterization": true,
+        "Mish": true,
+        "input_scale_lr_multiplier": 6.0,
+        "bias_lr_multiplier": 0.1,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "query_labels_used_for_fit_refit_schedule": false,
+        "no_PC_in_this_branch": true,
+        "full_RealMLP_or_Dream_RSI": false,
+        "schedule_horizon_not_selected_epoch": true
+      },
+      "result_sha256": "09074392181a3bcf62b2f383b19958c45fcb2ff0f175a3c91fe31cbb59291d4f",
+      "curves_sha256": "6b288cbfad05822935e6d31da136beca0148e68bca1721fd43b2ce1e7236f19e",
+      "prediction_sha256": "12cce9e93a0df122b2f3318ed3bfdb675baac30e554b64779de5d41bad7d4d67",
+      "delta": -0.01301329298549092,
+      "stages": [
+        {
+          "stage": "selection",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 4.847364049248364,
+            "fit_rows": 1101,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.200411081137595,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "selection_time_mae": 4.515222990611202
+          },
+          "chosen": {
+            "epoch": 6,
+            "fit_time_mae": 4.728761922875091,
+            "fit_rows": 1101,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.200411081137595,
+            "input_scale_min": 0.4236619174480438,
+            "input_scale_max": 3.6130380630493164,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.7665609955787659,
+            "base_lr_first": 0.05906912209529089,
+            "base_lr_last": 0.06588689452205164,
+            "selection_time_mae": 4.4683242393254865
+          },
+          "last": {
+            "epoch": 256,
+            "fit_time_mae": 0.007099832420962261,
+            "fit_rows": 1101,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.200411081137595,
+            "input_scale_min": 1.0,
+            "input_scale_max": 3.973613977432251,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.0011482139816507697,
+            "base_lr_first": 1.9353625046146242e-05,
+            "base_lr_last": 7.719444768988782e-07,
+            "selection_time_mae": 5.010282714184341
+          },
+          "curve_length": 257
+        },
+        {
+          "stage": "refit",
+          "first": {
+            "epoch": 0,
+            "fit_time_mae": 4.821572597220869,
+            "fit_rows": 1377,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.112732030655229,
+            "input_scale_min": 1.0,
+            "input_scale_max": 1.0,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1"
+          },
+          "chosen": {
+            "epoch": 6,
+            "fit_time_mae": 4.757743203133224,
+            "fit_rows": 1377,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.112732030655229,
+            "input_scale_min": -0.6975618600845337,
+            "input_scale_max": 3.163031578063965,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.8017089466253916,
+            "base_lr_first": 0.05906912209529089,
+            "base_lr_last": 0.06610156503215821
+          },
+          "last": {
+            "epoch": 6,
+            "fit_time_mae": 4.757743203133224,
+            "fit_rows": 1377,
+            "fit_target_center": 0.0,
+            "fit_target_scale": 6.112732030655229,
+            "input_scale_min": -0.6975618600845337,
+            "input_scale_max": 3.163031578063965,
+            "query_labels_used_for_fit": false,
+            "fixed_schedule_horizon": 256,
+            "objective": "physical_l1",
+            "training_objective": 0.8017089466253916,
+            "base_lr_first": 0.05906912209529089,
+            "base_lr_last": 0.06610156503215821
+          },
+          "curve_length": 7
+        }
+      ]
+    }
+  ],
+  "full_local_review_sha256": "f6c228e4dfa25431aff5221675c85ee5eb4ed5fcd282e9dd378bc042fff1678a",
+  "full_local_review": "REVIEW_28.json",
+  "public_scope": "Source hashes, aggregate metrics and selected curve summaries; full curves retained locally, no raw rows"
+}
