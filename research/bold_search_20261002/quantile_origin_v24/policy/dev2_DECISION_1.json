@@ -1,0 +1,107 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_F_direct_uniform_dev2",
+    "inner_F_time_uniform_dev2",
+    "inner_Q_time_raw_dev2",
+    "inner_R_direct_uniform_dev2",
+    "inner_R_time_uniform_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.003033205395512158,
+    -0.0030332053955137955,
+    -0.2581288123898325,
+    0.18865396499736278,
+    -0.0694748473924749,
+    0.0,
+    0.0,
+    -0.06947484739247616,
+    -0.06947484739247434,
+    0.005777534086692203,
+    0.03403891220297519,
+    0.012303327605281845,
+    0.012303327605281515
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "latent_quantile_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "fields": "uniform",
+        "id": "Q_time_last",
+        "origin": "residual",
+        "decoder": "last",
+        "coordinates": "FIT_rank",
+        "line": "latent_quantile"
+      },
+      "expected": 0.08998009922964303,
+      "uncertainty": 1.5239969462544882,
+      "ucb": 1.6139770454841313
+    },
+    {
+      "config": {
+        "method": "latent_quantile_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "fields": "uniform",
+        "id": "Q_time_median",
+        "origin": "residual",
+        "decoder": "predictive_median",
+        "coordinates": "FIT_rank",
+        "line": "latent_quantile"
+      },
+      "expected": 0.08998009922964303,
+      "uncertainty": 1.5239969462544882,
+      "ucb": 1.6139770454841313
+    },
+    {
+      "config": {
+        "method": "latent_quantile_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "fields": "uniform",
+        "id": "Q_time_rank",
+        "origin": "residual",
+        "decoder": "mean",
+        "coordinates": "FIT_rank",
+        "line": "latent_quantile"
+      },
+      "expected": 0.02050525183716813,
+      "uncertainty": 0.7658884159178831,
+      "ucb": 0.7863936677550513
+    },
+    {
+      "config": {
+        "method": "latent_quantile_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "fields": "uniform",
+        "id": "Q_direct_rank",
+        "origin": "direct",
+        "decoder": "mean",
+        "coordinates": "FIT_rank",
+        "line": "latent_quantile"
+      },
+      "expected": -0.4262775255500271,
+      "uncertainty": 0.7940740421108328,
+      "ucb": 0.36779651656080564
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "Q_time_last"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

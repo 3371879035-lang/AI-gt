@@ -1,0 +1,77 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_F_direct_uniform_dev0",
+    "inner_F_time_uniform_dev0",
+    "inner_Q_time_last_dev0",
+    "inner_Q_time_median_dev0",
+    "inner_Q_time_raw_dev0",
+    "inner_R_direct_uniform_dev0",
+    "inner_R_time_uniform_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.005060764983018048,
+    -0.005060764983017709,
+    -0.32401877592485206,
+    0.22590045972858788,
+    -0.04619111322446069,
+    -0.025963601485901107,
+    -0.025963601485900916,
+    -0.09811831619626722,
+    -0.09811831619626567,
+    0.00784928197148168,
+    0.021558417999416175,
+    0.03562688144489725,
+    -0.016300321526904506
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "latent_quantile_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "fields": "uniform",
+        "id": "Q_time_rank",
+        "origin": "residual",
+        "decoder": "mean",
+        "coordinates": "FIT_rank",
+        "line": "latent_quantile"
+      },
+      "expected": -0.021390719381929758,
+      "uncertainty": 0.6319204227792391,
+      "ucb": 0.6105297033973094
+    },
+    {
+      "config": {
+        "method": "latent_quantile_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "fields": "uniform",
+        "id": "Q_direct_rank",
+        "origin": "direct",
+        "decoder": "mean",
+        "coordinates": "FIT_rank",
+        "line": "latent_quantile"
+      },
+      "expected": -0.5713099550353697,
+      "uncertainty": 0.6775044722564754,
+      "ucb": 0.10619451722110562
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "Q_time_rank"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

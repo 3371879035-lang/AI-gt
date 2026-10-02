@@ -1,0 +1,62 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_F_direct_uniform_dev0",
+    "inner_F_time_uniform_dev0",
+    "inner_Q_time_last_dev0",
+    "inner_Q_time_median_dev0",
+    "inner_Q_time_rank_dev0",
+    "inner_Q_time_raw_dev0",
+    "inner_R_direct_uniform_dev0",
+    "inner_R_time_uniform_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.005200798364859784,
+    -0.005200798364858439,
+    -0.3259240408413704,
+    0.2245982933753056,
+    -0.03823236737963841,
+    -0.031546690043212214,
+    -0.031546690043212006,
+    -0.10132574746606306,
+    -0.10132574746606113,
+    0.008116012222608613,
+    0.02303184124101,
+    0.024148045066468407,
+    -0.0036352516988998737
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_raw_and_rank_uniform_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "latent_quantile_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "fields": "uniform",
+        "id": "Q_direct_rank",
+        "origin": "direct",
+        "decoder": "mean",
+        "coordinates": "FIT_rank",
+        "line": "latent_quantile"
+      },
+      "expected": -0.5578129103407411,
+      "uncertainty": 0.40791713637493043,
+      "ucb": -0.14989577396581066
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "Q_direct_rank"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 5,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

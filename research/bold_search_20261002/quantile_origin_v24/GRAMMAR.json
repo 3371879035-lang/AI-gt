@@ -1,0 +1,120 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "latent_quantile"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "latent_quantile"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "latent_quantile"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_time_uniform",
+    "origin": "residual",
+    "decoder": "mean",
+    "fields": "uniform",
+    "line": "latent_quantile"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_direct_uniform",
+    "origin": "direct",
+    "decoder": "mean",
+    "fields": "uniform",
+    "line": "latent_quantile"
+  },
+  {
+    "method": "rank_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "R_time_uniform",
+    "origin": "residual",
+    "decoder": "mean",
+    "fields": "uniform",
+    "coordinates": "FIT_rank",
+    "line": "latent_quantile"
+  },
+  {
+    "method": "rank_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "R_direct_uniform",
+    "origin": "direct",
+    "decoder": "mean",
+    "fields": "uniform",
+    "coordinates": "FIT_rank",
+    "line": "latent_quantile"
+  },
+  {
+    "method": "latent_quantile_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "fields": "uniform",
+    "id": "Q_time_raw",
+    "origin": "residual",
+    "decoder": "mean",
+    "coordinates": "raw",
+    "line": "latent_quantile"
+  },
+  {
+    "method": "latent_quantile_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "fields": "uniform",
+    "id": "Q_time_rank",
+    "origin": "residual",
+    "decoder": "mean",
+    "coordinates": "FIT_rank",
+    "line": "latent_quantile"
+  },
+  {
+    "method": "latent_quantile_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "fields": "uniform",
+    "id": "Q_direct_rank",
+    "origin": "direct",
+    "decoder": "mean",
+    "coordinates": "FIT_rank",
+    "line": "latent_quantile"
+  },
+  {
+    "method": "latent_quantile_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "fields": "uniform",
+    "id": "Q_time_last",
+    "origin": "residual",
+    "decoder": "last",
+    "coordinates": "FIT_rank",
+    "line": "latent_quantile"
+  },
+  {
+    "method": "latent_quantile_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "fields": "uniform",
+    "id": "Q_time_median",
+    "origin": "residual",
+    "decoder": "predictive_median",
+    "coordinates": "FIT_rank",
+    "line": "latent_quantile"
+  }
+]
