@@ -1,0 +1,74 @@
+{
+  "time": "2026-10-02T23:21:45.503271+00:00",
+  "status": "ROOT_APPROVED_FIXED_PROTOCOL_CP_OPTIMIZATION_PILOT",
+  "source_files": {
+    "profiled_cp_lad.py": "aad36053e46752763657a4c08448347b93e1ea3538cde01c200aa7605ade1eaa",
+    "bounded_lad.py": "02b14add0f88339be109ff7355cdbbe1f9efe9e548d4baa322d297e3051ecd69",
+    "tensor_anova.py": "56a1088906bec3db68049447b297976e2c07ea1754a29e68da452993ebc67a7c",
+    "model_common.py": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+  },
+  "synthetic_tests": 10,
+  "actual_worker_smokes": 3,
+  "tests_sha256": "c02896de7a11e3b9051c10cc96cd237344315b75921697c712b610a89c193b09",
+  "smoke_sha256": "da753668865b382d2faeaf0e90aa50dbefe1f24735a17b23fc6b1cbb4557bb1c",
+  "independent_review_sha256": "e9620e9b0e6c8cdcbbaac3e2eda2f48c88360f043e605aecab34b21ac5d81af4",
+  "independent_review_scope": "Pre-final metadata/API guard revision; root read and resolved the recorded findings, final source tests and actual smoke rerun.",
+  "resolved_findings": [
+    "Requested budget, actual attempted/accepted refit steps and fit-only stagnation recorded separately.",
+    "Selected budget validated by arm and frozen maximum before refit.",
+    "Original CP architecture/config override prohibited.",
+    "Explicit same-design native-head dominance and feasibility verified in caller."
+  ],
+  "fit_forensic_source_sha256": "c929ec1bcf0a4f84f064071907069d10840ea7685e4dbdea6689099a98f07093",
+  "fit_diagnostic": [
+    {
+      "fold": "dev0",
+      "old_refit_TimeMAE": 4.5479300157853055,
+      "fixed_basis_optimal_TimeMAE": 4.1860009871720605,
+      "old_head_L2": 3.529278527273815,
+      "unbounded_head_L2": 227.91181538476212,
+      "old_model_sha256": "f7ad3ab051483baed7eae9e88944fdde110b833923ea417b4e7369fc077d1700",
+      "whole_refit_replay_exact": true,
+      "fit_only_not_generalization": true
+    },
+    {
+      "fold": "dev1",
+      "old_refit_TimeMAE": 4.425233932981159,
+      "fixed_basis_optimal_TimeMAE": 4.112610185883393,
+      "old_head_L2": 3.7225465921663377,
+      "unbounded_head_L2": 120.03861866748083,
+      "old_model_sha256": "6445922ab47cf440d7d0378f3080e5cad5398f4cb679e237b94e34512f008d15",
+      "whole_refit_replay_exact": true,
+      "fit_only_not_generalization": true
+    }
+  ],
+  "causal_intervention": "Existing CP graph with an exact physical-LAD readout constrained to the fit-derived warm-head raw-coordinate L1 budget. Matched frozen-head control precedes optimally-profiled basis descent with actual objective acceptance.",
+  "old_architecture_not_new": true,
+  "old_checkpoint_for_new_training": false,
+  "training_boundary": "Every selection and refit stage random-initializes on its actual fit rows. Query labels only select profile checkpoint internally; no query target enters warm training or LP/body update.",
+  "fixed_pilot": {
+    "warm_epochs": 40,
+    "max_profile_steps": 8,
+    "max_body_radius": 0.1,
+    "backtracks": 5,
+    "seed": 261003
+  },
+  "scientific_limits": [
+    "Same old CP function class, no full Dream-RSI/RRSI reproduction.",
+    "Unbounded forensic improvement is fit-only and changes implicit regularization; original AdamW was not solving an unregularized full-batch convex head.",
+    "Bounded protocol adds explicit regularization, so its effects are not merely greater numerical precision.",
+    "Budget is fit-label-derived through the warm head, fixed before profiling, and not chosen from query/official feedback.",
+    "Budget includes unused masked coordinates and therefore is not an intrinsic function norm or a bound on body complexity.",
+    "Internal checkpoint opportunities and compute differ between arms; root must read actual endpoint and selected-checkpoint curves.",
+    "All development folds already reused; no new holdout claim and no official benefit before user testing."
+  ],
+  "official_scores_used": false,
+  "new_candidate": false,
+  "approval_status_is_historical_timepoint": true,
+  "subsequent_lifecycle": {
+    "formal_source_hash": "8f02da9699b2ff50542fa46d809624905c2e63776f4029ccebc09d92c6709125",
+    "completed_formal_jobs": 6,
+    "result_review": "reviews/B14_PROFILED_CP_ROOT_RESULT_REVIEW.json",
+    "scientific_outcome": "REJECTED_NO_CANDIDATE"
+  }
+}

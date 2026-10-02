@@ -72,6 +72,48 @@ def collect():
         for name in ('ROBUST_STOP_REVIEW.json','HISTORY_AUDIT_COMPACT.json'):
             p=gdir/name
             if p.is_file():paths.append(p)
+    forensic_gate=ROOT/'reviews/CP_HEAD_FORENSIC_RESULT_ROOT_REVIEW.json'
+    if forensic_gate.is_file():
+        gate=json.loads(forensic_gate.read_text('utf-8'))
+        if gate['status']=='ROOT_READ_EXACT_REFIT_DIAGNOSTIC_NOT_GENERALIZATION':
+            forensic=ROOT/'line_mechanism/interaction_depth/head_forensic'
+            paths+=list(forensic.glob('*.py'))+list((forensic/'source_replay').glob('*.py'))
+            for name in ('NOTE.md','SOURCE_PLAN.json','ENGINEERING_STATUS.json',
+                         'REAL_FORENSIC_REPORT.json','REAL_FORENSIC_STATUS.json'):
+                p=forensic/name
+                if p.is_file():paths.append(p)
+            # Preserve the first adapter failure and its original source timepoint.
+            prior=forensic/'versions/v1_c_order_adapter'
+            paths+=list(prior.glob('*.py'))
+            for name in ('SOURCE_PLAN.json','ENGINEERING_STATUS.json','REAL_FORENSIC_STATUS.json'):
+                p=prior/name
+                if p.is_file():paths.append(p)
+    b14_gate=ROOT/'reviews/B14_PROFILED_CP_ROOT_RESULT_REVIEW.json'
+    if b14_gate.is_file():
+        gate=json.loads(b14_gate.read_text('utf-8'))
+        if gate['status']=='ROOT_REVIEWED_ACTIVE_MECHANISM_NO_GENERALIZATION_GAIN':
+            profiled=ROOT/'line_mechanism/interaction_depth/profiled_cp'
+            paths+=list(profiled.glob('*.py'))
+            for name in ('TEST_REPORT.json','WORKER_SMOKE.json','review/SOURCE_REVIEW.json'):
+                p=profiled/name
+                if p.is_file():paths.append(p)
+            # Only the completed flat source/audit. New cross_transfer subtree is
+            # still under implementation and must never enter this whitelist.
+            audit=ROOT/'line_mechanism/interaction_depth/variable_projection_audit'
+            paths+=list(audit.glob('*.py'))
+            for name in ('AUDIT.json','REVIEW.md','BOUNDED_CONTRACTS.json','BOUNDED_HELPER_README.md'):
+                p=audit/name
+                if p.is_file():paths.append(p)
+    b15_gate=ROOT/'reviews/B15_CROSS_TRANSFER_ROOT_ENGINEERING_REVIEW.json'
+    if b15_gate.is_file():
+        gate=json.loads(b15_gate.read_text('utf-8'))
+        if gate['status']=='ROOT_APPROVED_FIXED_CROSS_TRANSFER_PROTOCOL_NOT_YET_FROZEN':
+            cross=ROOT/'line_mechanism/interaction_depth/variable_projection_audit/cross_transfer'
+            paths+=list(cross.glob('*.py'))
+            for name in ('PROTOCOL.md','SOURCE_BINDINGS.json','TEST_REPORT.json',
+                         'WORKER_SMOKE.json','ACCEPTED_BODY_COLD.json','review/SOURCE_REVIEW.json'):
+                p=cross/name
+                if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
                  'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):

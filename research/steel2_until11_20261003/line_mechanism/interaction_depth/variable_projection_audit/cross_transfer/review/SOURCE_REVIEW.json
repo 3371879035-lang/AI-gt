@@ -1,0 +1,70 @@
+{
+  "status": "READ_ONLY_SOURCE_REVIEW_NO_RUNTIME_VALIDATION",
+  "reviewer_scope": "Source inspection only; no fits/tests/imports/data/models executed or loaded",
+  "source_sha256": {
+    "cross_transfer_cp.py": "af672906be42fc9d59c4c3037b9e07651ffac68e917a768c7edb9d5e72756d99",
+    "test_cross_transfer.py": "3c2ed4deca99c57c7bbc831f77ab53e8b77bb6f190e9afe8968ca32037dcf216",
+    "PROTOCOL.md": "68d2b0a9bcc532c8bbd6bc157cc89c920752399ee52164137f1b02f1decab15c",
+    "profiled_cp_lad.py": "aad36053e46752763657a4c08448347b93e1ea3538cde01c200aa7605ade1eaa",
+    "bounded_lad.py": "02b14add0f88339be109ff7355cdbbe1f9efe9e548d4baa322d297e3051ecd69",
+    "model_common.py": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd",
+    "tensor_anova.py": "56a1088906bec3db68049447b297976e2c07ea1754a29e68da452993ebc67a7c"
+  },
+  "b14_source_sha256": "aad36053e46752763657a4c08448347b93e1ea3538cde01c200aa7605ade1eaa",
+  "source_blockers": [],
+  "findings": [
+    {
+      "contract": "gradient",
+      "verdict": "PASS_SOURCE",
+      "evidence": "torch.as_tensor heads have no autograd path to half LP solves. Body-only opposite-half absolute residual loss supplies a stopped-head proposal, explicitly disclaimed as complete implicit/envelope derivative."
+    },
+    {
+      "contract": "actual_acceptance",
+      "verdict": "PASS_SOURCE",
+      "evidence": "Each trial restores starting tensor state, applies normalized gradient radius .1/.05/.025, re-solves both bounded half heads, and accepts only actual cross risk below prior value minus 1e-8. Full-fit serving head is independently re-solved after acceptance."
+    },
+    {
+      "contract": "rollback",
+      "verdict": "PASS_SOURCE_WITH_UNEXECUTED_EXCEPTION_TEST_GAP",
+      "evidence": "Rejected proposals restore net.state_dict and original full head. Exceptions during either proposal half solve or accepted full-head solve restore both and re-raise. Gradients and net training/eval mode are not included in state_dict rollback; these do not affect inspected serving behavior."
+    },
+    {
+      "contract": "partition_and_query",
+      "verdict": "PASS_SOURCE_CONDITIONAL_ON_CALLER_PARTITION",
+      "evidence": "Complementary local A/B partition checked; each head receives only its half target/design. Preprocessor, warm training, anchor and normalization use full current fit. Query labels appear only in observation/checkpoint selection; refit has none. Caller must ensure actual fit/query partition and lawful parent provenance; interface does not check row disjointness."
+    },
+    {
+      "contract": "zero_step_B14",
+      "verdict": "PASS_SAME_DESIGN_SOURCE",
+      "evidence": "Copied profiled_cp_lad.py hash equals B14. Native warm initialization, normalization, L1 budget and epoch0 full LAD readout follow same design as B14 profile_head. Synthetic test compares a freshly repeated full LP on this same model design; it does not execute independent B14 fit_predict end to end."
+    },
+    {
+      "contract": "refit_budget",
+      "verdict": "PASS_SOURCE",
+      "evidence": "Fresh seed initialization and fit-local statistics. Frozen defaults mismatches rejected. Selected epoch -1 skips LP/body; 0 supplies full bounded head; positive selected budget attempts no more than that many steps, stopping on fit stagnation. Requested, attempted, accepted steps separately logged."
+    },
+    {
+      "contract": "saved_serving",
+      "verdict": "PASS_SOURCE_NO_COLD_PROCESS_EXECUTION",
+      "evidence": "ProfiledCPModel saves full head, state, config, preprocessing, yc/ys. Load rebuilds same tensor graph; predict uses full head and supplied parent Iron. Synthetic test defines cold-process bitwise comparison for the zero-body model, but not a nonzero accepted-body save/load case."
+    }
+  ],
+  "limits": [
+    "Review does not authorize worker smoke, candidate freeze, formal training or scientific claims. No runtime numerical outcomes are confirmed here.",
+    "Test source does not inject LP exceptions for either half-solve or post-accept full-head rollback; rollback is source-inspected only.",
+    "Synthetic query-label invariance test exercises cross_fixed only. Body-path label isolation follows source data flow, without executed metamorphic coverage.",
+    "Synthetic zero-step test proves intended same-design LP comparison, not independent end-to-end B14 reproduction or real-data equivalence.",
+    "Half head risk is full-fit supervision after shared label-trained body; it is not an OOF/generalization estimate. Full serving risk may increase on cross-risk acceptance.",
+    "Checkpoint epoch selection may choose native -1. Source settings truthfully distinguish selected budget from actual refit progress.",
+    "No inspection of external worker/controller/parent generation; caller must enforce outer partition and parent legality.",
+    "Exception restoration promise applies to LP failures; errors before/after LP try blocks are not comprehensively transactional.",
+    "Fixed protocol prevents knob changes through fit_predict, but attempt_step is a lower-level callable with an exposed proposal_sign and accept_margin intended for testing."
+  ],
+  "required_before_claiming_executed_contracts": [
+    "Root personally verifies exact hash-bound source and runtime reports.",
+    "Execute authorized synthetic contracts under an admitted resource gate if execution is requested.",
+    "Add or otherwise verify injected LP failure restoration for both proposal and final full-head solves before claiming tested LP-exception restoration.",
+    "Verify nonzero accepted-body saved serving before claiming that runtime case."
+  ],
+  "written_utc": "2026-10-02T23:34:38.5430935Z"
+}

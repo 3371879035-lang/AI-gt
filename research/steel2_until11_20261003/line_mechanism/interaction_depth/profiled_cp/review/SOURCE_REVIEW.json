@@ -1,0 +1,53 @@
+{
+  "status": "READ_ONLY_SOURCE_REVIEW_NO_DEFAULT_PATH_BLOCKER_FOUND",
+  "review_scope": "Static source review only; no tests, fitting, worker interaction, or source modification.",
+  "source_directory": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\interaction_depth\\profiled_cp",
+  "source_sha256": {
+    "profiled_cp_lad.py": "dee889e5c6bc7eda2d3cdb1b090cccadf4c78d18bcbe37748d1447f072d80ee4",
+    "bounded_lad.py": "02b14add0f88339be109ff7355cdbbe1f9efe9e548d4baa322d297e3051ecd69",
+    "tensor_anova.py": "56a1088906bec3db68049447b297976e2c07ea1754a29e68da452993ebc67a7c",
+    "model_common.py": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd",
+    "worker_smoke.py": "ee6a4d18365c3a0967fe952292ac5b8dac5426bb6f0f66ec6de4d200d5bccd69",
+    "TEST_REPORT.json": "9ff1bcb9be768d13fda2be1913356f02e18dca0091b240f34aee6bf6e39e82e8"
+  },
+  "root_must_read_before_freeze": true,
+  "checks": [
+    "Envelope sign is correct: SciPy inequality marginals are RHS derivatives; design derivative is (lower-upper) outer beta. Profile uses this same residual sensitivity and negative normalized gradient.",
+    "load_state_dict restores parameter values without clearing the existing gradient; each backtrack starts from old state and uses the same old gradient. Rejected proposal restores body and head; solved remains old.",
+    "Each arm has identical random current-partition warm initialization under equal seed/config. Budget is computed once from raw native head including bias and retained through every profile solve; budget is fit-derived because warm consumes fit labels.",
+    "LP objective equals fit Time WMAPE for positive Time labels after decoder scale. Masked/duplicate original columns retained; parent Time never contributes to Time output; matching parent Iron copied.",
+    "worker learning_calls passes inner labels only to selection and no outer query labels to refit. Profile solve consumes fit design and fit Time target only. No checkpoint reads in fit; preprocessing and anchor freshly fitted on each partition.",
+    "Internal best_state and head are both copied/restored. Fresh refit reconstructs a new current-partition model from selected settings. Save/load preserves fitted preprocessing, anchor, decoder and profiled head. Existing TEST_REPORT hashes match inspected source; its pass claims were not independently executed."
+  ],
+  "blocking_issues": [],
+  "engineering_findings": [
+    {
+      "severity": "MEDIUM_METADATA",
+      "location": "profiled_cp_lad.py fit_predict desired/steps and final selected_settings",
+      "finding": "Fresh refit breaks at first rejected proposal but reports epochs=desired without an executed-step count. Therefore selected epochs is a maximum replay budget, not evidence that that many body steps were executed or accepted.",
+      "required_reporting": "Record requested, attempted and accepted body steps separately; describe epochs as selected maximum replay budget."
+    },
+    {
+      "severity": "LOW_API_GUARD",
+      "location": "profiled_cp_lad.py selected_settings epochs",
+      "finding": "epochs is not range/type validated against [-1,max_profile_steps]; fixed refit caller can request steps above 8 even though max_profile_steps itself is bounded. Internal-generated default worker path selects only lawful curve epochs.",
+      "required_guard": "Validate selected epochs, arm-compatible semantics and frozen maximum before external fixed-settings reuse."
+    },
+    {
+      "severity": "LOW_PROTOCOL_GUARD",
+      "location": "profiled_cp_lad.py warm budget checks",
+      "finding": "Source allows warm_epochs 1 through 40 and architecture/config overrides; n_bins preprocessing is hard-coded to 8 while network reads c[n_bins]. Formal fixed40/same-CP protocol therefore depends on frozen caller configuration.",
+      "required_guard": "Freeze warm_epochs=40, n_bins=8, field_hidden=16, rank=8, interaction_order=3 and Time recipe; do not treat one-epoch smoke as formal protocol."
+    }
+  ],
+  "limitations": [
+    "Native has one internal candidate; profile_head can select native(-1) or exact head(0); profile_body can select native/head/body checkpoints. Selection opportunity and extra compute differ; report both fixed-endpoint effects and internally selected results if attributing body effects.",
+    "Joint warm training uses Iron fit labels and global gradient clipping, so Time warm may depend indirectly on Iron. This is common across three arms, consistent with joint warm, and not query leakage.",
+    "Budget binds original raw coefficients, including masked zero coordinates. Warm budget may include coefficient mass with no Time prediction effect. Fixed raw-coordinate L1 constrains readout inflation but does not bound function complexity, body norm or effective physical conditioning.",
+    "Raw LAD certificate wrapper verifies against a zero reference, not supplied native warm head; warm-reference dominance is mathematically expected because native head is feasible, but no direct native-risk certificate is checked in this caller.",
+    "Optimal-dual envelope vector is nonsmooth and may not yield descent at kinks. Actual re-solving and strict objective acceptance correctly protect fit descent; stopping does not prove stationarity or optimal body.",
+    "Fresh-partition warm budget and body trajectory differ from internal selection. Selected maximum steps need not transfer; no outer-label leakage observed, but generalization requires fresh outer results.",
+    "No formal training, candidate selection, official acceptance, original E250 artifact equality or generalization conclusion follows from this static review or synthetic/one-epoch smoke. Intervention is fit optimization/coefficient control on existing CP graph, not a new CP architecture.",
+    "Existing TEST_REPORT and worker_smoke source describe engineering checks only; live bounded worker was untouched and its current completion state was not asserted."
+  ]
+}

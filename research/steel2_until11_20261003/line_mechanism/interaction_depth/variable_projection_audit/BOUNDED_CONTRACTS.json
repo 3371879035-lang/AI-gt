@@ -1,0 +1,101 @@
+{
+  "resource_gate": {
+    "available_GiB": 10.157421112060547,
+    "logical_cpu": 22,
+    "estimated_spare_cpu": 21.274,
+    "check_count": 1,
+    "sample_seconds": 1.0,
+    "passed": true
+  },
+  "real_data_read": false,
+  "model_loaded": false,
+  "training": false,
+  "status": "SYNTHETIC_CONTRACTS_PASS",
+  "contracts": [
+    "warm feasible at fixed budget boundary; optimum not worse",
+    "zero body step identical risk/objective/budget",
+    "synthetic optimal-dual directional derivative vs reoptimized centered difference",
+    "dual envelope body descent followed by reoptimization decreases actual same risk",
+    "duplicate and masked-zero raw columns retained with original L1 coordinates",
+    "dependent scaled raw column cannot be deleted under coordinate L1 budget",
+    "zero budget binds every coordinate including bias",
+    "active nonzero fixed L1 budget dual and reoptimized envelope derivative",
+    "worker normalized API equals physical WMAPE with weight and envelope sign verified"
+  ],
+  "directional_check": {
+    "finite_difference": 0.004434601518638059,
+    "dual": 0.004434601517598881
+  },
+  "example_certificate": {
+    "success": true,
+    "objective": "sum physical absolute residual / sum physical y",
+    "weight": 0.09520517555337266,
+    "budget_origin": "sumabs same lawful warm head including bias; no label tuning",
+    "warm_budget": 2.7,
+    "head_L1": 1.3126334324202389,
+    "warm_fit_risk": 0.05188885907426029,
+    "optimized_fit_risk": 0.015720263168462523,
+    "solver_fun": 0.015720263168462513,
+    "dual_objective": 0.01572026316846251,
+    "budget_dual": -0.0,
+    "iterations": 57,
+    "rows": 45,
+    "raw_columns": 4,
+    "checks": {
+      "physical_cost_consistency": 1.0408340855860843e-17,
+      "primal_dual_gap": 3.469446951953614e-18,
+      "max_constraint_violation": 5.551115123125783e-16,
+      "stationarity_max": 1.1763593571467723e-17,
+      "inequality_complementarity_max": 9.80707673013719e-19,
+      "bound_complementarity_max": 0.0,
+      "raw_head_budget_violation": 0.0,
+      "warm_budget_violation": 0.0,
+      "warm_full_constraint_violation": 8.881784197001252e-16,
+      "not_worse_than_warm_violation": 0.0,
+      "original_column_backmap_max": 0.0
+    },
+    "column_transform": "identity; duplicate/masked zero columns retained",
+    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+    "nonsmooth_not_classical_implicit_hessian": true,
+    "generalization_evidence": false
+  },
+  "active_budget_certificate": {
+    "success": true,
+    "objective": "sum physical absolute residual / sum physical y",
+    "weight": 0.09520517555337266,
+    "budget_origin": "sumabs same lawful warm head including bias; no label tuning",
+    "warm_budget": 0.5,
+    "head_L1": 0.5,
+    "warm_fit_risk": 0.0423426463633583,
+    "optimized_fit_risk": 0.03468562622259953,
+    "solver_fun": 0.034685626222599554,
+    "dual_objective": 0.03468562622259955,
+    "budget_dual": -0.030322125708506183,
+    "iterations": 58,
+    "rows": 45,
+    "raw_columns": 4,
+    "checks": {
+      "physical_cost_consistency": 2.0816681711721685e-17,
+      "primal_dual_gap": 6.938893903907228e-18,
+      "max_constraint_violation": 2.220446049250313e-16,
+      "stationarity_max": 1.734723475976807e-17,
+      "inequality_complementarity_max": 4.6977323539037515e-19,
+      "bound_complementarity_max": 0.0,
+      "raw_head_budget_violation": 0.0,
+      "warm_budget_violation": 0.0,
+      "warm_full_constraint_violation": 8.881784197001252e-16,
+      "not_worse_than_warm_violation": 0.0,
+      "original_column_backmap_max": 0.0
+    },
+    "column_transform": "identity; duplicate/masked zero columns retained",
+    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+    "nonsmooth_not_classical_implicit_hessian": true,
+    "generalization_evidence": false
+  },
+  "source_hashes": {
+    "bounded_lad.py": "02b14add0f88339be109ff7355cdbbe1f9efe9e548d4baa322d297e3051ecd69",
+    "test_bounded_lad.py": "d266da3a83cbfd60f3933f084eaa7788b1145384282b042c3853767f3ccf4553"
+  }
+}

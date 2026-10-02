@@ -1,0 +1,93 @@
+{
+  "batch": "B14_same_CP_bounded_variable_projection",
+  "created_at": "2026-10-02T23:21:45.600971+00:00",
+  "source_hash": "8f02da9699b2ff50542fa46d809624905c2e63776f4029ccebc09d92c6709125",
+  "candidates": [
+    {
+      "experiment_id": "CPJ0_NativeWarmControl",
+      "module": "profiled_cp_lad.py",
+      "config": {
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 5,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "arm": "native"
+      },
+      "family": "physical_LAD_profiled_CP_body",
+      "exact_control": null,
+      "research_parent": "E250 learned CP function and same-refit head optimization diagnostic, no old weights transferred",
+      "order": 1300,
+      "estimated_seconds": 900,
+      "causal_change": "Existing CP graph with an exact physical-LAD readout constrained to the fit-derived warm-head raw-coordinate L1 budget. Matched frozen-head control precedes optimally-profiled basis descent with actual objective acceptance."
+    },
+    {
+      "experiment_id": "CPJ1_BoundedHeadControl",
+      "module": "profiled_cp_lad.py",
+      "config": {
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 5,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "arm": "profile_head"
+      },
+      "family": "physical_LAD_profiled_CP_body",
+      "exact_control": "CPJ0_NativeWarmControl",
+      "research_parent": "E250 learned CP function and same-refit head optimization diagnostic, no old weights transferred",
+      "order": 1301,
+      "estimated_seconds": 900,
+      "causal_change": "Existing CP graph with an exact physical-LAD readout constrained to the fit-derived warm-head raw-coordinate L1 budget. Matched frozen-head control precedes optimally-profiled basis descent with actual objective acceptance."
+    },
+    {
+      "experiment_id": "CPJ2_ProfiledBasisBody",
+      "module": "profiled_cp_lad.py",
+      "config": {
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 5,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "arm": "profile_body"
+      },
+      "family": "physical_LAD_profiled_CP_body",
+      "exact_control": "CPJ1_BoundedHeadControl",
+      "research_parent": "E250 learned CP function and same-refit head optimization diagnostic, no old weights transferred",
+      "order": 1302,
+      "estimated_seconds": 900,
+      "causal_change": "Existing CP graph with an exact physical-LAD readout constrained to the fit-derived warm-head raw-coordinate L1 budget. Matched frozen-head control precedes optimally-profiled basis descent with actual objective acceptance."
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

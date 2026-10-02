@@ -1,0 +1,391 @@
+{
+  "review_id": "profiled_CP_physical_LAD_two_fold",
+  "created_at": "2026-10-02T23:31:45.857092+00:00",
+  "family": "physical_LAD_profiled_CP_body",
+  "job_ids": [
+    "CPJ0_NativeWarmControl_dev0",
+    "CPJ0_NativeWarmControl_dev1",
+    "CPJ1_BoundedHeadControl_dev0",
+    "CPJ1_BoundedHeadControl_dev1",
+    "CPJ2_ProfiledBasisBody_dev0",
+    "CPJ2_ProfiledBasisBody_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "566339a80836f336bb6fa29c7cd58aaddc02ec93047babc7f91bbf523895426a",
+  "source_hash": "8f02da9699b2ff50542fa46d809624905c2e63776f4029ccebc09d92c6709125",
+  "decision": "reject_recipe",
+  "delta_vs_matched_parent": -0.3188469218720229,
+  "seconds": 131.46257960001822,
+  "causal_diagnosis": "Same CP architecture, fixed40-epoch lawful random warm, raw-coordinate warm-head L1 budget, exact physical LAD head solves and dual-envelope body proposals all actually executed. Both body selections accept all8 fit-descent steps; full selection-fit Time MAE falls 3.94256 to3.63220 and4.24943 to3.90438. Internally selected budgets4/6 fresh-refit successfully, lowering refit Time MAE4.06700 to3.89331 and4.12267 to3.94070. Nevertheless body versus bounded-head outer score changes are-0.0002231128/-0.0008952929, and versus matched W07 -0.2642572301/-0.3734366137. Head alone selects native fallback on dev0 and loses0.0020647615 to native on dev1. Actual convex certificates pass and body learning is active; fitting and internal selection gains do not establish transfer. Reject this fit-risk profiled-body recipe without more radius/step/seed/lr/rank sweeps. The raw-head L1 budget includes unused masked coordinates and does not bound body complexity. Three arms have different candidate opportunities and compute. All dev folds are reused; no noise-bound, official improvement, or candidate claim. A fit-internal cross-transfer training objective is the next source-only hypothesis, not a new CP graph or honest OOF teacher: warm body has already seen all current-fit labels. Full-current-fit readout deployment stays separate; actual opposite-half risk must govern accepted body moves.",
+  "metrics": [
+    {
+      "job_id": "CPJ0_NativeWarmControl_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.042693954081313074,
+        "score": 95.98029678689582,
+        "mae": [
+          20.316170972605804,
+          5.517721312126103
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03194024223768475,
+        "score": 96.50457813346725,
+        "mae": [
+          20.322572586713456,
+          4.066997810743897
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04523271735994603,
+        "score": 95.84885342139167,
+        "mae": [
+          20.111599685713596,
+          5.700453924749622
+        ]
+      },
+      "selected_settings": {
+        "arm": "native",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 5,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": -1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "parent_Time_used": false,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "epoch_selection": "Internal Time WMAPE only; matching parent Iron fixed",
+        "profile_head_objective": "Physical LAD with fixed warm-head raw-coordinate L1 budget",
+        "epoch_semantics": "Selected profile-step budget; refit may stop earlier using only fit-objective stagnation",
+        "not_new_CP_architecture": true,
+        "full_Dream_RSI_reproduction": false
+      }
+    },
+    {
+      "job_id": "CPJ0_NativeWarmControl_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04295398371963728,
+        "score": 95.98103327595824,
+        "mae": [
+          20.08632081275903,
+          5.461514717837315
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03211366585146845,
+        "score": 96.47547789333274,
+        "mae": [
+          20.58326984681991,
+          4.122673453037938
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.04345196675539413,
+        "score": 95.9642319224769,
+        "mae": [
+          19.817127129842564,
+          5.472839303548247
+        ]
+      },
+      "selected_settings": {
+        "arm": "native",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 5,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": -1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "parent_Time_used": false,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "epoch_selection": "Internal Time WMAPE only; matching parent Iron fixed",
+        "profile_head_objective": "Physical LAD with fixed warm-head raw-coordinate L1 budget",
+        "epoch_semantics": "Selected profile-step budget; refit may stop earlier using only fit-objective stagnation",
+        "not_new_CP_architecture": true,
+        "full_Dream_RSI_reproduction": false
+      }
+    },
+    {
+      "job_id": "CPJ1_BoundedHeadControl_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.042693954081313074,
+        "score": 95.98029678689582,
+        "mae": [
+          20.316170972605804,
+          5.517721312126103
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03194024223768475,
+        "score": 96.50457813346725,
+        "mae": [
+          20.322572586713456,
+          4.066997810743897
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04523271735994603,
+        "score": 95.84885342139167,
+        "mae": [
+          20.111599685713596,
+          5.700453924749622
+        ]
+      },
+      "selected_settings": {
+        "arm": "profile_head",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 5,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": -1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "parent_Time_used": false,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "epoch_selection": "Internal Time WMAPE only; matching parent Iron fixed",
+        "profile_head_objective": "Physical LAD with fixed warm-head raw-coordinate L1 budget",
+        "epoch_semantics": "Selected profile-step budget; refit may stop earlier using only fit-objective stagnation",
+        "not_new_CP_architecture": true,
+        "full_Dream_RSI_reproduction": false
+      }
+    },
+    {
+      "job_id": "CPJ1_BoundedHeadControl_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04299527894873131,
+        "score": 95.97896851450353,
+        "mae": [
+          20.08632081275903,
+          5.466765325160387
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03149218459752017,
+        "score": 96.50655195603015,
+        "mae": [
+          20.58326984681991,
+          4.042889217906894
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.043378447397411056,
+        "score": 95.96790789037604,
+        "mae": [
+          19.817127129842564,
+          5.463579431970824
+        ]
+      },
+      "selected_settings": {
+        "arm": "profile_head",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 5,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": 0,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "parent_Time_used": false,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "epoch_selection": "Internal Time WMAPE only; matching parent Iron fixed",
+        "profile_head_objective": "Physical LAD with fixed warm-head raw-coordinate L1 budget",
+        "epoch_semantics": "Selected profile-step budget; refit may stop earlier using only fit-objective stagnation",
+        "not_new_CP_architecture": true,
+        "full_Dream_RSI_reproduction": false
+      }
+    },
+    {
+      "job_id": "CPJ2_ProfiledBasisBody_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.042698416337102155,
+        "score": 95.98007367410636,
+        "mae": [
+          20.316170972605804,
+          5.518298009328256
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.030576194813787934,
+        "score": 96.57278050466209,
+        "mae": [
+          20.322572586713456,
+          3.893311655032972
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.045180217103409435,
+        "score": 95.8514784342185,
+        "mae": [
+          20.111599685713596,
+          5.69383757908454
+        ]
+      },
+      "selected_settings": {
+        "arm": "profile_body",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 5,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": 4,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "parent_Time_used": false,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "epoch_selection": "Internal Time WMAPE only; matching parent Iron fixed",
+        "profile_head_objective": "Physical LAD with fixed warm-head raw-coordinate L1 budget",
+        "epoch_semantics": "Selected profile-step budget; refit may stop earlier using only fit-objective stagnation",
+        "not_new_CP_architecture": true,
+        "full_Dream_RSI_reproduction": false
+      }
+    },
+    {
+      "job_id": "CPJ2_ProfiledBasisBody_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04301318480656941,
+        "score": 95.97807322161164,
+        "mae": [
+          20.08632081275903,
+          5.469042019838036
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.030696199358191893,
+        "score": 96.54635121799656,
+        "mae": [
+          20.58326984681991,
+          3.940702590246051
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.04258299618490812,
+        "score": 96.00768045100119,
+        "mae": [
+          19.817127129842564,
+          5.363391178482833
+        ]
+      },
+      "selected_settings": {
+        "arm": "profile_body",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 5,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": 6,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "parent_Time_used": false,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "epoch_selection": "Internal Time WMAPE only; matching parent Iron fixed",
+        "profile_head_objective": "Physical LAD with fixed warm-head raw-coordinate L1 budget",
+        "epoch_semantics": "Selected profile-step budget; refit may stop earlier using only fit-objective stagnation",
+        "not_new_CP_architecture": true,
+        "full_Dream_RSI_reproduction": false
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}

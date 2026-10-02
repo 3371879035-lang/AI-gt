@@ -1,0 +1,2084 @@
+{
+  "status": "PASS_ACTUAL_WORKER_ENGINEERING",
+  "resource_gate": {
+    "available_GiB": 9.88409423828125,
+    "spare_cores": 21.274,
+    "passed": true
+  },
+  "smokes": [
+    {
+      "arm": "cross_fixed",
+      "selected_settings": {
+        "arm": "cross_fixed",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 3,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": -1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "budget_semantics": "selected step budget; refit can stop earlier on actual cross fit stagnation",
+        "warm_and_body_see_all_fit_labels": true,
+        "not_OOF_teacher_or_new_holdout_or_strict_sample_exclusion": true,
+        "query_labels_only_internal_checkpoint_selection": true,
+        "not_complete_implicit_gradient": true
+      },
+      "cold_process_bitwise_equal": true,
+      "selection_curves": [
+        {
+          "epoch": -1,
+          "fit_time_wmape": 0.030883429065559978,
+          "stage": "native_warm_end",
+          "warm_head_L1_budget": 44.94720176575356,
+          "selection_time_wmape": 0.045232717359946044
+        },
+        {
+          "epoch": 0,
+          "fit_time_wmape": 0.02978221803243082,
+          "stage": "cross_fixed_full_head",
+          "cross_transfer_objective": 0.035834102625237944,
+          "full_head_certificate": {
+            "success": true,
+            "objective": "weight * mean absolute residual in supplied design/target coordinates",
+            "weight": 0.21393597400606104,
+            "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+            "head_L1": 44.9472017657537,
+            "optimized_fit_risk": 0.02978221803243083,
+            "solver_fun": 0.029782218032430766,
+            "dual_objective": 0.0297822180324307,
+            "budget_dual": -1.0039523027162684e-05,
+            "iterations": 3862,
+            "rows": 1100,
+            "raw_columns": 369,
+            "checks": {
+              "physical_cost_consistency": 6.591949208711867e-17,
+              "primal_dual_gap": 6.591949208711867e-17,
+              "max_constraint_violation": 1.1524114995609125e-13,
+              "stationarity_max": 5.427448312826655e-17,
+              "inequality_complementarity_max": 2.315092102297451e-18,
+              "bound_complementarity_max": 0.0,
+              "raw_head_budget_violation": 1.3500311979441904e-13,
+              "original_column_backmap_max": 0.0,
+              "zero_reference_budget_violation": 0.0,
+              "zero_reference_full_constraint_violation": 0.0,
+              "not_worse_than_zero_reference_violation": 0.0
+            },
+            "column_transform": "identity; duplicate/masked zero columns retained",
+            "serving_check": "caller must separately check original graph float32 serving; no claim here",
+            "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+            "nonsmooth_not_classical_implicit_hessian": true,
+            "generalization_evidence": false,
+            "fixed_head_L1_budget": 44.94720176575356,
+            "zero_reference_fit_risk": 0.17378290490783854,
+            "caller_warm_head_not_supplied_or_verified": true
+          },
+          "split_head_certificates": {
+            "count": 2,
+            "all_success": true,
+            "max_checks": {
+              "physical_cost_consistency": 4.0592529337857286e-16,
+              "primal_dual_gap": 9.020562075079397e-17,
+              "max_constraint_violation": 5.225819776910612e-13,
+              "stationarity_max": 6.328013742347427e-17,
+              "inequality_complementarity_max": 3.0296479431174094e-17,
+              "bound_complementarity_max": 0.0,
+              "raw_head_budget_violation": 5.115907697472721e-13,
+              "original_column_backmap_max": 0.0,
+              "zero_reference_budget_violation": 0.0,
+              "zero_reference_full_constraint_violation": 0.0,
+              "not_worse_than_zero_reference_violation": 0.0
+            },
+            "certificates": [
+              {
+                "success": true,
+                "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                "weight": 0.21393597400606104,
+                "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                "head_L1": 44.947201765752965,
+                "optimized_fit_risk": 0.02623389064941488,
+                "solver_fun": 0.026233890649414473,
+                "dual_objective": 0.026233890649414563,
+                "budget_dual": -2.6983517194160135e-05,
+                "iterations": 2182,
+                "rows": 550,
+                "raw_columns": 369,
+                "checks": {
+                  "physical_cost_consistency": 4.0592529337857286e-16,
+                  "primal_dual_gap": 9.020562075079397e-17,
+                  "max_constraint_violation": 1.2079226507921703e-13,
+                  "stationarity_max": 4.6119249912102145e-17,
+                  "inequality_complementarity_max": 3.0296479431174094e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 0.0,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "column_transform": "identity; duplicate/masked zero columns retained",
+                "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                "nonsmooth_not_classical_implicit_hessian": true,
+                "generalization_evidence": false,
+                "fixed_head_L1_budget": 44.94720176575356,
+                "zero_reference_fit_risk": 0.17156687413548785,
+                "caller_warm_head_not_supplied_or_verified": true
+              },
+              {
+                "success": true,
+                "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                "weight": 0.21393597400606104,
+                "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                "head_L1": 44.94720176575407,
+                "optimized_fit_risk": 0.030008618910599704,
+                "solver_fun": 0.03000861891059952,
+                "dual_objective": 0.030008618910599562,
+                "budget_dual": -2.2631474326873484e-05,
+                "iterations": 2177,
+                "rows": 550,
+                "raw_columns": 369,
+                "checks": {
+                  "physical_cost_consistency": 1.8388068845354155e-16,
+                  "primal_dual_gap": 4.163336342344337e-17,
+                  "max_constraint_violation": 5.225819776910612e-13,
+                  "stationarity_max": 6.328013742347427e-17,
+                  "inequality_complementarity_max": 1.4372505192503183e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 5.115907697472721e-13,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "column_transform": "identity; duplicate/masked zero columns retained",
+                "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                "nonsmooth_not_classical_implicit_hessian": true,
+                "generalization_evidence": false,
+                "fixed_head_L1_budget": 44.94720176575356,
+                "zero_reference_fit_risk": 0.17599893568018926,
+                "caller_warm_head_not_supplied_or_verified": true
+              }
+            ],
+            "row_arrays_saved": false
+          },
+          "native_expansion_max": 1.0776329446571253e-05,
+          "selection_time_wmape": 0.04536620925262647
+        }
+      ],
+      "refit_curves": [
+        {
+          "epoch": -1,
+          "fit_time_wmape": 0.03194024223768484,
+          "stage": "native_warm_end",
+          "warm_head_L1_budget": 45.34335656525218
+        }
+      ],
+      "selection_diagnostics": {
+        "warm": [
+          {
+            "warm_epoch": 1,
+            "original_joint_training_objective": 0.7631338238716125
+          },
+          {
+            "warm_epoch": 2,
+            "original_joint_training_objective": 0.6455503371026781
+          },
+          {
+            "warm_epoch": 3,
+            "original_joint_training_objective": 0.5305657651689317
+          },
+          {
+            "warm_epoch": 4,
+            "original_joint_training_objective": 0.4569048782189687
+          },
+          {
+            "warm_epoch": 5,
+            "original_joint_training_objective": 0.39640212059020996
+          },
+          {
+            "warm_epoch": 6,
+            "original_joint_training_objective": 0.3459424310260349
+          },
+          {
+            "warm_epoch": 7,
+            "original_joint_training_objective": 0.3067656954129537
+          },
+          {
+            "warm_epoch": 8,
+            "original_joint_training_objective": 0.2700164599551095
+          },
+          {
+            "warm_epoch": 9,
+            "original_joint_training_objective": 0.2439794507291582
+          },
+          {
+            "warm_epoch": 10,
+            "original_joint_training_objective": 0.22825536131858826
+          },
+          {
+            "warm_epoch": 11,
+            "original_joint_training_objective": 0.2147225472662184
+          },
+          {
+            "warm_epoch": 12,
+            "original_joint_training_objective": 0.20655562149153817
+          },
+          {
+            "warm_epoch": 13,
+            "original_joint_training_objective": 0.19803229967753092
+          },
+          {
+            "warm_epoch": 14,
+            "original_joint_training_objective": 0.19123725427521598
+          },
+          {
+            "warm_epoch": 15,
+            "original_joint_training_objective": 0.1885823988252216
+          },
+          {
+            "warm_epoch": 16,
+            "original_joint_training_objective": 0.1830118629667494
+          },
+          {
+            "warm_epoch": 17,
+            "original_joint_training_objective": 0.1791633599334293
+          },
+          {
+            "warm_epoch": 18,
+            "original_joint_training_objective": 0.1742541856235928
+          },
+          {
+            "warm_epoch": 19,
+            "original_joint_training_objective": 0.17083021667268541
+          },
+          {
+            "warm_epoch": 20,
+            "original_joint_training_objective": 0.1664152675204807
+          },
+          {
+            "warm_epoch": 21,
+            "original_joint_training_objective": 0.16395028763347202
+          },
+          {
+            "warm_epoch": 22,
+            "original_joint_training_objective": 0.16259845760133532
+          },
+          {
+            "warm_epoch": 23,
+            "original_joint_training_objective": 0.15903767281108433
+          },
+          {
+            "warm_epoch": 24,
+            "original_joint_training_objective": 0.15542175703578526
+          },
+          {
+            "warm_epoch": 25,
+            "original_joint_training_objective": 0.1543858978483412
+          },
+          {
+            "warm_epoch": 26,
+            "original_joint_training_objective": 0.1523646910985311
+          },
+          {
+            "warm_epoch": 27,
+            "original_joint_training_objective": 0.15246624913480547
+          },
+          {
+            "warm_epoch": 28,
+            "original_joint_training_objective": 0.14946605927414364
+          },
+          {
+            "warm_epoch": 29,
+            "original_joint_training_objective": 0.14866381883621216
+          },
+          {
+            "warm_epoch": 30,
+            "original_joint_training_objective": 0.14582594401306576
+          },
+          {
+            "warm_epoch": 31,
+            "original_joint_training_objective": 0.14469119161367416
+          },
+          {
+            "warm_epoch": 32,
+            "original_joint_training_objective": 0.1424794230196211
+          },
+          {
+            "warm_epoch": 33,
+            "original_joint_training_objective": 0.13953578803274366
+          },
+          {
+            "warm_epoch": 34,
+            "original_joint_training_objective": 0.13810980402761036
+          },
+          {
+            "warm_epoch": 35,
+            "original_joint_training_objective": 0.137627974152565
+          },
+          {
+            "warm_epoch": 36,
+            "original_joint_training_objective": 0.13669790161980522
+          },
+          {
+            "warm_epoch": 37,
+            "original_joint_training_objective": 0.13437264992131126
+          },
+          {
+            "warm_epoch": 38,
+            "original_joint_training_objective": 0.1337912099228965
+          },
+          {
+            "warm_epoch": 39,
+            "original_joint_training_objective": 0.13302308983272976
+          },
+          {
+            "warm_epoch": 40,
+            "original_joint_training_objective": 0.13088605056206384
+          }
+        ],
+        "warm_head_L1_budget": 44.94720176575356,
+        "actual_steps_attempted": 0,
+        "actual_steps_accepted": 0,
+        "requested_step_budget": -1,
+        "fit_only_stagnation_stop": false,
+        "split_counts": [
+          550,
+          550
+        ],
+        "split_ordered_ids_sha256": [
+          "dc012651d976da5269337449f57ce42f9c99cac1f22ffb2dd3ca72fe1258c412",
+          "13a88100d38f92115b160e78ed06ebfb2b312505e9497d514309e989da7f46f2"
+        ],
+        "row_arrays_saved": false,
+        "new_candidate": false
+      },
+      "refit_diagnostics": {
+        "warm": [
+          {
+            "warm_epoch": 1,
+            "original_joint_training_objective": 0.7554787559942766
+          },
+          {
+            "warm_epoch": 2,
+            "original_joint_training_objective": 0.6044584946198897
+          },
+          {
+            "warm_epoch": 3,
+            "original_joint_training_objective": 0.4855596585707231
+          },
+          {
+            "warm_epoch": 4,
+            "original_joint_training_objective": 0.41120160709727893
+          },
+          {
+            "warm_epoch": 5,
+            "original_joint_training_objective": 0.35034575245597144
+          },
+          {
+            "warm_epoch": 6,
+            "original_joint_training_objective": 0.3012880330735987
+          },
+          {
+            "warm_epoch": 7,
+            "original_joint_training_objective": 0.2623594416813417
+          },
+          {
+            "warm_epoch": 8,
+            "original_joint_training_objective": 0.23590359498154034
+          },
+          {
+            "warm_epoch": 9,
+            "original_joint_training_objective": 0.22015962140126663
+          },
+          {
+            "warm_epoch": 10,
+            "original_joint_training_objective": 0.20795066248286853
+          },
+          {
+            "warm_epoch": 11,
+            "original_joint_training_objective": 0.19980048185045068
+          },
+          {
+            "warm_epoch": 12,
+            "original_joint_training_objective": 0.19352254542437466
+          },
+          {
+            "warm_epoch": 13,
+            "original_joint_training_objective": 0.18934315036643634
+          },
+          {
+            "warm_epoch": 14,
+            "original_joint_training_objective": 0.18383110653270374
+          },
+          {
+            "warm_epoch": 15,
+            "original_joint_training_objective": 0.17902262237938968
+          },
+          {
+            "warm_epoch": 16,
+            "original_joint_training_objective": 0.17469020594250073
+          },
+          {
+            "warm_epoch": 17,
+            "original_joint_training_objective": 0.17079112340103497
+          },
+          {
+            "warm_epoch": 18,
+            "original_joint_training_objective": 0.16780355166305194
+          },
+          {
+            "warm_epoch": 19,
+            "original_joint_training_objective": 0.16518993133848364
+          },
+          {
+            "warm_epoch": 20,
+            "original_joint_training_objective": 0.16173577715050091
+          },
+          {
+            "warm_epoch": 21,
+            "original_joint_training_objective": 0.15907955169677734
+          },
+          {
+            "warm_epoch": 22,
+            "original_joint_training_objective": 0.15699283236807043
+          },
+          {
+            "warm_epoch": 23,
+            "original_joint_training_objective": 0.15604314749891107
+          },
+          {
+            "warm_epoch": 24,
+            "original_joint_training_objective": 0.15313056788661264
+          },
+          {
+            "warm_epoch": 25,
+            "original_joint_training_objective": 0.15096855569969525
+          },
+          {
+            "warm_epoch": 26,
+            "original_joint_training_objective": 0.1494793932546269
+          },
+          {
+            "warm_epoch": 27,
+            "original_joint_training_objective": 0.147997571663423
+          },
+          {
+            "warm_epoch": 28,
+            "original_joint_training_objective": 0.14581448042934592
+          },
+          {
+            "warm_epoch": 29,
+            "original_joint_training_objective": 0.14480887353420258
+          },
+          {
+            "warm_epoch": 30,
+            "original_joint_training_objective": 0.14388460056348282
+          },
+          {
+            "warm_epoch": 31,
+            "original_joint_training_objective": 0.1416000872850418
+          },
+          {
+            "warm_epoch": 32,
+            "original_joint_training_objective": 0.1403671462427486
+          },
+          {
+            "warm_epoch": 33,
+            "original_joint_training_objective": 0.1402130899104205
+          },
+          {
+            "warm_epoch": 34,
+            "original_joint_training_objective": 0.13888127695430408
+          },
+          {
+            "warm_epoch": 35,
+            "original_joint_training_objective": 0.13700476424260574
+          },
+          {
+            "warm_epoch": 36,
+            "original_joint_training_objective": 0.13682611151175064
+          },
+          {
+            "warm_epoch": 37,
+            "original_joint_training_objective": 0.13478591496294196
+          },
+          {
+            "warm_epoch": 38,
+            "original_joint_training_objective": 0.13346456600861115
+          },
+          {
+            "warm_epoch": 39,
+            "original_joint_training_objective": 0.13260413706302643
+          },
+          {
+            "warm_epoch": 40,
+            "original_joint_training_objective": 0.1317205700007352
+          }
+        ],
+        "warm_head_L1_budget": 45.34335656525218,
+        "actual_steps_attempted": 0,
+        "actual_steps_accepted": 0,
+        "requested_step_budget": -1,
+        "fit_only_stagnation_stop": false,
+        "split_counts": [
+          688,
+          688
+        ],
+        "split_ordered_ids_sha256": [
+          "d56744a980f95cc9500b6f3175a2c386e2b508d0946f87c1fa3271f9bf4324f4",
+          "819afa6304ebf11671ad3a627551d0ce32f0200f287eacf15a630880afdd58e0"
+        ],
+        "row_arrays_saved": false,
+        "new_candidate": false
+      },
+      "outer_labels_passed_to_refit": false,
+      "positive_finite": true,
+      "parent_Iron_bitwise_same": true
+    },
+    {
+      "arm": "cross_body",
+      "selected_settings": {
+        "arm": "cross_body",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 3,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": -1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "budget_semantics": "selected step budget; refit can stop earlier on actual cross fit stagnation",
+        "warm_and_body_see_all_fit_labels": true,
+        "not_OOF_teacher_or_new_holdout_or_strict_sample_exclusion": true,
+        "query_labels_only_internal_checkpoint_selection": true,
+        "not_complete_implicit_gradient": true
+      },
+      "cold_process_bitwise_equal": true,
+      "selection_curves": [
+        {
+          "epoch": -1,
+          "fit_time_wmape": 0.030883429065559978,
+          "stage": "native_warm_end",
+          "warm_head_L1_budget": 44.94720176575356,
+          "selection_time_wmape": 0.045232717359946044
+        },
+        {
+          "epoch": 0,
+          "fit_time_wmape": 0.02978221803243082,
+          "stage": "cross_fixed_full_head",
+          "cross_transfer_objective": 0.035834102625237944,
+          "full_head_certificate": {
+            "success": true,
+            "objective": "weight * mean absolute residual in supplied design/target coordinates",
+            "weight": 0.21393597400606104,
+            "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+            "head_L1": 44.9472017657537,
+            "optimized_fit_risk": 0.02978221803243083,
+            "solver_fun": 0.029782218032430766,
+            "dual_objective": 0.0297822180324307,
+            "budget_dual": -1.0039523027162684e-05,
+            "iterations": 3862,
+            "rows": 1100,
+            "raw_columns": 369,
+            "checks": {
+              "physical_cost_consistency": 6.591949208711867e-17,
+              "primal_dual_gap": 6.591949208711867e-17,
+              "max_constraint_violation": 1.1524114995609125e-13,
+              "stationarity_max": 5.427448312826655e-17,
+              "inequality_complementarity_max": 2.315092102297451e-18,
+              "bound_complementarity_max": 0.0,
+              "raw_head_budget_violation": 1.3500311979441904e-13,
+              "original_column_backmap_max": 0.0,
+              "zero_reference_budget_violation": 0.0,
+              "zero_reference_full_constraint_violation": 0.0,
+              "not_worse_than_zero_reference_violation": 0.0
+            },
+            "column_transform": "identity; duplicate/masked zero columns retained",
+            "serving_check": "caller must separately check original graph float32 serving; no claim here",
+            "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+            "nonsmooth_not_classical_implicit_hessian": true,
+            "generalization_evidence": false,
+            "fixed_head_L1_budget": 44.94720176575356,
+            "zero_reference_fit_risk": 0.17378290490783854,
+            "caller_warm_head_not_supplied_or_verified": true
+          },
+          "split_head_certificates": {
+            "count": 2,
+            "all_success": true,
+            "max_checks": {
+              "physical_cost_consistency": 4.0592529337857286e-16,
+              "primal_dual_gap": 9.020562075079397e-17,
+              "max_constraint_violation": 5.225819776910612e-13,
+              "stationarity_max": 6.328013742347427e-17,
+              "inequality_complementarity_max": 3.0296479431174094e-17,
+              "bound_complementarity_max": 0.0,
+              "raw_head_budget_violation": 5.115907697472721e-13,
+              "original_column_backmap_max": 0.0,
+              "zero_reference_budget_violation": 0.0,
+              "zero_reference_full_constraint_violation": 0.0,
+              "not_worse_than_zero_reference_violation": 0.0
+            },
+            "certificates": [
+              {
+                "success": true,
+                "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                "weight": 0.21393597400606104,
+                "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                "head_L1": 44.947201765752965,
+                "optimized_fit_risk": 0.02623389064941488,
+                "solver_fun": 0.026233890649414473,
+                "dual_objective": 0.026233890649414563,
+                "budget_dual": -2.6983517194160135e-05,
+                "iterations": 2182,
+                "rows": 550,
+                "raw_columns": 369,
+                "checks": {
+                  "physical_cost_consistency": 4.0592529337857286e-16,
+                  "primal_dual_gap": 9.020562075079397e-17,
+                  "max_constraint_violation": 1.2079226507921703e-13,
+                  "stationarity_max": 4.6119249912102145e-17,
+                  "inequality_complementarity_max": 3.0296479431174094e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 0.0,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "column_transform": "identity; duplicate/masked zero columns retained",
+                "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                "nonsmooth_not_classical_implicit_hessian": true,
+                "generalization_evidence": false,
+                "fixed_head_L1_budget": 44.94720176575356,
+                "zero_reference_fit_risk": 0.17156687413548785,
+                "caller_warm_head_not_supplied_or_verified": true
+              },
+              {
+                "success": true,
+                "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                "weight": 0.21393597400606104,
+                "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                "head_L1": 44.94720176575407,
+                "optimized_fit_risk": 0.030008618910599704,
+                "solver_fun": 0.03000861891059952,
+                "dual_objective": 0.030008618910599562,
+                "budget_dual": -2.2631474326873484e-05,
+                "iterations": 2177,
+                "rows": 550,
+                "raw_columns": 369,
+                "checks": {
+                  "physical_cost_consistency": 1.8388068845354155e-16,
+                  "primal_dual_gap": 4.163336342344337e-17,
+                  "max_constraint_violation": 5.225819776910612e-13,
+                  "stationarity_max": 6.328013742347427e-17,
+                  "inequality_complementarity_max": 1.4372505192503183e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 5.115907697472721e-13,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "column_transform": "identity; duplicate/masked zero columns retained",
+                "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                "nonsmooth_not_classical_implicit_hessian": true,
+                "generalization_evidence": false,
+                "fixed_head_L1_budget": 44.94720176575356,
+                "zero_reference_fit_risk": 0.17599893568018926,
+                "caller_warm_head_not_supplied_or_verified": true
+              }
+            ],
+            "row_arrays_saved": false
+          },
+          "native_expansion_max": 1.0776329446571253e-05,
+          "selection_time_wmape": 0.04536620925262647
+        },
+        {
+          "epoch": 1,
+          "fit_time_wmape": 0.029756854595724108,
+          "stage": "cross_body",
+          "accepted": true,
+          "cross_transfer_before": 0.035834102625237944,
+          "cross_transfer_after": 0.03572610405384404,
+          "body_gradient_L2": 0.023731110300130125,
+          "actual_radius": 0.1,
+          "proposal_trials": [
+            {
+              "trial": 1,
+              "radius": 0.1,
+              "cross_transfer_objective": 0.03572610405384404,
+              "certificates": {
+                "count": 2,
+                "all_success": true,
+                "max_checks": {
+                  "physical_cost_consistency": 2.671474153004283e-16,
+                  "primal_dual_gap": 4.5102810375396984e-17,
+                  "max_constraint_violation": 1.254690795704505e-13,
+                  "stationarity_max": 5.869260698114498e-17,
+                  "inequality_complementarity_max": 1.1202356518347515e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 1.2789769243681803e-13,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "certificates": [
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575353,
+                    "optimized_fit_risk": 0.02622691108311944,
+                    "solver_fun": 0.026226911083119364,
+                    "dual_objective": 0.02622691108311933,
+                    "budget_dual": -2.581607964763413e-05,
+                    "iterations": 2362,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 7.632783294297951e-17,
+                      "primal_dual_gap": 3.469446951953614e-17,
+                      "max_constraint_violation": 2.1316282072803006e-14,
+                      "stationarity_max": 5.869260698114498e-17,
+                      "inequality_complementarity_max": 3.9687369033703246e-18,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 0.0,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17156687413548785,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  },
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575369,
+                    "optimized_fit_risk": 0.029990129545903316,
+                    "solver_fun": 0.02999012954590305,
+                    "dual_objective": 0.029990129545903094,
+                    "budget_dual": -2.2196841557623744e-05,
+                    "iterations": 2154,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 2.671474153004283e-16,
+                      "primal_dual_gap": 4.5102810375396984e-17,
+                      "max_constraint_violation": 1.254690795704505e-13,
+                      "stationarity_max": 4.757953471316856e-17,
+                      "inequality_complementarity_max": 1.1202356518347515e-17,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 1.2789769243681803e-13,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17599893568018926,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  }
+                ],
+                "row_arrays_saved": false
+              }
+            }
+          ],
+          "full_head_certificate": {
+            "success": true,
+            "objective": "weight * mean absolute residual in supplied design/target coordinates",
+            "weight": 0.21393597400606104,
+            "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+            "head_L1": 44.94720176575491,
+            "optimized_fit_risk": 0.0297568545957241,
+            "solver_fun": 0.02975685459572393,
+            "dual_objective": 0.02975685459572386,
+            "budget_dual": -1.0224444672044169e-05,
+            "iterations": 3784,
+            "rows": 1100,
+            "raw_columns": 369,
+            "checks": {
+              "physical_cost_consistency": 1.700029006457271e-16,
+              "primal_dual_gap": 7.28583859910259e-17,
+              "max_constraint_violation": 1.343924971308752e-12,
+              "stationarity_max": 1.2693127527784592e-16,
+              "inequality_complementarity_max": 3.6705149225997654e-17,
+              "bound_complementarity_max": 0.0,
+              "raw_head_budget_violation": 1.3500311979441904e-12,
+              "original_column_backmap_max": 0.0,
+              "zero_reference_budget_violation": 0.0,
+              "zero_reference_full_constraint_violation": 0.0,
+              "not_worse_than_zero_reference_violation": 0.0
+            },
+            "column_transform": "identity; duplicate/masked zero columns retained",
+            "serving_check": "caller must separately check original graph float32 serving; no claim here",
+            "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+            "nonsmooth_not_classical_implicit_hessian": true,
+            "generalization_evidence": false,
+            "fixed_head_L1_budget": 44.94720176575356,
+            "zero_reference_fit_risk": 0.17378290490783854,
+            "caller_warm_head_not_supplied_or_verified": true
+          },
+          "gradient_is_stopped_head_proposal_not_complete_implicit_derivative": true,
+          "selection_time_wmape": 0.04535243577223011
+        },
+        {
+          "epoch": 2,
+          "fit_time_wmape": 0.0297354431265663,
+          "stage": "cross_body",
+          "accepted": true,
+          "cross_transfer_before": 0.03572610405384404,
+          "cross_transfer_after": 0.035638483031062894,
+          "body_gradient_L2": 0.02455137971026629,
+          "actual_radius": 0.1,
+          "proposal_trials": [
+            {
+              "trial": 1,
+              "radius": 0.1,
+              "cross_transfer_objective": 0.035638483031062894,
+              "certificates": {
+                "count": 2,
+                "all_success": true,
+                "max_checks": {
+                  "physical_cost_consistency": 7.28583859910259e-17,
+                  "primal_dual_gap": 1.734723475976807e-17,
+                  "max_constraint_violation": 7.500666754367558e-13,
+                  "stationarity_max": 5.3186892823992027e-17,
+                  "inequality_complementarity_max": 1.8200867069172608e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 7.673861546209082e-13,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "certificates": [
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575433,
+                    "optimized_fit_risk": 0.026226652610509885,
+                    "solver_fun": 0.026226652610509812,
+                    "dual_objective": 0.026226652610509812,
+                    "budget_dual": -2.426566552710056e-05,
+                    "iterations": 2175,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 7.28583859910259e-17,
+                      "primal_dual_gap": 0.0,
+                      "max_constraint_violation": 7.500666754367558e-13,
+                      "stationarity_max": 4.621072947040561e-17,
+                      "inequality_complementarity_max": 1.8200867069172608e-17,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 7.673861546209082e-13,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17156687413548785,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  },
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575357,
+                    "optimized_fit_risk": 0.029971484502492683,
+                    "solver_fun": 0.02997148450249261,
+                    "dual_objective": 0.029971484502492592,
+                    "budget_dual": -2.1608675278978304e-05,
+                    "iterations": 2208,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 7.28583859910259e-17,
+                      "primal_dual_gap": 1.734723475976807e-17,
+                      "max_constraint_violation": 1.2975731600306517e-14,
+                      "stationarity_max": 5.3186892823992027e-17,
+                      "inequality_complementarity_max": 3.458599297733142e-18,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 7.105427357601002e-15,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17599893568018926,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  }
+                ],
+                "row_arrays_saved": false
+              }
+            }
+          ],
+          "full_head_certificate": {
+            "success": true,
+            "objective": "weight * mean absolute residual in supplied design/target coordinates",
+            "weight": 0.21393597400606104,
+            "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+            "head_L1": 44.9472017657533,
+            "optimized_fit_risk": 0.029735443126566306,
+            "solver_fun": 0.02973544312656625,
+            "dual_objective": 0.029735443126566254,
+            "budget_dual": -1.0492533578904092e-05,
+            "iterations": 3858,
+            "rows": 1100,
+            "raw_columns": 369,
+            "checks": {
+              "physical_cost_consistency": 5.551115123125783e-17,
+              "primal_dual_gap": 3.469446951953614e-18,
+              "max_constraint_violation": 2.1760371282653068e-14,
+              "stationarity_max": 7.245011611044933e-17,
+              "inequality_complementarity_max": 3.737232426303824e-18,
+              "bound_complementarity_max": 0.0,
+              "raw_head_budget_violation": 0.0,
+              "original_column_backmap_max": 0.0,
+              "zero_reference_budget_violation": 0.0,
+              "zero_reference_full_constraint_violation": 0.0,
+              "not_worse_than_zero_reference_violation": 0.0
+            },
+            "column_transform": "identity; duplicate/masked zero columns retained",
+            "serving_check": "caller must separately check original graph float32 serving; no claim here",
+            "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+            "nonsmooth_not_classical_implicit_hessian": true,
+            "generalization_evidence": false,
+            "fixed_head_L1_budget": 44.94720176575356,
+            "zero_reference_fit_risk": 0.17378290490783854,
+            "caller_warm_head_not_supplied_or_verified": true
+          },
+          "gradient_is_stopped_head_proposal_not_complete_implicit_derivative": true,
+          "selection_time_wmape": 0.04527725494561195
+        },
+        {
+          "epoch": 3,
+          "fit_time_wmape": 0.029725169963411773,
+          "stage": "cross_body",
+          "accepted": true,
+          "cross_transfer_before": 0.035638483031062894,
+          "cross_transfer_after": 0.03560901197249895,
+          "body_gradient_L2": 0.02274613155813718,
+          "actual_radius": 0.05,
+          "proposal_trials": [
+            {
+              "trial": 1,
+              "radius": 0.1,
+              "cross_transfer_objective": 0.035672664367031745,
+              "certificates": {
+                "count": 2,
+                "all_success": true,
+                "max_checks": {
+                  "physical_cost_consistency": 2.8102520310824275e-16,
+                  "primal_dual_gap": 1.0408340855860843e-17,
+                  "max_constraint_violation": 3.597122599785507e-14,
+                  "stationarity_max": 5.274643569141979e-17,
+                  "inequality_complementarity_max": 5.72933853363033e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 0.0,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "certificates": [
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.947201765751196,
+                    "optimized_fit_risk": 0.026231360614168826,
+                    "solver_fun": 0.026231360614168545,
+                    "dual_objective": 0.026231360614168555,
+                    "budget_dual": -2.4105611813468774e-05,
+                    "iterations": 2256,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 2.8102520310824275e-16,
+                      "primal_dual_gap": 1.0408340855860843e-17,
+                      "max_constraint_violation": 3.452793606584237e-14,
+                      "stationarity_max": 3.255317022887727e-17,
+                      "inequality_complementarity_max": 5.72933853363033e-17,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 0.0,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17156687413548785,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  },
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.947201765753476,
+                    "optimized_fit_risk": 0.029948561016181447,
+                    "solver_fun": 0.02994856101618132,
+                    "dual_objective": 0.029948561016181322,
+                    "budget_dual": -2.2100281655142563e-05,
+                    "iterations": 2082,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 1.2836953722228372e-16,
+                      "primal_dual_gap": 3.469446951953614e-18,
+                      "max_constraint_violation": 3.597122599785507e-14,
+                      "stationarity_max": 5.274643569141979e-17,
+                      "inequality_complementarity_max": 5.0250066701737075e-18,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 0.0,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17599893568018926,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  }
+                ],
+                "row_arrays_saved": false
+              }
+            },
+            {
+              "trial": 2,
+              "radius": 0.05,
+              "cross_transfer_objective": 0.03560901197249895,
+              "certificates": {
+                "count": 2,
+                "all_success": true,
+                "max_checks": {
+                  "physical_cost_consistency": 2.3245294578089215e-16,
+                  "primal_dual_gap": 3.122502256758253e-17,
+                  "max_constraint_violation": 3.197442310920451e-14,
+                  "stationarity_max": 7.006656539687572e-17,
+                  "inequality_complementarity_max": 7.731130374727388e-18,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 0.0,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "certificates": [
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575353,
+                    "optimized_fit_risk": 0.02622873152593124,
+                    "solver_fun": 0.02622873152593101,
+                    "dual_objective": 0.026228731525930984,
+                    "budget_dual": -2.416982773490082e-05,
+                    "iterations": 2156,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 2.3245294578089215e-16,
+                      "primal_dual_gap": 2.42861286636753e-17,
+                      "max_constraint_violation": 3.197442310920451e-14,
+                      "stationarity_max": 7.006656539687572e-17,
+                      "inequality_complementarity_max": 7.731130374727388e-18,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 0.0,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17156687413548785,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  },
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575346,
+                    "optimized_fit_risk": 0.029959651035280453,
+                    "solver_fun": 0.02995965103528037,
+                    "dual_objective": 0.0299596510352804,
+                    "budget_dual": -2.1737429524077593e-05,
+                    "iterations": 2258,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 8.326672684688674e-17,
+                      "primal_dual_gap": 3.122502256758253e-17,
+                      "max_constraint_violation": 1.10397802011164e-14,
+                      "stationarity_max": 5.5260429478870554e-17,
+                      "inequality_complementarity_max": 4.233619562745875e-18,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 0.0,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17599893568018926,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  }
+                ],
+                "row_arrays_saved": false
+              }
+            }
+          ],
+          "full_head_certificate": {
+            "success": true,
+            "objective": "weight * mean absolute residual in supplied design/target coordinates",
+            "weight": 0.21393597400606104,
+            "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+            "head_L1": 44.94720176575309,
+            "optimized_fit_risk": 0.02972516996341178,
+            "solver_fun": 0.029725169963411572,
+            "dual_objective": 0.02972516996341161,
+            "budget_dual": -1.0962172428674233e-05,
+            "iterations": 3710,
+            "rows": 1100,
+            "raw_columns": 369,
+            "checks": {
+              "physical_cost_consistency": 2.0816681711721685e-16,
+              "primal_dual_gap": 3.8163916471489756e-17,
+              "max_constraint_violation": 4.6629367034256575e-14,
+              "stationarity_max": 4.0476316417493996e-17,
+              "inequality_complementarity_max": 1.3004442659461531e-17,
+              "bound_complementarity_max": 0.0,
+              "raw_head_budget_violation": 0.0,
+              "original_column_backmap_max": 0.0,
+              "zero_reference_budget_violation": 0.0,
+              "zero_reference_full_constraint_violation": 0.0,
+              "not_worse_than_zero_reference_violation": 0.0
+            },
+            "column_transform": "identity; duplicate/masked zero columns retained",
+            "serving_check": "caller must separately check original graph float32 serving; no claim here",
+            "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+            "nonsmooth_not_classical_implicit_hessian": true,
+            "generalization_evidence": false,
+            "fixed_head_L1_budget": 44.94720176575356,
+            "zero_reference_fit_risk": 0.17378290490783854,
+            "caller_warm_head_not_supplied_or_verified": true
+          },
+          "gradient_is_stopped_head_proposal_not_complete_implicit_derivative": true,
+          "selection_time_wmape": 0.045325249253893356
+        },
+        {
+          "epoch": 4,
+          "fit_time_wmape": 0.029707440544655458,
+          "stage": "cross_body",
+          "accepted": true,
+          "cross_transfer_before": 0.03560901197249895,
+          "cross_transfer_after": 0.0355690439143125,
+          "body_gradient_L2": 0.024100368945804786,
+          "actual_radius": 0.1,
+          "proposal_trials": [
+            {
+              "trial": 1,
+              "radius": 0.1,
+              "cross_transfer_objective": 0.0355690439143125,
+              "certificates": {
+                "count": 2,
+                "all_success": true,
+                "max_checks": {
+                  "physical_cost_consistency": 1.457167719820518e-16,
+                  "primal_dual_gap": 4.5102810375396984e-17,
+                  "max_constraint_violation": 5.230260669009112e-13,
+                  "stationarity_max": 6.729846172524867e-17,
+                  "inequality_complementarity_max": 1.285296437243828e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 5.044853423896711e-13,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "certificates": [
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575322,
+                    "optimized_fit_risk": 0.026232358610728947,
+                    "solver_fun": 0.0262323586107288,
+                    "dual_objective": 0.026232358610728833,
+                    "budget_dual": -2.3934783408942818e-05,
+                    "iterations": 2214,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 1.457167719820518e-16,
+                      "primal_dual_gap": 3.122502256758253e-17,
+                      "max_constraint_violation": 4.4853010194856324e-14,
+                      "stationarity_max": 5.886540170238486e-17,
+                      "inequality_complementarity_max": 1.285296437243828e-17,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 0.0,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17156687413548785,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  },
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.947201765754066,
+                    "optimized_fit_risk": 0.029940328793063208,
+                    "solver_fun": 0.029940328793063065,
+                    "dual_objective": 0.02994032879306311,
+                    "budget_dual": -2.2021155854335807e-05,
+                    "iterations": 2108,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 1.4224732503009818e-16,
+                      "primal_dual_gap": 4.5102810375396984e-17,
+                      "max_constraint_violation": 5.230260669009112e-13,
+                      "stationarity_max": 6.729846172524867e-17,
+                      "inequality_complementarity_max": 1.1517638535105233e-17,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 5.044853423896711e-13,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17599893568018926,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  }
+                ],
+                "row_arrays_saved": false
+              }
+            }
+          ],
+          "full_head_certificate": {
+            "success": true,
+            "objective": "weight * mean absolute residual in supplied design/target coordinates",
+            "weight": 0.21393597400606104,
+            "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+            "head_L1": 44.94720176575298,
+            "optimized_fit_risk": 0.02970744054465546,
+            "solver_fun": 0.029707440544655316,
+            "dual_objective": 0.02970744054465526,
+            "budget_dual": -1.1224187307867312e-05,
+            "iterations": 3927,
+            "rows": 1100,
+            "raw_columns": 369,
+            "checks": {
+              "physical_cost_consistency": 1.457167719820518e-16,
+              "primal_dual_gap": 5.551115123125783e-17,
+              "max_constraint_violation": 4.596323321948148e-14,
+              "stationarity_max": 9.796783067943238e-17,
+              "inequality_complementarity_max": 1.3680403483050247e-17,
+              "bound_complementarity_max": 0.0,
+              "raw_head_budget_violation": 0.0,
+              "original_column_backmap_max": 0.0,
+              "zero_reference_budget_violation": 0.0,
+              "zero_reference_full_constraint_violation": 0.0,
+              "not_worse_than_zero_reference_violation": 0.0
+            },
+            "column_transform": "identity; duplicate/masked zero columns retained",
+            "serving_check": "caller must separately check original graph float32 serving; no claim here",
+            "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+            "nonsmooth_not_classical_implicit_hessian": true,
+            "generalization_evidence": false,
+            "fixed_head_L1_budget": 44.94720176575356,
+            "zero_reference_fit_risk": 0.17378290490783854,
+            "caller_warm_head_not_supplied_or_verified": true
+          },
+          "gradient_is_stopped_head_proposal_not_complete_implicit_derivative": true,
+          "selection_time_wmape": 0.04540358350047215
+        },
+        {
+          "epoch": 5,
+          "fit_time_wmape": 0.029707440544655458,
+          "stage": "cross_body",
+          "accepted": false,
+          "cross_transfer_before": 0.0355690439143125,
+          "cross_transfer_after": 0.0355690439143125,
+          "body_gradient_L2": 0.02521424818973026,
+          "actual_radius": 0.0,
+          "proposal_trials": [
+            {
+              "trial": 1,
+              "radius": 0.1,
+              "cross_transfer_objective": 0.035599025617487234,
+              "certificates": {
+                "count": 2,
+                "all_success": true,
+                "max_checks": {
+                  "physical_cost_consistency": 6.557254739192331e-16,
+                  "primal_dual_gap": 1.700029006457271e-16,
+                  "max_constraint_violation": 8.80046036044746e-13,
+                  "stationarity_max": 7.086616449908378e-17,
+                  "inequality_complementarity_max": 5.600684988717582e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 8.810729923425242e-13,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "certificates": [
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.947201765753675,
+                    "optimized_fit_risk": 0.02623865508963951,
+                    "solver_fun": 0.026238655089638855,
+                    "dual_objective": 0.026238655089639025,
+                    "budget_dual": -2.371641095225595e-05,
+                    "iterations": 2107,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 6.557254739192331e-16,
+                      "primal_dual_gap": 1.700029006457271e-16,
+                      "max_constraint_violation": 3.2596148002994596e-13,
+                      "stationarity_max": 7.086616449908378e-17,
+                      "inequality_complementarity_max": 5.600684988717582e-17,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 1.1368683772161603e-13,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17156687413548785,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  },
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575444,
+                    "optimized_fit_risk": 0.02991778193109511,
+                    "solver_fun": 0.02991778193109494,
+                    "dual_objective": 0.029917781931094962,
+                    "budget_dual": -2.155896404487101e-05,
+                    "iterations": 2267,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 1.700029006457271e-16,
+                      "primal_dual_gap": 2.0816681711721685e-17,
+                      "max_constraint_violation": 8.80046036044746e-13,
+                      "stationarity_max": 2.440810140807992e-17,
+                      "inequality_complementarity_max": 1.2774723091930623e-17,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 8.810729923425242e-13,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17599893568018926,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  }
+                ],
+                "row_arrays_saved": false
+              }
+            },
+            {
+              "trial": 2,
+              "radius": 0.05,
+              "cross_transfer_objective": 0.035626467320815175,
+              "certificates": {
+                "count": 2,
+                "all_success": true,
+                "max_checks": {
+                  "physical_cost_consistency": 3.226585665316861e-16,
+                  "primal_dual_gap": 8.673617379884035e-17,
+                  "max_constraint_violation": 3.1752378504279477e-13,
+                  "stationarity_max": 1.3056504662156687e-16,
+                  "inequality_complementarity_max": 1.370088964219623e-16,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 2.913225216616411e-13,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "certificates": [
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575385,
+                    "optimized_fit_risk": 0.026235178072168318,
+                    "solver_fun": 0.026235178072167995,
+                    "dual_objective": 0.02623517807216791,
+                    "budget_dual": -2.361988584703595e-05,
+                    "iterations": 2230,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 3.226585665316861e-16,
+                      "primal_dual_gap": 8.673617379884035e-17,
+                      "max_constraint_violation": 3.1752378504279477e-13,
+                      "stationarity_max": 1.3056504662156687e-16,
+                      "inequality_complementarity_max": 1.370088964219623e-16,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 2.913225216616411e-13,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17156687413548785,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  },
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575372,
+                    "optimized_fit_risk": 0.02992908907746763,
+                    "solver_fun": 0.029929089077467556,
+                    "dual_objective": 0.02992908907746755,
+                    "budget_dual": -2.168586397989298e-05,
+                    "iterations": 2132,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 7.28583859910259e-17,
+                      "primal_dual_gap": 6.938893903907228e-18,
+                      "max_constraint_violation": 1.6231460620019789e-13,
+                      "stationarity_max": 6.848091971961567e-17,
+                      "inequality_complementarity_max": 3.519932472007385e-18,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 1.5631940186722204e-13,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17599893568018926,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  }
+                ],
+                "row_arrays_saved": false
+              }
+            },
+            {
+              "trial": 3,
+              "radius": 0.025,
+              "cross_transfer_objective": 0.03564031743141778,
+              "certificates": {
+                "count": 2,
+                "all_success": true,
+                "max_checks": {
+                  "physical_cost_consistency": 2.5673907444456745e-16,
+                  "primal_dual_gap": 3.122502256758253e-17,
+                  "max_constraint_violation": 7.982503547054876e-14,
+                  "stationarity_max": 8.553677514552827e-17,
+                  "inequality_complementarity_max": 1.3569644726902524e-17,
+                  "bound_complementarity_max": 0.0,
+                  "raw_head_budget_violation": 8.526512829121202e-14,
+                  "original_column_backmap_max": 0.0,
+                  "zero_reference_budget_violation": 0.0,
+                  "zero_reference_full_constraint_violation": 0.0,
+                  "not_worse_than_zero_reference_violation": 0.0
+                },
+                "certificates": [
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575365,
+                    "optimized_fit_risk": 0.026233716275452127,
+                    "solver_fun": 0.026233716275452,
+                    "dual_objective": 0.026233716275451967,
+                    "budget_dual": -2.377379324190284e-05,
+                    "iterations": 2154,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 1.2836953722228372e-16,
+                      "primal_dual_gap": 3.122502256758253e-17,
+                      "max_constraint_violation": 7.982503547054876e-14,
+                      "stationarity_max": 8.553677514552827e-17,
+                      "inequality_complementarity_max": 4.12327657528636e-18,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 8.526512829121202e-14,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17156687413548785,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  },
+                  {
+                    "success": true,
+                    "objective": "weight * mean absolute residual in supplied design/target coordinates",
+                    "weight": 0.21393597400606104,
+                    "budget_origin": "fixed supplied original-coordinate L1 budget; caller must bind lawful warm head including bias",
+                    "head_L1": 44.94720176575362,
+                    "optimized_fit_risk": 0.029934679751332696,
+                    "solver_fun": 0.02993467975133244,
+                    "dual_objective": 0.029934679751332415,
+                    "budget_dual": -2.1861916196065612e-05,
+                    "iterations": 2218,
+                    "rows": 550,
+                    "raw_columns": 369,
+                    "checks": {
+                      "physical_cost_consistency": 2.5673907444456745e-16,
+                      "primal_dual_gap": 2.42861286636753e-17,
+                      "max_constraint_violation": 7.482903185973555e-14,
+                      "stationarity_max": 7.579589625210381e-17,
+                      "inequality_complementarity_max": 1.3569644726902524e-17,
+                      "bound_complementarity_max": 0.0,
+                      "raw_head_budget_violation": 5.684341886080802e-14,
+                      "original_column_backmap_max": 0.0,
+                      "zero_reference_budget_violation": 0.0,
+                      "zero_reference_full_constraint_violation": 0.0,
+                      "not_worse_than_zero_reference_violation": 0.0
+                    },
+                    "column_transform": "identity; duplicate/masked zero columns retained",
+                    "serving_check": "caller must separately check original graph float32 serving; no claim here",
+                    "envelope": "(lower marginal - upper marginal) outer beta; supplied D coordinates; marginals include weight/N",
+                    "nonsmooth_not_classical_implicit_hessian": true,
+                    "generalization_evidence": false,
+                    "fixed_head_L1_budget": 44.94720176575356,
+                    "zero_reference_fit_risk": 0.17599893568018926,
+                    "caller_warm_head_not_supplied_or_verified": true
+                  }
+                ],
+                "row_arrays_saved": false
+              }
+            }
+          ],
+          "full_head_certificate": null,
+          "gradient_is_stopped_head_proposal_not_complete_implicit_derivative": true,
+          "selection_time_wmape": 0.04540358350047215
+        }
+      ],
+      "refit_curves": [
+        {
+          "epoch": -1,
+          "fit_time_wmape": 0.03194024223768484,
+          "stage": "native_warm_end",
+          "warm_head_L1_budget": 45.34335656525218
+        }
+      ],
+      "selection_diagnostics": {
+        "warm": [
+          {
+            "warm_epoch": 1,
+            "original_joint_training_objective": 0.7631338238716125
+          },
+          {
+            "warm_epoch": 2,
+            "original_joint_training_objective": 0.6455503371026781
+          },
+          {
+            "warm_epoch": 3,
+            "original_joint_training_objective": 0.5305657651689317
+          },
+          {
+            "warm_epoch": 4,
+            "original_joint_training_objective": 0.4569048782189687
+          },
+          {
+            "warm_epoch": 5,
+            "original_joint_training_objective": 0.39640212059020996
+          },
+          {
+            "warm_epoch": 6,
+            "original_joint_training_objective": 0.3459424310260349
+          },
+          {
+            "warm_epoch": 7,
+            "original_joint_training_objective": 0.3067656954129537
+          },
+          {
+            "warm_epoch": 8,
+            "original_joint_training_objective": 0.2700164599551095
+          },
+          {
+            "warm_epoch": 9,
+            "original_joint_training_objective": 0.2439794507291582
+          },
+          {
+            "warm_epoch": 10,
+            "original_joint_training_objective": 0.22825536131858826
+          },
+          {
+            "warm_epoch": 11,
+            "original_joint_training_objective": 0.2147225472662184
+          },
+          {
+            "warm_epoch": 12,
+            "original_joint_training_objective": 0.20655562149153817
+          },
+          {
+            "warm_epoch": 13,
+            "original_joint_training_objective": 0.19803229967753092
+          },
+          {
+            "warm_epoch": 14,
+            "original_joint_training_objective": 0.19123725427521598
+          },
+          {
+            "warm_epoch": 15,
+            "original_joint_training_objective": 0.1885823988252216
+          },
+          {
+            "warm_epoch": 16,
+            "original_joint_training_objective": 0.1830118629667494
+          },
+          {
+            "warm_epoch": 17,
+            "original_joint_training_objective": 0.1791633599334293
+          },
+          {
+            "warm_epoch": 18,
+            "original_joint_training_objective": 0.1742541856235928
+          },
+          {
+            "warm_epoch": 19,
+            "original_joint_training_objective": 0.17083021667268541
+          },
+          {
+            "warm_epoch": 20,
+            "original_joint_training_objective": 0.1664152675204807
+          },
+          {
+            "warm_epoch": 21,
+            "original_joint_training_objective": 0.16395028763347202
+          },
+          {
+            "warm_epoch": 22,
+            "original_joint_training_objective": 0.16259845760133532
+          },
+          {
+            "warm_epoch": 23,
+            "original_joint_training_objective": 0.15903767281108433
+          },
+          {
+            "warm_epoch": 24,
+            "original_joint_training_objective": 0.15542175703578526
+          },
+          {
+            "warm_epoch": 25,
+            "original_joint_training_objective": 0.1543858978483412
+          },
+          {
+            "warm_epoch": 26,
+            "original_joint_training_objective": 0.1523646910985311
+          },
+          {
+            "warm_epoch": 27,
+            "original_joint_training_objective": 0.15246624913480547
+          },
+          {
+            "warm_epoch": 28,
+            "original_joint_training_objective": 0.14946605927414364
+          },
+          {
+            "warm_epoch": 29,
+            "original_joint_training_objective": 0.14866381883621216
+          },
+          {
+            "warm_epoch": 30,
+            "original_joint_training_objective": 0.14582594401306576
+          },
+          {
+            "warm_epoch": 31,
+            "original_joint_training_objective": 0.14469119161367416
+          },
+          {
+            "warm_epoch": 32,
+            "original_joint_training_objective": 0.1424794230196211
+          },
+          {
+            "warm_epoch": 33,
+            "original_joint_training_objective": 0.13953578803274366
+          },
+          {
+            "warm_epoch": 34,
+            "original_joint_training_objective": 0.13810980402761036
+          },
+          {
+            "warm_epoch": 35,
+            "original_joint_training_objective": 0.137627974152565
+          },
+          {
+            "warm_epoch": 36,
+            "original_joint_training_objective": 0.13669790161980522
+          },
+          {
+            "warm_epoch": 37,
+            "original_joint_training_objective": 0.13437264992131126
+          },
+          {
+            "warm_epoch": 38,
+            "original_joint_training_objective": 0.1337912099228965
+          },
+          {
+            "warm_epoch": 39,
+            "original_joint_training_objective": 0.13302308983272976
+          },
+          {
+            "warm_epoch": 40,
+            "original_joint_training_objective": 0.13088605056206384
+          }
+        ],
+        "warm_head_L1_budget": 44.94720176575356,
+        "actual_steps_attempted": 5,
+        "actual_steps_accepted": 4,
+        "requested_step_budget": -1,
+        "fit_only_stagnation_stop": true,
+        "split_counts": [
+          550,
+          550
+        ],
+        "split_ordered_ids_sha256": [
+          "dc012651d976da5269337449f57ce42f9c99cac1f22ffb2dd3ca72fe1258c412",
+          "13a88100d38f92115b160e78ed06ebfb2b312505e9497d514309e989da7f46f2"
+        ],
+        "row_arrays_saved": false,
+        "new_candidate": false
+      },
+      "refit_diagnostics": {
+        "warm": [
+          {
+            "warm_epoch": 1,
+            "original_joint_training_objective": 0.7554787559942766
+          },
+          {
+            "warm_epoch": 2,
+            "original_joint_training_objective": 0.6044584946198897
+          },
+          {
+            "warm_epoch": 3,
+            "original_joint_training_objective": 0.4855596585707231
+          },
+          {
+            "warm_epoch": 4,
+            "original_joint_training_objective": 0.41120160709727893
+          },
+          {
+            "warm_epoch": 5,
+            "original_joint_training_objective": 0.35034575245597144
+          },
+          {
+            "warm_epoch": 6,
+            "original_joint_training_objective": 0.3012880330735987
+          },
+          {
+            "warm_epoch": 7,
+            "original_joint_training_objective": 0.2623594416813417
+          },
+          {
+            "warm_epoch": 8,
+            "original_joint_training_objective": 0.23590359498154034
+          },
+          {
+            "warm_epoch": 9,
+            "original_joint_training_objective": 0.22015962140126663
+          },
+          {
+            "warm_epoch": 10,
+            "original_joint_training_objective": 0.20795066248286853
+          },
+          {
+            "warm_epoch": 11,
+            "original_joint_training_objective": 0.19980048185045068
+          },
+          {
+            "warm_epoch": 12,
+            "original_joint_training_objective": 0.19352254542437466
+          },
+          {
+            "warm_epoch": 13,
+            "original_joint_training_objective": 0.18934315036643634
+          },
+          {
+            "warm_epoch": 14,
+            "original_joint_training_objective": 0.18383110653270374
+          },
+          {
+            "warm_epoch": 15,
+            "original_joint_training_objective": 0.17902262237938968
+          },
+          {
+            "warm_epoch": 16,
+            "original_joint_training_objective": 0.17469020594250073
+          },
+          {
+            "warm_epoch": 17,
+            "original_joint_training_objective": 0.17079112340103497
+          },
+          {
+            "warm_epoch": 18,
+            "original_joint_training_objective": 0.16780355166305194
+          },
+          {
+            "warm_epoch": 19,
+            "original_joint_training_objective": 0.16518993133848364
+          },
+          {
+            "warm_epoch": 20,
+            "original_joint_training_objective": 0.16173577715050091
+          },
+          {
+            "warm_epoch": 21,
+            "original_joint_training_objective": 0.15907955169677734
+          },
+          {
+            "warm_epoch": 22,
+            "original_joint_training_objective": 0.15699283236807043
+          },
+          {
+            "warm_epoch": 23,
+            "original_joint_training_objective": 0.15604314749891107
+          },
+          {
+            "warm_epoch": 24,
+            "original_joint_training_objective": 0.15313056788661264
+          },
+          {
+            "warm_epoch": 25,
+            "original_joint_training_objective": 0.15096855569969525
+          },
+          {
+            "warm_epoch": 26,
+            "original_joint_training_objective": 0.1494793932546269
+          },
+          {
+            "warm_epoch": 27,
+            "original_joint_training_objective": 0.147997571663423
+          },
+          {
+            "warm_epoch": 28,
+            "original_joint_training_objective": 0.14581448042934592
+          },
+          {
+            "warm_epoch": 29,
+            "original_joint_training_objective": 0.14480887353420258
+          },
+          {
+            "warm_epoch": 30,
+            "original_joint_training_objective": 0.14388460056348282
+          },
+          {
+            "warm_epoch": 31,
+            "original_joint_training_objective": 0.1416000872850418
+          },
+          {
+            "warm_epoch": 32,
+            "original_joint_training_objective": 0.1403671462427486
+          },
+          {
+            "warm_epoch": 33,
+            "original_joint_training_objective": 0.1402130899104205
+          },
+          {
+            "warm_epoch": 34,
+            "original_joint_training_objective": 0.13888127695430408
+          },
+          {
+            "warm_epoch": 35,
+            "original_joint_training_objective": 0.13700476424260574
+          },
+          {
+            "warm_epoch": 36,
+            "original_joint_training_objective": 0.13682611151175064
+          },
+          {
+            "warm_epoch": 37,
+            "original_joint_training_objective": 0.13478591496294196
+          },
+          {
+            "warm_epoch": 38,
+            "original_joint_training_objective": 0.13346456600861115
+          },
+          {
+            "warm_epoch": 39,
+            "original_joint_training_objective": 0.13260413706302643
+          },
+          {
+            "warm_epoch": 40,
+            "original_joint_training_objective": 0.1317205700007352
+          }
+        ],
+        "warm_head_L1_budget": 45.34335656525218,
+        "actual_steps_attempted": 0,
+        "actual_steps_accepted": 0,
+        "requested_step_budget": -1,
+        "fit_only_stagnation_stop": false,
+        "split_counts": [
+          688,
+          688
+        ],
+        "split_ordered_ids_sha256": [
+          "d56744a980f95cc9500b6f3175a2c386e2b508d0946f87c1fa3271f9bf4324f4",
+          "819afa6304ebf11671ad3a627551d0ce32f0200f287eacf15a630880afdd58e0"
+        ],
+        "row_arrays_saved": false,
+        "new_candidate": false
+      },
+      "outer_labels_passed_to_refit": false,
+      "positive_finite": true,
+      "parent_Iron_bitwise_same": true
+    }
+  ],
+  "fit_budget": "One predeclared warm40/max8 protocol on dev0; engineering only, no outer score evaluated.",
+  "worker_sha256": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+  "source_hashes": {
+    "cross_transfer_cp.py": "af672906be42fc9d59c4c3037b9e07651ffac68e917a768c7edb9d5e72756d99",
+    "profiled_cp_lad.py": "aad36053e46752763657a4c08448347b93e1ea3538cde01c200aa7605ade1eaa",
+    "bounded_lad.py": "02b14add0f88339be109ff7355cdbbe1f9efe9e548d4baa322d297e3051ecd69",
+    "tensor_anova.py": "56a1088906bec3db68049447b297976e2c07ea1754a29e68da452993ebc67a7c",
+    "model_common.py": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+  },
+  "query_labels_used_for_refit": false,
+  "official_receipts_used": false,
+  "formal_training_started": false,
+  "no_candidate": true
+}

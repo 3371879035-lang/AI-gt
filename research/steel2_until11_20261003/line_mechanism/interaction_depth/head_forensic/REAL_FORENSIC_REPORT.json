@@ -1,0 +1,342 @@
+{
+  "status": "OLD_REFIT_FORENSIC_COMPLETE",
+  "resource_gate": {
+    "checked_utc": "2026-10-02T23:02:05.561348+00:00",
+    "available_bytes": 11050737664,
+    "available_GiB": 10.291801452636719,
+    "minimum_available_GiB": 5.9,
+    "logical_cpus": 22,
+    "observed_busy_percent": 10.3,
+    "estimated_spare_logical_cpus": 19.734,
+    "minimum_spare_logical_cpus": 2,
+    "passed": true,
+    "check_count": 1,
+    "measurement_seconds": 1.0,
+    "limitation": "One sampled CPU measurement; this does not reserve resources or guarantee future load."
+  },
+  "worlds": [
+    {
+      "fold": "dev0",
+      "status": "OLD_REFIT_FIXED_BASIS_FORENSIC_COMPLETE",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E250_TargetSchemaTensorInteractions__dev0.json",
+        "sha256": "0dc937ec4264e3bb34552b01e10fdcf14b8f237d30a7030579513639bb40d844"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E250_TargetSchemaTensorInteractions__dev0.json",
+        "sha256": "c829577641bfc686fcf5e1b6c666f45c88358e49f5864283755f36dd54dbe0f5"
+      },
+      "source_hash": "344cd5c1a8e3807b7ece930331844ed66c3aef14476d6202dd5c7e59b41a5735",
+      "model": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E250_TargetSchemaTensorInteractions__dev0\\model.pt",
+        "sha256": "f7ad3ab051483baed7eae9e88944fdde110b833923ea417b4e7369fc077d1700"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E250_TargetSchemaTensorInteractions__dev0\\curves.json",
+        "sha256": "91ba953e632211ef9eeb3acd699f19988ecc6793b3423bb98348c30f31d70005"
+      },
+      "dataset": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\data\\dataset.npz",
+        "sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841"
+      },
+      "protocol": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\data\\protocol.json",
+        "sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd"
+      },
+      "index_source": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\data\\parents_w07\\dev0\\predictions.npz",
+        "sha256": "359dd541c0391db5c7c445bae4ca0ef0248e9d73e55cce2ea6db5324c7ad891e"
+      },
+      "refit_rows": 1376,
+      "ordered_refit_row_ids_sha256": "11450ddbcc46c25ebdf8495e706dd3c6b1f14cc9a923779ecf9ae1a70cf703c7",
+      "original_train_metrics_verified": {
+        "wmape_iron": 0.029154762517745902,
+        "wmape_time": 0.03571725217074805,
+        "score": 96.7563992655753,
+        "mae": [
+          15.605160478776172,
+          4.547930015785305
+        ]
+      },
+      "metric_replay_errors": {
+        "scalars": {
+          "wmape_iron": 0.0,
+          "wmape_time": 0.0,
+          "score": 0.0
+        },
+        "MAE_max": 0.0
+      },
+      "targets": [
+        {
+          "target": "Iron",
+          "old_original_torch32_WMAPE": 0.029154762517745896,
+          "old_original_torch32_MAE": 15.605160478776178,
+          "old_same_design_float64_WMAPE": 0.029154762566983666,
+          "old_head_L2": 3.0536053815145348,
+          "old_linearization_physical_max": 4.662117089537787e-05,
+          "certificate": {
+            "success": true,
+            "solver_status": 0,
+            "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "iterations": 5215,
+            "objective": "Unpenalized physical WMAPE in fixed original CP feature space",
+            "solver_physical_WMAPE": 0.025225799772443668,
+            "fit_physical_WMAPE": 0.025225799772447263,
+            "fit_physical_MAE": 13.502173218351787,
+            "fit_rows": 1376,
+            "width": 369,
+            "numerical_column_rank": 354,
+            "numerical_zero_threshold": 1.2070552465502937e-11,
+            "design_reconstruction_max": 4.2674197509029455e-15,
+            "minimum_retained_singular_value": 0.0008106126817245095,
+            "normalized_head_coefficient_L2": 319.58472778985845,
+            "physical_slope_coefficient_L2": 38437.67473590295,
+            "checks": {
+              "primal_cost_consistency": 3.597816489175898e-15,
+              "primal_dual_gap": 1.6306400674181987e-16,
+              "max_constraint_violation": 5.822009541134321e-13,
+              "stationarity_max": 6.4201031643729145e-16,
+              "inequality_complementarity_max": 7.344299805155698e-17,
+              "bound_complementarity_max": 0.0,
+              "original_design_normalized_backmapping_max": 4.454214774796128e-13,
+              "physical_cost_consistency": 3.469446951953614e-18
+            },
+            "regularization": 0.0,
+            "internal_functions_frozen": true,
+            "not_unrestricted_function_lower_bound": true
+          },
+          "fit_WMAPE_gap_original_vs_certified": 0.003928962745298633,
+          "optimization_only_not_generalization": true,
+          "old_torch32_graph_new_head_serving": {
+            "finite": true,
+            "physical_max_error": 0.00040490997582764976,
+            "physical_mean_error": 6.623812059583318e-05,
+            "served_fit_WMAPE": 0.025225839272202153,
+            "negative_prediction_count": 0,
+            "coefficient_float32_finite": true,
+            "ideal_certificate_is_not_old_executable_checkpoint": true
+          }
+        },
+        {
+          "target": "Time",
+          "old_original_torch32_WMAPE": 0.0357172521707481,
+          "old_original_torch32_MAE": 4.5479300157853055,
+          "old_same_design_float64_WMAPE": 0.03571725129206992,
+          "old_head_L2": 3.529278527273815,
+          "old_linearization_physical_max": 1.013427586826765e-05,
+          "certificate": {
+            "success": true,
+            "solver_status": 0,
+            "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "iterations": 4191,
+            "objective": "Unpenalized physical WMAPE in fixed original CP feature space",
+            "solver_physical_WMAPE": 0.0328748358736112,
+            "fit_physical_WMAPE": 0.03287483587629662,
+            "fit_physical_MAE": 4.1860009871720605,
+            "fit_rows": 1376,
+            "width": 369,
+            "numerical_column_rank": 162,
+            "numerical_zero_threshold": 1.2215042634957584e-11,
+            "design_reconstruction_max": 7.993605777301127e-15,
+            "minimum_retained_singular_value": 0.0013112913601013596,
+            "normalized_head_coefficient_L2": 227.91181538476212,
+            "physical_slope_coefficient_L2": 6222.35619253162,
+            "checks": {
+              "primal_cost_consistency": 2.6854074519633286e-12,
+              "primal_dual_gap": 1.6882328868206287e-14,
+              "max_constraint_violation": 1.2888989875392554e-09,
+              "stationarity_max": 1.3800843334885876e-13,
+              "inequality_complementarity_max": 2.1363969065435028e-13,
+              "bound_complementarity_max": 0.0,
+              "original_design_normalized_backmapping_max": 2.1271873151818e-13,
+              "physical_cost_consistency": 6.938893903907228e-18
+            },
+            "regularization": 0.0,
+            "internal_functions_frozen": true,
+            "not_unrestricted_function_lower_bound": true
+          },
+          "fit_WMAPE_gap_original_vs_certified": 0.0028424162944514844,
+          "optimization_only_not_generalization": true,
+          "old_torch32_graph_new_head_serving": {
+            "finite": true,
+            "physical_max_error": 0.00012247462515802,
+            "physical_mean_error": 2.1588370641398745e-05,
+            "served_fit_WMAPE": 0.032874858973784504,
+            "negative_prediction_count": 0,
+            "coefficient_float32_finite": true,
+            "ideal_certificate_is_not_old_executable_checkpoint": true
+          }
+        }
+      ],
+      "scope": "Only actually serialized old REFIT train rows. Historical inner rows become legitimate refit FIT; no selection/outer query labels decoded separately.",
+      "selection_checkpoint_recreated": false,
+      "query_prediction_archive_opened": false,
+      "raw_row_outputs_saved": false,
+      "new_basis_training": false,
+      "new_candidate": false,
+      "honest_generalization_evidence": false
+    },
+    {
+      "fold": "dev1",
+      "status": "OLD_REFIT_FIXED_BASIS_FORENSIC_COMPLETE",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E250_TargetSchemaTensorInteractions__dev1.json",
+        "sha256": "76ee6280c99a3ab6e5d5b248073567f5961e73485ea7aac97cebc62046935a2f"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E250_TargetSchemaTensorInteractions__dev1.json",
+        "sha256": "f624a8f34c169fa3013549ab66230926cdae22ee407735eab35d0a2b2d664884"
+      },
+      "source_hash": "344cd5c1a8e3807b7ece930331844ed66c3aef14476d6202dd5c7e59b41a5735",
+      "model": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E250_TargetSchemaTensorInteractions__dev1\\model.pt",
+        "sha256": "6445922ab47cf440d7d0378f3080e5cad5398f4cb679e237b94e34512f008d15"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E250_TargetSchemaTensorInteractions__dev1\\curves.json",
+        "sha256": "f09be1ace8ebdf47cedc4692b15fc400989e4cc6a503b201c8099f8daa51eca7"
+      },
+      "dataset": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\data\\dataset.npz",
+        "sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841"
+      },
+      "protocol": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\data\\protocol.json",
+        "sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd"
+      },
+      "index_source": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\data\\parents_w07\\dev1\\predictions.npz",
+        "sha256": "a317ac91f7f6d2cc6a14cea98ba1cd639263018e62384846dbd44c5516dfb79c"
+      },
+      "refit_rows": 1377,
+      "ordered_refit_row_ids_sha256": "3ba8d0e443f912582e59ffa67464450bc03d5b9055cf486b3f40d398c610da6b",
+      "original_train_metrics_verified": {
+        "wmape_iron": 0.02795659014190087,
+        "wmape_time": 0.03447046812150914,
+        "score": 96.8786470868295,
+        "mae": [
+          14.99443399469271,
+          4.425233932981151
+        ]
+      },
+      "metric_replay_errors": {
+        "scalars": {
+          "wmape_iron": 0.0,
+          "wmape_time": 0.0,
+          "score": 0.0
+        },
+        "MAE_max": 0.0
+      },
+      "targets": [
+        {
+          "target": "Iron",
+          "old_original_torch32_WMAPE": 0.027956590141900876,
+          "old_original_torch32_MAE": 14.994433994692724,
+          "old_same_design_float64_WMAPE": 0.027956590102608796,
+          "old_head_L2": 3.156736430274642,
+          "old_linearization_physical_max": 5.8551163419906516e-05,
+          "certificate": {
+            "success": true,
+            "solver_status": 0,
+            "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "iterations": 5248,
+            "objective": "Unpenalized physical WMAPE in fixed original CP feature space",
+            "solver_physical_WMAPE": 0.024857087155503377,
+            "fit_physical_WMAPE": 0.024857087155505827,
+            "fit_physical_MAE": 13.33202478420045,
+            "fit_rows": 1377,
+            "width": 369,
+            "numerical_column_rank": 354,
+            "numerical_zero_threshold": 1.2075404447397855e-11,
+            "design_reconstruction_max": 1.2226331058684536e-14,
+            "minimum_retained_singular_value": 0.0012296170380280429,
+            "normalized_head_coefficient_L2": 245.81931356571675,
+            "physical_slope_coefficient_L2": 29349.118026511034,
+            "checks": {
+              "primal_cost_consistency": 2.4494295480792516e-15,
+              "primal_dual_gap": 1.1754486273218845e-14,
+              "max_constraint_violation": 7.833733661755105e-13,
+              "stationarity_max": 4.7818425109348583e-14,
+              "inequality_complementarity_max": 2.7364515627463813e-17,
+              "bound_complementarity_max": 0.0,
+              "original_design_normalized_backmapping_max": 1.5265566588595902e-13,
+              "physical_cost_consistency": 0.0
+            },
+            "regularization": 0.0,
+            "internal_functions_frozen": true,
+            "not_unrestricted_function_lower_bound": true
+          },
+          "fit_WMAPE_gap_original_vs_certified": 0.0030995029863950495,
+          "optimization_only_not_generalization": true,
+          "old_torch32_graph_new_head_serving": {
+            "finite": true,
+            "physical_max_error": 0.0002493980485951397,
+            "physical_mean_error": 5.301779502899619e-05,
+            "served_fit_WMAPE": 0.024857111697345554,
+            "negative_prediction_count": 0,
+            "coefficient_float32_finite": true,
+            "ideal_certificate_is_not_old_executable_checkpoint": true
+          }
+        },
+        {
+          "target": "Time",
+          "old_original_torch32_WMAPE": 0.03447046812150919,
+          "old_original_torch32_MAE": 4.425233932981159,
+          "old_same_design_float64_WMAPE": 0.03447046859263793,
+          "old_head_L2": 3.7225465921663377,
+          "old_linearization_physical_max": 1.1564842282041354e-05,
+          "certificate": {
+            "success": true,
+            "solver_status": 0,
+            "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+            "iterations": 3822,
+            "objective": "Unpenalized physical WMAPE in fixed original CP feature space",
+            "solver_physical_WMAPE": 0.03203527778545799,
+            "fit_physical_WMAPE": 0.032035277785458276,
+            "fit_physical_MAE": 4.112610185883393,
+            "fit_rows": 1377,
+            "width": 369,
+            "numerical_column_rank": 162,
+            "numerical_zero_threshold": 1.2228174218914104e-11,
+            "design_reconstruction_max": 7.799316747991725e-15,
+            "minimum_retained_singular_value": 0.001227337526466582,
+            "normalized_head_coefficient_L2": 120.03861866748083,
+            "physical_slope_coefficient_L2": 3290.7493217273727,
+            "checks": {
+              "primal_cost_consistency": 2.8449465006019636e-16,
+              "primal_dual_gap": 1.3877787807814457e-17,
+              "max_constraint_violation": 6.628031457012185e-14,
+              "stationarity_max": 1.214306433183765e-16,
+              "inequality_complementarity_max": 6.655460053843722e-18,
+              "bound_complementarity_max": 0.0,
+              "original_design_normalized_backmapping_max": 2.1160850849355484e-13,
+              "physical_cost_consistency": 0.0
+            },
+            "regularization": 0.0,
+            "internal_functions_frozen": true,
+            "not_unrestricted_function_lower_bound": true
+          },
+          "fit_WMAPE_gap_original_vs_certified": 0.002435190336050913,
+          "optimization_only_not_generalization": true,
+          "old_torch32_graph_new_head_serving": {
+            "finite": true,
+            "physical_max_error": 0.00014712570593644614,
+            "physical_mean_error": 1.2875284687607934e-05,
+            "served_fit_WMAPE": 0.03203529479094479,
+            "negative_prediction_count": 0,
+            "coefficient_float32_finite": true,
+            "ideal_certificate_is_not_old_executable_checkpoint": true
+          }
+        }
+      ],
+      "scope": "Only actually serialized old REFIT train rows. Historical inner rows become legitimate refit FIT; no selection/outer query labels decoded separately.",
+      "selection_checkpoint_recreated": false,
+      "query_prediction_archive_opened": false,
+      "raw_row_outputs_saved": false,
+      "new_basis_training": false,
+      "new_candidate": false,
+      "honest_generalization_evidence": false
+    }
+  ],
+  "scope": "Fixed old serialized refit bases and only original refit FIT labels; no new candidate, inner selection, training or generalization result."
+}
