@@ -1,0 +1,71 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_D_disjoint_interaction_time_dev0",
+    "inner_D_disjoint_leaf_time_dev0",
+    "inner_D_disjoint_path_direct_dev0",
+    "inner_D_self_leaf_time_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.040644414305972106,
+    -0.040644414305980224,
+    -1.9060612631608809,
+    0.10260171338884977,
+    0.051495916986038406,
+    -1.9060612631608864,
+    0.05110579640281108,
+    0.004291326415503273,
+    -0.04064441430597792,
+    0.0,
+    -0.04064441430597093,
+    0.15304559364563977
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_and_same_dictionary_self_disjoint_estimation_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "disjoint_rule_absolute",
+        "max_steps": 1,
+        "id": "D_local_leaf_time",
+        "origin": "residual",
+        "dictionary": "leaf",
+        "estimation": "disjoint",
+        "coefficients": "local",
+        "line": "disjoint_rules"
+      },
+      "expected": -0.008480026849013007,
+      "uncertainty": 1.0423708176802755,
+      "ucb": 1.0338907908312625
+    },
+    {
+      "config": {
+        "method": "disjoint_rule_absolute",
+        "max_steps": 1,
+        "id": "D_disjoint_path_time",
+        "origin": "residual",
+        "dictionary": "path",
+        "estimation": "disjoint",
+        "coefficients": "joint",
+        "line": "disjoint_rules"
+      },
+      "expected": -1.9660372069959378,
+      "uncertainty": 0.9375439724750263,
+      "ucb": -1.0284932345209115
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "D_local_leaf_time"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
