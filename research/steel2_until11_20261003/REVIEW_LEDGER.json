@@ -5473,5 +5473,248 @@
     ],
     "official_scores_used_in_numeric_reward": false,
     "proposer": "Codex after reading actual results and curves"
+  },
+  {
+    "review_id": "independent_dataaware_complete_two_fold",
+    "created_at": "2026-10-02T21:46:34.267075+00:00",
+    "family": "independent_dataaware_parametric_physical_median_mlp",
+    "job_ids": [
+      "DATA_A0_NeutralComplete_dev0",
+      "DATA_A0_NeutralComplete_dev1",
+      "DATA_A1_DataAwareComplete_dev0",
+      "DATA_A1_DataAwareComplete_dev1"
+    ],
+    "valid_evidence": true,
+    "evidence_scope": "two reused development folds, one family-depth decision event",
+    "recipe_hash": "9bb304184436c73112af57e4d35881dbd28582d6b2c8efce4a03bdf9c5863d85",
+    "source_hash": "22f8d3ed5fc71e593650b88753d1c2e7d22e33018a7092e0dffc3e371894ff67",
+    "decision": "reject_recipe",
+    "delta_vs_matched_parent": -0.6044271253430011,
+    "seconds": 171.94379939997452,
+    "causal_diagnosis": "Both independent complete256-epoch target-native graphs really trained. Fit-only unitvariance initialization, trainable field maps/input scales/parametric Mish, scheduled regularizers and independent target checkpoints are active, not inert. Dataaware initialization versus exact neutral control improves dev0 by0.1099108943 local points but harms dev1 by0.1865329526; outer Iron is worse on both. All four full predictors are0.4860-0.6726 local points below matched W07. Later selection-fit WMAPE approaches0.001 for both targets while internal Time MAE ends5.8763-6.3317s and Iron22.8051-26.2289kg; target-specific earlier selection does not make these full predictors competitive. Dense function learning fits the training data but does not transfer reliably. Retire this compound dense recipe without seed/lr/width/dropout/clock sweeps. The elapsed39.6-46.7s full workers do not support a claim that the256-epoch budget was never executed or that GPU alone fixes generalization. No proof of irreducible noise or failure of every independent neural model. Audit actual old learned-additive results before any restricted graph; E251 already implements learned field functions, so additive naming is not novelty. No new candidate or official improvement claim; both dev folds were reused.",
+    "metrics": [
+      {
+        "job_id": "DATA_A0_NeutralComplete_dev0",
+        "local": {
+          "wmape_iron": 0.04247773516173614,
+          "wmape_time": 0.04555960931270538,
+          "score": 95.59813277627792,
+          "mae": [
+            22.890780051753698,
+            5.8880755527603705
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.026755805511826262,
+          "wmape_time": 0.0113801940567948,
+          "score": 98.09320002156895,
+          "mae": [
+            14.321112665446401,
+            1.4490567720309218
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.043798394418708954,
+          "wmape_time": 0.04492286261974346,
+          "score": 95.56393714807739,
+          "mae": [
+            23.309097177364414,
+            5.661404476187107
+          ]
+        },
+        "selected_settings": {
+          "initialization": "neutral",
+          "width": 256,
+          "layers": 3,
+          "batch_size": 256,
+          "max_epochs": 256,
+          "schedule_horizon": 256,
+          "base_lr": 0.2,
+          "dropout": 0.15,
+          "weight_decay": 0.02,
+          "trainable_activation": true,
+          "target_epochs": [
+            48,
+            126
+          ],
+          "epochs": 126,
+          "target_order": [
+            "Iron",
+            "Time"
+          ],
+          "target_specific_internal_selection": true,
+          "full_RealMLP_reproduction": false,
+          "physical_L1_not_MSE": true,
+          "parent_used": false
+        }
+      },
+      {
+        "job_id": "DATA_A0_NeutralComplete_dev1",
+        "local": {
+          "wmape_iron": 0.04261760899993209,
+          "wmape_time": 0.04007287558470172,
+          "score": 95.86547577076831,
+          "mae": [
+            22.87302454711751,
+            5.095187473655822
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.025311261721395285,
+          "wmape_time": 0.03795686011077259,
+          "score": 96.8365939083916,
+          "mae": [
+            13.575619962143508,
+            4.872808363365382
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.04243353883016563,
+          "wmape_time": 0.04247266748798838,
+          "score": 95.7546896840923,
+          "mae": [
+            22.56667268752983,
+            5.349495116373362
+          ]
+        },
+        "selected_settings": {
+          "initialization": "neutral",
+          "width": 256,
+          "layers": 3,
+          "batch_size": 256,
+          "max_epochs": 256,
+          "schedule_horizon": 256,
+          "base_lr": 0.2,
+          "dropout": 0.15,
+          "weight_decay": 0.02,
+          "trainable_activation": true,
+          "target_epochs": [
+            53,
+            20
+          ],
+          "epochs": 53,
+          "target_order": [
+            "Iron",
+            "Time"
+          ],
+          "target_specific_internal_selection": true,
+          "full_RealMLP_reproduction": false,
+          "physical_L1_not_MSE": true,
+          "parent_used": false
+        }
+      },
+      {
+        "job_id": "DATA_A1_DataAwareComplete_dev0",
+        "local": {
+          "wmape_iron": 0.04287866035138827,
+          "wmape_time": 0.04296046623641576,
+          "score": 95.7080436706098,
+          "mae": [
+            23.106834186904518,
+            5.552165060188182
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.028669296692510973,
+          "wmape_time": 0.027455713140364046,
+          "score": 97.19374950835625,
+          "mae": [
+            15.345313666265133,
+            3.4959761545743087
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.044869496360185425,
+          "wmape_time": 0.043891658057325415,
+          "score": 95.56194227912445,
+          "mae": [
+            23.879127644738674,
+            5.531446904806242
+          ]
+        },
+        "selected_settings": {
+          "initialization": "dataaware",
+          "width": 256,
+          "layers": 3,
+          "batch_size": 256,
+          "max_epochs": 256,
+          "schedule_horizon": 256,
+          "base_lr": 0.2,
+          "dropout": 0.15,
+          "weight_decay": 0.02,
+          "trainable_activation": true,
+          "target_epochs": [
+            45,
+            54
+          ],
+          "epochs": 54,
+          "target_order": [
+            "Iron",
+            "Time"
+          ],
+          "target_specific_internal_selection": true,
+          "full_RealMLP_reproduction": false,
+          "physical_L1_not_MSE": true,
+          "parent_used": false
+        }
+      },
+      {
+        "job_id": "DATA_A1_DataAwareComplete_dev1",
+        "local": {
+          "wmape_iron": 0.045497921445797784,
+          "wmape_time": 0.04092322219087727,
+          "score": 95.67894281816625,
+          "mae": [
+            24.41889863117884,
+            5.203307375530432
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.02981742800351703,
+          "wmape_time": 0.02703337572846982,
+          "score": 97.15745981340066,
+          "mae": [
+            15.99248884863605,
+            3.4704782997132173
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.04245588268361962,
+          "wmape_time": 0.04392684389583881,
+          "score": 95.68086367102708,
+          "mae": [
+            22.578555420890638,
+            5.532650779820713
+          ]
+        },
+        "selected_settings": {
+          "initialization": "dataaware",
+          "width": 256,
+          "layers": 3,
+          "batch_size": 256,
+          "max_epochs": 256,
+          "schedule_horizon": 256,
+          "base_lr": 0.2,
+          "dropout": 0.15,
+          "weight_decay": 0.02,
+          "trainable_activation": true,
+          "target_epochs": [
+            48,
+            54
+          ],
+          "epochs": 54,
+          "target_order": [
+            "Iron",
+            "Time"
+          ],
+          "target_specific_internal_selection": true,
+          "full_RealMLP_reproduction": false,
+          "physical_L1_not_MSE": true,
+          "parent_used": false
+        }
+      }
+    ],
+    "official_scores_used_in_numeric_reward": false,
+    "proposer": "Codex after reading actual results and curves"
   }
 ]

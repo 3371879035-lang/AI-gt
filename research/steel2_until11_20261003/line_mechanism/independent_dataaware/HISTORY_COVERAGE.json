@@ -1,0 +1,1680 @@
+{
+  "status": "ACTUAL_TD_S_COVERED_FULL_DATAAWARE_PARAMETRIC_COMPOUND_NOT_FOUND_IN_BOUNDED_AUDIT",
+  "reference_urls": [
+    "https://github.com/dholzmueller/realmlp-td-s_standalone",
+    "https://arxiv.org/html/2407.04491v3",
+    "https://raw.githubusercontent.com/dholzmueller/pytabkit/main/pytabkit/models/nn_models/nn.py"
+  ],
+  "author_distinction": "TD-S uses fixed Mish, normal weights/biases and zero last head, with no embeddings/dropout/decay. Full TD explicitly uses PBLD, parametric activations, fit-X weight/bias initialization and scheduled dropout/decay. Architecture borrowing only; no package/weights/data downloaded.",
+  "historical_source": {
+    "path": "D:\\AI+钢铁2\\research\\20261002_until22\\robust_ntp_mlp.py",
+    "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+  },
+  "source_definition_lines": {
+    "RobustPrep": [
+      20,
+      45
+    ],
+    "NTPLinear": [
+      47,
+      52
+    ],
+    "DenseNTP": [
+      54,
+      62
+    ],
+    "parameter_groups": [
+      64,
+      68
+    ],
+    "rate_value": [
+      70,
+      73
+    ],
+    "RobustNTPModel": [
+      75,
+      95
+    ],
+    "loss_value": [
+      97,
+      104
+    ],
+    "fit_predict": [
+      106,
+      166
+    ],
+    "__init__": [
+      76,
+      77
+    ],
+    "transform": [
+      35,
+      45
+    ],
+    "forward": [
+      59,
+      62
+    ],
+    "predict": [
+      78,
+      87
+    ],
+    "save": [
+      88,
+      89
+    ],
+    "load": [
+      91,
+      95
+    ]
+  },
+  "historical_review": {
+    "path": "D:\\AI+钢铁2\\research\\20261002_until22\\REVIEW_28.json",
+    "sha256": "f6c228e4dfa25431aff5221675c85ee5eb4ed5fcd282e9dd378bc042fff1678a"
+  },
+  "historical_completed_jobs": [
+    {
+      "job_id": "E314_RobustNTPLogMSE__dev0",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E314_RobustNTPLogMSE__dev0.json",
+        "sha256": "e5e6c46fb7a3d01ad2082e39f48aa1632dd64cee07db2c808658582c3b67e9a3"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E314_RobustNTPLogMSE__dev0.json",
+        "sha256": "8a906cc1d31dc79ed780f95d21938035a3ce9470e79f4943b1b7a2db2e96fa49"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E314_RobustNTPLogMSE__dev0\\curves.json",
+        "sha256": "9aa64ef460df55e2813893ff87cc9d001a4088ac042489a3ab4ed35d6cddc1cb"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {},
+      "selected_epoch": 21,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 22.2070575689969,
+          "fit_MAE_last": 0.012327077182937303,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.5463335514068604,
+            5.832769393920898
+          ],
+          "selected_epoch": 21,
+          "horizon": 256,
+          "inner_MAE_first": 22.126909212452542,
+          "inner_MAE_last": 6.223787240091535,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 21,
+          "fit_MAE_first": 22.196322580669353,
+          "fit_MAE_last": 4.345219371450713,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -1.0319032669067383,
+            4.096218585968018
+          ],
+          "selected_epoch": 21,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06986135860120637
+        }
+      ],
+      "local_parent_delta": -0.327040759384289,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E314_RobustNTPLogMSE__dev1",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E314_RobustNTPLogMSE__dev1.json",
+        "sha256": "5ef00ab063c4e3510153f664e1139a033f16358583aa7e9086a6610df2c19fb4"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E314_RobustNTPLogMSE__dev1.json",
+        "sha256": "286528fe67d28b0586c0f22724e4bcfd380eebc6f0514fd5d90f1a16341ebe5d"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E314_RobustNTPLogMSE__dev1\\curves.json",
+        "sha256": "262fbec9369efc561d592939ed082ff692f05a7c3ef51daeb567a357bb8aae9e"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {},
+      "selected_epoch": 16,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 22.701539004548817,
+          "fit_MAE_last": 0.013817043462070107,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.62032413482666,
+            5.804627418518066
+          ],
+          "selected_epoch": 16,
+          "horizon": 256,
+          "inner_MAE_first": 20.940061021679345,
+          "inner_MAE_last": 6.368915430764016,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 16,
+          "fit_MAE_first": 22.349770672547734,
+          "fit_MAE_last": 4.662499562954585,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -1.2568992376327515,
+            4.353250980377197
+          ],
+          "selected_epoch": 16,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06986135860120637
+        }
+      ],
+      "local_parent_delta": -0.3440531937277882,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E314_RobustNTPLogMSE__dev2",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E314_RobustNTPLogMSE__dev2.json",
+        "sha256": "58ca743cead85c059cfa2c5f3e8b2ce74f39a6bffee2d5a30b805270ecc3a40d"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E314_RobustNTPLogMSE__dev2.json",
+        "sha256": "a1aa63db8827bc5df77d2051a39377f2b0162aff603cf6cd3c14397bccd521a9"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E314_RobustNTPLogMSE__dev2\\curves.json",
+        "sha256": "e0c31e7f7462b5b09c9bd8ed79e50d9d7746a9c605d2c361cc4a06ec2a1e9b4c"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {},
+      "selected_epoch": 27,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 21.871992837782617,
+          "fit_MAE_last": 0.007717329167804546,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -3.0280253887176514,
+            5.562702655792236
+          ],
+          "selected_epoch": 27,
+          "horizon": 256,
+          "inner_MAE_first": 20.78871210270298,
+          "inner_MAE_last": 6.1308243778831635,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 27,
+          "fit_MAE_first": 21.66166312994326,
+          "fit_MAE_last": 4.204604052159312,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.094231128692627,
+            4.604881286621094
+          ],
+          "selected_epoch": 27,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06986135860120637
+        }
+      ],
+      "local_parent_delta": -0.6338094117166122,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E315_RobustNTPPhysicalL1__dev0",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E315_RobustNTPPhysicalL1__dev0.json",
+        "sha256": "6a7bd2ef9a6198ff8379d3ba5b959ff998de4150e524abf944e33043e71b2753"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E315_RobustNTPPhysicalL1__dev0.json",
+        "sha256": "fecd1d14b7af8d823208cd002d7c52543256b0f83a96670e89956e567e68ca39"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E315_RobustNTPPhysicalL1__dev0\\curves.json",
+        "sha256": "9706a73ccbf213926cecdac2f6561a4626bde43a2598f5e9d8aa2b5feb88ba75"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "objective": "physical_l1"
+      },
+      "selected_epoch": 64,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 22.2070575689969,
+          "fit_MAE_last": 0.029860943845763332,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.503878116607666,
+            5.961785793304443
+          ],
+          "selected_epoch": 64,
+          "horizon": 256,
+          "inner_MAE_first": 22.126909212452542,
+          "inner_MAE_last": 6.054544120496629,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 64,
+          "fit_MAE_first": 22.196322580669353,
+          "fit_MAE_last": 1.827816313433202,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.846123695373535,
+            5.209285736083984
+          ],
+          "selected_epoch": 64,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06991405709970572
+        }
+      ],
+      "local_parent_delta": -0.6878247878265995,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E315_RobustNTPPhysicalL1__dev1",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E315_RobustNTPPhysicalL1__dev1.json",
+        "sha256": "77f1135ada68dea33dca9a7f81d6bc0ee20d0d70c5aa39c38c167e770ad0cc5d"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E315_RobustNTPPhysicalL1__dev1.json",
+        "sha256": "5482112dcc5c2311de3abeabd4c46bae7e74550f22ccf78adf824d1f8b645a02"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E315_RobustNTPPhysicalL1__dev1\\curves.json",
+        "sha256": "71ae835bb2a09e316cdcc38cd9dc5ed658a80a958b234d3f24ab46f53cb2c7fe"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "objective": "physical_l1"
+      },
+      "selected_epoch": 15,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 22.701539004548817,
+          "fit_MAE_last": 0.03017711643692113,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.992806911468506,
+            6.1377272605896
+          ],
+          "selected_epoch": 15,
+          "horizon": 256,
+          "inner_MAE_first": 20.940061021679345,
+          "inner_MAE_last": 6.070654178408797,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 15,
+          "fit_MAE_first": 22.349770672547734,
+          "fit_MAE_last": 4.618402420154802,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -1.5443475246429443,
+            4.508133411407471
+          ],
+          "selected_epoch": 15,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06986135860120637
+        }
+      ],
+      "local_parent_delta": -0.33320956664725543,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E315_RobustNTPPhysicalL1__dev2",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E315_RobustNTPPhysicalL1__dev2.json",
+        "sha256": "b4b05070af4acc9c831b8e8bbb49a5e12d7945f4d5e985016873cc96a3910987"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E315_RobustNTPPhysicalL1__dev2.json",
+        "sha256": "7af9f4b025bca16cd89017fba96a891c2a9e6c347bf6a694dd433c98bc904edb"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E315_RobustNTPPhysicalL1__dev2\\curves.json",
+        "sha256": "1f7f10f7cf15d1934a7f047c20d9b228d74292bbe2a703c61001feeb5d66a38d"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "objective": "physical_l1"
+      },
+      "selected_epoch": 24,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 21.871992837782617,
+          "fit_MAE_last": 0.025589499559433463,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.0954666137695312,
+            5.901291370391846
+          ],
+          "selected_epoch": 24,
+          "horizon": 256,
+          "inner_MAE_first": 20.78871210270298,
+          "inner_MAE_last": 6.017175608308301,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 24,
+          "fit_MAE_first": 21.66166312994326,
+          "fit_MAE_last": 4.251549352768624,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.2070438861846924,
+            4.3835835456848145
+          ],
+          "selected_epoch": 24,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06986135860120637
+        }
+      ],
+      "local_parent_delta": -0.5210313395140957,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E316_FixedInputScaleControl__dev0",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E316_FixedInputScaleControl__dev0.json",
+        "sha256": "6a5d987eb27f5c60267c5589220a6429b2fdede49e2375e0f43be010a201b364"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E316_FixedInputScaleControl__dev0.json",
+        "sha256": "f7f5d187c98667f171164fcf3e04b35ddb1e5e80ad4ff8bc63d66d870b1427e7"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E316_FixedInputScaleControl__dev0\\curves.json",
+        "sha256": "7b6923acd762bc90565587abce1cf18812c104199948cb74ce0facee91b4977f"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "learned_scale": false
+      },
+      "selected_epoch": 45,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 22.2070575689969,
+          "fit_MAE_last": 0.014600795259579384,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            1.0,
+            1.0
+          ],
+          "selected_epoch": 45,
+          "horizon": 256,
+          "inner_MAE_first": 22.126909212452542,
+          "inner_MAE_last": 6.912131243205449,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 45,
+          "fit_MAE_first": 22.196322580669353,
+          "fit_MAE_last": 2.8200740292456032,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            1.0,
+            1.0
+          ],
+          "selected_epoch": 45,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06991405709970572
+        }
+      ],
+      "local_parent_delta": -0.745181593564368,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E316_FixedInputScaleControl__dev1",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E316_FixedInputScaleControl__dev1.json",
+        "sha256": "77e5fd863280bb9ec220e5c4b654d406a081455bcba4fe5b0039d67db7bd69cb"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E316_FixedInputScaleControl__dev1.json",
+        "sha256": "03a5d6b7ad040c177f05f1266f77d87009f7a5f420f63dff8066622851a1eacb"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E316_FixedInputScaleControl__dev1\\curves.json",
+        "sha256": "75dc46882a212605e4eb5eab360a82aa71e4a09e8d04c27be12adc3997b1c89a"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "learned_scale": false
+      },
+      "selected_epoch": 30,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 22.701539004548817,
+          "fit_MAE_last": 0.016501495660835145,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            1.0,
+            1.0
+          ],
+          "selected_epoch": 30,
+          "horizon": 256,
+          "inner_MAE_first": 20.940061021679345,
+          "inner_MAE_last": 7.058658001462408,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 30,
+          "fit_MAE_first": 22.349770672547734,
+          "fit_MAE_last": 4.931560287784864,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            1.0,
+            1.0
+          ],
+          "selected_epoch": 30,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06986135860120637
+        }
+      ],
+      "local_parent_delta": -0.8339147459630425,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E316_FixedInputScaleControl__dev2",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E316_FixedInputScaleControl__dev2.json",
+        "sha256": "a7ae78a8e56b8c32a6174e7393db91bdab0d9c0450f376a34962178a262ac405"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E316_FixedInputScaleControl__dev2.json",
+        "sha256": "28f3512e84c44de77c11c87852658cc30e04d5edbf79fa4d564ce8d0b8eeeee7"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E316_FixedInputScaleControl__dev2\\curves.json",
+        "sha256": "1293fd21c0bd772a9482b8d134d0c417df9440e7df806bed8c4e8b74c1124265"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "learned_scale": false
+      },
+      "selected_epoch": 38,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 21.871992837782617,
+          "fit_MAE_last": 0.014903095395256413,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            1.0,
+            1.0
+          ],
+          "selected_epoch": 38,
+          "horizon": 256,
+          "inner_MAE_first": 20.78871210270298,
+          "inner_MAE_last": 7.082839763776953,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 38,
+          "fit_MAE_first": 21.66166312994326,
+          "fit_MAE_last": 3.3490614794108895,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            1.0,
+            1.0
+          ],
+          "selected_epoch": 38,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06991405709970572
+        }
+      ],
+      "local_parent_delta": -0.7085248456547788,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E317_UnclippedRobustControl__dev0",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E317_UnclippedRobustControl__dev0.json",
+        "sha256": "6274e96848f2824350f6f89112a63edfbe6f5352757710aca6518d4ae124ca5d"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E317_UnclippedRobustControl__dev0.json",
+        "sha256": "72067c04ff7d34e2644499fe98af5e9904fdc7522e74b2dff82f20d3d5d99e46"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E317_UnclippedRobustControl__dev0\\curves.json",
+        "sha256": "f5ad0f9f6a911e827e949da115ee172ac8d70841fd9705845c596484c07a16fe"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "smooth_clip": false
+      },
+      "selected_epoch": 25,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 22.2070575689969,
+          "fit_MAE_last": 0.012506513652585457,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.807004690170288,
+            5.663637161254883
+          ],
+          "selected_epoch": 25,
+          "horizon": 256,
+          "inner_MAE_first": 22.126909212452542,
+          "inner_MAE_last": 6.441501671899731,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 25,
+          "fit_MAE_first": 22.196322580669353,
+          "fit_MAE_last": 3.876533154177242,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -1.6997605562210083,
+            5.468255996704102
+          ],
+          "selected_epoch": 25,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06986135860120637
+        }
+      ],
+      "local_parent_delta": -0.5562748620843365,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E317_UnclippedRobustControl__dev1",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E317_UnclippedRobustControl__dev1.json",
+        "sha256": "a123495c972e37b9f2eecb5fb1a375be3fe9aa2f3e1db82ba90ece5f8ff7b7f2"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E317_UnclippedRobustControl__dev1.json",
+        "sha256": "16781e3b4eccc778ef26656e52de916f9a374eeca2cd7b08e20a329448a01f10"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E317_UnclippedRobustControl__dev1\\curves.json",
+        "sha256": "c7fa20cccce719a0d7c68c046c4b81617b5122f2ec0a6607eca4e528d685a481"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "smooth_clip": false
+      },
+      "selected_epoch": 16,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 22.701539004548817,
+          "fit_MAE_last": 0.009459584756344617,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -2.6365504264831543,
+            6.465837478637695
+          ],
+          "selected_epoch": 16,
+          "horizon": 256,
+          "inner_MAE_first": 20.940061021679345,
+          "inner_MAE_last": 6.538587538265181,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 16,
+          "fit_MAE_first": 22.349770672547734,
+          "fit_MAE_last": 4.685529488060281,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -1.7638397216796875,
+            4.50751256942749
+          ],
+          "selected_epoch": 16,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06986135860120637
+        }
+      ],
+      "local_parent_delta": -0.44027877690203354,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E317_UnclippedRobustControl__dev2",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E317_UnclippedRobustControl__dev2.json",
+        "sha256": "78df07b29b06782a8a81dfad877a0b529c321184e061e30b61d2a62942682e2f"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E317_UnclippedRobustControl__dev2.json",
+        "sha256": "de306b7e2491496951b64dc156084bbab23b2c7dda6d71e81e4c42010e334e41"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E317_UnclippedRobustControl__dev2\\curves.json",
+        "sha256": "03936b0d60fc48e804c70ede7858a401b86e7bfdcb0cdf28af5115ccd88dbadc"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "smooth_clip": false
+      },
+      "selected_epoch": 22,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 21.871992837782617,
+          "fit_MAE_last": 0.010346042637535363,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -3.16241192817688,
+            5.449775695800781
+          ],
+          "selected_epoch": 22,
+          "horizon": 256,
+          "inner_MAE_first": 20.78871210270298,
+          "inner_MAE_last": 5.986413601404662,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 22,
+          "fit_MAE_first": 21.66166312994326,
+          "fit_MAE_last": 4.522046729303407,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -1.7435020208358765,
+            4.421064853668213
+          ],
+          "selected_epoch": 22,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06986135860120637
+        }
+      ],
+      "local_parent_delta": -0.5782646794636577,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E318_RobustNTPOOFResidual__dev0",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E318_RobustNTPOOFResidual__dev0.json",
+        "sha256": "bbe25aa0263a6597e22412d5e02b651b845fe64c96fab1bdfc40b79d902d1023"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E318_RobustNTPOOFResidual__dev0.json",
+        "sha256": "6ec511dfb2aa04bd1e562386bdbc57981a06634b6c60b9f84d9d6ce418b2bf5a"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E318_RobustNTPOOFResidual__dev0\\curves.json",
+        "sha256": "8823654b09f7a82811feb7e959fb7161847892adebddee542dcf3b66ab3aafe0"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "origin": "residual",
+        "link": "physical",
+        "objective": "physical_l1"
+      },
+      "selected_epoch": 3,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 4.639264018794911,
+          "fit_MAE_last": 0.006659294024513097,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            1.0,
+            4.5359907150268555
+          ],
+          "selected_epoch": 3,
+          "horizon": 256,
+          "inner_MAE_first": 4.989935768899486,
+          "inner_MAE_last": 5.517715066379544,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 3,
+          "fit_MAE_first": 4.693392584672359,
+          "fit_MAE_last": 4.678044273821137,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            0.5723565220832825,
+            1.4710174798965454
+          ],
+          "selected_epoch": 3,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.028784818381544872
+        }
+      ],
+      "local_parent_delta": -0.004547459331632808,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E318_RobustNTPOOFResidual__dev1",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E318_RobustNTPOOFResidual__dev1.json",
+        "sha256": "bb35d1d3714a64687766785335c94f2ab173a9fdb2c063fba8b8a6ec0e7ebe35"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E318_RobustNTPOOFResidual__dev1.json",
+        "sha256": "6a501680b96ff9cb0383ce5a5fe17177d7ad282f81eb3cf38129e8bdbb1bcc05"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E318_RobustNTPOOFResidual__dev1\\curves.json",
+        "sha256": "7376b7b64c136307c94000f12e538e7dae629f7d3fa97345df78456bcc02f036"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "origin": "residual",
+        "link": "physical",
+        "objective": "physical_l1"
+      },
+      "selected_epoch": 1,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 4.881478125298654,
+          "fit_MAE_last": 0.007068743472241518,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            1.0,
+            3.8525948524475098
+          ],
+          "selected_epoch": 1,
+          "horizon": 256,
+          "inner_MAE_first": 4.711316955400858,
+          "inner_MAE_last": 5.4176077942598155,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 1,
+          "fit_MAE_first": 4.86851518715573,
+          "fit_MAE_last": 4.8676733467078925,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            0.9695969820022583,
+            1.0263603925704956
+          ],
+          "selected_epoch": 1,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.0032175929177761012
+        }
+      ],
+      "local_parent_delta": 0.0003389193988709849,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    },
+    {
+      "job_id": "E318_RobustNTPOOFResidual__dev2",
+      "result": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\results\\E318_RobustNTPOOFResidual__dev2.json",
+        "sha256": "09074392181a3bcf62b2f383b19958c45fcb2ff0f175a3c91fe31cbb59291d4f"
+      },
+      "job": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\jobs\\E318_RobustNTPOOFResidual__dev2.json",
+        "sha256": "f8d34fcdea4214c17441ab21b4cabf7a8c5a987c7ec93d68d7f9a4bbc0ba8d2a"
+      },
+      "curves": {
+        "path": "D:\\AI+钢铁2\\research\\20261002_until22\\artifacts\\E318_RobustNTPOOFResidual__dev2\\curves.json",
+        "sha256": "6b288cbfad05822935e6d31da136beca0148e68bca1721fd43b2ce1e7236f19e"
+      },
+      "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+      "source_files": [
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\robust_ntp_mlp.py",
+          "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\model_common.py",
+          "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+        },
+        {
+          "path": "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\6dfd68093c1cef16990f\\experiment_worker.py",
+          "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+        }
+      ],
+      "config": {
+        "origin": "residual",
+        "link": "physical",
+        "objective": "physical_l1"
+      },
+      "selected_epoch": 6,
+      "actual_stages": [
+        {
+          "stage": "selection",
+          "epochs": 256,
+          "fit_MAE_first": 4.847364049248364,
+          "fit_MAE_last": 0.007099832420962261,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            1.0,
+            3.973613977432251
+          ],
+          "selected_epoch": 6,
+          "horizon": 256,
+          "inner_MAE_first": 4.515222990611202,
+          "inner_MAE_last": 5.010282714184341,
+          "observed_lr_max": 0.06999812050271335
+        },
+        {
+          "stage": "refit",
+          "epochs": 6,
+          "fit_MAE_first": 4.821572597220869,
+          "fit_MAE_last": 4.757743203133224,
+          "scale_first": [
+            1.0,
+            1.0
+          ],
+          "scale_last": [
+            -0.6975618600845337,
+            3.163031578063965
+          ],
+          "selected_epoch": 6,
+          "horizon": 256,
+          "inner_MAE_first": null,
+          "inner_MAE_last": null,
+          "observed_lr_max": 0.06610156503215821
+        }
+      ],
+      "local_parent_delta": -0.01301329298549092,
+      "scope": "Historical reused-development provenance, not current candidate fit or selection"
+    }
+  ],
+  "historical_findings": [
+    "NewdenseNTP inputconditioning really helps: logMSE learnedscale beats fixedscale3/3 .418141/.489862/.074715; smoothclip versus unclipped gains2/3 .229234/.096226/-.055545. These are matched mechanism gains, not W07 gains. LogMSE losesW07 .327041/.344053/.633809. PhysicalL1 objective comparison is mixed; L1 losses .687825/.333210/.521031.",
+    "Optimization memorizes fit: finalinnerMSETimeMAE .008-.014s yet innerquery6.13-6.37s; finalL1fit .026-.030s/query6.02-6.07s. SelectedMSEepochs21/16/27 stillquery5.68/5.39/6.29s versusfit4.35/4.66/4.20. Capacity/learningrate/lateepoch noise-fit is not a breakthrough or argument to sweep the same recipe.",
+    "PhysicalOOFresidual chooses3/1/6 and W07-.004547/+.000339/-.013013. Latefit residual~.007s versus query5.01-5.52 demonstrates learned memorization rather than missing execution. Exactzero residual initializer remains lawfulparent; no robust candidate.",
+    "Next substantive origin shifts to dedicatedIron modeling plus one independentTime arm: fit-local lineartrend followed by native ordered symmetric-tree boosting of deviations. Compare plain boosting under identicaltrend/structure, median-risk coordinate supervision, and lawfulOOFparentresidual. These task-local permutations are algorithmic sample order, never fictitious sample chronology. Existing ordinaryglobalNN/kernel/forest negatives do not establish this orderedboosting/trend estimator already failed on these exactfolds.",
+    "A fittrend uses currentfitlabels and therefore orderedboosting of its in-fit residuals is not fully label-independent/unbiased end-to-end. No query/official labels enter trend/gradients; do not claim the complete orderedboosting theoretical guarantee for this custom composition."
+  ],
+  "exact_source_components": {
+    "robust_fit_preprocessing": "IMPLEMENTED_COMPLETED",
+    "trainable_input_scaling": "IMPLEMENTED_COMPLETED",
+    "nonmonotonic_coslog_schedule": "IMPLEMENTED_COMPLETED",
+    "fixed_Mish": "IMPLEMENTED_COMPLETED",
+    "fit_X_unitvariance_heplus_initialization": "ABSENT_IN_DENSE_NTP_CONSTRUCTOR",
+    "parametric_Mish": "ABSENT_FIXED_FUNCTIONAL_MISH",
+    "learned_feature_specific_PBLD": "ABSENT",
+    "scheduled_dropout_and_AdamW_decay": "ABSENT_ADAM_NO_DROPOUT"
+  },
+  "scan_scope": [
+    "D:\\AI+钢铁2\\research\\20261001_until20",
+    "D:\\AI+钢铁2\\research\\20261002_until22"
+  ],
+  "scan_definition": "Root-level model .py only, exact source-bound job paths separately verified. No cache/deps/snapshots/parent_engine/releases/gpu_probe search.",
+  "scanned_model_sources": [
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\assemble_equal_blend.py",
+      "sha256": "8fd8cd0e0df40d06615380af3ccb322ea900934fae6deefac53e4aca31a61bd1"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\baseline_protocol.py",
+      "sha256": "2247afc6792f18ef45f4731ff6476cc98881970a553f550d3eeeaba66398d164"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\capacity_matched_features.py",
+      "sha256": "ccf0cd447e7014d2320bc232c449fe88108eb71aa07832d09060f974966c3554"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\center_scale_residual.py",
+      "sha256": "033a34cdc98dc10aa95ca3f14e3ba71096b5f0ebc7ab6f7fc10ddfd69a435904"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\crossfit_sensitivity.py",
+      "sha256": "ec0cd76f8e8d67339d573c862de8481a18da749ceab68ecf590e4d3e15cec4c0"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\denoised_anchor_pc.py",
+      "sha256": "c57331de0af561acc4efdf49d5166e214ef7c8d5932fcddd885db8d65d2783f1"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\density_models.py",
+      "sha256": "ad4494abe9253bdbe313f3680bf702aa8a2d2fa87b20f3677c28808b094adca0"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\deploy_exploration.py",
+      "sha256": "0f770c7f552674277c4a92866a7ebc1d900bc7b0b0c670fee658bb1a856d46ad"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\deploy_tangent_exploration.py",
+      "sha256": "ceaacaf36f8f4e82aecda36940985ceb3d44968b17a31d5b905d5b4f897627b9"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\direct_spline_factors.py",
+      "sha256": "1ccc93534d4f64a3b8b8b8c43b006c11297368246f9175df0636b609e74a9476"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\expert_contrast_features.py",
+      "sha256": "21cae9e4ddd10c4324b3fae1bc4faa5477137fa462c5c905b33e46433ebaa586"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\expert_target_pc.py",
+      "sha256": "a0b329750ea522da38bbc6eb49c3498a1bc1069cfd42e76308420a6792487b29"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\exploration.py",
+      "sha256": "d39cfec30b3dcf77a6da3a3fcf1958885259043faa26b56a0d8779ba85ae2c7c"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\frozen_energy.py",
+      "sha256": "ffa84358743449a21b318841c9c0d7a7396c459c8f31dfcd97352be29e875551"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\functional_mixture_lad.py",
+      "sha256": "23bae498c607cc0de07911d2adc527a7b1d15018c395e1eeb99fc4886d04154b"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\joint_density_coding.py",
+      "sha256": "5c20fa8d89388a5205bca55d0921cfe5d203e588915d9a7d23840bd9b3ed2104"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\joint_factor_residual.py",
+      "sha256": "c09eabc166937498cb1d3ad047f90278345261d1939c02b8e5dd79fad82763e0"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\joint_pc.py",
+      "sha256": "7ba5d7d8fc575ba153a207c7befe54729a5acfe5c8f3d5df8f4ca5c5bd191f5b"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\kernel_residual.py",
+      "sha256": "7e9baf525fbc02835e05862c6e0ca2bebc947ffdc77c2c7464f497176cf84f00"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\nested_w07_worker.py",
+      "sha256": "44a9bb835ac4876ef36440d5d5359a8b21372a9b6cc88a0ea08bb239de28541f"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\ordinal_residual_distribution.py",
+      "sha256": "7fefccb9d350ad38ddfa3291d47c9d7916d965613c101d3c2493131beb3140be"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\orthogonal_residual.py",
+      "sha256": "ab343389c1944bf0defd21e132ac953a200c3074b8a71093428309101288b594"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\publish.py",
+      "sha256": "d39d33b090e26f0a437c2e7ab26831f12a97c0764c9b95e6dbc8c8b46126910b"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\reliable_energy.py",
+      "sha256": "691b7981a1664a07fe622bdc7fad1d6f2a2686591070b5eb3261cfe2df97ddc9"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\report.py",
+      "sha256": "4b9ee27d0b1d20f20dda6497972a8eea78a6e8b186f75637084a73749f60cdb9"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\runner.py",
+      "sha256": "aaa4b0d220637ff7a50507a1112a70db1d84a2f7ecbe3473fda8ef9edc8d6e1a"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\summarize.py",
+      "sha256": "c80fb7f75a6f91a844b26c61047a4116cc974cbb86f27fcc25b126c36124e506"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\teacher_energy.py",
+      "sha256": "23161d86230fd7f5aee41f8060b46cd1b81c7b59e371ecf65e14e4cf7bd9f481"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\trajectory_energy_pc.py",
+      "sha256": "5e47eff891b3e6fec712554ff69d418e166aedaad9c4e53f15dfb2d37d80e1e0"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\unrolled_target_pc.py",
+      "sha256": "a6b466afecee96f63b33ab7d3e1a1c677a827e0c9a31f7ad876896caeaf2b99d"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\warm_channel_coupling.py",
+      "sha256": "14d75f0b8a7638fae9c140d807d6e6cd6fe0d3b3f7dab6564709b7b92de9e703"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\warm_tangent_lad.py",
+      "sha256": "5476b23cf99f8441ded5ff90e3676ff809766b484f24f8e1403ac5acf88cd995"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261001_until20\\worker.py",
+      "sha256": "9e51b9b0c6016a7f678ae0954514ba610096fc8c74a7354dfb37e49da644b2eb"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\agop_feature_machine.py",
+      "sha256": "42a2921e257b6292c22f07acdbb444fc7b9e6c6dc350024f32bb038562f97148"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\aligned_crossfit_committee.py",
+      "sha256": "0076b48ee1a6a43298b0a1377c8aa69fec4f2020f0d348c3b2f36142f67604fb"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\archive_official_receipts_20261003.py",
+      "sha256": "9b70b81f2357acdafd17af36209538b776236a1992fa19a8aacdd4fb2af3c73f"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\build_ranked_quantile_source.py",
+      "sha256": "1a064ec2276e6ba15515b02acdb57dfb5e836bfadab147d329b2bc8708bcf6bd"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\centered_gp.py",
+      "sha256": "cdbaaa8830c944d3124914ecbaacaa7232c0438e84a76dbe23c493f79b6a3b57"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\closeout_session.py",
+      "sha256": "18837b79a5faa6fd732f3a044ef7c8da9bccc0ec40a7b1604004e8d371431c83"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\conditional_laplace_boost.py",
+      "sha256": "363b0d30f3cf79eeeb35c3d4d994eea3c89eae6db5773affa7bc9dd9ba08b16c"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\conditional_median_experts.py",
+      "sha256": "fffacd95d4a9b9cc31b33259479a9928c3f87956fde6c7c6a3962761dd5a11f1"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\constructive_cascade.py",
+      "sha256": "874e88c69b0eb53947b0d379bd85fff3452d7c29124ce95f0cbcc050e4142463"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\context_attention.py",
+      "sha256": "af3ccf721eab5558514a6e4f4dd1e52382adb4f0cae24669a760005e5795ec88"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\context_training.py",
+      "sha256": "286e3d93b1bf66d6f6a227d6adc1ea39b45c24ac4e23745fccee5f5b5895e99d"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\coupled_gp.py",
+      "sha256": "479e91afd1da7a6dfc536b0917552cbec80a53dd9939aed49ec5d27347aaf3b4"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\crossfit_disagreement_routing.py",
+      "sha256": "347916e65fcb3f4a12d20c22078a6d96317bcea373a229807e49249244e7ca47"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\denoising_training.py",
+      "sha256": "28757a5e450bf887cad1583a16d0ec6c1908e28ac94d1cee82d53802b1f6f8f3"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\denoising_worker_template.py",
+      "sha256": "7c9cb9c5070e7a9cdb4da4b66a5e83c33b1c866a39ac9f8eccf63ef2a8280550"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\deployment_scope.py",
+      "sha256": "33f4728fed9dd64b5b8ba2fff8e0dfa69735af033b7b6e9b80778b0661d00473"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\difference_affine_faces.py",
+      "sha256": "44f9fb929f3cd353c2954e369f2b8e6da4a40ddc312499a0fbe7349eda14bc74"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\distribution_attention.py",
+      "sha256": "f4f25376edbba863ac492afe32fdfa5e2f9b6fc37ff82ed26e77fc393ebcd967"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\distribution_forest.py",
+      "sha256": "7d03a09e11d50b9d328d32b9f85568d532ca5c80225efe70819171414a3ee1f9"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\edge_function_models.py",
+      "sha256": "3fc936efc1ad04198d1027ecb4ebebf5d5da67e044c7e32672389ba227532461"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\ensemble_models.py",
+      "sha256": "e96c0cebca3fe057adb71f27ce824929402b4508b7ddb7f9ba987521d2104910"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\experiment_worker.py",
+      "sha256": "4057b576d6b2d88200003ecee0940b4adc45adc401b75e1ac3661bd863b054ec"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\expert_kernel.py",
+      "sha256": "ab9b9fcf86ad015b01cfe4bcc122c90f326fa98f407d3e9565a42c78a6067ca0"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\expert_residual_gp.py",
+      "sha256": "735a846993aef878c0ed042c91646d165b1bc791f23faddefa304fda96860fba"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\exploration.py",
+      "sha256": "781ca4b92c4a96bfc2ce354cc900f2fb8526a7e05418664a86864d9bf8ed27be"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\field_presence_learning.py",
+      "sha256": "41c4dc3e95a4cb9d5f2e163791a303b7ccdb8777c248cc12c8066c04c6a967b3"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\field_sharpness.py",
+      "sha256": "35f289b0b125268aff2054bc0cf4f26a724d7338c360e34b571006e7661b5ba0"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\fit_centered_kernel.py",
+      "sha256": "d73732cc6fef870b615a0c749bf975ecdef736afd08a6c2e7c129f92780c0d61"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\gaussian_models.py",
+      "sha256": "eb017388b1150d891d26537abe96597bcf3a5c15af33168afc381b02975a0af3"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\git_transport_source.py",
+      "sha256": "653e3684669bfab47451cd80698cc15007ef6088c7365d678fd1f006c5de74c9"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\hard_affine_tree.py",
+      "sha256": "b87368591db62cf19fa9ac6fdc552179785bb45f7121bb3c1daae3a64e959c68"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\honest_affine_forest.py",
+      "sha256": "a9300f9485b411bc935b05dbeaa0677745bef3984f267ab4990b5c3636cc0ade"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\independent_gate_ensemble.py",
+      "sha256": "7c7697ee30853d89e0053f6ee16edcf91de667d51dab7f821d04becf1bc82691"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\interaction_gp.py",
+      "sha256": "0c871683ad68f929f0c697393bf74414994e77dfa38e4ac868489f57b29123ba"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\interaction_kernel.py",
+      "sha256": "0e084a3dd95b104fcd956d7f68b58d937474b0f889d3b4939c63abcbd959c06d"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\label_clamped_pc.py",
+      "sha256": "c250859f95517bba150637ce2f622bc5f28c1b7f33483c48dcf8032a321e22c2"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\laplace_kernel.py",
+      "sha256": "c402b114db41aab06a22a97c20d615dfa39cfbc3efadea6077be22344202afc7"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\local_polynomial.py",
+      "sha256": "59e447d83e9c8ce3f33498bb3ee5175ee679586a8af4f8ef20d38d1533179ec5"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\masked_context.py",
+      "sha256": "1a782b5511c8334a461df9928c6c95235723d34b55d901dacd90d611d9cb8125"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\member_objective.py",
+      "sha256": "2a3ad01b029c92d7e28bf380d0068087baa9370c6035d9c3bb4ec05d45cac044"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\model_common.py",
+      "sha256": "7e5985cb6f2ef012bf3a30e74999860f030b94133494ceee8738f93ff42f02bd"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\monotone_quantile_pc.py",
+      "sha256": "aa57347eac6d679ede9863a21ea038b41031ff2c09ff982d13ff096c5a0575ae"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\multiplicative_rate_supervision.py",
+      "sha256": "ad0a01e3614510cf5785523d988b2fa9584fcd8a021c2563509b8b1d91d8033b"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\observation_clamped_pc.py",
+      "sha256": "cd353a2e0c5bcd2ae66c0eeddd2e70e183c2fb32ffed8b2807fc0ff552fbce53"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\ordered_trend_boost.py",
+      "sha256": "d6549f750270c0ccdd4a200d861de9e7f19c3722169375c187fd585f6815b293"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\pair_context.py",
+      "sha256": "685f8897753705a634be182e1c83437cbe1742aadccecc43dca5a1168d7939e0"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\pair_training.py",
+      "sha256": "bacbf79ffa5bfa011091e47a8d7ef3a8b13cd855540ec3b766f7299550d7dab9"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\partition_attention.py",
+      "sha256": "b10da01fc101fa1be096ddd118ce7267e0972cb5e8ccbe36dea9efef37c7bfa2"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\projection_ridge_response.py",
+      "sha256": "67b37fad65253bc4c7238785a3c61c7f07fdf1e0242b3ec5e68afc625e92d407"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\publication.py",
+      "sha256": "1a74d8016df1a31295309c980ee9d7b2b393b7bd478dccf8aab7267fc1275847"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\publish_receipts_20261003.py",
+      "sha256": "1fdf2fcb94519a04ce620f40a235ff702175b886e2ddbd2057066539b5c11141"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\ranked_quantile_pc.py",
+      "sha256": "3298bb48a70b85ad0d25f018dc1bd7c962ef6ebaaf7f6b01d25e06900f99b441"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\rational_equation.py",
+      "sha256": "710c04ebb5e337dfedacb6303d46918fcbcafd7b67d5906abd0d8e01027b1280"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\response_score_energy.py",
+      "sha256": "4f0cecc21810ffe0595cf70646bd42be724c5c8a6e396b02fc9ef85d0d63712a"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\restart_owned_executor.py",
+      "sha256": "5bf156582302880b3d256ee78b7a682445f6660dfde80cd7c4a0fe235d84aedb"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\retrieval_models.py",
+      "sha256": "c44327a0f427f326f53caf2466afa721f9db2c89b816be2f3c7e129212be9adc"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\robust_ntp_mlp.py",
+      "sha256": "615aa60e9908c3a882c57ed1871b9e34187cec931969acb2676f35c45deebce9"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\routing_worker_template.py",
+      "sha256": "517d2acd0f0fd99a75440cd7f43f61591ae9fb10a1894cc78052cf20da5a642b"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\run_requested_e235.py",
+      "sha256": "b74e50cfe5556908c4e4ef18df0b6e04916022a6856acfa76d2b7de09fdaec28"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\run_requested_more.py",
+      "sha256": "cda667b90f77e41aec2738a64f66829810183ada4a272322a5fd1bb627223412"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\runner.py",
+      "sha256": "4d6b816ff78d730135c759e09391bd4dbe11621f766ab65121ba01e2a0068378"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\schedule_expert_admission.py",
+      "sha256": "02f1dfc755e761b47eb6599110b2175e8f64d44dd9f82e34a6fd2f9bf7ab46b9"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\sequential_field_attention.py",
+      "sha256": "77267ce11c5e0886255605c713c53c3ca44813e8f0d85c303fc722cb94d48442"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\sequential_field_attention_v2.py",
+      "sha256": "5b231443566b8337c4127dae0fc696b3b613be46c7c479e2059213978bfc8786"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\sharpness.py",
+      "sha256": "0d434594faa7ed8a51d8a96028816778838481a6b8ddda468fa0ae272fee84b9"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\sparse_evidence.py",
+      "sha256": "746e37efdb251bbbac6bd348fa5f07fe761c94c0960dbbe15da5ca52de5d217e"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\sparse_expert_readout.py",
+      "sha256": "b480be1f83992ae795986299863019e02bcb3d72a4b00cdb384ca50843588b0a"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\spectral_expert_residual.py",
+      "sha256": "e20f96b9dd0ec67e74f7ecb0e2e09a5b131789911e9ce5bf121d8468957a349b"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\tangent_specialization.py",
+      "sha256": "e7b5def47fd9b6ae70d3dd8b0f426214c378804bad0c4861ddb7e82548020ebb"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\tensor_anova.py",
+      "sha256": "56a1088906bec3db68049447b297976e2c07ea1754a29e68da452993ebc67a7c"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\variational_representation.py",
+      "sha256": "f23722cde5d56edfe91be05b110ef2ac9ea092c23439bb3b3b2c0f59340b24a8"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\warm_convex_readout.py",
+      "sha256": "ed93c4f44ec5386d9d0624e9a63a936ff3707715ca7d0bd3e13e39f6980e58f0"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\warm_sharpness.py",
+      "sha256": "9a04c1994d89260079e1fd770929c782894a870aff590a44c338211cb6b793ce"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261002_until22\\warm_worker_template.py",
+      "sha256": "b773bdf1865c804a16646363d9ff68d73f562a7ef3502d632394cdc449561cf1"
+    }
+  ],
+  "component_keyword_hits": [],
+  "exhaustive_history_claim": false,
+  "causal_motivation": "Old 3x256 TD-S fits memorized near-zero training error while inner error worsened. The proposed independent graph tests a regularized feature learning family with adaptive linear/nonlinear activations and fit-X conditioned preactivations, not a residual correction or budget/lr/seed sweep.",
+  "primary_exact_control": "Identical full new graph/capacity/optimizer/schedule/dropout/target objective; neutral normal initialization versus fit-X unitvariance plus he+5 initialization. Encoder parameters, input scales and activation coefficients initially match exactly.",
+  "new_scientific_benefit_known": false,
+  "current_formal_training_started": false,
+  "root_review_required_before_freeze": true,
+  "script": {
+    "path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware\\audit_history.py",
+    "sha256": "62c7771e86d88e72cd551244cc7e45144ddd3e118e0ee8e749bfcf5d7f126f30"
+  }
+}

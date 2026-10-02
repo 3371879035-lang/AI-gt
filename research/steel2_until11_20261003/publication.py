@@ -9,7 +9,8 @@ PREFIX='research/steel2_until11_20261003/'
 def collect():
     paths=list(ROOT.glob('*.py'))+list((ROOT/'snapshots').rglob('*.py'))+list((ROOT/'snapshots').rglob('bindings.json'))
     for line in ('line_history','line_mechanism'):
-        paths+=[p for p in (ROOT/line).rglob('*.py') if 'context_reset' not in p.parts and 'independent_dataaware' not in p.parts]
+        paths+=[p for p in (ROOT/line).rglob('*.py')
+                if not {'context_reset','independent_dataaware','independent_additive'}.intersection(p.parts)]
     # New full19 implementation is local until root review/freeze; the completed
     # independent read-only replay and its aggregate provenance may be published.
     for name in ('replay_full_parent.py','FULL_PARENT_REPLAY.json'):
@@ -35,6 +36,18 @@ def collect():
         paths+=list(world.glob('*.py'))
         for name in ('TEACHER_WORLD_ENGINEERING_REPORT.json','QUERY_X_FUNCTION_DIAGNOSTIC.json','component_hashes.json'):
             p=world/name
+            if p.is_file():paths.append(p)
+    independent=ROOT/'line_mechanism/independent_dataaware'
+    if (ROOT/'reviews/B13_DATAAWARE_ROOT_ENGINEERING_REVIEW.json').is_file():
+        gate=json.loads((ROOT/'reviews/B13_DATAAWARE_ROOT_ENGINEERING_REVIEW.json').read_text('utf-8'))
+        if gate['status']=='ROOT_APPROVED_FIXED_BUDGET_INDEPENDENT_GRAPH_NOT_YET_FROZEN':
+            paths+=list(independent.glob('*.py'))
+            for name in ('READY_FOR_ROOT_REVIEW.json','MECHANISM_TEST_REPORT.json','HISTORY_COVERAGE.json','LIVE_TRAINING_SMOKE.json'):
+                p=independent/name
+                if p.is_file():paths.append(p)
+    if (ROOT/'reviews/GPU_HANDOFF_ROOT_REVIEW.json').is_file():
+        for name in ('GPU_HANDOFF_AUDIT.json','GPU_HANDOFF.md'):
+            p=ROOT/'gpu_handoff'/name
             if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
@@ -63,6 +76,9 @@ def collect():
                     'CONDITIONAL_SIGNAL_REVIEW.json','BOUNDARY_TEST_REPORT.json'}
     for line in ('line_history','line_mechanism'):
         for p in (ROOT/line).rglob('*'):
+            # The additive graph is still being audited; incomplete source and
+            # engineering artifacts cannot enter the root-reviewed evidence set.
+            if 'independent_additive' in p.parts:continue
             if p.is_file() and p.name in approved_names:paths.append(p)
     entries=[]
     for p in sorted(set(paths)):

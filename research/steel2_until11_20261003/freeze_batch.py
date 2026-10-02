@@ -66,7 +66,24 @@ def freeze(candidates, files, batch, stage='pilot'):
     print(json.dumps(dict(batch=batch,source_hash=digest,jobs=jobs,new_jobs=new_jobs),ensure_ascii=False))
 
 def main(batch):
-    if batch=='teacher_world':
+    if batch=='independent_dataaware':
+        d=ROOT/'line_mechanism/independent_dataaware'
+        r=json.loads((d/'READY_FOR_ROOT_REVIEW.json').read_text('utf-8'))
+        gate=json.loads((ROOT/'reviews/B13_DATAAWARE_ROOT_ENGINEERING_REVIEW.json').read_text('utf-8'))
+        assert gate['status']=='ROOT_APPROVED_FIXED_BUDGET_INDEPENDENT_GRAPH_NOT_YET_FROZEN'
+        assert gate['ready_sha256']==sha(d/'READY_FOR_ROOT_REVIEW.json') and gate['module_sha256']==sha(d/r['module'])
+        assert gate['independent_source_review']['blocking_findings']==0
+        for n,h in r['source_files'].items():assert sha(d/n)==h
+        assert sha(d/'worker_template.py')==sha(ROOT/'worker_template.py')
+        for key in ('history','tests','actual_worker_smoke'):
+            assert sha(r[key]['path'])==r[key]['sha256']
+        candidates=[{**c,'order':1200+i,'research_parent':'Historical completed15 TD-S controls and fit-memorization diagnosis; B12 teacher-world branch learning is retired',
+            'causal_change':'Independent target-native complete functions with learned numerical maps, activation adaptivity and scheduled regularizers. Identical full graph/capacity/clock with neutral versus fit-X unitvariance/he+5 dense initialization; no parent predictions.'} for i,c in enumerate(r['proposed_configs'])]
+        assert len(candidates)==2 and all(c['config']['max_epochs']==256 and not c['requires_warm_experts'] for c in candidates)
+        settings=json.loads((ROOT/'SETTINGS.json').read_text('utf-8'))
+        assert settings['worker_memory_estimates_gb'].get(r['module'])==1.4
+        freeze(candidates,{r['module']:d/r['module']},'B13_independent_dataaware_complete','structural_child')
+    elif batch=='teacher_world':
         d=ROOT/'line_parent_audit/honest_information/teacher_world'
         r=json.loads((d/'TEACHER_WORLD_ENGINEERING_REPORT.json').read_text('utf-8'))
         gate=json.loads((ROOT/'reviews/B12_TEACHER_WORLD_ROOT_ENGINEERING_REVIEW.json').read_text('utf-8'))
@@ -268,4 +285,4 @@ def main(batch):
             'B09_warm_hidden_innovation_supervision','structural_child')
     else:raise ValueError(batch)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function','common_decoder','clamped_rate','common_exp','hidden_innovation','full19_covariance','paired_branch','teacher_world']);main(p.parse_args().batch)
+    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function','common_decoder','clamped_rate','common_exp','hidden_innovation','full19_covariance','paired_branch','teacher_world','independent_dataaware']);main(p.parse_args().batch)

@@ -1,0 +1,240 @@
+{
+  "status": "SOURCE_READY_MECHANISM_TESTED_ACTUAL_BOUNDED_WORKER_COLD_VERIFIED_PENDING_ROOT_REVIEW",
+  "source_directory": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware",
+  "module": "dataaware_median_mlp.py",
+  "source_files": {
+    "worker_template.py": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+    "dataaware_median_mlp.py": "a14bfd6d5581ec394a51491bda12e514ae0108455cde49c71cfb08695cb960f0"
+  },
+  "engineering_source_hash": "a4bdc196a10fa75cb34a7e47f2c046638bc9961a8515f1462882061c850b1227",
+  "module_sha256": "a14bfd6d5581ec394a51491bda12e514ae0108455cde49c71cfb08695cb960f0",
+  "dependencies": [
+    "numpy",
+    "torch; existing runtime only"
+  ],
+  "history": {
+    "path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware\\HISTORY_COVERAGE.json",
+    "sha256": "70231b59fce4435b5f4414b2b892343d44104e189b29165026a2594e2d35ea56"
+  },
+  "tests": {
+    "path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware\\MECHANISM_TEST_REPORT.json",
+    "sha256": "2e703b84711b85ff5d93682d6cabfb5105167f21c2a8e26630ad87454dcda81b"
+  },
+  "actual_worker_smoke": {
+    "path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware\\LIVE_TRAINING_SMOKE.json",
+    "sha256": "e4c1c007fab8845c8619cb6ee72d2fc52131dba1e9f907d6a1b187755edb55a6"
+  },
+  "audit_scripts": [
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware\\audit_history.py",
+      "sha256": "62c7771e86d88e72cd551244cc7e45144ddd3e118e0ee8e749bfcf5d7f126f30"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware\\test_dataaware_median_mlp.py",
+      "sha256": "50511e6d4731804f908fb8c6ba1e333a12ff27f5e6f950c7ba9713444dd20a76"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware\\run_bounded_smoke.py",
+      "sha256": "9d1ec7e92c35d368f72f93bdb01323e28f18ff58117418cb6d1eb37257263430"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware\\cold_load_probe.py",
+      "sha256": "b06b887920014a20910ee72ff9cc884b67b7bfc3d3ff3e3acb8c3c5150cfae46"
+    },
+    {
+      "path": "D:\\AI+钢铁2\\research\\20261003_until11\\line_mechanism\\independent_dataaware\\package_ready.py",
+      "sha256": "2b8b5a0ddf41272cc771c4218da0366e96411d4b84dd83267d5d43fb5abc38c6"
+    }
+  ],
+  "proposed_configs": [
+    {
+      "experiment_id": "DATA_A0_NeutralComplete",
+      "module": "dataaware_median_mlp.py",
+      "family": "independent_dataaware_parametric_physical_median_mlp",
+      "config": {
+        "initialization": "neutral",
+        "max_epochs": 256
+      },
+      "exact_control": null,
+      "requires_warm_experts": false,
+      "estimated_seconds": 180,
+      "estimated_memory_GB": 1.4,
+      "CPU_threads": 1
+    },
+    {
+      "experiment_id": "DATA_A1_DataAwareComplete",
+      "module": "dataaware_median_mlp.py",
+      "family": "independent_dataaware_parametric_physical_median_mlp",
+      "config": {
+        "initialization": "dataaware",
+        "max_epochs": 256
+      },
+      "exact_control": "DATA_A0_NeutralComplete",
+      "requires_warm_experts": false,
+      "estimated_seconds": 180,
+      "estimated_memory_GB": 1.4,
+      "CPU_threads": 1
+    }
+  ],
+  "training_graph": "Official X22 -> fit-only robust numeric median/IQR/smooth bound plus nominal spout unknown encoding -> target-specific learned PBLD21x16x3 direct+cosine-linear -> learned input scales -> three NTP256 layers with z+alpha(Mish-z) and scheduled dropout -> NTP scalar -> fit-target median/std physical affine output. Two independent graphs for Iron and Time.",
+  "init_graph": "Only current fit X sets each layer preactivation variance. Standard normal weight columns divided by fit preactivation std (floor1e-4); he+5 bias is negative random convex combination of five fit preactivations. Repeat layerwise, including output. No response label conditions hidden initialization.",
+  "exact_control": "Neutral standard-normal dense weights/biases uses SAME complete architecture/encoder random draws/capacity/trainable scales/alpha, supervised loss, stochastic training clock and regularizers. Only four-layer initialization transform changes. No initialization alpha/encoder or dropout-rate/seed sweep.",
+  "objective": "Each target minimizes unbiased minibatch physical |center+scale*z-y| / current-fit mean(y), exactly the full-fit target WMAPE normalization. Optimizers and checkpoint selection are separate by target, never a combined-score checkpoint.",
+  "fit_serve_semantics": "Training risk uses unclipped physical network outputs; inference clips to current-fit observed target range, as a declared regression output rule. Initialization/preprocessing/target statistics are rebuilt on each stage fit; no query input statistics or labels enter gradients. The range rule makes served absolute loss no larger than unclipped loss on fit targets, but raw-fit descent is not itself served-risk or generalization proof.",
+  "schedule": "Fixed256-epoch four-cycle coslog clock for lr and flat_cos for dropout/decay. Outer selected target epochs stop each independent trajectory without shortening the clock. Full256 selection has no patience stopping between cycles; epoch0 is eligible.",
+  "source_reference_urls": [
+    "https://github.com/dholzmueller/realmlp-td-s_standalone",
+    "https://arxiv.org/html/2407.04491v3",
+    "https://raw.githubusercontent.com/dholzmueller/pytabkit/main/pytabkit/models/nn_models/nn.py"
+  ],
+  "primary_reference_differences": [
+    "Physical WMAPE/L1 rather than paper MSE; separate target-native models and internal target-specific checkpoints.",
+    "Fit-only numeric missing imputation and nominal one-hot unknown retained; no binary compression or categorical all-channel scaling.",
+    "Full available current fit used for initialization, finite std floor; no subsampling or external data.",
+    "No official reproduction claim, paper benchmark/meta-trained weights/results, PC, support-label context or residual teacher."
+  ],
+  "causal_motivation": "Old TD-S independent complete-function models memorized fit. This new compound explicitly adds regularization and adaptive per-feature/per-neuron function maps and conditions every layer on fit input geometry; neutral initialization is the exact new-graph control. It does not assert that initializer caused all old failures or that regularization must help.",
+  "actual_smokes": [
+    {
+      "job_id": "engineering_neutral_epochs2_dev0",
+      "target_epochs": [
+        0,
+        2
+      ],
+      "mechanism_activity": {
+        "Iron": {
+          "gradient_max_by_group": {
+            "numeric_embedding": 0.11803499236702919,
+            "input_scale": 0.017527546361088754,
+            "ntp_weights": 0.19537228792905809,
+            "bias": 0.20288973599672316,
+            "activation": 0.1709328755736351
+          },
+          "selected_epoch": 0,
+          "trained_epochs": 2
+        },
+        "Time": {
+          "gradient_max_by_group": {
+            "numeric_embedding": 0.10767193362116814,
+            "input_scale": 0.015779750980436803,
+            "ntp_weights": 0.19105889946222304,
+            "bias": 0.21008575856685638,
+            "activation": 0.18862003833055496
+          },
+          "selected_epoch": 2,
+          "trained_epochs": 2
+        }
+      },
+      "cold_verified_rows": 689
+    },
+    {
+      "job_id": "engineering_dataaware_epochs2_dev0",
+      "target_epochs": [
+        2,
+        2
+      ],
+      "mechanism_activity": {
+        "Iron": {
+          "gradient_max_by_group": {
+            "numeric_embedding": 0.5020940124988555,
+            "input_scale": 0.07750877663493157,
+            "ntp_weights": 0.06890245601534843,
+            "bias": 0.10296480804681778,
+            "activation": 0.09432781040668488
+          },
+          "selected_epoch": 2,
+          "trained_epochs": 2
+        },
+        "Time": {
+          "gradient_max_by_group": {
+            "numeric_embedding": 0.7209966778755188,
+            "input_scale": 0.1032711386680603,
+            "ntp_weights": 0.110709248483181,
+            "bias": 0.24229843020439149,
+            "activation": 0.20824466049671173
+          },
+          "selected_epoch": 2,
+          "trained_epochs": 2
+        }
+      },
+      "cold_verified_rows": 689
+    },
+    {
+      "job_id": "engineering_neutral_epochs0_dev0",
+      "target_epochs": [
+        0,
+        0
+      ],
+      "mechanism_activity": {
+        "Iron": {
+          "gradient_max_by_group": {
+            "numeric_embedding": 0.0,
+            "input_scale": 0.0,
+            "ntp_weights": 0.0,
+            "bias": 0.0,
+            "activation": 0.0
+          },
+          "selected_epoch": 0,
+          "trained_epochs": 0
+        },
+        "Time": {
+          "gradient_max_by_group": {
+            "numeric_embedding": 0.0,
+            "input_scale": 0.0,
+            "ntp_weights": 0.0,
+            "bias": 0.0,
+            "activation": 0.0
+          },
+          "selected_epoch": 0,
+          "trained_epochs": 0
+        }
+      },
+      "cold_verified_rows": 689
+    },
+    {
+      "job_id": "engineering_dataaware_epochs0_dev0",
+      "target_epochs": [
+        0,
+        0
+      ],
+      "mechanism_activity": {
+        "Iron": {
+          "gradient_max_by_group": {
+            "numeric_embedding": 0.0,
+            "input_scale": 0.0,
+            "ntp_weights": 0.0,
+            "bias": 0.0,
+            "activation": 0.0
+          },
+          "selected_epoch": 0,
+          "trained_epochs": 0
+        },
+        "Time": {
+          "gradient_max_by_group": {
+            "numeric_embedding": 0.0,
+            "input_scale": 0.0,
+            "ntp_weights": 0.0,
+            "bias": 0.0,
+            "activation": 0.0
+          },
+          "selected_epoch": 0,
+          "trained_epochs": 0
+        }
+      },
+      "cold_verified_rows": 689
+    }
+  ],
+  "actual_budget": "2epochs+2 target-specific refit or0 per target, dev0 only; four serialized artifacts, four independent cold processes; 27.54s total including process startup",
+  "full_budget_models_trained": false,
+  "full_budget_benefit_unknown": true,
+  "not_formally_frozen": true,
+  "not_enqueued": true,
+  "no_daemon_started": true,
+  "root_review_before_freeze_required": true,
+  "resource_estimate_is_conservative_not_measured_256epoch_peak": true,
+  "pre_smoke_observed_free_GB": 9.27,
+  "other_AI_processes_or_files_modified": false,
+  "official_scores_used": false,
+  "residual_candidate": false,
+  "full_DreamRSI_RRSI_or_RealMLP_claim": false
+}

@@ -13,11 +13,14 @@ def main(prefix):
         representative={}
         for stage in ('selection','refit'):
             all_rows=c[stage]
-            parts=sorted({x.get('stage','Time') for x in all_rows})
+            parts=sorted({x.get('stage',x.get('target','Time')) for x in all_rows})
             representative[stage]={}
             for part in parts:
-                rows=[x for x in all_rows if x.get('stage','Time')==part]
-                selected_epoch=r['selected_settings']['epochs'] if part=='Time' else r['selected_settings'].get('auxiliary_epochs',0)
+                rows=[x for x in all_rows if x.get('stage',x.get('target','Time'))==part]
+                if r['selected_settings'].get('target_specific_internal_selection'):
+                    selected_epoch=r['selected_settings']['target_epochs'][['Iron','Time'].index(part)]
+                else:
+                    selected_epoch=r['selected_settings']['epochs'] if part=='Time' else r['selected_settings'].get('auxiliary_epochs',0)
                 picks=[*range(min(2,len(rows))),*[i for i,x in enumerate(rows) if x['epoch']==selected_epoch],*range(max(0,len(rows)-2),len(rows))]
                 representative[stage][part]=[rows[i] for i in sorted(set(picks))]
         reports.append(dict(job_id=r['job_id'],source_hash=r['source_hash'],
@@ -25,6 +28,8 @@ def main(prefix):
             curves_sha256=hashlib.sha256(curve_path.read_bytes()).hexdigest(),
             delta_vs_matched_W07=r['score_delta_vs_same_local_parent'],
             outer_Time_WMAPE=r['metrics']['wmape_time'],fit_Time_WMAPE=r['train_metrics']['wmape_time'],
+            outer_Iron_WMAPE=r['metrics']['wmape_iron'],fit_Iron_WMAPE=r['train_metrics']['wmape_iron'],
+            inner_Iron_WMAPE=r['selection_metrics']['wmape_iron'],
             inner_Time_WMAPE=r['selection_metrics']['wmape_time'],selected_settings=r['selected_settings'],
             diagnostics={k:c.get(k) for k in ('selection_diagnostics','refit_diagnostics')},
             representative_curves=representative))
@@ -41,7 +46,9 @@ def main(prefix):
     for row in reports:
         slim={k:row[k] for k in ('job_id','delta_vs_matched_W07','outer_Time_WMAPE','fit_Time_WMAPE','inner_Time_WMAPE')}
         slim['selection']={k:row['selected_settings'].get(k) for k in
-            ('epochs','auxiliary_epochs','auxiliary_ready','auxiliary_enabled')}
+            ('epochs','target_epochs','auxiliary_epochs','auxiliary_ready','auxiliary_enabled')}
+        if prefix=='DATA_':
+            slim.update({k:row[k] for k in ('outer_Iron_WMAPE','fit_Iron_WMAPE','inner_Iron_WMAPE')})
         slim['diagnostics']=row['diagnostics']
         slim['representative_curves']=row['representative_curves']
         if prefix in ('FULL_','PAIR_','WORLD_'):
@@ -59,4 +66,4 @@ def main(prefix):
     if isolation:print(json.dumps(dict(isolation=isolation)))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('prefix',choices=['EXP_','INNOV_','FULL_','PAIR_','WORLD_']);main(p.parse_args().prefix)
+    p=argparse.ArgumentParser();p.add_argument('prefix',choices=['EXP_','INNOV_','FULL_','PAIR_','WORLD_','DATA_']);main(p.parse_args().prefix)
