@@ -1,0 +1,58 @@
+{
+  "time": "2026-10-02T13:27:20.349344+00:00",
+  "question": "Open research algorithms for breadth/depth and whether Dream-RSI/RRSI were implemented adequately",
+  "primary_sources": [
+    {
+      "url": "https://github.com/zhengkid/Dream-RSI",
+      "finding": "Author repository release table says full codebase and reproduction scripts still being prepared; paper method targets executable exploration policy over recorded discovery trees."
+    },
+    {
+      "url": "https://arxiv.org/html/2609.14858v1",
+      "finding": "Online recorded discovery trees -> grounded replay simulator -> LLM policy-code revisions evaluated offline -> redeploy selected policy. Recorded outcomes do not predict unobserved new models."
+    },
+    {
+      "url": "https://github.com/google-research/rrsi",
+      "finding": "Official implementation available: edit histories, annealed edit budget, history-conditioned proposals, stall exploration, pre-evaluation critic, noise/cost-aware acceptance and pruning. Target is agent harness, needs domain adaptation for steel research."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-research/rrsi/main/rrsi/loop.py",
+      "finding": "round calls analysis, edit_budget, stall_flag, history/render, propose/critic, parallel evaluation, select_round and history update; source read only, not executed."
+    },
+    {
+      "url": "https://github.com/WecoAI/aideml",
+      "finding": "Open ML-code tree-search framework. Actual agent.search_policy drafts initial roots, repairs buggy leaves and greedily selects best valid parent for improvement. Useful ancestry/control skeleton, not automatic prevention of validation overfit."
+    },
+    {
+      "url": "https://github.com/algorithmicsuperintelligence/openevolve",
+      "finding": "Open community program evolution with MAP-Elites/diverse populations/islands/feedback; useful preservation of distinct research directions; not official AlphaEvolve nor a score guarantee."
+    }
+  ],
+  "actual_local_source": {
+    "exploration_sha256": "781ca4b92c4a96bfc2ce354cc900f2fb8526a7e05418664a86864d9bf8ed27be",
+    "controller_sha256": "d06edbfd6aeb27bd92f722082b0999b75ac622abaad2910361b21095ae4bc14b"
+  },
+  "verified_implementation_gaps": [
+    "exploration.py evaluates only three predefined ordering policies, not LLM-written new executable exploration programs.",
+    "Replay is chronological observed-node serial-cost replay, not a faithful multi-branch discovery-tree simulator with parallel groups and parent-dependent stopping.",
+    "controller.py sorts job order integers; queue_crossfit_routing.py assigns -4400+i. selected_policy is archived metadata; planned_branch_budgets are not enforced controller budget actions.",
+    "Model files/proposals/reviews have real feedback links, but a complete machine-operable source-parent/hypothesis tree and component attribution/retention is missing. Historical records must not be fabricated into causal trees.",
+    "Fold spread is explicitly not standard error; current policy has no complete calibrated-noise/cost gate or RRSI proposer/critic/pruner loop. Manual scope reviews and tests remain real engineering safeguards, not that full algorithm."
+  ],
+  "proposed_integration_not_implemented": [
+    "Use AIDE-style explicit source-parent, code diff, hypothesis, debugging/improvement and full feedback nodes; preserve model-baseline relation separately from actual code ancestry.",
+    "Use Dream-inspired LLM-written policy-code changes that actually select parent, continuation hypothesis, branching and stopping, first replaying only observed nodes; compare online future budget-normalized yield after dispatch.",
+    "Adapt RRSI proposal history, falsified-hypothesis restrictions, open structural edits with bounded independent edit count, evidence critic and noise-aware promotion; keep exploratory archive distinct from deployment acceptance.",
+    "Preserve mechanisms beating exact controls as research evidence even when complete model is below W07, without promoting them or assuming transplant gains; test transplantation onto strong lawful parent."
+  ],
+  "constraints": {
+    "extra_paid_API": false,
+    "external_weights_data": false,
+    "official_reward": false,
+    "other_AI_process_changes": false,
+    "existing_snapshots_changed": false,
+    "framework_installed_or_run": false,
+    "current_workers_continue": true,
+    "dispatch_deadline_unchanged": true
+  },
+  "conclusion": "Dream-RSI/RRSI target relevant research-process failures. Existing subset does not establish full implementation or ineffectiveness of original methods. Proposed controller adaptation has no score benefit proven."
+}
