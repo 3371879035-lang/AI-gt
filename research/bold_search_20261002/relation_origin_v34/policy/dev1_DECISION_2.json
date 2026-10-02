@@ -1,0 +1,162 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_E_direct_learned_periodic_attention_dev1",
+    "inner_E_direct_learned_periodic_attention_pc_dev1",
+    "inner_F_direct_frozen_graph_dev1",
+    "inner_F_direct_unmasked_mean_dev1",
+    "inner_F_direct_unmasked_readout_dev1",
+    "inner_F_time_frozen_graph_dev1",
+    "inner_F_time_learned_graph_pc_dev1",
+    "inner_F_time_unmasked_mean_dev1",
+    "inner_F_time_unmasked_readout_dev1",
+    "inner_M_time_prompt_additive_dev1",
+    "inner_M_time_prompt_product_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.015312893443157356,
+    -0.015312893443159859,
+    -0.9415857379740634,
+    0.1110526901960935,
+    -0.1930926248747904,
+    -0.08383311845045484,
+    -0.1818314336492919,
+    0.0,
+    -0.22728993484439555,
+    0.1780571474080593,
+    -0.015312893443163056
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_mean_readout_and_fixed_graph_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "F_time_learned_fixed_relation",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_fixed_relation",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": 0.06511400986661323,
+      "uncertainty": 1.0125946172677482,
+      "ucb": 1.0777086271343614
+    },
+    {
+      "config": {
+        "id": "F_time_learned_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "time",
+        "mechanism": "learned_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -0.16217592497778233,
+      "uncertainty": 0.43484389462276024,
+      "ucb": 0.2726679696449779
+    },
+    {
+      "config": {
+        "id": "F_direct_learned_fixed_relation",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_fixed_relation",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -0.9875244183035436,
+      "uncertainty": 1.0210751845811699,
+      "ucb": 0.03355076627762621
+    },
+    {
+      "config": {
+        "id": "F_direct_learned_graph_pc",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_graph_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -1.03675720573988,
+      "uncertainty": 0.35540509673978626,
+      "ucb": -0.6813521090000937
+    },
+    {
+      "config": {
+        "id": "F_direct_learned_graph",
+        "method": "relation_graph",
+        "line": "relation_graph",
+        "origin": "direct",
+        "mechanism": "learned_graph",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -1.2148143531479392,
+      "uncertainty": 0.520142463114714,
+      "ucb": -0.6946718900332252
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "F_time_learned_fixed_relation"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 7,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

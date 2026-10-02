@@ -42,17 +42,27 @@ head=(f"最新阶段覆盖：relation_origin_v34独立freeze并启动finite cont
     'root亲读实际curve/pairedstrong/replay：FITinner间隙、topology/relation/readoutgradient、edgechanges/backoff/closedmass/floor/PCenergy，维护reviewed_jobs和registry。'
     '实现/审计错修复排除invalid，不当模型负结果；有效负结果换实质机制、不扫T2G层数/宽度/lr/seed/epoch。'
     'static/learned终点相同不宣称策略提升，有限语法/相关views/noise-floor未校准如实明示。\n\n'
-    f"prior arithmetic_origin_v33正常完成45inner+41blind86、0trainingfail，driver14580不重启。完整audit40032 created{ar['identity']['created']}：alive={pending['alive']} complete={pending['completed']} failed={pending['failed']}。"
+    f"prior arithmetic_origin_v33正常完成45inner+41blind86、0trainingfail，driver14580不重启。当前完整audit{ar['identity']['pid']} created{ar['identity']['created']}：alive={pending['alive']} complete={pending['completed']} failed={pending['failed']}。"
     '仅核对自己AUDIT_DRIVER/log，禁止重复。root已读30新innercurve/全指标及30outer：winner对strong[-.0004616521005,0,-.00366058474675] mean-.00137407894909，弱T2+.00024415不是stronggain。'
     '等完整audit后root闭环并加86到registry，不能先称全部review；AM后期TimeFIT涨inner跌，directFIT也混合，不泛称仅overfit。'
     '当前没有新的官方96.53或新候选ZIP。所有已正常结束drivers/audits不恢复，main与其他对话完全保护。\n\n')
 supervisor=head+'监督本对话'+tail
+if (ROOT/'GRAPH_AUDIT_INTERRUPTION_RECOVERY.json').exists():
+    recovery=read(ROOT/'GRAPH_AUDIT_INTERRUPTION_RECOVERY.json')
+    extra=('本次进程中断恢复：旧graph driver32448及audit40032在无REPORT/FAILED/python traceback情况下结束，cause unknown，不声称OOM或其他AI原因。'
+        f"核对全部记录的自己PID/创建时间/exe/cmdline均dead，保留{recovery['preserved_completed_jobs']}已完成RESULT及hash；"
+        f"仅{len(recovery['interrupted_jobs'])}中断训练产物隔离保留再补跑，0已完成训练重复。新driver/audit通过native Windows Start-Process Hidden启动，"
+        '不保证已查明根因。原source/config/seed/graph/reward未改，原日志/lock/partial保留；完整审计因未完成而恢复，不能称已审计86。'
+        '见GRAPH_AUDIT_INTERRUPTION_RECOVERY.json；下一次须核对当前真实identity，不能使用历史PID自动重启。\n\n')
+    supervisor=extra+supervisor
 (ROOT/'SUPERVISOR.txt').write_text(supervisor,encoding='utf8')
 auto=read(ROOT/'AUTOMATION_UPDATE.json');auto['prompt']=supervisor;write(ROOT/'AUTOMATION_UPDATE.json',auto)
 publisher=ROOT/'publish.py';t=publisher.read_text(encoding='utf8')
 t=t.replace("'arithmetic_attention_v33'):","'arithmetic_attention_v33','relation_graph_v34'):")
 t=t.replace("'arithmetic_attention_v33') and","'arithmetic_attention_v33','relation_graph_v34') and")
 t=t.replace("'arithmetic_origin_v33'):","'arithmetic_origin_v33','relation_origin_v34'):")
+t=t.replace("AGG.update({'RELATION_GRAPH_ORIGIN_PROPOSAL.json','INNER_CHECKPOINT_REVIEW.json'})",
+    "AGG.update({'RELATION_GRAPH_ORIGIN_PROPOSAL.json','INNER_CHECKPOINT_REVIEW.json','GRAPH_AUDIT_INTERRUPTION_RECOVERY.json'})")
 publisher.write_text(t,encoding='utf8')
 scout=read(ROOT/'GITHUB_METHOD_SCOUT_20261002.json')
 for s in scout['authors_repositories']:
