@@ -10,7 +10,8 @@ def collect():
     paths=list(ROOT.glob('*.py'))+list((ROOT/'snapshots').rglob('*.py'))+list((ROOT/'snapshots').rglob('bindings.json'))
     for line in ('line_history','line_mechanism'):
         paths+=[p for p in (ROOT/line).rglob('*.py')
-                if not {'context_reset','independent_dataaware','independent_additive'}.intersection(p.parts)]
+                if not {'context_reset','independent_dataaware','independent_additive',
+                        'interaction_depth','robust_interaction_gp'}.intersection(p.parts)]
     # New full19 implementation is local until root review/freeze; the completed
     # independent read-only replay and its aggregate provenance may be published.
     for name in ('replay_full_parent.py','FULL_PARENT_REPLAY.json'):
@@ -49,6 +50,13 @@ def collect():
         for name in ('GPU_HANDOFF_AUDIT.json','GPU_HANDOFF.md'):
             p=ROOT/'gpu_handoff'/name
             if p.is_file():paths.append(p)
+    additive=ROOT/'line_mechanism/independent_additive'
+    if (ROOT/'reviews/ADDITIVE_DIAGNOSTIC_ROOT_REVIEW.json').is_file():
+        paths+=list(additive.glob('*.py'))
+        for name in ('ADDITIVE_STOP_REVIEW.json','HISTORY_AUDIT.json',
+                     'CONVEX_GAP_DIAGNOSTIC.json','DIAGNOSTIC_TESTS.json','LP_FIRST_FAILURE.json'):
+            p=additive/name
+            if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
                  'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):
@@ -78,7 +86,7 @@ def collect():
         for p in (ROOT/line).rglob('*'):
             # The additive graph is still being audited; incomplete source and
             # engineering artifacts cannot enter the root-reviewed evidence set.
-            if 'independent_additive' in p.parts:continue
+            if {'independent_additive','interaction_depth','robust_interaction_gp'}.intersection(p.parts):continue
             if p.is_file() and p.name in approved_names:paths.append(p)
     entries=[]
     for p in sorted(set(paths)):
