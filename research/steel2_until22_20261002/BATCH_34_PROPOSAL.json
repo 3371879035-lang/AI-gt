@@ -1,0 +1,32 @@
+{
+  "time": "2026-10-02T09:24:14.787628+00:00",
+  "batch": 34,
+  "jobs": 8,
+  "source_hash": "1d89ddc8318485e299df62b36fc3c1c6f28cc7534b0a26f9bebb833925c26b11",
+  "status": "tested frozen priority geometric-learning pilots; effectunknown",
+  "feedback_sha256": "d91b6c943b7eebbd0f251e112dd515c2a412c3952379a0f15793c7814173a038",
+  "selected_policy": "stall_escape",
+  "rationale": "Conditionalexpertsdev0 allbelowW07-.293/.194/.313/.222; learnedgate losesuniform, independentbodiesloseshared. Expertlocationscollapseandfit/querygap persistsdespitedensityimprovement. No gate/NLL/scale/seedrotation. Changefunctionclass to hardlearnedglobalinputfaces, nohiddenexpertbody/softweights/conditionaldensities.",
+  "mechanism": "PositivephysicalTime via fit-local logmedian/std and 9numeric+nominalhistoricalTimeschema withn_bins0. Fit-onlyridge.5 logtrendinitializer and32input-rowcenters. Twoaffinesetsslope2c/intercept-||c||2 initiallyidentical, sofacecorrectionexactzero. Response standardizedlogtrend+(maxpositive-maxnegative)/sqrt(inputdim). AdamW physicalTimeL1/std directly learns slopes,boundaries/heightsandtrend, maxsubgradient. Finalstandardizedlogclip[-8,8] beforeexp. Bothsets allownonconvex piecewise interactions; noclaim globaloptimum/universalapproximation orfullMaxoutpaper.",
+  "controls": [
+    "E342LearnedDifferenceFaces vs E343FrozenOrientationControl freezes bothfaceslopes butlearnsheights/trend. Sameinitialstate/currentfitcenters, actualgeometricvsverticalpartitionlearning.",
+    "E344PositiveFaceUpdateControl freezes entire negativeaffineset, learnspositivefaces+trend. It isNOT globallyconvexpredictor: subtractionoffixedconvexreferencecanremainnonconvex.",
+    "E345LinearTrendControl usesonlycurrentfitridgeinitializer+physicallabelL1trendtraining, disablesallfaceupdates. Sameinitialparametersandphysicaloutput."
+  ],
+  "fit_boundary": "CurrentfitXonly centers/preprocessor/nominallevels; currentfitTimeonly ridge/logmedian/std/physicalstd/loss. Noqueryteacher/parentTime/full-dataweights/calibration. InnerselectionTimeMAEchooses0..220, initialridgecandidateexplicit. Outerfixedepochrebuildsallfitstats/centers/trend; epoch0is learnedlinearinitialization, notnewfacegain. Ironexactparent. Reuseddev0/dev1 notindependentworlds/untouchedconfirmation.",
+  "diagnostics": "Readchosenepochincl0, positive/negativewinnercounts/directionmotion/difference/trendmotion, fit/querygap andfrozenorientation/positive-only/linearcontrols. Noactivefacecountorfitlossdecline-as-predictivesuccess. Ifepoch0wins,addedfacelearningdidnotgeneralize. Preservefamilyuncertainty, donotextendsamefaces/rate/seed blindly.",
+  "resource": "8 smallpilotjobs4armsxdev0/dev1, existingverifieddaemon,dynamicCPU/RAM .9GBestimate+actualRSS, worker1thread/reserve5GB. Twoalreadyusedfolds initialscope notautomaticfollow-upseedrotation; no newdaemon/foreignprocess/Gitindexactions.",
+  "engineering": "7 meaningfulinitialcancel/ridgereadout/bothgeometricgradients/realfrozencontrols/query/parent/innerlabel/refit/reload/epoch0/budget/cancelcontracts passed1.338s. Initialgeneric1..epochs guard changed beforefreeze tolegal0..epochs andexplicitinitialcurve, avoid known earlyselection artifact. Testscalarwarning only, nofailedassertion. Accuracyunknown.",
+  "tests_passed": 7,
+  "tests_sha256": "0cbce72e384bea5c4f275e9824fa81d939268abd60ca47ab0c691fce155787d4",
+  "source_attribution": [
+    "https://arxiv.org/abs/1302.4389"
+  ],
+  "attribution_scope": "Max-of-affines activationidea only; customglobalDC-likephysicalTime regression, nooriginaldropoutclassificationimplementation/externalweights/data.",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "source_designed_by_Codex": true
+}
