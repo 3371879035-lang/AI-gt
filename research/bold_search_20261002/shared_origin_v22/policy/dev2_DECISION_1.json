@@ -1,0 +1,83 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_F_direct_uniform_dev2",
+    "inner_F_time_uniform_dev2",
+    "inner_S_time_fixed_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.0037733316487397655,
+    -0.003773331648740418,
+    -0.2724802823923479,
+    0.18605301939025404,
+    -0.08642726300209257,
+    0.0,
+    -0.08642726300209218,
+    -0.029908962116203426,
+    0.0,
+    0.007187298378552384
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_direct_origin_actual_soft_and_uniform_field_controls_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "method": "shared_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "F_time_last",
+        "origin": "residual",
+        "decoder": "last",
+        "fields": "shared_after_burn",
+        "line": "shared_fields"
+      },
+      "expected": 0.09207909309068167,
+      "uncertainty": 1.6296562775154564,
+      "ucb": 1.721735370606138
+    },
+    {
+      "config": {
+        "method": "shared_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "F_time_shared",
+        "origin": "residual",
+        "decoder": "mean",
+        "fields": "shared_after_burn",
+        "line": "shared_fields"
+      },
+      "expected": 0.005651830088589105,
+      "uncertainty": 1.0434527263509146,
+      "ucb": 1.0491045564395036
+    },
+    {
+      "config": {
+        "method": "shared_field_posterior",
+        "max_steps": 1,
+        "bandwidth": "fixed",
+        "id": "F_direct_shared",
+        "origin": "direct",
+        "decoder": "mean",
+        "fields": "shared_after_burn",
+        "line": "shared_fields"
+      },
+      "expected": -0.4528814716940128,
+      "uncertainty": 1.1139905712353704,
+      "ucb": 0.6611090995413575
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "F_time_last"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

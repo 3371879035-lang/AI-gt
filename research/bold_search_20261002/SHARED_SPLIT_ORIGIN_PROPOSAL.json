@@ -1,9 +1,9 @@
 {
-  "status": "causal_proposal_not_implemented",
-  "implemented": false,
-  "engineering_checked": false,
-  "independently_frozen": false,
-  "training_started": false,
+  "status": "checked_actual_FIT_controls_independently_frozen_training_started",
+  "implemented": true,
+  "engineering_checked": true,
+  "independently_frozen": true,
+  "training_started": true,
   "created": "2026-10-02T09:22:18.655666+08:00",
   "mechanism": "Shared cross-tree posterior over field splitting probabilities",
   "actual_source": "D:\\AI+钢铁\\research\\bold_search_20261002\\soft_origin_v21\\FEEDBACK_REVIEW.json",
@@ -100,5 +100,111 @@
   "scientific_promotion": false,
   "new_submission_created": false,
   "noise_floor_calibrated": false,
-  "next_action": "Audit corrected shared-field posterior equations, implement a finite paired mechanism, check and independently freeze. Not currently training."
+  "next_action": "Review actual current-state field probability motion, shared burn/whole-bank identities and strong local transfer; no concentration/tree/depth/seed grid.",
+  "actual_phase": "D:\\AI+钢铁\\research\\bold_search_20261002\\shared_origin_v22",
+  "actual_graph_configs": [
+    {
+      "id": "T_actual_T2",
+      "method": "t2_control",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "shared_fields"
+    },
+    {
+      "id": "T_magnitude_time",
+      "method": "honest_forest",
+      "target_scope": "time",
+      "max_steps": 32,
+      "line": "shared_fields"
+    },
+    {
+      "id": "T_magnitude_dual",
+      "method": "honest_forest",
+      "target_scope": "both",
+      "max_steps": 32,
+      "line": "shared_fields"
+    },
+    {
+      "method": "soft_posterior_trees",
+      "max_steps": 1,
+      "id": "S_time_fixed",
+      "origin": "residual",
+      "decoder": "mean",
+      "bandwidth": "fixed",
+      "line": "shared_fields"
+    },
+    {
+      "method": "shared_field_posterior",
+      "max_steps": 1,
+      "bandwidth": "fixed",
+      "id": "F_time_uniform",
+      "origin": "residual",
+      "decoder": "mean",
+      "fields": "uniform",
+      "line": "shared_fields"
+    },
+    {
+      "method": "shared_field_posterior",
+      "max_steps": 1,
+      "bandwidth": "fixed",
+      "id": "F_time_shared",
+      "origin": "residual",
+      "decoder": "mean",
+      "fields": "shared_after_burn",
+      "line": "shared_fields"
+    },
+    {
+      "method": "shared_field_posterior",
+      "max_steps": 1,
+      "bandwidth": "fixed",
+      "id": "F_time_last",
+      "origin": "residual",
+      "decoder": "last",
+      "fields": "shared_after_burn",
+      "line": "shared_fields"
+    },
+    {
+      "method": "shared_field_posterior",
+      "max_steps": 1,
+      "bandwidth": "fixed",
+      "id": "F_direct_uniform",
+      "origin": "direct",
+      "decoder": "mean",
+      "fields": "uniform",
+      "line": "shared_fields"
+    },
+    {
+      "method": "shared_field_posterior",
+      "max_steps": 1,
+      "bandwidth": "fixed",
+      "id": "F_direct_shared",
+      "origin": "direct",
+      "decoder": "mean",
+      "fields": "shared_after_burn",
+      "line": "shared_fields"
+    }
+  ],
+  "engineering_tests": {
+    "passed": true,
+    "tests": 78,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 1.8674370000080671,
+    "scope": "tiny engineering isolation/numerical/replay checks, not competition scores"
+  },
+  "actual_control_gate_sha256": "150a011909f4caa7b3ccf3b8d3c799ea29879ec980fc4c7227ed9ca221aa2bee",
+  "frozen_session_sha256": "72092419ade8320697703ef8844bda234f30d5fd1e0d0764a563bbf8b6a86899",
+  "driver": {
+    "pid": 38568,
+    "created": 1790905373.088765,
+    "exe": "D:\\python\\python.exe",
+    "cmdline": [
+      "D:\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "D:\\AI+钢铁\\research\\bold_search_20261002\\shared_origin_v22\\controller.py",
+      "run"
+    ]
+  }
 }

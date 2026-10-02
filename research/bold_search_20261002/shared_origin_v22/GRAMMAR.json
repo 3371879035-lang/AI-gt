@@ -1,0 +1,82 @@
+[
+  {
+    "id": "T_actual_T2",
+    "method": "t2_control",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "shared_fields"
+  },
+  {
+    "id": "T_magnitude_time",
+    "method": "honest_forest",
+    "target_scope": "time",
+    "max_steps": 32,
+    "line": "shared_fields"
+  },
+  {
+    "id": "T_magnitude_dual",
+    "method": "honest_forest",
+    "target_scope": "both",
+    "max_steps": 32,
+    "line": "shared_fields"
+  },
+  {
+    "method": "soft_posterior_trees",
+    "max_steps": 1,
+    "id": "S_time_fixed",
+    "origin": "residual",
+    "decoder": "mean",
+    "bandwidth": "fixed",
+    "line": "shared_fields"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_time_uniform",
+    "origin": "residual",
+    "decoder": "mean",
+    "fields": "uniform",
+    "line": "shared_fields"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_time_shared",
+    "origin": "residual",
+    "decoder": "mean",
+    "fields": "shared_after_burn",
+    "line": "shared_fields"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_time_last",
+    "origin": "residual",
+    "decoder": "last",
+    "fields": "shared_after_burn",
+    "line": "shared_fields"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_direct_uniform",
+    "origin": "direct",
+    "decoder": "mean",
+    "fields": "uniform",
+    "line": "shared_fields"
+  },
+  {
+    "method": "shared_field_posterior",
+    "max_steps": 1,
+    "bandwidth": "fixed",
+    "id": "F_direct_shared",
+    "origin": "direct",
+    "decoder": "mean",
+    "fields": "shared_after_burn",
+    "line": "shared_fields"
+  }
+]
