@@ -1,0 +1,36 @@
+{
+  "time": "2026-10-02T10:09:28.365558+00:00",
+  "batch": 37,
+  "jobs": 8,
+  "source_hash": "12387fd2ba0f4a5e6c06f7b0a67f8bc6cd164079afd1041d5c3f2e2ade3d903d",
+  "status": "tested frozen new observation-constrained inference pilots; effect unknown",
+  "feedback_sha256": "39fa0d3aa9955a85eb494ed8e7a6205409c7ebd2467a1e627b8c712301cde0a5",
+  "selected_policy": "stall_escape",
+  "rationale": "Fit-only product supervision actually changes Time outputs but loses its detached-Time control by .021694/.062208 local points; all six fail W07. Prior response-only PC lowers self-agreement energy without reliable query accuracy. Retire unchanged auxiliary weights/seeds. New hypothesis: constrain joint states by errors predicting real observed input fields, rather than only agreement between response/inverse heads.",
+  "mechanism": "Independent MLP or field Attention encodes nine declared numerical Time fields plus fit-only nominal spout into eight latent coordinates. Decoder predicts the nine observed numerical inputs; separate head predicts positive log-linked Time. Independent latent z and response t states minimize anchor distance, observed input prediction error and t-head(z) error with three backtracked differentiable steps. Actual query features are clamped observations, query labels never enter inference. All weights train jointly through inference using current-fit physical Time L1 plus .05 fit-input reconstruction and .01 free-state energy. Whole-field 25percent numeric masking only during fit is internal corruption; categories kept nominal. At query all actual numerical inputs are observed, parameters never updated.",
+  "controls": [
+    "E353 independent MLP with observed-input jointPC, E354 same initialization/objective/corruption but no inference during fitting/deployment.",
+    "E355 field Attention with observed-input jointPC, E356 same initialized Attention no-inference control.",
+    "All four have decoder reconstruction supervision, isolating inference rather than whether decoder exists. Same checkpoint K0/K1/K3 are diagnostics, never query-selected. Neither no-inference trained control nor its diagnostic PC is a matched PC-trained checkpoint."
+  ],
+  "historical_difference": "Old masked_context pretrains inputs then freezes encoder/retrieval; decoder does not constrain query inference. Old label-clamped/VIB/quantile response-energy mechanisms have no observed feature decoder in state energy. This mechanism trains observation decoding and Time jointly and retains real input errors at query inference. It uses backpropagation through finite inference, not the complete local-weight update learning rule of either cited paper.",
+  "architecture_ideas_only": [
+    "https://www.nature.com/articles/nn0199_79",
+    "https://www.mrcbndu.ox.ac.uk/sites/default/files/pdf_files/Whittington%20Bogacz%202017_Neural%20Comput.pdf",
+    "https://github.com/Bogacz-Group/PredictiveCoding"
+  ],
+  "external_code_weights_data_downloaded": false,
+  "fit_boundary": "Current-fit preprocessing/schema/log center/log scale/physical scale/labels and corrupted current-fit inputs only; outer fixed refit rebuilds all statistics on its fit. Inner TimeMAE chooses checkpoint including epoch0. No query labels used in gradient, memory, teacher, epoch or calibration; no parent Time for learning, unchanged deployed Iron parent, official scores archive only. Input fields are not invented times or new external examples.",
+  "diagnostics": "Observed feature reconstruction, free energies, independent latent/response motion, actual encoder/decoder/Attention gradients, physical Time fit/query gap, same initialized PC/no-PC contrasts and same-checkpoint steps. Energy descent alone is not accuracy. If matched controls and parent lose, do not repeat K/weights/masks/seeds of unchanged recipe. Existing dev0/dev1 are reused folds, not independent worlds or untouched confirmation.",
+  "tests_passed": 8,
+  "tests_seconds": 1.63,
+  "tests_sha256": "28384aecf4981867b1512e1a9827bfbd0ac1d7d2d713144bb291b8e181bf8909",
+  "engineering": "Finite-difference independent partial state Jacobian; observed input changes inference while masked inputs do not; energy descent and both-state motion; actual decoder/head/MLP/Attention supervised gradients; same initialized inference control/learning; query and parent isolation; bitwise reload all diagnostic steps; inner-label fit trajectory isolation/refit; nominal mask semantics/budget/cancel. Accuracy unknown.",
+  "resource": "Eight priority pilots four arms x two existing folds; existing verified daemon only, dynamic1.8GB estimate and actual RSS/worker1thread/reserve5GB/CPUheadroom. No other AI changes or new daemon.",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "source_designed_by_Codex": true
+}

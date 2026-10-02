@@ -1,11 +1,34 @@
-Active batch36: change supervision with observed training-target factorization.
+# Current feedback and next executed hypothesis
 
-REVIEW_35 preserves all8 outcomes and representative curves. Learning global projections improves own frozen/additive controls substantially, but still loses matching W07 on both folds. Curvature effects are mixed; no count/knots/rate/seed rotation follows.
+Batch36 all six completed results are recomputed and bound to prediction, curve,
+source and lawful parent hashes in REVIEW_36.json. Joint Iron-product supervision
+changes Time learning, but loses detached-Time/Time-only by .021694/.062208 local
+points on reused dev0/dev1. Detached-Time and Time-only predictions are bitwise
+identical while the rate branch actually learns. Auxiliary fit Iron gains are
+not deployed Iron gains. None of these six beats its local W07 parent. No new
+auxiliary weighting/seed sweep follows.
 
-New implemented mechanism: observed fit-only Iron/Time initializes a rate branch on allnumeric inputs; Time branch uses the declared nine numeric fields plus nominal spout. Auxiliary Iron=rate*Time prediction receives physical Iron L1 supervision and backpropagates into Time. Current-fit means weight objectives proportionally to WMAPE. Rate MAE is a diagnostic, not an added training objective. Algebraic factorization does not establish a causal physical law.
+Batch37 is tested and independently frozen. The new mechanism uses actual
+observed feature reconstruction errors to constrain joint latent and Time states
+at query inference. Independent MLP and feature Attention each have an identical
+initialization/no-inference control; decoder supervision exists in all controls.
+Numeric field masking happens only within current-fit learning; query features
+are observed without parameter updates or labels. This is distinct from earlier
+masked encoder pretraining and response-only self-agreement energies.
 
-E350 joint product, E351 stop-Time gradient and E352 Time-only each dev0/dev1. Exact stopped-gradient controls and separate clipping show additional rate training alone cannot change Time. Deployment Iron remains its exact parent; auxiliary Iron training errors cannot be claimed as improved deployment Iron. InnerTimeMAE chooses epoch0..250; outer fixed refit reconstructs fit statistics/ratio/branches. Querylabels/parentTime/oldweights/officialfeedback never fit. Existing folds reused, no untouched confirm.
+Eight pilots on two reused development folds are frozen for dispatch through the
+existing owned daemon after source/aggregate publication. Effects remain unknown.
+No independent confirmation or new official candidate is claimed. Same-checkpoint
+K0/K1/K3 diagnostics cannot select deployed inference from query truth. The eight
+new engineering contracts verify actual mechanism and scope, not accuracy.
 
-Seven engineering contracts passed before freeze; effectsunknown. Existing daemon dynamic CPU/RAM reserve5GB, worker1thread, no other AI actions. Codex next scheduled short check reads actual product/rate/Time learning and exactcontrols, then changes mechanism with valid negative evidence or expands a useful effect. Do not keep blindly rotating auxiliary weights/counts/seeds. Source designed by Codex; finite policy replay of observed prefixes is not complete arbitrary-model Dream-RSI/RRSI.
+Current-fit preprocessing, target transformation and checkpoint boundaries remain
+unchanged; outer refit reconstructs all statistics and uses only inner-selected
+epochs. Iron remains its matching parent. No external code/data/weights are used.
 
-All new work remains in D:/AI+钢铁2/research/20261002_until22. Source and aggregate evidence branch codex/steel2-until22-20261002.22:00 delivery checkpoint; no new training afterwards.
+Codex authored source after reading real feedback. Finite observed-node prefix
+policy replay is scheduling evidence only, not a complete paper Dream-RSI/RRSI
+system or arbitrary autonomous model codewriting. Dynamic admission keeps 5GB
+RAM and CPU headroom and never interrupts other AI progress. By 21:00 prioritize
+appropriate candidate evidence/refit; stop dispatch after 22:00, finish active
+own jobs and deliver honestly, even if no reliable candidate emerges.
