@@ -1,0 +1,90 @@
+{
+  "time": "2026-10-02T01:42:45.990334+00:00",
+  "jobs": 6,
+  "new_configurations": 2,
+  "reused_exact_Gaussian_control_folds": 3,
+  "source_hash": "fd3fbf52a459ad699c8953b2c4c55e7335bcdddf00a3b3d0d7b4a45197babf47",
+  "feedback_sha256": "9d0d021050909aaed3664ae185b9518a31d9049bb03b9571da87a45cdb80af72",
+  "policy_sha256": "ae99a1806a82b7262bbe61efc8c6d3ec2eea0fe007198618aa4fc4f699106cb6",
+  "selected_policy": "stall_escape",
+  "mechanism": "Fit current-subset Gaussian rough interaction covariance/linear mean/noise; freeze them and replace latent Gaussian posterior-mean inference with convex regularized standardized-log LAD. Solve Laplace-observation MAP by actual ADMM primal/dual steps. Laplace scale sqrt(v/2) preserves fitted observation variance; no noise/scale/seed grid.",
+  "causal_rationale": "Active functional coupling losesW073/3 and harmsTime versus exact diagonal control on both observed folds. The useful rough input representation still losesW07. Changing observation inference tests a different supervision component rather than coupling bounds or iteration caps. Gaussian likelihood/WMAPE mismatch is a plausible cause, not a proven one.",
+  "controls": [
+    "Time-only and dual posterior changes use exactly the same frozen current-fit covariance/mean/noise construction.",
+    "Time-only must preserve the Gaussian Iron predictions bitwise.",
+    "Gaussian no-change wrapper is bitwise tested against centered_gp using raw rough configuration. Underlying source hashes equal all3 completed E262 controls. Reuse these samefold controls instead of spending three duplicate training jobs.",
+    "Gaussian hyperparameters are still estimated by current-fit marginal likelihood; this is a two-stage estimator, not full Laplace marginal-evidence optimization."
+  ],
+  "historical_control_evidence": [
+    {
+      "fold": "dev0",
+      "job_sha256": "7c802bc61196159b2488bd04b23b2d952e8e8ab66f68292020504763b2671982",
+      "result_sha256": "1c459653e8207de70e781c09093b88659bc6fb081dfc873d70e4cef9eadc38f9",
+      "source_hash": "7ee809c9611c17882009a67326371b1d32021d97c40c1be70d450cd1734d94fb",
+      "metrics": {
+        "wmape_iron": 0.039683184143259574,
+        "wmape_time": 0.03846817035027038,
+        "score": 96.0924322753235,
+        "mae": [
+          21.384827522416046,
+          4.971585507773054
+        ]
+      },
+      "same_underlying_fit_source": true,
+      "wrapper_no_change_mode_bitwise_tested": true,
+      "reused_historical_development": true
+    },
+    {
+      "fold": "dev1",
+      "job_sha256": "80ee2bae809473012ad7a33c6d6c59e5c55623598421cd040cabbca633191862",
+      "result_sha256": "13dbaebdc98e13fe539b020ab3952b18813c472a85b7ee99358585ec9c0f6555",
+      "source_hash": "7ee809c9611c17882009a67326371b1d32021d97c40c1be70d450cd1734d94fb",
+      "metrics": {
+        "wmape_iron": 0.03881321894808864,
+        "wmape_time": 0.03689591540105766,
+        "score": 96.21454328254268,
+        "mae": [
+          20.831194677150762,
+          4.6912432221934655
+        ]
+      },
+      "same_underlying_fit_source": true,
+      "wrapper_no_change_mode_bitwise_tested": true,
+      "reused_historical_development": true
+    },
+    {
+      "fold": "dev2",
+      "job_sha256": "0069c42ffcdbc013dce32bb9e3c94ab6384be0b3e792d7bf15ddbab394179ef0",
+      "result_sha256": "f7b8654e8a7f70348384038afbc7995e93e15519590bb2b6fb2ac2593ee63402",
+      "source_hash": "7ee809c9611c17882009a67326371b1d32021d97c40c1be70d450cd1734d94fb",
+      "metrics": {
+        "wmape_iron": 0.038719010802787335,
+        "wmape_time": 0.037649508513774466,
+        "score": 96.18157403417192,
+        "mae": [
+          20.6682643684209,
+          4.800872982983775
+        ]
+      },
+      "same_underlying_fit_source": true,
+      "wrapper_no_change_mode_bitwise_tested": true,
+      "reused_historical_development": true
+    }
+  ],
+  "fit_scope": "Current official fit rows only. Current-fit GP geometry, means, log target transform and noise are rebuilt for each selection/refit stage. ADMM uses fit residual labels only. Query labels/inputs, parent outputs and official receipts do not fit geometry, noise or latent coefficients.",
+  "optimizer": "Underlying Gaussian45 single-start L-BFGS-B plus fixed200 ADMM maximum with1e-5 primal/dual tolerances. Record actual convergence/budget termination. No post-hoc gain calibration or larger-step/seed sweep.",
+  "boundary": "Regularized LAD in standardized log units is not identical to physical WMAPE. Latent MAP is not a computed full posterior median. ADMM is convex optimization, not reinforcement learning or neural predictive coding; prior PC/Attention opportunities remain separately open.",
+  "unfinished_controls": "Existing final diagonal and correlated-noise jobs continue unchanged; do not claim them negative before results. New loss contrast is independent of declaring their effect.",
+  "tests_report_sha256": "6de932ffbfaf7479953f2cc3c5db216ee33709987808d161f8b153d054686c09",
+  "new_implementation_tests": 7,
+  "computation": "Single-output factorized n<=1377 kernel MAP; no full joint derivative tensor. Inherited GP peak budget3.0GB perworker plus observed admission preserves5GB and CPU headroom. Existing daemon only.",
+  "primary_sources": [
+    "https://web.stanford.edu/~boyd/papers/admm_distr_stats.html",
+    "https://gaussianprocess.org/gpml/chapters/RW9.pdf"
+  ],
+  "attribution": "Original controlled Laplace-observation MAP implementation; literature supplies general non-Gaussian GP and proximal splitting principles. No external data or pretrained weights. Not Laplace approximation classification from GPML chapter3.",
+  "status": "tested and frozen; actual predictive gain unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "official_scores_used": false
+}
