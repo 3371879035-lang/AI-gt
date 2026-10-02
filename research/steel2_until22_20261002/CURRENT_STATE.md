@@ -1,10 +1,10 @@
 # October 2 current verified state
 
-Last verified UTC: 2026-10-02T08:46:19.230288+00:00 (Beijing UTC+8).
+Last verified UTC: 2026-10-02T08:49:49.358178+00:00 (Beijing UTC+8).
 
-- Completed this session: 398 configuration-by-fold runs, 3 failed. These are reused development folds, not independent worlds.
-- Current executor: 2 running, 0 queued, controller verified alive=True.
-- Results reviewed: 387. Any completed result beyond this ledger awaits the next bounded feedback check.
+- Completed this session: 400 configuration-by-fold runs, 3 failed. These are reused development folds, not independent worlds.
+- Current executor: 0 running, 0 queued, controller verified alive=True.
+- Results reviewed: 390. Any completed result beyond this ledger awaits the next bounded feedback check.
 - First42 new runs: all below matching fit-local W07. REVIEW_01/02/03 explains the negatives and changed mechanisms.
 - Warm member-learning batch: all9 completed. Corrected pooled control deltas +.001645/0/+.003939 point; separate-member supervision has mixed tiny results. This is weak local evidence, not a new official gain or a proven submission candidate. REVIEW_04 describes the plateau.
 - Relation-context batch: all9 completed, all below W07. Pair values improve their geometry-only control across3 folds, and jointPC improves same-checkpoint K0 across3 folds. These mechanism gains do not offset their final W07 loss. REVIEW_05 binds curves and exact results.

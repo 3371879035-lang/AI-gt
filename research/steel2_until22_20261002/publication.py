@@ -39,7 +39,7 @@ def collect():
                  'REVIEW_28_PUBLIC.json','BATCH_29_PROPOSAL.json','BATCH_29_DISPATCH.json',
                  'REVIEW_29.json','BATCH_30_PROPOSAL.json','BATCH_30_DISPATCH.json',
                  'REVIEW_30.json','BATCH_31_PROPOSAL.json','BATCH_31_DISPATCH.json',
-                 'REVIEW_31A.json','BATCH_32_PROPOSAL.json','BATCH_32_DISPATCH.json','STRATEGY_CORRECTION_20261002.json'):
+                 'REVIEW_31A.json','REVIEW_31_SOLVER_FAILURES.json','REVIEW_32A.json','BATCH_32_PROPOSAL.json','BATCH_32_DISPATCH.json','STRATEGY_CORRECTION_20261002.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
     for path in sorted(set(paths)):
