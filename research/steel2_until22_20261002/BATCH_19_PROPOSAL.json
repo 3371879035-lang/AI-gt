@@ -1,0 +1,35 @@
+{
+  "time": "2026-10-02T03:21:54.120098+00:00",
+  "batch": 19,
+  "jobs": 12,
+  "new_configurations_and_controls": 4,
+  "source_hash": "c7d128e16baa162f39efbacbeb816bbdaec89f383887a09449dbba6f490c3bcf",
+  "feedback_sha256": "d7dff7342611b0d5278c421d49f25c749bb2212e7fdfd37ae873a10aba7505d2",
+  "prior_feedback_sha256": "c034f876509c569a42f178a50eec193a31b969abcfa91ae707d3d874f2d92fc4",
+  "policy_sha256": "170fac8f2bcfbd20be694de1e9e5cc1f2a5946e86b3c5f8438dc34adc3855d57",
+  "selected_policy": "stall_escape",
+  "causal_rationale": "Conditional scale is active but residual median stage selection collapses20/1/0; W07 -.005369/+.000813/-.001308. Direct piecewise-constant conditional location has fit6.3-6.4s andquery8s, well worse thanW07, not merely a lower selected stage. Retire unchanged scale/gradient recipe; change within-region representation and label-use mechanism rather than another stage/depth/learning-rate sweep.",
+  "mechanism": "CART regions fit raw labels of one current-fit half; local affine penalized absolute-loss leaf coefficients fit the disjoint other half. Average independently partitioned members. Exact same-region label-reuse and constant-leaf controls isolate adaptive estimation and affine response. Separate OOF residual origin.",
+  "exact_controls": [
+    "E276/E277 share exact per-tree structure indices, raw-target CART regions and estimation sample counts; only coefficient label set changes from disjoint half to structure half. Label set contrast is not a claim that all statistical dependency vanishes.",
+    "E276/E278 share partitions and disjoint coefficient samples; only local affine vs exact sample-median leaf response differs.",
+    "E276/E279 change direct vs legalOOF residual target, so partitions also change; this is an origin contrast not isolated estimation ablation. All arms keep Iron exactparent."
+  ],
+  "training": "24 membermaximum, depth3, minimum64 structure rows/leaf; seeded without-replacement half splits per member, not bootstrap duplication. Leaf LP minimizes physical Time or physicalOOF residual meanabs error +.01sumabs slopes, intercept unpenalized. HiGHS one thread must return optimal and constraint-residual<=1e-6. No inner/query labels fit LP or CART. No fit-all target normalization in region or leaf fitting; targetmoments used only for declared zero-member baseline.",
+  "selection": "Inner physical Time MAE selects0..24 forest prefixes; fixed selected member count rebuilt outerfit. Query labels only final metrics; no official score calibration/reward. Fit inputs canonicalTime fields+nominalonehot rebuilt eachstage, no sequenceinvented.",
+  "qualification": "Architecture ideas from honest-tree estimation separation and local linear forests; this is a custom local LAD leaf forest, not complete GRF/local-linear-forest algorithm or their inference proof. Averaging local median estimates is not exact median of a forest predictive mixture. OOF residual labels share legitimate parent-training dependencies; no independent-world, conditional independence, honest inference or coverage guarantee. Train scores are ordinary in-sample, not out-of-bag generalization.",
+  "primary_sources": [
+    "https://www.gsb.stanford.edu/faculty-research/working-papers/local-linear-forests",
+    "https://arxiv.org/abs/1610.01271"
+  ],
+  "tests_passed": 7,
+  "tests_sha256": "573ca1f804a5d053d25ed3e227c3204c0df05492b8193ac7ccd51fa1c2a8610b",
+  "pre_freeze_repair": "Review caught fit-all target normalization bridging nominal label halves. CART and leafLP now use physical labels only from their declared half; mutation test verifies estimation labels cannot alter actual CART regions. Repair before any frozen research task.",
+  "resource": "1.1GB admission plus observedRSS and5GBreserve; eachworker1thread includingHiGHS. Existing controller only, no otherAI modifications.",
+  "status": "tested and frozen; effects unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "official_scores_used": false,
+  "complete_paper_Dream_RSI_RRSI": false,
+  "code_designed_by_Codex": true
+}

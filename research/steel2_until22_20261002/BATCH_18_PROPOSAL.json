@@ -1,0 +1,33 @@
+{
+  "time": "2026-10-02T03:12:28.150547+00:00",
+  "batch": 18,
+  "jobs": 12,
+  "configurations_and_controls": 4,
+  "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+  "feedback_sha256": "c034f876509c569a42f178a50eec193a31b969abcfa91ae707d3d874f2d92fc4",
+  "earlier_review_sha256": "4852c38045be70cc425f1e810c7130585111f65439267f4912c255e99dde3a1f",
+  "policy_sha256": "3f050e4fd5f54f839ecb928c02ba88e7571f2d8fcdd78b7608e57f4694005b78",
+  "selected_policy": "stall_escape",
+  "mechanism": "Jointly learn input-dependent Laplace median and log-scale using successive CART regions and analytic Fisher-natural gradients. Changes the observation model, fitting dynamics and representation from fixed-noise GP residual geometry. Adds independent direct Time origin, with parent Iron exact in all arms.",
+  "causal_rationale": "All four batch17 arms have tiny dev0/dev1 gains and larger dev2 losses. High-dimensional warm residual covariance fits very low in-sample error but weak query transfer; Gaussian vs LAD does not fix it. Retire unchanged local geometry instead of shortening/lengthening kernels or choosing favorable seeds. Learn conditional scale together with median, and test whether natural-gradient conditioning or heteroscedastic model changes transfer.",
+  "exact_controls": [
+    "E272/E273 differ only Fisher-natural vs Euclidean gradient; same Laplace NLL, CART budget, Time fields, OOF residual target, fit-only line search and inner MAE selection.",
+    "E272/E274 differ only learned conditional log-scale versus a fixed fit-only scale; the fixed arm is location-only boosting, not a new probabilistic claim.",
+    "E272/E275 differ residual vs direct Time origin, each current fit target center/scale rebuilt. Origin comparison not one-neuron ablation. Iron always equals legal local parent."
+  ],
+  "training": "Laplace NLL on standardized physical Time or physical OOF residual. Fisher diag(1/b^2,1) in(location,logb). Two depth3,minleaf32 CART fits per iteration; fixed160 iteration maximum, learning_rate .05; up to24 fit-only halving steps to avoid NLL increase. Fixed scale arm fits only location. logb bounded[-4,4] for numerical domain, no bound sweep.",
+  "selection": "Inner selection Time physical MAE chooses0..160 stages; no query targets or official receipt. Outer refit uses exact chosen stage count and rebuilds all fit-only target moments/preprocessing/trees. No stop by outer score, no output shift/amplitude tuning.",
+  "qualification": "Laplace NLL optimizes a conditional distribution under a parametric assumption and need not optimize WMAPE. Median selection aligns with absolute error. Scale is uncalibrated model output, not a guarantee of uncertainty coverage. No GP, pretrained weights, PC, RL, outside data or downloads. Prior Attention/PC/T2 opportunities retained without relabeling this family as those mechanisms.",
+  "primary_source": "https://proceedings.mlr.press/v119/duan20a.html",
+  "attribution": "NGBoost general multiparameter distributional boosting/natural-gradient architecture; custom explicit Laplace-CART implementation with fit-only backtracking and fixed budget, not full official package replication.",
+  "metadata_boundary": "Old batch17 MAP log-units annotation is invalid for its physical residual inputs; REVIEW17 preserves correction and frozen evidence. This new source logs explicit physical target/residual NLL units.",
+  "tests_passed": 7,
+  "tests_sha256": "171a8fe89cfc3d866515c5b9506cf790ae309db56df461d18434cf271e472e86",
+  "resource": "1.1GB admission plus observedRSS and5GB reserve, eachworker1thread. Existing daemon only; no otherAI/file/index actions.",
+  "status": "tested and frozen; actual predictive benefit unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "official_scores_used_for_fit_calibration_reward": false,
+  "code_designed_by_Codex": true,
+  "complete_paper_Dream_RSI_RRSI": false
+}

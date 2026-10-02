@@ -1,0 +1,2184 @@
+{
+  "time": "2026-10-02T03:18:07.001639+00:00",
+  "batch": 18,
+  "status": "COMPLETE:12of12; fast jobs completed during source/evidence preparation, no polling wait",
+  "observed": [
+    {
+      "job_id": "E272_ConditionalLaplaceNaturalResidual__dev0",
+      "fold": "dev0",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03752065639907146,
+        "score": 96.2389616710079,
+        "mae": [
+          20.316170972605804,
+          4.849129810366582
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03633095946436204,
+        "score": 96.28504227213338,
+        "mae": [
+          20.322572586713456,
+          4.626074264065951
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.039666096963293714,
+        "score": 96.12718444122429,
+        "mae": [
+          20.111599685713596,
+          4.99892050071998
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "gradient": "natural",
+        "learn_scale": true,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 20,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "fc9e745b1b5eef8ced86265eaccb767476d6d626664d54562945f878bf9afe7a",
+      "curves_sha256": "a43a4483990bfba13cdc23171c4d4dbda17f01e58bbc184ddb192e4ec9878fd4",
+      "prediction_sha256": "39d46c983d92cb4f9a79a379bee748e2865f895b38f8493034abf01f4148ea38",
+      "delta": -0.005369233158859288,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.637962493290035,
+            "fit_scale_mean": 4.637962493290035,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 5.003891989344808
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": 0.8788685031583834,
+            "fit_time_mae": 4.360011410144873,
+            "fit_scale_mean": 4.280511880646093,
+            "fit_log_scale_std": 0.19705960829419608,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 5.0249994566169764
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": 0.8027941832206769,
+            "fit_time_mae": 4.1504729087075045,
+            "fit_scale_mean": 3.9920542564996704,
+            "fit_log_scale_std": 0.23679600221055677,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 5.055549134085235
+          },
+          "selected_or_refit_final": {
+            "epoch": 20,
+            "fit_laplace_nll": 0.9529156063945889,
+            "fit_time_mae": 4.535479852793126,
+            "fit_scale_mean": 4.5779029026131335,
+            "fit_log_scale_std": 0.09569673377029121,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.998920500719982
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 21,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.692265885104292,
+            "fit_scale_mean": 4.692265885104292,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 10,
+            "fit_laplace_nll": 0.9782546095776001,
+            "fit_time_mae": 4.661416830423093,
+            "fit_scale_mean": 4.681148762855914,
+            "fit_log_scale_std": 0.06753311939054756,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "last": {
+            "epoch": 20,
+            "fit_laplace_nll": 0.9607779611354755,
+            "fit_time_mae": 4.626074264065952,
+            "fit_scale_mean": 4.647407533865305,
+            "fit_log_scale_std": 0.10231281318256918,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "selected_or_refit_final": {
+            "epoch": 20,
+            "fit_laplace_nll": 0.9607779611354755,
+            "fit_time_mae": 4.626074264065952,
+            "fit_scale_mean": 4.647407533865305,
+            "fit_log_scale_std": 0.10231281318256918,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E272_ConditionalLaplaceNaturalResidual__dev1",
+      "fold": "dev1",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.035528195534623004,
+        "score": 96.35232268520896,
+        "mae": [
+          20.08632081275903,
+          4.51734032580166
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03786828892495628,
+        "score": 96.18774673965835,
+        "mae": [
+          20.58326984681991,
+          4.861437812330883
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03740086612352098,
+        "score": 96.26678695407055,
+        "mae": [
+          19.817127129842564,
+          4.710694253721937
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "gradient": "natural",
+        "learn_scale": true,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 1,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "861fb9c92f6593559d307cc3770104b3a4008317bf62b8878c046a285980c64c",
+      "curves_sha256": "05eccb5dd04af3ea3c3d37d0ec69ffefaf94d3d89eae713b65b14066b56d50d5",
+      "prediction_sha256": "2f761b84bd71238a6869ec30bd09aa4ecc7b18a68f7792d09286b26bcefe2156",
+      "delta": 0.0008128499136716982,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.880649733587661,
+            "fit_scale_mean": 4.880649733587661,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 4.710858978442346
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": 0.8600127339876055,
+            "fit_time_mae": 4.532811671363427,
+            "fit_scale_mean": 4.4570062645667265,
+            "fit_log_scale_std": 0.22180165897024406,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.764558551157233
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": 0.7728522165421304,
+            "fit_time_mae": 4.3225786595912545,
+            "fit_scale_mean": 4.12743769774364,
+            "fit_log_scale_std": 0.286762630553906,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.781356899533424
+          },
+          "selected_or_refit_final": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9965076191534683,
+            "fit_time_mae": 4.8755030902348135,
+            "fit_scale_mean": 4.880955390827027,
+            "fit_log_scale_std": 0.011188402337196382,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.7106942537219405
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 2,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.867852557258188,
+            "fit_scale_mean": 4.867852557258188,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9967561297471087,
+            "fit_time_mae": 4.861437812330891,
+            "fit_scale_mean": 4.868093506685651,
+            "fit_log_scale_std": 0.009945810003660441,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "last": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9967561297471087,
+            "fit_time_mae": 4.861437812330891,
+            "fit_scale_mean": 4.868093506685651,
+            "fit_log_scale_std": 0.009945810003660441,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "selected_or_refit_final": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9967561297471087,
+            "fit_time_mae": 4.861437812330891,
+            "fit_scale_mean": 4.868093506685651,
+            "fit_log_scale_std": 0.009945810003660441,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E272_ConditionalLaplaceNaturalResidual__dev2",
+      "fold": "dev2",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03670858269114624,
+        "score": 96.31283244854541,
+        "mae": [
+          19.76921328725627,
+          4.680890929056167
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.037601768535149564,
+        "score": 96.20744177374223,
+        "mae": [
+          20.570412280790972,
+          4.82033040787399
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.03561403159304899,
+        "score": 96.32068546262255,
+        "mae": [
+          20.465313495464855,
+          4.511870014963027
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "gradient": "natural",
+        "learn_scale": true,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 0,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "0e3d42d2766dc1299137c0adf42d7cdc8b7e11f1e895992292f139d79b66cf92",
+      "curves_sha256": "f84a101c1197cb1d022b26c93678942f2a561763b0f29b3e6f1148f1640800e4",
+      "prediction_sha256": "7ecb578d82dc47975830d66dc60efad871121da61b85504732822386cdd9afbc",
+      "delta": -0.0013076034161940697,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.847217993835161,
+            "fit_scale_mean": 4.847217993835161,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 4.511870014963027
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": 0.8543091101549659,
+            "fit_time_mae": 4.491159459925524,
+            "fit_scale_mean": 4.42517638557804,
+            "fit_log_scale_std": 0.22470046461669507,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.533726399082724
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": 0.7492171598450993,
+            "fit_time_mae": 4.2039382710563675,
+            "fit_scale_mean": 4.0129525848738705,
+            "fit_log_scale_std": 0.27798806518768804,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.590475425593998
+          },
+          "selected_or_refit_final": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.847217993835161,
+            "fit_scale_mean": 4.847217993835161,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 4.511870014963027
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 1,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "last": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "selected_or_refit_final": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E273_ConditionalLaplaceEuclideanControl__dev0",
+      "fold": "dev0",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03755769996189718,
+        "score": 96.23710949286661,
+        "mae": [
+          20.316170972605804,
+          4.853917281109893
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.0353702026120919,
+        "score": 96.33308011474689,
+        "mae": [
+          20.322572586713456,
+          4.50373968733473
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.03964230689795897,
+        "score": 96.12837394449102,
+        "mae": [
+          20.111599685713596,
+          4.995922357357769
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "gradient": "euclidean",
+        "learn_scale": true,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 49,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "6e99855792801f25a64b2596ebaefe37c12147260804601c53a74ea85ec07348",
+      "curves_sha256": "8c1d139bc8fce637a150815d74074f4875db893fedcfa4b3f77ad07c21241d6d",
+      "prediction_sha256": "edf0362c981483f4d78eafcccbdb644dca5f14dbb3a76d851e7d856beb8e7475",
+      "delta": -0.0072214113001507485,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.637962493290035,
+            "fit_scale_mean": 4.637962493290035,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 5.003891989344808
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": 0.8611700309480026,
+            "fit_time_mae": 4.3274149475469,
+            "fit_scale_mean": 4.26585670994667,
+            "fit_log_scale_std": 0.22150044678862965,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 5.021415547505756
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": 0.7533119106404325,
+            "fit_time_mae": 4.107453875446787,
+            "fit_scale_mean": 3.922418579357039,
+            "fit_log_scale_std": 0.3398822154128872,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 5.101112924049158
+          },
+          "selected_or_refit_final": {
+            "epoch": 49,
+            "fit_laplace_nll": 0.9114445282823272,
+            "fit_time_mae": 4.450696243020412,
+            "fit_scale_mean": 4.423613079039337,
+            "fit_log_scale_std": 0.16838597409456588,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.99592235735777
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 50,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.692265885104292,
+            "fit_scale_mean": 4.692265885104292,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 25,
+            "fit_laplace_nll": 0.9511486148695951,
+            "fit_time_mae": 4.605996457760222,
+            "fit_scale_mean": 4.623015185173284,
+            "fit_log_scale_std": 0.11879464612928334,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "last": {
+            "epoch": 49,
+            "fit_laplace_nll": 0.910838663243898,
+            "fit_time_mae": 4.503739687334728,
+            "fit_scale_mean": 4.492709111064054,
+            "fit_log_scale_std": 0.16793600144093535,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "selected_or_refit_final": {
+            "epoch": 49,
+            "fit_laplace_nll": 0.910838663243898,
+            "fit_time_mae": 4.503739687334728,
+            "fit_scale_mean": 4.492709111064054,
+            "fit_log_scale_std": 0.16793600144093535,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E273_ConditionalLaplaceEuclideanControl__dev1",
+      "fold": "dev1",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.035528195534623004,
+        "score": 96.35232268520896,
+        "mae": [
+          20.08632081275903,
+          4.51734032580166
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03786828892495628,
+        "score": 96.18774673965835,
+        "mae": [
+          20.58326984681991,
+          4.861437812330883
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03740086612352098,
+        "score": 96.26678695407055,
+        "mae": [
+          19.817127129842564,
+          4.710694253721937
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "gradient": "euclidean",
+        "learn_scale": true,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 1,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "4d5d0e5b155e03cacbb597e42496c10d1dcc13ad112c478521b5129bfcc2372f",
+      "curves_sha256": "92a273a8447ec3aabcc3143c7322f1c2fdca138908112a2d39b81c59cc8b769d",
+      "prediction_sha256": "2f761b84bd71238a6869ec30bd09aa4ecc7b18a68f7792d09286b26bcefe2156",
+      "delta": 0.0008128499136716982,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.880649733587661,
+            "fit_scale_mean": 4.880649733587661,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 4.710858978442346
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": 0.8372606606817689,
+            "fit_time_mae": 4.519252951076798,
+            "fit_scale_mean": 4.459110288154403,
+            "fit_log_scale_std": 0.27385304338243566,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.786996705143465
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": 0.7376700965156351,
+            "fit_time_mae": 4.332059694703076,
+            "fit_scale_mean": 4.1582316144627,
+            "fit_log_scale_std": 0.40035978095807934,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.025,
+            "backtracks": 1,
+            "accepted": true,
+            "selection_time_mae": 4.818416858702755
+          },
+          "selected_or_refit_final": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9965076191534683,
+            "fit_time_mae": 4.8755030902348135,
+            "fit_scale_mean": 4.880955390827027,
+            "fit_log_scale_std": 0.011188402337196382,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.7106942537219405
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 2,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.867852557258188,
+            "fit_scale_mean": 4.867852557258188,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9967561297471087,
+            "fit_time_mae": 4.861437812330891,
+            "fit_scale_mean": 4.868093506685651,
+            "fit_log_scale_std": 0.009945810003660441,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "last": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9967561297471087,
+            "fit_time_mae": 4.861437812330891,
+            "fit_scale_mean": 4.868093506685651,
+            "fit_log_scale_std": 0.009945810003660441,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "selected_or_refit_final": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9967561297471087,
+            "fit_time_mae": 4.861437812330891,
+            "fit_scale_mean": 4.868093506685651,
+            "fit_log_scale_std": 0.009945810003660441,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E273_ConditionalLaplaceEuclideanControl__dev2",
+      "fold": "dev2",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03670858269114624,
+        "score": 96.31283244854541,
+        "mae": [
+          19.76921328725627,
+          4.680890929056167
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.037601768535149564,
+        "score": 96.20744177374223,
+        "mae": [
+          20.570412280790972,
+          4.82033040787399
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.03561403159304899,
+        "score": 96.32068546262255,
+        "mae": [
+          20.465313495464855,
+          4.511870014963027
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "gradient": "euclidean",
+        "learn_scale": true,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 0,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "b84c31ff5e8232556e46eac57330bd548632d0176b9a970b3c35334239851172",
+      "curves_sha256": "a4af42e39b0f87bff894e46e725a6bd89dee081d5e33c4e4250a4afee0cc0791",
+      "prediction_sha256": "7ecb578d82dc47975830d66dc60efad871121da61b85504732822386cdd9afbc",
+      "delta": -0.0013076034161940697,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.847217993835161,
+            "fit_scale_mean": 4.847217993835161,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 4.511870014963027
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": 0.8363968578732625,
+            "fit_time_mae": 4.487273375645906,
+            "fit_scale_mean": 4.430321479684106,
+            "fit_log_scale_std": 0.2663836493971567,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.575761104668897
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": 0.7154336477692024,
+            "fit_time_mae": 4.249345930320427,
+            "fit_scale_mean": 4.021340553736607,
+            "fit_log_scale_std": 0.4010075044781266,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.657821158597437
+          },
+          "selected_or_refit_final": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.847217993835161,
+            "fit_scale_mean": 4.847217993835161,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 4.511870014963027
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 1,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "last": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "selected_or_refit_final": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E274_FixedScaleLocationBoostControl__dev0",
+      "fold": "dev0",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.037563793396488354,
+        "score": 96.23680482113706,
+        "mae": [
+          20.316170972605804,
+          4.854704790129173
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03564234832244244,
+        "score": 96.31947282922937,
+        "mae": [
+          20.322572586713456,
+          4.538392399107
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.039633671425132994,
+        "score": 96.12880571813233,
+        "mae": [
+          20.111599685713596,
+          4.994834071757521
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "gradient": "natural",
+        "learn_scale": false,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 47,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "58b114848ea261b94c898d4d7daa59ea0fb97ff17de72c08ba9cfc2396335264",
+      "curves_sha256": "40999c53c6dd7ca1aa266777666c55a24c8c2f1f627ebe580cc04722ab2107b5",
+      "prediction_sha256": "e5d458c500deaf0a5ec0640dc8c44313e1fa88f8e467d9938ac31627f8ed257e",
+      "delta": -0.0075260830297025905,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.637962493290035,
+            "fit_scale_mean": 4.637962493290035,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 5.003891989344808
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": 0.934044906551556,
+            "fit_time_mae": 4.332065243634713,
+            "fit_scale_mean": 4.637962493290035,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 5.019074432386888
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": 0.8799574983898506,
+            "fit_time_mae": 4.081209873221455,
+            "fit_scale_mean": 4.637962493290035,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 5.041353991743709
+          },
+          "selected_or_refit_final": {
+            "epoch": 47,
+            "fit_laplace_nll": 0.9601504858782305,
+            "fit_time_mae": 4.453141941417436,
+            "fit_scale_mean": 4.637962493290035,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.994834071757521
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 48,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.692265885104292,
+            "fit_scale_mean": 4.692265885104292,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 24,
+            "fit_laplace_nll": 0.9816603819414338,
+            "fit_time_mae": 4.606211520942239,
+            "fit_scale_mean": 4.692265885104292,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "last": {
+            "epoch": 47,
+            "fit_laplace_nll": 0.9672069976925719,
+            "fit_time_mae": 4.538392399107002,
+            "fit_scale_mean": 4.692265885104292,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "selected_or_refit_final": {
+            "epoch": 47,
+            "fit_laplace_nll": 0.9672069976925719,
+            "fit_time_mae": 4.538392399107002,
+            "fit_scale_mean": 4.692265885104292,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E274_FixedScaleLocationBoostControl__dev1",
+      "fold": "dev1",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.035528195534623004,
+        "score": 96.35232268520896,
+        "mae": [
+          20.08632081275903,
+          4.51734032580166
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03786828892495628,
+        "score": 96.18774673965835,
+        "mae": [
+          20.58326984681991,
+          4.861437812330883
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.03740086612352098,
+        "score": 96.26678695407055,
+        "mae": [
+          19.817127129842564,
+          4.710694253721937
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "gradient": "natural",
+        "learn_scale": false,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 1,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "e4cceebc20cf9c221b496a355beb49a8c2fc7778d257e19ac3529d29c0e88ca4",
+      "curves_sha256": "21fe776ee9612b15bf317478dec43ebe33036b3be0bd56b541bd3e223d970569",
+      "prediction_sha256": "2f761b84bd71238a6869ec30bd09aa4ecc7b18a68f7792d09286b26bcefe2156",
+      "delta": 0.0008128499136716982,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.880649733587661,
+            "fit_scale_mean": 4.880649733587661,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 4.710858978442346
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": 0.9327007444301298,
+            "fit_time_mae": 4.5521856398199265,
+            "fit_scale_mean": 4.880649733587661,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.75738726149364
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": 0.8793667012658973,
+            "fit_time_mae": 4.2918808562592625,
+            "fit_scale_mean": 4.880649733587661,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.776862667650274
+          },
+          "selected_or_refit_final": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9989455003670047,
+            "fit_time_mae": 4.8755030902348135,
+            "fit_scale_mean": 4.880649733587661,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.7106942537219405
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 2,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.867852557258188,
+            "fit_scale_mean": 4.867852557258188,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9986822228381316,
+            "fit_time_mae": 4.861437812330891,
+            "fit_scale_mean": 4.867852557258188,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "last": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9986822228381316,
+            "fit_time_mae": 4.861437812330891,
+            "fit_scale_mean": 4.867852557258188,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "selected_or_refit_final": {
+            "epoch": 1,
+            "fit_laplace_nll": 0.9986822228381316,
+            "fit_time_mae": 4.861437812330891,
+            "fit_scale_mean": 4.867852557258188,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E274_FixedScaleLocationBoostControl__dev2",
+      "fold": "dev2",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.03670858269114624,
+        "score": 96.31283244854541,
+        "mae": [
+          19.76921328725627,
+          4.680890929056167
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.037601768535149564,
+        "score": 96.20744177374223,
+        "mae": [
+          20.570412280790972,
+          4.82033040787399
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.03561403159304899,
+        "score": 96.32068546262255,
+        "mae": [
+          20.465313495464855,
+          4.511870014963027
+        ]
+      },
+      "selected_settings": {
+        "origin": "residual",
+        "gradient": "natural",
+        "learn_scale": false,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 0,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "9ab8d000cc9e0771ef4a9d79e37c997612400ed205bf3b0218c64d473bad1cc8",
+      "curves_sha256": "49593bfd370ca55244dedfe8f2673d01ed3a5652cf08991f798e13fef5d5ccca",
+      "prediction_sha256": "7ecb578d82dc47975830d66dc60efad871121da61b85504732822386cdd9afbc",
+      "delta": -0.0013076034161940697,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.847217993835161,
+            "fit_scale_mean": 4.847217993835161,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 4.511870014963027
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": 0.9310492275673714,
+            "fit_time_mae": 4.512998569010891,
+            "fit_scale_mean": 4.847217993835161,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.565777159600945
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": 0.8670602358763824,
+            "fit_time_mae": 4.20282997707896,
+            "fit_scale_mean": 4.847217993835161,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 4.634976714925918
+          },
+          "selected_or_refit_final": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 4.847217993835161,
+            "fit_scale_mean": 4.847217993835161,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 4.511870014963027
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 1,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "last": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "selected_or_refit_final": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 4.820330407873998,
+            "fit_scale_mean": 4.820330407873996,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E275_IndependentConditionalLaplaceTime__dev0",
+      "fold": "dev0",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.06380514711048207,
+        "score": 94.92473713543737,
+        "mae": [
+          20.316170972605804,
+          8.2461094927945
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.03741327173589422,
+        "score": 96.24433090416676,
+        "mae": [
+          20.316170972605804,
+          4.835251530470556
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.05038922559201661,
+        "score": 95.58212896575066,
+        "mae": [
+          20.322572586713456,
+          6.41613387408883
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.06694797147719365,
+        "score": 94.76309071552929,
+        "mae": [
+          20.111599685713596,
+          8.437119170274181
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "gradient": "natural",
+        "learn_scale": true,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 160,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "87b29a696e6022024fb1a4a4f289d9a4e0ed0438f2879ff99cf694e8db783254",
+      "curves_sha256": "deb43b96dcb0a4b918d8c6a9abc9cd17d779c0834afe6f1eda70c3d0b3960c7e",
+      "prediction_sha256": "322525834e6bff4509b0370db5283d5a11a97a42be232148b79203fb9868bd62",
+      "delta": -1.3195937687293906,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 22.184997726363633,
+            "fit_scale_mean": 22.184997726363637,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 22.25516652536232
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": -0.08970142057393342,
+            "fit_time_mae": 7.934375937137447,
+            "fit_scale_mean": 9.036954718636428,
+            "fit_log_scale_std": 0.2236709767610003,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 9.585987586860838
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.40954834052588157,
+            "fit_time_mae": 6.14845617554806,
+            "fit_scale_mean": 6.144948781194821,
+            "fit_log_scale_std": 0.3276324859465434,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 8.437119170274183
+          },
+          "selected_or_refit_final": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.40954834052588157,
+            "fit_time_mae": 6.14845617554806,
+            "fit_scale_mean": 6.144948781194821,
+            "fit_log_scale_std": 0.3276324859465434,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 8.437119170274183
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 22.187492788517442,
+            "fit_scale_mean": 22.18749278851744,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": -0.06465159848893154,
+            "fit_time_mae": 8.120714914373819,
+            "fit_scale_mean": 9.272183164883648,
+            "fit_log_scale_std": 0.23117230240798814,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.34703886734822403,
+            "fit_time_mae": 6.416133874088825,
+            "fit_scale_mean": 6.482376789977942,
+            "fit_log_scale_std": 0.32527142840022283,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "selected_or_refit_final": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.34703886734822403,
+            "fit_time_mae": 6.416133874088825,
+            "fit_scale_mean": 6.482376789977942,
+            "fit_log_scale_std": 0.32527142840022283,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E275_IndependentConditionalLaplaceTime__dev1",
+      "fold": "dev1",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.06110038513271527,
+        "score": 95.07371320530434,
+        "mae": [
+          20.08632081275903,
+          7.768794038893643
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.0355444525328964,
+        "score": 96.35150983529529,
+        "mae": [
+          20.08632081275903,
+          4.519407371222116
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.049103300104266286,
+        "score": 95.62599618069284,
+        "mae": [
+          20.58326984681991,
+          6.3037609201241915
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.06685717485720569,
+        "score": 94.79397151738631,
+        "mae": [
+          19.817127129842564,
+          8.420759786144554
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "gradient": "natural",
+        "learn_scale": true,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 160,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "4013ae28b54c9701edd4a0419f84f60f563315877938e0717b76162eff479463",
+      "curves_sha256": "9e2aff8fa661dd9078678ab23497c7a360df3f172bfb375e9e8e4769c00a1ae2",
+      "prediction_sha256": "1015b908f2155157cf3128354c8228c8d8888a8a314006513af8e4ec518cd53f",
+      "delta": -1.2777966299909451,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 22.699913679382377,
+            "fit_scale_mean": 22.699913679382384,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 20.96385148550725
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": -0.14407998002032935,
+            "fit_time_mae": 7.736362025638297,
+            "fit_scale_mean": 8.975057986837493,
+            "fit_log_scale_std": 0.2442217875158764,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 9.464467946186138
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.4261148763435414,
+            "fit_time_mae": 6.250303965745472,
+            "fit_scale_mean": 6.154375664183637,
+            "fit_log_scale_std": 0.3641251523667741,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 8.420759786144547
+          },
+          "selected_or_refit_final": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.4261148763435414,
+            "fit_time_mae": 6.250303965745472,
+            "fit_scale_mean": 6.154375664183637,
+            "fit_log_scale_std": 0.3641251523667741,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 8.420759786144547
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 22.347707632534494,
+            "fit_scale_mean": 22.34770763253449,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": -0.08483749919597434,
+            "fit_time_mae": 8.02528380401969,
+            "fit_scale_mean": 9.259881779435785,
+            "fit_log_scale_std": 0.2360399102771191,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.3722916105382486,
+            "fit_time_mae": 6.3037609201241915,
+            "fit_scale_mean": 6.334706295600628,
+            "fit_log_scale_std": 0.3369738047232393,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "selected_or_refit_final": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.3722916105382486,
+            "fit_time_mae": 6.3037609201241915,
+            "fit_scale_mean": 6.334706295600628,
+            "fit_log_scale_std": 0.3369738047232393,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "rejected_steps": 0
+        }
+      ]
+    },
+    {
+      "job_id": "E275_IndependentConditionalLaplaceTime__dev2",
+      "fold": "dev2",
+      "source_hash": "938cfad72bbbb44f48b936b2124b53671b9d134f921eee292a916237582e0850",
+      "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+      "protocol_sha256": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+      "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+      "metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.06846233906418316,
+        "score": 94.72514462989356,
+        "mae": [
+          19.76921328725627,
+          8.72996771909681
+        ]
+      },
+      "parent_metrics": {
+        "wmape_iron": 0.03703476833794555,
+        "wmape_time": 0.036682430622822455,
+        "score": 96.3141400519616,
+        "mae": [
+          19.76921328725627,
+          4.677556150908429
+        ]
+      },
+      "train_metrics": {
+        "wmape_iron": 0.03824939599000572,
+        "wmape_time": 0.04979623576462521,
+        "score": 95.59771841226845,
+        "mae": [
+          20.570412280790972,
+          6.383590953428287
+        ]
+      },
+      "selection_metrics": {
+        "wmape_iron": 0.0379722591544999,
+        "wmape_time": 0.06182567336981214,
+        "score": 95.0101033737844,
+        "mae": [
+          20.465313495464855,
+          7.832570179631047
+        ]
+      },
+      "selected_settings": {
+        "origin": "direct",
+        "gradient": "natural",
+        "learn_scale": true,
+        "max_iterations": 160,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_leaf": 32,
+        "epochs": 160,
+        "parent_used": true,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "Iron_unchanged": true,
+        "Fisher_metric": "Laplace location 1/b**2; log-scale 1",
+        "noise_location_fit_current_fit_only": true,
+        "inner_selection_is_physical_Time_MAE": true,
+        "query_labels_used_for_fit_or_refit": false,
+        "scale_uncertainty_not_scored_or_calibrated_to_official_receipts": true
+      },
+      "result_sha256": "1e4237e4b6bdfb38fa9623ff5e9bb4a4473de48d148ccf89b8aafb575bc5412c",
+      "curves_sha256": "798a03f9ffc9e78a10e66b776290cf98b2bce2a997f2ae59e5881d1764d510ff",
+      "prediction_sha256": "d3bb9641a77cb8c43f18d1ff2ed1173a66fcf5c37809f17cc0652e803a5e388f",
+      "delta": -1.588995422068038,
+      "stages": [
+        {
+          "stage": "selection",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 1.0,
+            "fit_time_mae": 21.852013168029064,
+            "fit_scale_mean": 21.85201316802906,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "selection_time_mae": 20.860421597826086
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": -0.09248400502891958,
+            "fit_time_mae": 7.875115638884469,
+            "fit_scale_mean": 8.962057781569948,
+            "fit_log_scale_std": 0.2588817448616955,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 9.160928644470864
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.3764255168679517,
+            "fit_time_mae": 6.201241652971321,
+            "fit_scale_mean": 6.2211578525310705,
+            "fit_log_scale_std": 0.34416511478546874,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 7.832570179631047
+          },
+          "selected_or_refit_final": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.3764255168679517,
+            "fit_time_mae": 6.201241652971321,
+            "fit_scale_mean": 6.2211578525310705,
+            "fit_log_scale_std": 0.34416511478546874,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true,
+            "selection_time_mae": 7.832570179631047
+          },
+          "rejected_steps": 0
+        },
+        {
+          "stage": "refit",
+          "curve_rows": 161,
+          "first": {
+            "epoch": 0,
+            "fit_laplace_nll": 0.9999999999999999,
+            "fit_time_mae": 21.649993009440813,
+            "fit_scale_mean": 21.64999300944081,
+            "fit_log_scale_std": 0.0,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE"
+          },
+          "middle": {
+            "epoch": 80,
+            "fit_laplace_nll": -0.05627457851955135,
+            "fit_time_mae": 8.032510803562813,
+            "fit_scale_mean": 9.098208922805693,
+            "fit_log_scale_std": 0.2526171497510508,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "last": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.328147398209728,
+            "fit_time_mae": 6.383590953428293,
+            "fit_scale_mean": 6.437486530393527,
+            "fit_log_scale_std": 0.32903173645044087,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "selected_or_refit_final": {
+            "epoch": 160,
+            "fit_laplace_nll": -0.328147398209728,
+            "fit_time_mae": 6.383590953428293,
+            "fit_scale_mean": 6.437486530393527,
+            "fit_log_scale_std": 0.32903173645044087,
+            "line_search_fit_only": true,
+            "objective_units": "standardized physical Time or physical OOF residual Laplace NLL; not WMAPE",
+            "step": 0.05,
+            "backtracks": 0,
+            "accepted": true
+          },
+          "rejected_steps": 0
+        }
+      ]
+    }
+  ],
+  "exact_controls": [
+    {
+      "fold": "dev0",
+      "control": "E273_ConditionalLaplaceEuclideanControl",
+      "delta": 0.0018521781412914606,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.001852178141285854,
+      "mean_absolute_output_motion": [
+        0.0,
+        0.263522699165493
+      ]
+    },
+    {
+      "fold": "dev0",
+      "control": "E274_FixedScaleLocationBoostControl",
+      "delta": 0.0021568498708433026,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.0021568498708445655,
+      "mean_absolute_output_motion": [
+        0.0,
+        0.1701952856182126
+      ]
+    },
+    {
+      "fold": "dev0",
+      "control": "E275_IndependentConditionalLaplaceTime",
+      "delta": 1.3142245355705313,
+      "iron_contribution": 0.0,
+      "time_contribution": 1.3142245355705306,
+      "mean_absolute_output_motion": [
+        0.0,
+        6.790136066717953
+      ]
+    },
+    {
+      "fold": "dev1",
+      "control": "E273_ConditionalLaplaceEuclideanControl",
+      "delta": 0.0,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.0,
+      "mean_absolute_output_motion": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fold": "dev1",
+      "control": "E274_FixedScaleLocationBoostControl",
+      "delta": 0.0,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.0,
+      "mean_absolute_output_motion": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fold": "dev1",
+      "control": "E275_IndependentConditionalLaplaceTime",
+      "delta": 1.2786094799046168,
+      "iron_contribution": 0.0,
+      "time_contribution": 1.2786094799046133,
+      "mean_absolute_output_motion": [
+        0.0,
+        6.043625804356875
+      ]
+    },
+    {
+      "fold": "dev2",
+      "control": "E273_ConditionalLaplaceEuclideanControl",
+      "delta": 0.0,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.0,
+      "mean_absolute_output_motion": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fold": "dev2",
+      "control": "E274_FixedScaleLocationBoostControl",
+      "delta": 0.0,
+      "iron_contribution": 0.0,
+      "time_contribution": 0.0,
+      "mean_absolute_output_motion": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fold": "dev2",
+      "control": "E275_IndependentConditionalLaplaceTime",
+      "delta": 1.587687818651844,
+      "iron_contribution": 0.0,
+      "time_contribution": 1.5876878186518457,
+      "mean_absolute_output_motion": [
+        0.0,
+        6.957736201293964
+      ]
+    }
+  ],
+  "findings": [
+    "Natural residual loses W07 -.005369/+.000813/-.001308. Euclidean and fixed-scale are also below indev0/dev2. Natural improves their dev0 by+.001852/+.002157, but only1/3 extra gain; dev1 one-step anddev2 zero-step chosen models produce identical medians. Scale learning is active on full inner curves, but no robust W07 gain.",
+    "Fit NLL decreases16-28percent in residual inner paths while selection MAE deteriorates at long stages. Inner MAE correctly selects20/1/0 natural stages. No stale query selection or inactive conditional scale explanation. Retire unchanged scale/gradient recipe rather than rotate stage budget/depth/seeds.",
+    "Direct conditional tree median learns strongly from global22second error to fit6.30-6.42seconds, but query95point-level and1.28-1.59points belowW07. Even fit is materially worse thanW07 Time; this piecewise-constant location representation is inadequate at the declared budget. Simply larger forest/longer boosting is not the chosen next hypothesis.",
+    "Next actual representation change: locally affine leaf regressors with absolute-loss slope penalty, regions chosen on one current-fit half and coefficients estimated on the disjoint other half. Same partitions with reused structure labels versus honest labels control estimation reuse; constant-leaf control tests affine representation. This changes within-region functional approximation and label reuse, not another gradient/noise/epoch grid."
+  ],
+  "limitations": {
+    "LOCAL_ONLY": true,
+    "reused_dev": true,
+    "no_untouched_holdout": true,
+    "official_scores_used": false
+  }
+}
