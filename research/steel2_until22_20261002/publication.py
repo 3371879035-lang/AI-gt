@@ -44,7 +44,7 @@ def collect():
     for name in ('REVIEW_38A.json','REVIEW_38B.json','BATCH_38_PUBLISH_RECEIPT.json',
                  'BATCH_39_PROPOSAL.json','BATCH_39_DISPATCH.json','BATCH_39_PUBLISH_RECEIPT.json','REVIEW_39A.json',
                  'REVIEW_39B.json','BATCH_40_PROPOSAL.json','BATCH_40_DISPATCH.json','BATCH_40_PUBLISH_RECEIPT.json','ENSEMBLE_RESOURCE_SMOKE.json',
-                 'REVIEW_40.json','BATCH_41_PROPOSAL.json','BATCH_41_DISPATCH.json','BATCH_41_PUBLISH_RECEIPT.json','HARD_TREE_RESOURCE_SMOKE.json'):
+                 'REVIEW_40.json','REVIEW_41A.json','BATCH_41_PROPOSAL.json','BATCH_41_DISPATCH.json','BATCH_41_PUBLISH_RECEIPT.json','HARD_TREE_RESOURCE_SMOKE.json'):
         if (ROOT/name).is_file():paths.append(ROOT/name)
     entries=[]
     for path in sorted(set(paths)):
