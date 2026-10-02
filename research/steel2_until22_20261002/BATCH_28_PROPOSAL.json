@@ -1,0 +1,39 @@
+{
+  "time": "2026-10-02T06:43:41.010638+00:00",
+  "batch": 28,
+  "jobs": 15,
+  "new_configurations_and_controls": 5,
+  "source_hash": "6dfd68093c1cef16990fc8bbdd71d6913fcf76c5445948f652abb8344a234397",
+  "feedback_sha256": "3720b5e51b817fa28d525b086f4f3d8750b1ec0caac27065b517dc5bc9a51496",
+  "policy_sha256": "4750a06cdafcd07d124101ab8ca5e135bb3a332c59c8c17003be498abc088e66",
+  "selected_policy": "protected_unseen",
+  "causal_rationale": "RankedAttentionPC losesW07 .504/.424/.323 and its exactnoinferencecontrol3/3 .102/.187/.043. Featuremask/MIorder controls mixed; realenergydecrease notaccuracy. Earlier constructiveMLPbeatsitsflatcontrol3/3 butlosesparent, motivating a new dense optimization/conditioning origin ratherthan unchanged Attention/K/seed sweep.",
+  "mechanism": "Custom RealMLP-TD-S-inspired 3x256 denseMish with learned input scales and neural-tangent parameterized weights/biases, zerooutputhead. Currentfitmedian/IQR with half-range fallback and zero constant channels, smooth bounded numerical inputs x/sqrt(1+(x/3)^2), nominalspout onehotunknown. Adam(.9,.95) scale/weight/bias lr multipliers6/1/.1 and authorlog-periodic256epochhorizon.",
+  "controls": [
+    "E314logTimeMSE versus E315sameinitializednetwork physicalTimeL1 isolates response-risk alignment, not an unrelated historical point model.",
+    "E314 versus E316fixedinputscale changes only learnedconditioning; all initial weight values/capacity identical, optimizer scalingparameters excluded for fixed control.",
+    "E314 versus E317unclippedrobustinputs changes smoothbound to identity while retaining currentfitmedian/IQR andsameinitializeddensearchitecture. Nominalonehot isneveran ordinal numericfield.",
+    "E318currentfitphysicalOOFresidual L1 changes origin, center0/head0/epoch0EXACTparent. FitOOFresidual dependence acknowledged; not a deploymentteacher or unlearnedmedian shift. AllIronexactparent."
+  ],
+  "objective": "E314/E316/E317 use standardized logTime MSE as an explicitly mean-like coordinate risk; E315/E318 exactphysicalTime absolute risk scaled only by currentfit coordinate std. Selectepoch0..256 by innerphysicalTimeMAE, no earlystop before later scheduled phases. Outerrefit uses exactselectedepoch but ORIGINAL256epoch LR horizon and refitsallstatistics.",
+  "fit_boundary": "Currentfitonlynumericstatistics/categorylevels/targetcoordinatecenterstd. Noqueryinputs/labels in fitstatistics/gradient/batchorder/ratehorizon. Innerselection labels choosecheckpoint only; outerquery truth neverpassed tofit. Noexternaldata/weights/syntheticaugmentation/rowtime/memory/official reward.",
+  "diagnostics": "Read actualfit/innercurves acrosslog-periodicschedule; scalemin/maxactivation; bestepoch andlaterfit/querydivergence; exactMSE/L1/scaling/clippingcontrasts. Thisbranch containsnoPC orAttention; thoseopportunities remain but failedrecipes retired. Changes more than capacity: parameterization, conditioning, activation and optimizationclock all explicit.",
+  "primary_sources": [
+    "https://raw.githubusercontent.com/dholzmueller/realmlp-td-s_standalone/main/mlp.py",
+    "https://raw.githubusercontent.com/dholzmueller/realmlp-td-s_standalone/main/preprocessing.py"
+  ],
+  "author_differences": "CustomTime-onlylog/physical/OOFresidualtargets, zeroresidualorigin, fit-onlymissingnumericfill, nominalexplicitunknownonehot, noauthorbinarycompression/all-channelcategoryscaling, includefinalshortbatch, innerTimeMAE ratherthanMSEcheckpoint, fixedepochouterrebuild. No fullRealMLP/benchmark/fullDream claim.",
+  "tests_passed": 7,
+  "tests_sha256": "d38e508beed417cc5b0550d0ef354f93380274010bc0695b4ad6ae03efd69f22",
+  "tests_scope": "ActualNTPformula/zerohead, sameinitializedcapacity, robustsmoothbounds/constants/nominal/queryscope, optimizerparameterpartition/rateclock andrealweight/scalelearning, physicalL1riskgradient, innerlabelgradientisolation/outerrebuild/reload, residualzero/budget/cancellation. Engineering success not scoregain.",
+  "resource": "Existingverifiedownedcontroller,1.4GBconservativeestimate plusobservedRSS,5GBreserve andCPUheadroom, eachworker1thread. Not a measuredfull256epochpeak. Nootherprocess signals/newdaemon.",
+  "status": "tested/frozen; dispatch after source publication; effects unknown",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "full_RealMLP": false,
+  "code_designed_by_Codex": true,
+  "replay_limit": "169prefix/170suffix reusedobservednodes; protected_unseen tiesstall_escape at .00021721944915669496 serialcostproxy; notproof ofsuperiorsearch/unseenworlds."
+}
