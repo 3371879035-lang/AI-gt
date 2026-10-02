@@ -9,7 +9,7 @@ PREFIX='research/steel2_until11_20261003/'
 def collect():
     paths=list(ROOT.glob('*.py'))+list((ROOT/'snapshots').rglob('*.py'))+list((ROOT/'snapshots').rglob('bindings.json'))
     for line in ('line_history','line_mechanism'):
-        paths+=[p for p in (ROOT/line).rglob('*.py') if 'context_reset' not in p.parts]
+        paths+=[p for p in (ROOT/line).rglob('*.py') if 'context_reset' not in p.parts and 'independent_dataaware' not in p.parts]
     # New full19 implementation is local until root review/freeze; the completed
     # independent read-only replay and its aggregate provenance may be published.
     for name in ('replay_full_parent.py','FULL_PARENT_REPLAY.json'):
@@ -28,6 +28,14 @@ def collect():
     for name in ('PAIRED_CAUSAL_ENGINEERING_REPORT.json','component_hashes.json'):
         p=paired/name
         if p.is_file():paths.append(p)
+    world=ROOT/'line_parent_audit/honest_information/teacher_world'
+    # Root-reviewed B12 source and aggregate function/engineering evidence.
+    # Explicit teacher row bindings, checkpoints and component arrays stay local.
+    if (ROOT/'reviews/B12_TEACHER_WORLD_ROOT_ENGINEERING_REVIEW.json').is_file():
+        paths+=list(world.glob('*.py'))
+        for name in ('TEACHER_WORLD_ENGINEERING_REPORT.json','QUERY_X_FUNCTION_DIAGNOSTIC.json','component_hashes.json'):
+            p=world/name
+            if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
                  'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):
@@ -51,7 +59,8 @@ def collect():
                     'FROZEN_DEPTH3_PROPOSALS.json',
                     'DIAGNOSTIC_PROPOSAL.json','ADAM_FIRST_UPDATE_AGGREGATE.json',
                     'FIT_METRIC_PROTOTYPE_AGGREGATE.json','FIT_METRIC_TEST_REPORT.json',
-                    'CONTEXT_HISTORY_AUDIT.json','NO_NEW_PROPOSAL.json'}
+                    'CONTEXT_HISTORY_AUDIT.json','NO_NEW_PROPOSAL.json',
+                    'CONDITIONAL_SIGNAL_REVIEW.json','BOUNDARY_TEST_REPORT.json'}
     for line in ('line_history','line_mechanism'):
         for p in (ROOT/line).rglob('*'):
             if p.is_file() and p.name in approved_names:paths.append(p)

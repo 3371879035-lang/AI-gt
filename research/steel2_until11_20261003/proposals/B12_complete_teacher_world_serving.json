@@ -1,0 +1,46 @@
+{
+  "batch": "B12_complete_teacher_world_serving",
+  "created_at": "2026-10-02T21:07:15.295040+00:00",
+  "source_hash": "22f7f1d621b295f31a2b85047b55162f8d8def13faae6e9b02828eb9ab72c13b",
+  "candidates": [
+    {
+      "experiment_id": "WORLD_I0_FrozenTeacherCommittee",
+      "module": "world_decoder.py",
+      "config": {
+        "arm": "frozen_world",
+        "max_epochs": 20,
+        "patience": 5,
+        "penalty_weight": 0.0003
+      },
+      "family": "complete_teacher_world_serving_boundary",
+      "requires_warm_experts": true,
+      "exact_control": null,
+      "research_parent": "PAIR_H2_OOFBranch",
+      "order": 1100,
+      "estimated_seconds": 180,
+      "causal_change": "Shared798-parameter19 branch-log learner recomposes each actual row-excluding teacher world before physical averaging; epoch0 actual committee, full W07 separately matched. Serving-size intervention, not fresh holdout or pure self-inclusion cause."
+    },
+    {
+      "experiment_id": "WORLD_I1_SharedBranchTeacherServing",
+      "module": "world_decoder.py",
+      "config": {
+        "arm": "learned_world",
+        "max_epochs": 20,
+        "patience": 5,
+        "penalty_weight": 0.0003
+      },
+      "family": "complete_teacher_world_serving_boundary",
+      "requires_warm_experts": true,
+      "exact_control": "WORLD_I0_FrozenTeacherCommittee",
+      "research_parent": "PAIR_H2_OOFBranch",
+      "order": 1101,
+      "estimated_seconds": 180,
+      "causal_change": "Shared798-parameter19 branch-log learner recomposes each actual row-excluding teacher world before physical averaging; epoch0 actual committee, full W07 separately matched. Serving-size intervention, not fresh holdout or pure self-inclusion cause."
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

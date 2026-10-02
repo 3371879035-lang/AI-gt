@@ -66,7 +66,32 @@ def freeze(candidates, files, batch, stage='pilot'):
     print(json.dumps(dict(batch=batch,source_hash=digest,jobs=jobs,new_jobs=new_jobs),ensure_ascii=False))
 
 def main(batch):
-    if batch=='paired_branch':
+    if batch=='teacher_world':
+        d=ROOT/'line_parent_audit/honest_information/teacher_world'
+        r=json.loads((d/'TEACHER_WORLD_ENGINEERING_REPORT.json').read_text('utf-8'))
+        gate=json.loads((ROOT/'reviews/B12_TEACHER_WORLD_ROOT_ENGINEERING_REVIEW.json').read_text('utf-8'))
+        assert gate['status']=='ROOT_APPROVED_SINGLE_FIXED_BUDGET_CAUSAL_PILOT_NOT_YET_FROZEN'
+        assert gate['engineering_report_sha256']==sha(d/'TEACHER_WORLD_ENGINEERING_REPORT.json')
+        assert gate['source_sha256']==sha(d/'world_decoder.py')
+        for name,h in r['source_hashes'].items():assert sha(d/name)==h
+        assert sha(d/'worker_template.py')==sha(ROOT/'worker_template.py')
+        assert sha(d/'world_bindings.json')==r['world_bindings_sha256']
+        assert len(r['smokes'])==4 and all(s['cold_bitwise_equal'] for s in r['smokes'])
+        assert all(not s['curves']['outer_labels_used_for_selection'] for s in r['smokes'])
+        components=json.loads((d/'component_hashes.json').read_text('utf-8'))
+        assert len(components)==4
+        for name,h in components.items():assert sha(d/name)==h
+        arms=[('WORLD_I0_FrozenTeacherCommittee','frozen_world'),('WORLD_I1_SharedBranchTeacherServing','learned_world')]
+        candidates=[dict(experiment_id=eid,module='world_decoder.py',config=dict(arm=arm,max_epochs=20,patience=5,penalty_weight=.0003),
+            family='complete_teacher_world_serving_boundary',requires_warm_experts=True,
+            exact_control=None if i==0 else arms[0][0],research_parent='PAIR_H2_OOFBranch',
+            order=1100+i,estimated_seconds=180,
+            causal_change='Shared798-parameter19 branch-log learner recomposes each actual row-excluding teacher world before physical averaging; epoch0 actual committee, full W07 separately matched. Serving-size intervention, not fresh holdout or pure self-inclusion cause.') for i,(eid,arm) in enumerate(arms)]
+        names=('world_decoder.py','paired_decoder.py','full19_decoder.py','common_exp_decoder.py',
+               'fit_metric_update.py','model_common.py','bindings.json','world_bindings.json','component_hashes.json')
+        files={n:d/n for n in names};files.update({n:d/n for n in components})
+        freeze(candidates,files,'B12_complete_teacher_world_serving','structural_child')
+    elif batch=='paired_branch':
         d=ROOT/'line_parent_audit/honest_information/paired_branch'
         r=json.loads((d/'PAIRED_CAUSAL_ENGINEERING_REPORT.json').read_text('utf-8'))
         assert r['status']=='PAIRED_CAUSAL_ENGINEERING_PASS_NOT_FROZEN_OR_FORMALLY_QUEUED'
@@ -243,4 +268,4 @@ def main(batch):
             'B09_warm_hidden_innovation_supervision','structural_child')
     else:raise ValueError(batch)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function','common_decoder','clamped_rate','common_exp','hidden_innovation','full19_covariance','paired_branch']);main(p.parse_args().batch)
+    p=argparse.ArgumentParser();p.add_argument('batch',choices=['mechanism','history','pressure_child','separate_child','warm_function','common_decoder','clamped_rate','common_exp','hidden_innovation','full19_covariance','paired_branch','teacher_world']);main(p.parse_args().batch)

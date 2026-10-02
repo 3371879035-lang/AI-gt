@@ -1,0 +1,76 @@
+{
+  "time": "2026-10-02T21:07:09.170245+00:00",
+  "decision": "accept_limited_diagnostic_STOP_no_residual_candidate",
+  "report_sha256": "53d7e1ef20eeab9d6ca1b265d998286d92e24b76762b238f52f80199413d4f2f",
+  "verified_path_bindings": 509,
+  "engineering_tests": {
+    "status": "PASS",
+    "run": 4,
+    "failures": 0,
+    "errors": 0,
+    "source_files": {
+      "diagnose_conditional_signal.py": "a819b39d3f40f05a370cdee7bacad34757768944da4de8fc6baf3ec9f86d42c3",
+      "test_diagnostic_boundaries.py": "ab7f9ed50fbef9bbb29dbbbb25cccb2db3aefa9b3df1487619cad11c33a509db"
+    },
+    "diagnostic_result_sha256": "549c396ff7a49d4d2dc5c933f285eb087daaab8b4d37fd267e0e478b30357cfa",
+    "worker_model_created": false,
+    "formal_training_started": false
+  },
+  "fold_evidence": [
+    {
+      "fold": "dev0",
+      "parent_MAE": 4.639264018794911,
+      "conditional_median_MAE": 4.672561655040035,
+      "conditional_median_gain_seconds": -0.033297636245123385,
+      "sign_AUC": 0.4889464217222817,
+      "scale_readout": {
+        "MAE_gain_against_scalar": -0.010314592559810884,
+        "descriptive_row_bootstrap_95": [
+          -0.03810943087428043,
+          -0.010145315762755656,
+          0.01977514543435706
+        ],
+        "rank_correlation": 0.07480441944767949,
+        "positive_original_panels": 0,
+        "means_noise_magnitude_only_not_improvable_conditional_Time_median": true
+      }
+    },
+    {
+      "fold": "dev1",
+      "parent_MAE": 4.881478125298654,
+      "conditional_median_MAE": 4.924133930738202,
+      "conditional_median_gain_seconds": -0.04265580543954872,
+      "sign_AUC": 0.4743761552680221,
+      "scale_readout": {
+        "MAE_gain_against_scalar": -0.015059166713420651,
+        "descriptive_row_bootstrap_95": [
+          -0.05088266168973751,
+          -0.015612739084965233,
+          0.01996848841157424
+        ],
+        "rank_correlation": 0.053854531608034044,
+        "positive_original_panels": 1,
+        "means_noise_magnitude_only_not_improvable_conditional_Time_median": true
+      }
+    }
+  ],
+  "diagnosis": [
+    "Fit-active nonlinear residual correction worsens honest held-out MAE in both current-fit sets. The scalar bias and linear witnesses also worsen parent. Nonlinear vs linear improves only dev0, not reproducibly.",
+    "Same-partition means outperform average leaf medians in both folds but both fail zero correction; no causal proof that WMAPE/median objective mismatch explains earlier failures. Direct distributional and exact mixture median controls already exist in history.",
+    "Residual-sign AUC below .5 and tiny absolute-error rank association do not establish transferable conditional sign or noise scale. Scale readout fails its scalar control, so no variance-weighted training proposal is licensed.",
+    "Historical full hidden and current semantic branch decoder fit descent can coexist with held-out deterioration. The present honest probe adds evidence of weak exploitable low-complexity residual structure; it does not identify sensor noise, latent missing variables, insufficient representation, or teacher self-inclusion as the cause.",
+    "Changing a tree/scale/median label would repeat trained mechanisms. No PC, contextual support, rate aux, branch log, larger budget, feature-init, seed or lr child is proposed from this evidence."
+  ],
+  "limitations": [
+    "At most six original panels, not six independent datasets. Development folds overlap; parent fits overlap.",
+    "Each nonlinear probe has only 244-245 residual-training rows. Failure rules out this fixed low-complexity witness at this budget, not all nonlinear models or physical signal.",
+    "Descriptive bootstrap conditions on learned predictors; not a confirmatory statistical p-value or correction for historical hypothesis selection.",
+    "Median-vs-mean readouts share exact split graphs; the forest partition itself is optimized with median loss, so objective comparison is asymmetric.",
+    "Only residual correctability relative to inherited parent is tested; no claim of irreducible noise or sensor-caused mechanisms."
+  ],
+  "interpretation": "The fixed low-complexity residual witness fails. This is not evidence of irreducible noise or of absence of a better independent model.",
+  "root_read_actual_source": true,
+  "root_read_fold_controls": true,
+  "official_feedback_fit": false,
+  "new_training_started": false
+}

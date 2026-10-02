@@ -697,5 +697,45 @@
     "stage": "structural_child",
     "source_hash": "5d9e629736162f45755827a2ee55dd701c7fa7dc82290b62347144d665251225",
     "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B11_paired_semantic_branch.json"
+  },
+  {
+    "experiment_id": "WORLD_I0_FrozenTeacherCommittee",
+    "module": "world_decoder.py",
+    "config": {
+      "arm": "frozen_world",
+      "max_epochs": 20,
+      "patience": 5,
+      "penalty_weight": 0.0003
+    },
+    "family": "complete_teacher_world_serving_boundary",
+    "requires_warm_experts": true,
+    "exact_control": null,
+    "research_parent": "PAIR_H2_OOFBranch",
+    "order": 1100,
+    "estimated_seconds": 180,
+    "causal_change": "Shared798-parameter19 branch-log learner recomposes each actual row-excluding teacher world before physical averaging; epoch0 actual committee, full W07 separately matched. Serving-size intervention, not fresh holdout or pure self-inclusion cause.",
+    "stage": "structural_child",
+    "source_hash": "22f7f1d621b295f31a2b85047b55162f8d8def13faae6e9b02828eb9ab72c13b",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B12_complete_teacher_world_serving.json"
+  },
+  {
+    "experiment_id": "WORLD_I1_SharedBranchTeacherServing",
+    "module": "world_decoder.py",
+    "config": {
+      "arm": "learned_world",
+      "max_epochs": 20,
+      "patience": 5,
+      "penalty_weight": 0.0003
+    },
+    "family": "complete_teacher_world_serving_boundary",
+    "requires_warm_experts": true,
+    "exact_control": "WORLD_I0_FrozenTeacherCommittee",
+    "research_parent": "PAIR_H2_OOFBranch",
+    "order": 1101,
+    "estimated_seconds": 180,
+    "causal_change": "Shared798-parameter19 branch-log learner recomposes each actual row-excluding teacher world before physical averaging; epoch0 actual committee, full W07 separately matched. Serving-size intervention, not fresh holdout or pure self-inclusion cause.",
+    "stage": "structural_child",
+    "source_hash": "22f7f1d621b295f31a2b85047b55162f8d8def13faae6e9b02828eb9ab72c13b",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B12_complete_teacher_world_serving.json"
   }
 ]
