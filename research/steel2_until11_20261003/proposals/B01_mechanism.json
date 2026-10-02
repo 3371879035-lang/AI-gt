@@ -1,0 +1,56 @@
+{
+  "batch": "B01_mechanism",
+  "created_at": "2026-10-02T17:44:20.885320+00:00",
+  "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+  "candidates": [
+    {
+      "experiment_id": "MECH_A1_AttentionExactJointPC",
+      "family": "attention_equilibrium",
+      "module": "attention_equilibrium_pc.py",
+      "config": {
+        "use_joint": true
+      },
+      "exact_control": "MECH_A0_AttentionNoInference",
+      "priority": 10,
+      "hypothesis": "Exact joint hierarchical observed-error inference is active and generalizes beyond the identical encoder without inference."
+    },
+    {
+      "experiment_id": "MECH_A0_AttentionNoInference",
+      "family": "attention_equilibrium",
+      "module": "attention_equilibrium_pc.py",
+      "config": {
+        "use_joint": false
+      },
+      "exact_control": "MECH_A1_AttentionExactJointPC",
+      "priority": 10,
+      "hypothesis": "Identical initial weights, encoder, hierarchy, fit-label energy supervision and budget; only main deployed inference/risk uses feedforward states."
+    },
+    {
+      "experiment_id": "MECH_B1_LocalAffineTrueDifference",
+      "family": "paired_local_affine",
+      "module": "paired_local_affine.py",
+      "config": {
+        "pair_weight": 0.25
+      },
+      "exact_control": "MECH_B0_LocalAffinePointRisk",
+      "priority": 20,
+      "hypothesis": "Real same-nominal fit-local nearest target-difference supervision improves target-specific locally affine regression beyond pointwise WMAPE alone."
+    },
+    {
+      "experiment_id": "MECH_B0_LocalAffinePointRisk",
+      "family": "paired_local_affine",
+      "module": "paired_local_affine.py",
+      "config": {
+        "pair_weight": 0.0
+      },
+      "exact_control": "MECH_B1_LocalAffineTrueDifference",
+      "priority": 20,
+      "hypothesis": "Same deterministic prototype initialization, current-fit ridge start, parameters, pointwise risk and frozen budget; only target-difference supervision removed."
+    }
+  ],
+  "stage": "pilot",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

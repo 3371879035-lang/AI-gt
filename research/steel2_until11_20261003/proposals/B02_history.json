@@ -1,0 +1,93 @@
+{
+  "batch": "B02_history",
+  "created_at": "2026-10-02T17:44:21.370708+00:00",
+  "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
+  "candidates": [
+    {
+      "experiment_id": "HIST_A0_AdditivePhysical",
+      "module": "history_models.py",
+      "config": {
+        "line": "surface",
+        "max_epochs": 160,
+        "surface_arm": "additive"
+      },
+      "family": "empirical_orthogonal_hierarchical_surface",
+      "exact_control": "HIST_A1_OrthogonalOpen",
+      "order": 100,
+      "estimated_seconds": 500
+    },
+    {
+      "experiment_id": "HIST_A1_OrthogonalOpen",
+      "module": "history_models.py",
+      "config": {
+        "line": "surface",
+        "max_epochs": 160,
+        "surface_arm": "orthogonal_open"
+      },
+      "family": "empirical_orthogonal_hierarchical_surface",
+      "exact_control": "HIST_A0_AdditivePhysical",
+      "order": 101,
+      "estimated_seconds": 500
+    },
+    {
+      "experiment_id": "HIST_A2_OrthogonalHierarchical",
+      "module": "history_models.py",
+      "config": {
+        "line": "surface",
+        "max_epochs": 160,
+        "surface_arm": "orthogonal_gate"
+      },
+      "family": "empirical_orthogonal_hierarchical_surface",
+      "exact_control": "HIST_A1_OrthogonalOpen",
+      "order": 102,
+      "estimated_seconds": 500
+    },
+    {
+      "experiment_id": "HIST_B0_FixedMetricAffine",
+      "module": "history_models.py",
+      "config": {
+        "line": "metric_local",
+        "max_epochs": 80,
+        "metric_arm": "fixed_affine",
+        "memory_fraction": 1.0
+      },
+      "family": "differentiable_metric_local_affine",
+      "exact_control": "HIST_B2_LearnedMetricAffine",
+      "order": 103,
+      "estimated_seconds": 1000
+    },
+    {
+      "experiment_id": "HIST_B1_LearnedMetricConstant",
+      "module": "history_models.py",
+      "config": {
+        "line": "metric_local",
+        "max_epochs": 80,
+        "metric_arm": "learned_constant",
+        "memory_fraction": 1.0
+      },
+      "family": "differentiable_metric_local_affine",
+      "exact_control": "HIST_B2_LearnedMetricAffine",
+      "order": 104,
+      "estimated_seconds": 1000
+    },
+    {
+      "experiment_id": "HIST_B2_LearnedMetricAffine",
+      "module": "history_models.py",
+      "config": {
+        "line": "metric_local",
+        "max_epochs": 80,
+        "metric_arm": "learned_affine",
+        "memory_fraction": 1.0
+      },
+      "family": "differentiable_metric_local_affine",
+      "exact_control": "HIST_B0_FixedMetricAffine",
+      "order": 105,
+      "estimated_seconds": 1000
+    }
+  ],
+  "stage": "pilot",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}

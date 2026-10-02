@@ -1,0 +1,26 @@
+{
+  "attention": {
+    "energy": "E=.25||h1-a(X)||²+.5||h2-P h1||²+.25||t-C h2||²+.5 sum_j q_j(X)*measurement_weight*(D_j[h1,h2,t]-v_j(X))²",
+    "free_inference": "Solve H(X)s=b(X) exactly with torch.linalg.solve; H=R.T@R+D.T@diag(q*measurement_weight)@D, R block triangular with fixed positive diagonal.",
+    "target_coupling": "Both target coordinates participate in observed-field prediction D and hierarchy C. All h1/h2/targets settle jointly in the solve.",
+    "clamped_phase": "At fit only, fix actual normalized log Iron/Time and solve latent Schur system. Train physical WMAPE plus .025*(E_clamp-E_free). Never clamp query targets.",
+    "why_different": "Old observation_clamped_pc performs nonlinear approximate K-step gradient updates and predicts Time alone. This learns a two-layer hierarchy and observed precision, solves both physical targets to an exact strictly convex equilibrium, and differentiates through that exact deployed solver. Not a K/learning-rate retune.",
+    "exact_control_limit": "A1/A0 isolates presence of joint inference in both deployment and primary risk. It is not solely a test-time inference intervention; same-checkpoint coupling-cut diagnostic gives the narrower causal inference test.",
+    "novelty_limit": "Original finite-dimensional discriminative energy architecture, not faithful full paper learning-rule reproduction. Strict convexity/stationarity alone does not imply better WMAPE."
+  },
+  "independent": {
+    "backbone": "Target-specific learned diagonal-distance RBF gates over fit-initialized farthest-point prototypes, spline background plus local affine slopes. Deterministic single prediction, no mixture density.",
+    "start": "Fit-local ridge on encoded current-fit features predicts normalized log targets; no deployment teacher or old trained model. Rebuild on refit.",
+    "supervision": "Pointwise physical WMAPE plus .25 times fit-only same-spout nearest-pair true target difference WMAPE. Pair relation reflects field proximity, not sample chronology.",
+    "mechanism_control": "B1/B0 share architecture, initialization, feature schema, fitted ridge start and budget. Remove only pair difference term. Gradients actually change in executed test.",
+    "why_different": "Old conditional_median_experts uses nonlinear neural experts and Laplace mixture-density/median supervision; old AGOP alternates kernel ridge and gradient outer-product distance matrices. This is independently fitted local-affine regression with explicit real-target difference supervision, not copied residual/GP architecture or named PC.",
+    "novelty_limit": "Pair difference penalty can amplify local label noise and remain inferior to pointwise risk; reject if exact control says so. No evidence of competition benefit yet."
+  },
+  "previous_negative_evidence": [
+    "FINAL_REPORT.md: no stable Attention/joint-PC matched W07 benefit",
+    "REVIEW_23.json E290 attention score energy dev0 delta -1.0778808587",
+    "REVIEW_37.json E353 observation joint PC MLP dev0 delta -0.6806362798; latent/target motion was real but no predictive improvement",
+    "queue_label_clamped_pc.py: prior direct Attention/MLP and warm label-clamped/free-consistency controls already covered"
+  ],
+  "controller_boundary": "These are four frozen hypotheses and explicit controls. Root controller must separately record actual source ancestry, outcome feedback and pruning; this file does not claim full Dream-RSI/RRSI."
+}

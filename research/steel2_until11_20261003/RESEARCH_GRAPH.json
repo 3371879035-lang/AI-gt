@@ -1,0 +1,167 @@
+[
+  {
+    "experiment_id": "MECH_A1_AttentionExactJointPC",
+    "family": "attention_equilibrium",
+    "module": "attention_equilibrium_pc.py",
+    "config": {
+      "use_joint": true
+    },
+    "exact_control": "MECH_A0_AttentionNoInference",
+    "priority": 10,
+    "hypothesis": "Exact joint hierarchical observed-error inference is active and generalizes beyond the identical encoder without inference.",
+    "stage": "pilot",
+    "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B01_mechanism.json",
+    "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "MECH_A0_AttentionNoInference",
+    "family": "attention_equilibrium",
+    "module": "attention_equilibrium_pc.py",
+    "config": {
+      "use_joint": false
+    },
+    "exact_control": "MECH_A1_AttentionExactJointPC",
+    "priority": 10,
+    "hypothesis": "Identical initial weights, encoder, hierarchy, fit-label energy supervision and budget; only main deployed inference/risk uses feedforward states.",
+    "stage": "pilot",
+    "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B01_mechanism.json",
+    "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "MECH_B1_LocalAffineTrueDifference",
+    "family": "paired_local_affine",
+    "module": "paired_local_affine.py",
+    "config": {
+      "pair_weight": 0.25
+    },
+    "exact_control": "MECH_B0_LocalAffinePointRisk",
+    "priority": 20,
+    "hypothesis": "Real same-nominal fit-local nearest target-difference supervision improves target-specific locally affine regression beyond pointwise WMAPE alone.",
+    "stage": "pilot",
+    "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B01_mechanism.json",
+    "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "MECH_B0_LocalAffinePointRisk",
+    "family": "paired_local_affine",
+    "module": "paired_local_affine.py",
+    "config": {
+      "pair_weight": 0.0
+    },
+    "exact_control": "MECH_B1_LocalAffineTrueDifference",
+    "priority": 20,
+    "hypothesis": "Same deterministic prototype initialization, current-fit ridge start, parameters, pointwise risk and frozen budget; only target-difference supervision removed.",
+    "stage": "pilot",
+    "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B01_mechanism.json",
+    "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "HIST_A0_AdditivePhysical",
+    "module": "history_models.py",
+    "config": {
+      "line": "surface",
+      "max_epochs": 160,
+      "surface_arm": "additive"
+    },
+    "family": "empirical_orthogonal_hierarchical_surface",
+    "exact_control": "HIST_A1_OrthogonalOpen",
+    "order": 100,
+    "estimated_seconds": 500,
+    "stage": "pilot",
+    "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B02_history.json",
+    "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "HIST_A1_OrthogonalOpen",
+    "module": "history_models.py",
+    "config": {
+      "line": "surface",
+      "max_epochs": 160,
+      "surface_arm": "orthogonal_open"
+    },
+    "family": "empirical_orthogonal_hierarchical_surface",
+    "exact_control": "HIST_A0_AdditivePhysical",
+    "order": 101,
+    "estimated_seconds": 500,
+    "stage": "pilot",
+    "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B02_history.json",
+    "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "HIST_A2_OrthogonalHierarchical",
+    "module": "history_models.py",
+    "config": {
+      "line": "surface",
+      "max_epochs": 160,
+      "surface_arm": "orthogonal_gate"
+    },
+    "family": "empirical_orthogonal_hierarchical_surface",
+    "exact_control": "HIST_A1_OrthogonalOpen",
+    "order": 102,
+    "estimated_seconds": 500,
+    "stage": "pilot",
+    "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B02_history.json",
+    "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "HIST_B0_FixedMetricAffine",
+    "module": "history_models.py",
+    "config": {
+      "line": "metric_local",
+      "max_epochs": 80,
+      "metric_arm": "fixed_affine",
+      "memory_fraction": 1.0
+    },
+    "family": "differentiable_metric_local_affine",
+    "exact_control": "HIST_B2_LearnedMetricAffine",
+    "order": 103,
+    "estimated_seconds": 1000,
+    "stage": "pilot",
+    "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B02_history.json",
+    "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "HIST_B1_LearnedMetricConstant",
+    "module": "history_models.py",
+    "config": {
+      "line": "metric_local",
+      "max_epochs": 80,
+      "metric_arm": "learned_constant",
+      "memory_fraction": 1.0
+    },
+    "family": "differentiable_metric_local_affine",
+    "exact_control": "HIST_B2_LearnedMetricAffine",
+    "order": 104,
+    "estimated_seconds": 1000,
+    "stage": "pilot",
+    "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B02_history.json",
+    "research_parent": "historical_structural_diagnosis"
+  },
+  {
+    "experiment_id": "HIST_B2_LearnedMetricAffine",
+    "module": "history_models.py",
+    "config": {
+      "line": "metric_local",
+      "max_epochs": 80,
+      "metric_arm": "learned_affine",
+      "memory_fraction": 1.0
+    },
+    "family": "differentiable_metric_local_affine",
+    "exact_control": "HIST_B0_FixedMetricAffine",
+    "order": 105,
+    "estimated_seconds": 1000,
+    "stage": "pilot",
+    "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
+    "proposal": "D:\\AI+钢铁2\\research\\20261003_until11\\proposals\\B02_history.json",
+    "research_parent": "historical_structural_diagnosis"
+  }
+]

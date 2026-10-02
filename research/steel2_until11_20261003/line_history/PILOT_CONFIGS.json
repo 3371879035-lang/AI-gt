@@ -1,0 +1,26 @@
+{
+  "status": "PROPOSED_NOT_DISPATCHED_NOT_TRAINED",
+  "module": "history_models.py",
+  "module_sha256": "0df0c1b4d47c3ab7a78f82c912e1e9592badf7c129f080a29d727081befa39fe",
+  "depends_on_old_model_common": false,
+  "dependencies": ["numpy", "torch"],
+  "warm": false,
+  "worker_api": "fit_predict; selection_y XOR selected_settings; HistoryModel.save/load/predict",
+  "pilot_fold_proposal": "dev0",
+  "seed_proposal": 417,
+  "CPU_threads": 1,
+  "resource_estimate": {"worker_reserve_gb": 0.85, "peak_not_measured": true, "one_worker_first": true},
+  "arms": [
+    {"id": "HSA_Additive", "family": "empirical_orthogonal_hierarchical_surface", "config": {"line": "surface", "surface_arm": "additive", "max_epochs": 160}},
+    {"id": "HSA_OrthogonalOpen", "family": "empirical_orthogonal_hierarchical_surface", "config": {"line": "surface", "surface_arm": "orthogonal_open", "max_epochs": 160}},
+    {"id": "HSA_OrthogonalGate", "family": "empirical_orthogonal_hierarchical_surface", "config": {"line": "surface", "surface_arm": "orthogonal_gate", "max_epochs": 160}},
+    {"id": "HML_FixedAffine", "family": "differentiable_metric_local_affine", "config": {"line": "metric_local", "metric_arm": "fixed_affine", "max_epochs": 80, "memory_fraction": 1.0}},
+    {"id": "HML_LearnedConstant", "family": "differentiable_metric_local_affine", "config": {"line": "metric_local", "metric_arm": "learned_constant", "max_epochs": 80, "memory_fraction": 1.0}},
+    {"id": "HML_LearnedAffine", "family": "differentiable_metric_local_affine", "config": {"line": "metric_local", "metric_arm": "learned_affine", "max_epochs": 80, "memory_fraction": 1.0}}
+  ],
+  "followup_mechanism_controls_only_after_pilot_review": [
+    {"id": "HSA_RawGate", "config": {"line": "surface", "surface_arm": "raw_gate", "max_epochs": 160}},
+    {"id": "HML_FixedConstant", "config": {"line": "metric_local", "metric_arm": "fixed_constant", "max_epochs": 80, "memory_fraction": 1.0}}
+  ],
+  "cannot_be_claimed": ["independent confirmation", "official improvement", "trained candidate", "organizer acceptance"]
+}

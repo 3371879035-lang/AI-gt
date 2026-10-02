@@ -1,0 +1,85 @@
+{
+  "review_id": "attention_equilibrium_dev0",
+  "created_at": "2026-10-02T17:50:38.744696+00:00",
+  "family": "attention_equilibrium",
+  "job_ids": [
+    "MECH_A0_AttentionNoInference_dev0",
+    "MECH_A1_AttentionExactJointPC_dev0"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "one reused local development fold, paired controls; preliminary",
+  "recipe_hash": "b733f004868b190333b4cdbec70c8eef1435ce446cbd52061bb4c52ed46e5649",
+  "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+  "decision": "diagnose",
+  "delta_vs_matched_parent": -0.7114160685294308,
+  "delta_vs_mechanism_control": -0.004423277713186735,
+  "seconds": 211.41828269997495,
+  "causal_diagnosis": "Exact inference is numerically active but overall performance is approximately the feedforward control on the first reused fold; Iron improves while Time worsens. Read trained coupling-cut and clamp diagnostics before attributing causality. No submission gain.",
+  "metrics": [
+    {
+      "job_id": "MECH_A0_AttentionNoInference_dev0",
+      "local": {
+        "wmape_iron": 0.04464940968408281,
+        "wmape_time": 0.044603828048907,
+        "score": 95.53733811335051,
+        "mae": [
+          24.061071350142292,
+          5.764551396648078
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03153605871331383,
+        "wmape_time": 0.030154493197176835,
+        "score": 96.91547240447547,
+        "mae": [
+          16.879755298635118,
+          3.839615770738112
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.04133368681737512,
+        "wmape_time": 0.041486540342542746,
+        "score": 95.8589886420041,
+        "mae": [
+          21.997402770394586,
+          5.228341906545443
+        ]
+      },
+      "epochs": 86
+    },
+    {
+      "job_id": "MECH_A1_AttentionExactJointPC_dev0",
+      "local": {
+        "wmape_iron": 0.04264412760770231,
+        "wmape_time": 0.04669757567955105,
+        "score": 95.53291483563733,
+        "mae": [
+          22.980447094226243,
+          6.035145118227845
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03509129357211865,
+        "wmape_time": 0.040191934635106216,
+        "score": 96.23583858963876,
+        "mae": [
+          18.782703761261722,
+          5.117697885762421
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.041019078009937406,
+        "wmape_time": 0.04522838591986108,
+        "score": 95.68762680351007,
+        "mae": [
+          21.829970896173005,
+          5.6999080549440215
+        ]
+      },
+      "epochs": 48
+    }
+  ],
+  "no_official_scores_in_numeric_reward": true,
+  "proposer": "Codex reading actual feedback",
+  "child_is_structural_not_automatic_param_rotation": true
+}

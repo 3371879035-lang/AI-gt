@@ -1,0 +1,65 @@
+"""Git-data publish: new owned branch only, source and aggregate whitelist only."""
+from pathlib import Path
+from datetime import datetime,timezone
+import argparse,hashlib,json
+import git_transport_source as transport
+ROOT=Path(__file__).resolve().parent
+BRANCH='codex/steel2-until11-20261003'
+PREFIX='research/steel2_until11_20261003/'
+def collect():
+    paths=list(ROOT.glob('*.py'))+list((ROOT/'snapshots').rglob('*.py'))
+    for line in ('line_history','line_mechanism'):
+        paths+=list((ROOT/line).rglob('*.py'))
+    for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
+                 'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md'):
+        if (ROOT/name).is_file():paths.append(ROOT/name)
+    paths+=list((ROOT/'proposals').glob('*.json'))+list((ROOT/'reviews').glob('*.json'))
+    approved_names={'HISTORY_STRUCTURE_PLAN.md','MECHANISM_TEST_REPORT.json','PILOT_CONFIGS.json',
+                    'FROZEN_PROPOSALS.json','MECHANISM_NOTES.json','TEST_REPORT.json',
+                    'CHILD_PROPOSAL.json','CHILD_TEST_REPORT.json'}
+    for line in ('line_history','line_mechanism'):
+        for p in (ROOT/line).rglob('*'):
+            if p.is_file() and p.name in approved_names:paths.append(p)
+    entries=[]
+    for p in sorted(set(paths)):
+        b=p.read_bytes()
+        if len(b)>600_000:raise ValueError('Aggregate/source unexpectedly large: '+str(p))
+        if p.suffix=='.json':
+            def check(v):
+                if isinstance(v,dict):
+                    for k,w in v.items():
+                        if k in ('sample_id','pred_tap_iron','pred_tap_time_len','truth','fit_idx','query_idx','valid_idx','train_idx','memory_y','memory_x'):
+                            raise ValueError('Row-level field outside publication scope: '+k)
+                        check(w)
+                elif isinstance(v,list):
+                    if len(v) in (322,689,2754,2065):raise ValueError('Unexpected row-count array')
+                    for w in v:check(w)
+            check(json.loads(b.decode('utf-8-sig')))
+        entries.append(dict(path=PREFIX+p.relative_to(ROOT).as_posix(),mode='100644',type='blob',content=b.decode('utf-8-sig')))
+    (ROOT/'PUBLICATION_MANIFEST.json').write_text(json.dumps(dict(branch=BRANCH,source_aggregate_only=True,
+        raw_rows_weights_packages_published=False,other_index_head_modified=False,
+        files=[dict(path=x['path'],sha256=hashlib.sha256(x['content'].encode()).hexdigest()) for x in entries]),indent=2)+'\n','utf-8')
+    return entries
+def main(dry_run):
+    entries=collect()
+    if dry_run:return dict(validated_source_aggregate_only=True,files=len(entries))
+    transport.TOKEN=transport.credential()
+    state_path=ROOT/'PUBLICATION_STATE.json'
+    state=json.loads(state_path.read_text('utf-8')) if state_path.exists() else {}
+    ref=transport.api('git/ref/heads/'+BRANCH,missing_ok=True)
+    if ref and ref['object']['sha']!=state.get('commit'):raise RuntimeError('Unowned or changed remote branch; refuse overwrite')
+    parent=ref['object']['sha'] if ref else transport.api('git/ref/heads/codex/steel2-until22-20261002')['object']['sha']
+    pc=transport.api('git/commits/'+parent)
+    tree=transport.api('git/trees',dict(base_tree=pc['tree']['sha'],tree=entries))
+    if tree['sha']==pc['tree']['sha']:return dict(status='unchanged',branch=BRANCH,commit=parent)
+    commit=transport.api('git/commits',dict(message='Start isolated CPU mechanism-depth research with causal controls and prefix policy replay',tree=tree['sha'],parents=[parent]))
+    if ref:
+        if transport.api('git/ref/heads/'+BRANCH)['object']['sha']!=parent:raise RuntimeError('Remote changed; refuse overwrite')
+        transport.api('git/refs/heads/'+BRANCH,dict(sha=commit['sha'],force=False),method='PATCH')
+    else:transport.api('git/refs',dict(ref='refs/heads/'+BRANCH,sha=commit['sha']))
+    verified=transport.api('git/ref/heads/'+BRANCH)['object']['sha']
+    if verified!=commit['sha']:raise RuntimeError('Publication verification failed')
+    result=dict(status='published',branch=BRANCH,commit=verified,files=len(entries),time=datetime.now(timezone.utc).isoformat(),raw_rows_published=False,other_index_head_modified=False)
+    state_path.write_text(json.dumps(result,indent=2)+'\n','utf-8');return result
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--dry-run',action='store_true');print(json.dumps(main(p.parse_args().dry_run),ensure_ascii=False))

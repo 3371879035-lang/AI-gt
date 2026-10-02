@@ -1,0 +1,289 @@
+[
+  {
+    "review_id": "history_surface_dev0",
+    "created_at": "2026-10-02T17:50:38.742258+00:00",
+    "family": "empirical_orthogonal_hierarchical_surface",
+    "job_ids": [
+      "HIST_A0_AdditivePhysical_dev0",
+      "HIST_A1_OrthogonalOpen_dev0",
+      "HIST_A2_OrthogonalHierarchical_dev0"
+    ],
+    "valid_evidence": true,
+    "evidence_scope": "one reused local development fold, paired controls; preliminary",
+    "recipe_hash": "bf4e9e0503fe2a9d20022c6a66fbffc22f78f99ad2d89cdae2402ba1bfeda2c5",
+    "source_hash": "531383aefda18ae53f271db1ec19d3f7d13959e6f541971e9af115c39fd61fc6",
+    "decision": "mechanism_depth",
+    "delta_vs_matched_parent": -0.6895235139549811,
+    "delta_vs_mechanism_control": 1.4420191786267225,
+    "seconds": 74.1265001000138,
+    "causal_diagnosis": "Surface interactions clearly move predictions and gating improves both targets against the open surface. Absolute W07 deficit and train/selection instability remain. Investigate pressure-coordinate redundancy and a true convex physical-target solver; do not repeat a seed or learning-rate sweep.",
+    "metrics": [
+      {
+        "job_id": "HIST_A0_AdditivePhysical_dev0",
+        "local": {
+          "wmape_iron": 0.04754835397724107,
+          "wmape_time": 0.07019588179105771,
+          "score": 94.11278821158506,
+          "mae": [
+            25.62328025662722,
+            9.07204126008868
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.04534517830913189,
+          "wmape_time": 0.06644807654189919,
+          "score": 94.41033725744845,
+          "mae": [
+            24.27112153707342,
+            8.460930878764561
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.04682035930239599,
+          "wmape_time": 0.07034248780499117,
+          "score": 94.14185764463065,
+          "mae": [
+            24.91735871469499,
+            8.864913144477349
+          ]
+        },
+        "epochs": 10
+      },
+      {
+        "job_id": "HIST_A1_OrthogonalOpen_dev0",
+        "local": {
+          "wmape_iron": 0.06027392579513683,
+          "wmape_time": 0.0541275857588424,
+          "score": 94.27992442230104,
+          "mae": [
+            32.48094967819865,
+            6.995391735014312
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.05270368592335678,
+          "wmape_time": 0.04600021467652923,
+          "score": 95.0648049700057,
+          "mae": [
+            28.20978137470306,
+            5.857274687868953
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.047440399781283414,
+          "wmape_time": 0.053162124970127185,
+          "score": 94.96987376242947,
+          "mae": [
+            25.247338476923744,
+            6.699757644946251
+          ]
+        },
+        "epochs": 15
+      },
+      {
+        "job_id": "HIST_A2_OrthogonalHierarchical_dev0",
+        "local": {
+          "wmape_iron": 0.04392908787287098,
+          "wmape_time": 0.0449747643228936,
+          "score": 95.55480739021178,
+          "mae": [
+            23.67289792036433,
+            5.812490807003896
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.037707090816286065,
+          "wmape_time": 0.03821372342298789,
+          "score": 96.2039592880363,
+          "mae": [
+            20.182815861311475,
+            4.865809355644077
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.04097508415210363,
+          "wmape_time": 0.04783139063468872,
+          "score": 95.55967626066038,
+          "mae": [
+            21.80655777518845,
+            6.0279517655330395
+          ]
+        },
+        "epochs": 45
+      }
+    ],
+    "no_official_scores_in_numeric_reward": true,
+    "proposer": "Codex reading actual feedback",
+    "child_is_structural_not_automatic_param_rotation": true
+  },
+  {
+    "review_id": "attention_equilibrium_dev0",
+    "created_at": "2026-10-02T17:50:38.744696+00:00",
+    "family": "attention_equilibrium",
+    "job_ids": [
+      "MECH_A0_AttentionNoInference_dev0",
+      "MECH_A1_AttentionExactJointPC_dev0"
+    ],
+    "valid_evidence": true,
+    "evidence_scope": "one reused local development fold, paired controls; preliminary",
+    "recipe_hash": "b733f004868b190333b4cdbec70c8eef1435ce446cbd52061bb4c52ed46e5649",
+    "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+    "decision": "diagnose",
+    "delta_vs_matched_parent": -0.7114160685294308,
+    "delta_vs_mechanism_control": -0.004423277713186735,
+    "seconds": 211.41828269997495,
+    "causal_diagnosis": "Exact inference is numerically active but overall performance is approximately the feedforward control on the first reused fold; Iron improves while Time worsens. Read trained coupling-cut and clamp diagnostics before attributing causality. No submission gain.",
+    "metrics": [
+      {
+        "job_id": "MECH_A0_AttentionNoInference_dev0",
+        "local": {
+          "wmape_iron": 0.04464940968408281,
+          "wmape_time": 0.044603828048907,
+          "score": 95.53733811335051,
+          "mae": [
+            24.061071350142292,
+            5.764551396648078
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03153605871331383,
+          "wmape_time": 0.030154493197176835,
+          "score": 96.91547240447547,
+          "mae": [
+            16.879755298635118,
+            3.839615770738112
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.04133368681737512,
+          "wmape_time": 0.041486540342542746,
+          "score": 95.8589886420041,
+          "mae": [
+            21.997402770394586,
+            5.228341906545443
+          ]
+        },
+        "epochs": 86
+      },
+      {
+        "job_id": "MECH_A1_AttentionExactJointPC_dev0",
+        "local": {
+          "wmape_iron": 0.04264412760770231,
+          "wmape_time": 0.04669757567955105,
+          "score": 95.53291483563733,
+          "mae": [
+            22.980447094226243,
+            6.035145118227845
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.03509129357211865,
+          "wmape_time": 0.040191934635106216,
+          "score": 96.23583858963876,
+          "mae": [
+            18.782703761261722,
+            5.117697885762421
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.041019078009937406,
+          "wmape_time": 0.04522838591986108,
+          "score": 95.68762680351007,
+          "mae": [
+            21.829970896173005,
+            5.6999080549440215
+          ]
+        },
+        "epochs": 48
+      }
+    ],
+    "no_official_scores_in_numeric_reward": true,
+    "proposer": "Codex reading actual feedback",
+    "child_is_structural_not_automatic_param_rotation": true
+  },
+  {
+    "review_id": "pair_difference_dev0",
+    "created_at": "2026-10-02T17:50:38.747057+00:00",
+    "family": "paired_local_affine",
+    "job_ids": [
+      "MECH_B0_LocalAffinePointRisk_dev0",
+      "MECH_B1_LocalAffineTrueDifference_dev0"
+    ],
+    "valid_evidence": true,
+    "evidence_scope": "one reused local development fold, paired controls; preliminary",
+    "recipe_hash": "22d659c069207d7661bb9df401f5c4ab8be10213d6b5711868bf5d7ae1852ce8",
+    "source_hash": "db1491efe0fe60a55e2c44e220a613c983cba110b41407024fc816fd45d4693d",
+    "decision": "diagnose",
+    "delta_vs_matched_parent": -0.6295557946946531,
+    "delta_vs_mechanism_control": 0.025073472905461358,
+    "seconds": 45.716123000049265,
+    "causal_diagnosis": "Real fit-neighbor difference supervision slightly improves total control score on the first reused fold, while both remain substantially behind W07. Mechanism effect and backbone inadequacy must be separated; dev1 control is needed for the paired conclusion.",
+    "metrics": [
+      {
+        "job_id": "MECH_B0_LocalAffinePointRisk_dev0",
+        "local": {
+          "wmape_iron": 0.04482402415275488,
+          "wmape_time": 0.04338194311591217,
+          "score": 95.58970163656664,
+          "mae": [
+            24.155169149401292,
+            5.606636284758681
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.030099743648912814,
+          "wmape_time": 0.035346605094982296,
+          "score": 96.72768256280524,
+          "mae": [
+            16.11096402261568,
+            4.500734980929889
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.044493260495863315,
+          "wmape_time": 0.04632836697819702,
+          "score": 95.45891862629698,
+          "mae": [
+            23.67889842539205,
+            5.838533185316884
+          ]
+        },
+        "epochs": 90
+      },
+      {
+        "job_id": "MECH_B1_LocalAffineTrueDifference_dev0",
+        "local": {
+          "wmape_iron": 0.043900830421674086,
+          "wmape_time": 0.04380366738888385,
+          "score": 95.6147751094721,
+          "mae": [
+            23.657670293521505,
+            5.661139482199351
+          ]
+        },
+        "train": {
+          "wmape_iron": 0.031994550141326523,
+          "wmape_time": 0.036777466347026194,
+          "score": 96.56139917558237,
+          "mae": [
+            17.12516399671408,
+            4.682928639206997
+          ]
+        },
+        "inner": {
+          "wmape_iron": 0.04479648379043678,
+          "wmape_time": 0.04610489799526147,
+          "score": 95.45493091071509,
+          "mae": [
+            23.840271035814364,
+            5.810370503187978
+          ]
+        },
+        "epochs": 48
+      }
+    ],
+    "no_official_scores_in_numeric_reward": true,
+    "proposer": "Codex reading actual feedback",
+    "child_is_structural_not_automatic_param_rotation": true
+  }
+]
