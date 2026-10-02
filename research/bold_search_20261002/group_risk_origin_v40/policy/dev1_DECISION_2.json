@@ -1,0 +1,67 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_G_continue_equal_dev1",
+    "inner_G_expand_adaptive_dev1",
+    "inner_G_expand_equal_dev1",
+    "inner_G_hidden_block_equal_dev1",
+    "inner_N_continue_dev1",
+    "inner_N_field_expand_dev1",
+    "inner_N_hidden_block_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1"
+  ],
+  "posterior": [
+    -0.00133811528893668,
+    -0.0013381152889366905,
+    0.0008469781298370293,
+    0.0017992510677554553,
+    -0.0010919843118211473,
+    0.0026032688378401143,
+    -0.0036219775750403953,
+    0.0006967380435470651,
+    -0.0005753565780312724
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_same_start_continuation_and_field_expansion_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "G_continue_adaptive",
+        "method": "group_risk",
+        "kind": "continue",
+        "risk": "adaptive",
+        "max_steps": 16,
+        "line": "group_risk"
+      },
+      "expected": -0.0024046090260676136,
+      "uncertainty": 0.4201054123950576,
+      "ucb": 0.41770080336899
+    },
+    {
+      "config": {
+        "id": "G_hidden_block_adaptive",
+        "method": "group_risk",
+        "kind": "hidden_block",
+        "risk": "adaptive",
+        "max_steps": 16,
+        "line": "group_risk"
+      },
+      "expected": -0.0043435714677257905,
+      "uncertainty": 0.4201054123950577,
+      "ucb": 0.4157618409273319
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "G_continue_adaptive"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
