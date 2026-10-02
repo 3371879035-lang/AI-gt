@@ -1,0 +1,120 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_B_direct_l2_dev0",
+    "inner_B_direct_robust_implicit_dev0",
+    "inner_B_direct_robust_stop_features_dev0",
+    "inner_B_dual_l2_dev0",
+    "inner_B_dual_robust_implicit_dev0",
+    "inner_B_dual_robust_stop_features_dev0",
+    "inner_B_time_l2_dev0",
+    "inner_B_time_robust_implicit_dev0",
+    "inner_B_time_robust_stop_features_dev0",
+    "inner_G_direct_episodic_dev0",
+    "inner_G_time_episodic_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0"
+  ],
+  "posterior": [
+    -0.09464434770479428,
+    -0.09464434770479958,
+    -2.5262008531941658,
+    0.27686497184387343,
+    0.2994002574690677,
+    -0.01757604506004919,
+    -0.4011771495609036,
+    -0.06291178273968812,
+    0.0
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "l2_and_robust_stopped_and_implicit_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "B_dual_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "dual",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "expected": 0.047199779319785695,
+      "uncertainty": 1.023810477983702,
+      "ucb": 1.0710102573034876
+    },
+    {
+      "config": {
+        "id": "B_time_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "time",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "expected": 0.02466449369459145,
+      "uncertainty": 1.0229898299758668,
+      "ucb": 1.0476543236704583
+    },
+    {
+      "config": {
+        "id": "B_direct_robust_implicit_pc",
+        "method": "robust_conditional",
+        "line": "robust_conditional",
+        "origin": "direct",
+        "mechanism": "robust_implicit_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "delta": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "expected": -2.7784013313434475,
+      "uncertainty": 1.023810477983702,
+      "ucb": -1.7545908533597454
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "B_dual_robust_implicit_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
