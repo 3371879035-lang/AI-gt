@@ -1,0 +1,111 @@
+{
+  "own_fold": "dev2",
+  "actual_source_jobs": [
+    "inner_G_direct_encoder_adapt_dev2",
+    "inner_G_direct_episodic_dev2",
+    "inner_G_direct_head_adapt_dev2",
+    "inner_G_dual_encoder_adapt_dev2",
+    "inner_G_dual_episodic_dev2",
+    "inner_G_dual_head_adapt_dev2",
+    "inner_G_time_encoder_adapt_dev2",
+    "inner_G_time_episodic_dev2",
+    "inner_G_time_head_adapt_dev2",
+    "inner_R_direct_disjoint_estimate_dev2",
+    "inner_R_time_disjoint_estimate_dev2",
+    "inner_T_actual_T2_dev2",
+    "inner_T_magnitude_dual_dev2",
+    "inner_T_magnitude_time_dev2"
+  ],
+  "posterior": [
+    -0.10197635318198729,
+    -0.10197635318199119,
+    -2.4501157150559476,
+    0.1611374993395715,
+    0.14747479889452417,
+    0.08155244253910472,
+    0.09925699144021596,
+    0.048315278031134806,
+    0.0
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "episodic_and_head_and_encoder_adaptation_origins_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "G_time_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "expected": 0.005500071006727808,
+      "uncertainty": 1.0229898299758668,
+      "ucb": 1.0284899009825947
+    },
+    {
+      "config": {
+        "id": "G_dual_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "expected": -0.008162629438319524,
+      "uncertainty": 1.023810477983702,
+      "ucb": 1.0156478485453826
+    },
+    {
+      "config": {
+        "id": "G_direct_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "expected": -2.6057531433887915,
+      "uncertainty": 1.023810477983702,
+      "ucb": -1.5819426654050894
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "G_time_encoder_adapt_pc"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 4,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

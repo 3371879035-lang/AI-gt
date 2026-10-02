@@ -1,0 +1,1163 @@
+{
+  "selected": [
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "winner",
+      "source_job": "inner_G_time_head_adapt_dev0",
+      "config": {
+        "id": "G_time_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev0",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "encoder_meta"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "encoder_meta"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "R_time_disjoint_estimate",
+      "source_job": "inner_R_time_disjoint_estimate_dev0",
+      "config": {
+        "id": "R_time_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "R_direct_disjoint_estimate",
+      "source_job": "inner_R_direct_disjoint_estimate_dev0",
+      "config": {
+        "id": "R_direct_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 100
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_time_episodic",
+      "source_job": "inner_G_time_episodic_dev0",
+      "config": {
+        "id": "G_time_episodic",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_time_head_adapt",
+      "source_job": "inner_G_time_head_adapt_dev0",
+      "config": {
+        "id": "G_time_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_time_encoder_adapt",
+      "source_job": "inner_G_time_encoder_adapt_dev0",
+      "config": {
+        "id": "G_time_encoder_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "encoder_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_time_encoder_adapt_pc",
+      "source_job": "inner_G_time_encoder_adapt_pc_dev0",
+      "config": {
+        "id": "G_time_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_dual_episodic",
+      "source_job": "inner_G_dual_episodic_dev0",
+      "config": {
+        "id": "G_dual_episodic",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_dual_head_adapt",
+      "source_job": "inner_G_dual_head_adapt_dev0",
+      "config": {
+        "id": "G_dual_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_dual_encoder_adapt",
+      "source_job": "inner_G_dual_encoder_adapt_dev0",
+      "config": {
+        "id": "G_dual_encoder_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "encoder_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_dual_encoder_adapt_pc",
+      "source_job": "inner_G_dual_encoder_adapt_pc_dev0",
+      "config": {
+        "id": "G_dual_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_direct_episodic",
+      "source_job": "inner_G_direct_episodic_dev0",
+      "config": {
+        "id": "G_direct_episodic",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_direct_head_adapt",
+      "source_job": "inner_G_direct_head_adapt_dev0",
+      "config": {
+        "id": "G_direct_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_direct_encoder_adapt",
+      "source_job": "inner_G_direct_encoder_adapt_dev0",
+      "config": {
+        "id": "G_direct_encoder_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "encoder_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev0",
+      "line": "encoder_meta",
+      "role": "G_direct_encoder_adapt_pc",
+      "source_job": "inner_G_direct_encoder_adapt_pc_dev0",
+      "config": {
+        "id": "G_direct_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "encoder_meta"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev1",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "encoder_meta"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "encoder_meta"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "R_time_disjoint_estimate",
+      "source_job": "inner_R_time_disjoint_estimate_dev1",
+      "config": {
+        "id": "R_time_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "R_direct_disjoint_estimate",
+      "source_job": "inner_R_direct_disjoint_estimate_dev1",
+      "config": {
+        "id": "R_direct_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_time_episodic",
+      "source_job": "inner_G_time_episodic_dev1",
+      "config": {
+        "id": "G_time_episodic",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_time_head_adapt",
+      "source_job": "inner_G_time_head_adapt_dev1",
+      "config": {
+        "id": "G_time_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_time_encoder_adapt",
+      "source_job": "inner_G_time_encoder_adapt_dev1",
+      "config": {
+        "id": "G_time_encoder_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "encoder_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_time_encoder_adapt_pc",
+      "source_job": "inner_G_time_encoder_adapt_pc_dev1",
+      "config": {
+        "id": "G_time_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_dual_episodic",
+      "source_job": "inner_G_dual_episodic_dev1",
+      "config": {
+        "id": "G_dual_episodic",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_dual_head_adapt",
+      "source_job": "inner_G_dual_head_adapt_dev1",
+      "config": {
+        "id": "G_dual_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_dual_encoder_adapt",
+      "source_job": "inner_G_dual_encoder_adapt_dev1",
+      "config": {
+        "id": "G_dual_encoder_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "encoder_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_dual_encoder_adapt_pc",
+      "source_job": "inner_G_dual_encoder_adapt_pc_dev1",
+      "config": {
+        "id": "G_dual_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_direct_episodic",
+      "source_job": "inner_G_direct_episodic_dev1",
+      "config": {
+        "id": "G_direct_episodic",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_direct_head_adapt",
+      "source_job": "inner_G_direct_head_adapt_dev1",
+      "config": {
+        "id": "G_direct_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_direct_encoder_adapt",
+      "source_job": "inner_G_direct_encoder_adapt_dev1",
+      "config": {
+        "id": "G_direct_encoder_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "encoder_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev1",
+      "line": "encoder_meta",
+      "role": "G_direct_encoder_adapt_pc",
+      "source_job": "inner_G_direct_encoder_adapt_pc_dev1",
+      "config": {
+        "id": "G_direct_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "winner",
+      "source_job": "inner_R_time_disjoint_estimate_dev2",
+      "config": {
+        "id": "R_time_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 400
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "encoder_meta"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "previous_winner",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "encoder_meta"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "R_time_disjoint_estimate",
+      "source_job": "inner_R_time_disjoint_estimate_dev2",
+      "config": {
+        "id": "R_time_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 400
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "R_direct_disjoint_estimate",
+      "source_job": "inner_R_direct_disjoint_estimate_dev2",
+      "config": {
+        "id": "R_direct_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 200
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_time_episodic",
+      "source_job": "inner_G_time_episodic_dev2",
+      "config": {
+        "id": "G_time_episodic",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_time_head_adapt",
+      "source_job": "inner_G_time_head_adapt_dev2",
+      "config": {
+        "id": "G_time_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_time_encoder_adapt",
+      "source_job": "inner_G_time_encoder_adapt_dev2",
+      "config": {
+        "id": "G_time_encoder_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "encoder_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_time_encoder_adapt_pc",
+      "source_job": "inner_G_time_encoder_adapt_pc_dev2",
+      "config": {
+        "id": "G_time_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "time",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_dual_episodic",
+      "source_job": "inner_G_dual_episodic_dev2",
+      "config": {
+        "id": "G_dual_episodic",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_dual_head_adapt",
+      "source_job": "inner_G_dual_head_adapt_dev2",
+      "config": {
+        "id": "G_dual_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_dual_encoder_adapt",
+      "source_job": "inner_G_dual_encoder_adapt_dev2",
+      "config": {
+        "id": "G_dual_encoder_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "encoder_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_dual_encoder_adapt_pc",
+      "source_job": "inner_G_dual_encoder_adapt_pc_dev2",
+      "config": {
+        "id": "G_dual_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "dual",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 20
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_direct_episodic",
+      "source_job": "inner_G_direct_episodic_dev2",
+      "config": {
+        "id": "G_direct_episodic",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "episodic",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_direct_head_adapt",
+      "source_job": "inner_G_direct_head_adapt_dev2",
+      "config": {
+        "id": "G_direct_head_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "head_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_direct_encoder_adapt",
+      "source_job": "inner_G_direct_encoder_adapt_dev2",
+      "config": {
+        "id": "G_direct_encoder_adapt",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "encoder_adapt",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    },
+    {
+      "fold": "dev2",
+      "line": "encoder_meta",
+      "role": "G_direct_encoder_adapt_pc",
+      "source_job": "inner_G_direct_encoder_adapt_pc_dev2",
+      "config": {
+        "id": "G_direct_encoder_adapt_pc",
+        "method": "encoder_meta",
+        "line": "encoder_meta",
+        "origin": "direct",
+        "mechanism": "encoder_adapt_pc",
+        "max_steps": 120,
+        "checkpoints": [
+          0,
+          20,
+          40,
+          80,
+          120
+        ],
+        "inner_step": 0.05,
+        "ridge": 0.01
+      },
+      "steps": 120
+    }
+  ],
+  "source_hashes": {
+    "common.py": "5bfcba16fafb4f28e333af8dce4cf4dc6a6af94d91d26637092362248d932d67",
+    "router.py": "cedc49fe46d22fc192416b26386ad90d46039626ae7e4b49e4e22a098340029e",
+    "worker.py": "1e0aee976cd4200121ee60a2d3e834f7362d1fab124b01b6199987e2377f500d",
+    "whole_model.py": "366075cdfa2a641cb157b737dd0c8f11e0f6639f6107c04d285b2d723ed6c038",
+    "role_model.py": "aa8d20fe541611b14b4064c21df9ed1b720b90fc0f2b2c23e16d58ec23942c90",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e",
+    "encoder_base.py": "5ced804a1a4a9d52c0c8e088110c2e317addeccbdeddc255391b73e6fbd30105",
+    "meta_model.py": "d03b1cf1a7880826c039b37cc94001cb3e193128672a5a93e8fc17a580929779"
+  },
+  "graph_and_epoch_frozen_before_outer": true,
+  "outer_worker_labels_absent": true
+}

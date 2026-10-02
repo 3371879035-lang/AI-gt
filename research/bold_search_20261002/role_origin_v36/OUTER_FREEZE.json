@@ -1,0 +1,935 @@
+{
+  "selected": [
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "winner",
+      "source_job": "inner_R_time_disjoint_estimate_dev0",
+      "config": {
+        "id": "R_time_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev0",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "role_adaptation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_dual_dev0",
+      "config": {
+        "id": "T_magnitude_dual",
+        "method": "honest_forest",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "role_adaptation"
+      },
+      "steps": 12
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "W_time_deleted_risk",
+      "source_job": "inner_W_time_deleted_risk_dev0",
+      "config": {
+        "id": "W_time_deleted_risk",
+        "method": "whole_support",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "deleted_risk",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "W_direct_deleted_risk",
+      "source_job": "inner_W_direct_deleted_risk_dev0",
+      "config": {
+        "id": "W_direct_deleted_risk",
+        "method": "whole_support",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "deleted_risk",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "R_time_self_estimate",
+      "source_job": "inner_R_time_self_estimate_dev0",
+      "config": {
+        "id": "R_time_self_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "self_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "R_time_disjoint_estimate",
+      "source_job": "inner_R_time_disjoint_estimate_dev0",
+      "config": {
+        "id": "R_time_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "R_time_disjoint_estimate_pc",
+      "source_job": "inner_R_time_disjoint_estimate_pc_dev0",
+      "config": {
+        "id": "R_time_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "R_dual_self_estimate",
+      "source_job": "inner_R_dual_self_estimate_dev0",
+      "config": {
+        "id": "R_dual_self_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "self_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "R_dual_disjoint_estimate",
+      "source_job": "inner_R_dual_disjoint_estimate_dev0",
+      "config": {
+        "id": "R_dual_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "R_dual_disjoint_estimate_pc",
+      "source_job": "inner_R_dual_disjoint_estimate_pc_dev0",
+      "config": {
+        "id": "R_dual_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "R_direct_self_estimate",
+      "source_job": "inner_R_direct_self_estimate_dev0",
+      "config": {
+        "id": "R_direct_self_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "self_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "R_direct_disjoint_estimate",
+      "source_job": "inner_R_direct_disjoint_estimate_dev0",
+      "config": {
+        "id": "R_direct_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 100
+    },
+    {
+      "fold": "dev0",
+      "line": "role_adaptation",
+      "role": "R_direct_disjoint_estimate_pc",
+      "source_job": "inner_R_direct_disjoint_estimate_pc_dev0",
+      "config": {
+        "id": "R_direct_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 100
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "role_adaptation"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev1",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "role_adaptation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "previous_winner",
+      "source_job": "inner_T_magnitude_time_dev1",
+      "config": {
+        "id": "T_magnitude_time",
+        "method": "honest_forest",
+        "target_scope": "time",
+        "max_steps": 32,
+        "line": "role_adaptation"
+      },
+      "steps": 4
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "W_time_deleted_risk",
+      "source_job": "inner_W_time_deleted_risk_dev1",
+      "config": {
+        "id": "W_time_deleted_risk",
+        "method": "whole_support",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "deleted_risk",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "W_direct_deleted_risk",
+      "source_job": "inner_W_direct_deleted_risk_dev1",
+      "config": {
+        "id": "W_direct_deleted_risk",
+        "method": "whole_support",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "deleted_risk",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "R_time_self_estimate",
+      "source_job": "inner_R_time_self_estimate_dev1",
+      "config": {
+        "id": "R_time_self_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "self_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "R_time_disjoint_estimate",
+      "source_job": "inner_R_time_disjoint_estimate_dev1",
+      "config": {
+        "id": "R_time_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "R_time_disjoint_estimate_pc",
+      "source_job": "inner_R_time_disjoint_estimate_pc_dev1",
+      "config": {
+        "id": "R_time_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "R_dual_self_estimate",
+      "source_job": "inner_R_dual_self_estimate_dev1",
+      "config": {
+        "id": "R_dual_self_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "self_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "R_dual_disjoint_estimate",
+      "source_job": "inner_R_dual_disjoint_estimate_dev1",
+      "config": {
+        "id": "R_dual_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "R_dual_disjoint_estimate_pc",
+      "source_job": "inner_R_dual_disjoint_estimate_pc_dev1",
+      "config": {
+        "id": "R_dual_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "R_direct_self_estimate",
+      "source_job": "inner_R_direct_self_estimate_dev1",
+      "config": {
+        "id": "R_direct_self_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "self_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "R_direct_disjoint_estimate",
+      "source_job": "inner_R_direct_disjoint_estimate_dev1",
+      "config": {
+        "id": "R_direct_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev1",
+      "line": "role_adaptation",
+      "role": "R_direct_disjoint_estimate_pc",
+      "source_job": "inner_R_direct_disjoint_estimate_pc_dev1",
+      "config": {
+        "id": "R_direct_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 200
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "winner",
+      "source_job": "inner_R_dual_disjoint_estimate_dev2",
+      "config": {
+        "id": "R_dual_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 400
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "control",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "role_adaptation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "previous_winner",
+      "source_job": "inner_T_actual_T2_dev2",
+      "config": {
+        "id": "T_actual_T2",
+        "method": "t2_control",
+        "target_scope": "both",
+        "max_steps": 32,
+        "line": "role_adaptation"
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "W_time_deleted_risk",
+      "source_job": "inner_W_time_deleted_risk_dev2",
+      "config": {
+        "id": "W_time_deleted_risk",
+        "method": "whole_support",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "deleted_risk",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "W_direct_deleted_risk",
+      "source_job": "inner_W_direct_deleted_risk_dev2",
+      "config": {
+        "id": "W_direct_deleted_risk",
+        "method": "whole_support",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "deleted_risk",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "ridge": 0.01,
+        "auxiliary_weight": 0.01
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "R_time_self_estimate",
+      "source_job": "inner_R_time_self_estimate_dev2",
+      "config": {
+        "id": "R_time_self_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "self_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "R_time_disjoint_estimate",
+      "source_job": "inner_R_time_disjoint_estimate_dev2",
+      "config": {
+        "id": "R_time_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 400
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "R_time_disjoint_estimate_pc",
+      "source_job": "inner_R_time_disjoint_estimate_pc_dev2",
+      "config": {
+        "id": "R_time_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "time",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 200
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "R_dual_self_estimate",
+      "source_job": "inner_R_dual_self_estimate_dev2",
+      "config": {
+        "id": "R_dual_self_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "self_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 0
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "R_dual_disjoint_estimate",
+      "source_job": "inner_R_dual_disjoint_estimate_dev2",
+      "config": {
+        "id": "R_dual_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 400
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "R_dual_disjoint_estimate_pc",
+      "source_job": "inner_R_dual_disjoint_estimate_pc_dev2",
+      "config": {
+        "id": "R_dual_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "dual",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 200
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "R_direct_self_estimate",
+      "source_job": "inner_R_direct_self_estimate_dev2",
+      "config": {
+        "id": "R_direct_self_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "self_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 50
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "R_direct_disjoint_estimate",
+      "source_job": "inner_R_direct_disjoint_estimate_dev2",
+      "config": {
+        "id": "R_direct_disjoint_estimate",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 200
+    },
+    {
+      "fold": "dev2",
+      "line": "role_adaptation",
+      "role": "R_direct_disjoint_estimate_pc",
+      "source_job": "inner_R_direct_disjoint_estimate_pc_dev2",
+      "config": {
+        "id": "R_direct_disjoint_estimate_pc",
+        "method": "role_adaptation",
+        "line": "role_adaptation",
+        "origin": "direct",
+        "mechanism": "disjoint_estimate_pc",
+        "max_steps": 400,
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200,
+          400
+        ],
+        "representation_seed": 20261002
+      },
+      "steps": 100
+    }
+  ],
+  "source_hashes": {
+    "common.py": "5bfcba16fafb4f28e333af8dce4cf4dc6a6af94d91d26637092362248d932d67",
+    "router.py": "1cb1381a59e2008c8ae513d2e38d325ac5940ae77bd81db1fb9c881e78fb6bbb",
+    "worker.py": "503004ee6cd7e55faaaa4fdeb93db41ffe628cf3235c5eef1c4a03ddfad04e88",
+    "whole_model.py": "366075cdfa2a641cb157b737dd0c8f11e0f6639f6107c04d285b2d723ed6c038",
+    "role_model.py": "aa8d20fe541611b14b4064c21df9ed1b720b90fc0f2b2c23e16d58ec23942c90",
+    "honest_model.py": "5c9da86b7b5473b01fa4d6b1060c6ca15e317676967b789ecc8dd59d39f2fd3e"
+  },
+  "graph_and_epoch_frozen_before_outer": true,
+  "outer_worker_labels_absent": true
+}
