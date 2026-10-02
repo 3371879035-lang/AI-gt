@@ -1,6 +1,6 @@
 """Record the complete causal teacher-world serving intervention, not a gain."""
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import json, hashlib
 import numpy as np
 from record_completed_reviews import record
@@ -52,8 +52,9 @@ def main():
         'Actual from-scratch initialization/activation/regularization graph control requires source, tests, bounded worker and cold-load review',
         'Prepare aggregate CPU-to-GPU handoff; no GPU launched or claimed gain'])
     put(ROOT/'RESEARCH_PLAN.json',plan)
-    p=ROOT/'SUPERVISOR.txt';lines=p.read_text('utf-8').splitlines();marker='2026-10-03 05:15最新B12覆盖：'
-    lines=[x for x in lines if not x.startswith(marker)]
+    p=ROOT/'SUPERVISOR.txt';lines=p.read_text('utf-8').splitlines()
+    marker=datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M')+'最新B12覆盖：'
+    lines=[x for x in lines if '最新B12覆盖：' not in x]
     lines.insert(1,marker+'84正式job全完成亲读审阅。B12独立冻结source22f7f1d621b295f31a2b85047b55162f8d8def13faae6e9b02828eb9ab72c13b：3个真实完整19 teacher-world各自exp重组再平均；共享798参数。不改变OOF单world训练、全量query标签禁用。Frozen相对W07 -0.00419609/+0.00334061；learned两fold选epoch0且逐位等frozen，内部MAE持续升而fit风险降，当前配方拒绝不扫seed/lr/step/penalty，无新候选。current-fit内条件信号诊断509路径绑定已核验：非线性median两fold均负，STOP；小样本低功效不能证明噪声下界。mechanism_depth_models在line_mechanism/independent_dataaware审计旧15个TD-S正式结果，完整TD的数据依赖初始化/parametric activation/PBLD/正则schedule若真正未覆盖才实现，不重做旧TD-S；仍审计实现，无正式freeze。compute_depth_audit在gpu_handoff只做迁移说明不启动GPU。两个代理工作中不重复唤醒；其他目录/进程保持独立。')
     p.write_text('\n'.join(lines)+'\n','utf-8')
     print(json.dumps(dict(reviewed_jobs=len(read(ROOT/'reviewed_jobs.json')),formal_teacher_world_jobs=4,learned_gain=0,new_candidate=False)))

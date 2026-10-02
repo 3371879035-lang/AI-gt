@@ -25,6 +25,7 @@ def main():
     assert review['status'] == 'STOP_NO_VALIDATED_NEW_STRUCTURAL_PROPOSAL'
     checked = verify_bindings(review)
     tests = read(d/'BOUNDARY_TEST_REPORT.json')
+    assert tests['status']=='PASS' and tests['run']==4 and tests['failures']==0 and tests['errors']==0
     assert not review['outer_labels_fit_or_memory_or_teacher_or_selection']
     assert review['only_current_selection_fit_targets_indexed']
     assert review['new_model_source'] is None and review['next_structural_proposal'] is None
