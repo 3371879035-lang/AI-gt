@@ -70,3 +70,5 @@ Warm-SAM最初三折全正，但另一次预先声明的训练顺序确认得到
 原作者资料：Dream [仓库](https://github.com/zhengkid/Dream-RSI)及[论文](https://arxiv.org/html/2609.14858v1)，[RRSI](https://github.com/google-research/rrsi)，[AIDE](https://github.com/WecoAI/aideml)，[OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve)。这里只核对/借鉴研究控制与架构，不曾启动默认的付费模型接口。
 
 交付后删除的自动监督仅为`2-22`。不接管其他监督，不延长到下一夜。
+
+实际收尾确认：源码与精简证据已发布；Codex app已确认删除自动监督`2-22`，没有操作其他监督。停止凭证见`AUTOMATION_CLOSEOUT.json`。
