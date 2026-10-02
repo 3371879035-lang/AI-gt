@@ -1,0 +1,44 @@
+{
+  "time": "2026-10-02T11:15:34.072151+00:00",
+  "batch": 40,
+  "jobs": 12,
+  "source_hash": "49c55d6513bc84ca070b5c97be649f77f193ee78e106b5eccdd75b7ba8897cc9",
+  "status": "tested frozen independent-encoder structural ensemble pilots; accuracy unknown",
+  "feedback_sha256": {
+    "REVIEW_39A.json": "406bbcb5b6cdb90f0169d3f8a4021e9cf747b44b00fcb93b42cfbc9c63c55cd9",
+    "REVIEW_39B.json": "cb232cdf21d869caecaa21c0ebe485341065e9ab10889518cc2d475737b7ceea"
+  },
+  "selected_policy": "stall_escape",
+  "rationale": "Batch39 learned actual input structures. MLP beats fully-open+.286094/+.146580 but W07-.376502/-.577204; Attention beats open+.307131/+.028724 but W07-.300741/-.390329. Single-model fit-query gaps remain1-2.5seconds. Gates alone are insufficient. Test variance/ensemble task cooperation together with separate learned structures, rather than rotate gate cost/temperature/seeds or infer all Attention failures.",
+  "mechanism": "Four independently initialized encoders with disjoint parameters, four distinct22-field gate-location vectors and four fixed current-fit Poisson(1) bootstrap multiplier columns. Each member receives actual official fit rows only. All21numerical fields plus one nominal-category group, no ungatedtrend or parentTime bypass. Deterministic gates feed the physical arithmetic-mean ensemble L1/current-fitTimeSTD risk, matching the serving path; independent stochastic gate draws feed weighted per-member physicalL1 auxiliary learning. Objective is ensemble-risk plus.5mean member-risk plus.003mean expected active-field count. Each member is same256x2SiLU/16tanh or two-block32width Attention/16tanh body as39. No sharedweight/BatchEnsemble, labelmemory, PC reconstruction penalty, outputdelta extrapolation or frozen teacher.",
+  "controls": [
+    "E366 learned coupled MLP versus E367 fully-open coupled MLP: exact same initialized body parameters, same bootstrap draws, permutations and stochastic draws; gates/objective field-cost differ.",
+    "E366 versus E368 learned member-only MLP: same capacities/gates/bootstrap/draws, aggregate physical risk computed but has zero task gradient. Tests prove an excluded member is reached by ensemble loss but not its zero-weight bootstrap loss.",
+    "E369 learned coupled Attention versus E370 fully-open coupled Attention and E371 learned member-only Attention. Both backbones have explicit controls, independently selected by the same inner TimeMAE policy; selected durations may differ."
+  ],
+  "historical_difference": "Prior shared-body BatchEnsemble changes low-rank per-member factors of common dense matrices. Prior warm thirteen-expert experiments start at fit-local fixed W07 feature recipes/checkpoints and have no independently learned whole-field structures. This starts fromscratch and trains distinct input gates and body parameters under deterministic serving ensemble risk plus bootstrap auxiliary member risks. It is a measured-mechanism continuation, not a new name for an unchanged historical recipe.",
+  "attribution": "Reuses independently written hard-concrete field gate formula from39, inspired only by Louizos etal ICLR2018 paper/author repository. This ensemble supervision design is custom; no claim to reproduce a paper, full Dream-RSI/RRSI or arbitrary source self-writing.",
+  "primary_sources": [
+    "https://arxiv.org/abs/1712.01312",
+    "https://github.com/AMLab-Amsterdam/L0_regularization"
+  ],
+  "data_boundary": "Only current-fit official rows/Time targets build preprocessing, gate/body gradients, bootstrap columns and logmedian/std. Bootstrap is observation weighting, never generated data. Current-fit Iron labels do not affect Time. Query truths never reach fit/refit/bootstrap; inner selection truth chooses epoch0..220 only. Outer fixedepoch refit rebuilds every initializer/gate/body/statistic/bootstrap on its currentfit. ParentTime unused, Iron copied bitwise. No full-data teacher/OOF shift, test label reverse engineering, official rewards, external data/weights, RL or uploads.",
+  "diagnostics": "Actual per-member gate probabilities/zero/one counts, union/intersection, gate-location spread, fit member/ensemble MAE, member output spread and fit residual correlations; query and matched-parent differences. Fit correlation is not unseen complementarity, gate deletion is not causal discovery, bootstrap draws are not independent validation worlds. K0/K1/K3 not claimed: no predictive-coding inference in this batch.",
+  "tests": {
+    "passed": 8,
+    "failures": 0,
+    "source_sha256": "7c7697ee30853d89e0053f6ee16edcf91de667d51dab7f821d04becf1bc82691",
+    "tests_sha256": "f7ed36d246f8b447093f2e4e31190c81aacefaf110696c7fcf93adce432037f2",
+    "time": "2026-10-02T11:15:32.829117+00:00",
+    "engineering_only": true
+  },
+  "engineering_only": true,
+  "resource": "12 pilots6arms x2reused dev partitions, priority dispatch under existing verified2228daemon.1.8GB futurepeak plus actualRSS,1thread,>=5GBreserve/CPUheadroom. Twoepoch1377row/fourmember syntheticengineering fixture finite, measured peak~.495GB forAttention; not efficacy/full-budget memory upperbound. No foreignAI process/files modified.",
+  "stop_rule": "If clearly negative change actual structure/learning/origin, do not rotate unchanged ensemble count/auxweight/field-cost/temperature/seed. Both folds repeatedly observed; no independentworld/untouched-confirmation claim.",
+  "LOCAL_ONLY": true,
+  "reused_dev": true,
+  "no_untouched_confirm": true,
+  "official_scores_used": false,
+  "full_Dream_RSI_RRSI": false,
+  "source_designed_by_Codex": true
+}
