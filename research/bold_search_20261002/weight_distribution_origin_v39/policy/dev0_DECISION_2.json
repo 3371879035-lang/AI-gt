@@ -1,0 +1,71 @@
+{
+  "own_fold": "dev0",
+  "actual_source_jobs": [
+    "inner_N_continue_dev0",
+    "inner_N_field_expand_dev0",
+    "inner_N_hidden_block_dev0",
+    "inner_T_actual_T2_dev0",
+    "inner_T_magnitude_dual_dev0",
+    "inner_T_magnitude_time_dev0",
+    "inner_W_continue_function_mean_dev0",
+    "inner_W_continue_parameter_mean_dev0",
+    "inner_W_expand_function_mean_dev0",
+    "inner_W_expand_gaussian_integral_dev0",
+    "inner_W_expand_parameter_mean_dev0",
+    "inner_W_hidden_block_function_mean_dev0",
+    "inner_W_hidden_block_parameter_mean_dev0"
+  ],
+  "posterior": [
+    -0.0016646498994951223,
+    -0.001664649899494994,
+    0.0014126701025381782,
+    0.0013788542569353394,
+    0.0006025618007530947,
+    0.002264677701417485,
+    0.0003020733831442834,
+    -0.0015112548835921023,
+    -0.0015112548835921017,
+    -0.0016446565908227004
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_same_start_continuation_and_field_expansion_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "W_continue_gaussian_integral",
+        "method": "weight_distribution",
+        "kind": "continue",
+        "decoder": "gaussian_integral",
+        "max_steps": 16,
+        "line": "weight_distribution"
+      },
+      "expected": -0.0035612862872746384,
+      "uncertainty": 0.38641990123883874,
+      "ucb": 0.3828586149515641
+    },
+    {
+      "config": {
+        "id": "W_hidden_block_gaussian_integral",
+        "method": "weight_distribution",
+        "kind": "hidden_block",
+        "decoder": "gaussian_integral",
+        "max_steps": 16,
+        "line": "weight_distribution"
+      },
+      "expected": -0.004371394589059722,
+      "uncertainty": 0.38641990123883874,
+      "ucb": 0.382048506649779
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "W_continue_gaussian_integral"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}

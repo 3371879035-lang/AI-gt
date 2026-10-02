@@ -1,0 +1,83 @@
+{
+  "own_fold": "dev1",
+  "actual_source_jobs": [
+    "inner_N_continue_dev1",
+    "inner_N_field_expand_dev1",
+    "inner_N_hidden_block_dev1",
+    "inner_T_actual_T2_dev1",
+    "inner_T_magnitude_dual_dev1",
+    "inner_T_magnitude_time_dev1",
+    "inner_W_continue_function_mean_dev1",
+    "inner_W_continue_parameter_mean_dev1",
+    "inner_W_expand_function_mean_dev1",
+    "inner_W_expand_parameter_mean_dev1",
+    "inner_W_hidden_block_function_mean_dev1",
+    "inner_W_hidden_block_parameter_mean_dev1"
+  ],
+  "posterior": [
+    -0.0013444416037202193,
+    -0.001344441603720146,
+    0.00018369038933831812,
+    0.0010639980543948476,
+    0.00024717071294132816,
+    0.0026114318246575393,
+    -0.0036138145882229668,
+    -0.0004531460601045603,
+    -0.00045829438145515537,
+    0.0
+  ],
+  "reward_reference": "actual strongest own-inner historical magnitude/T2 control",
+  "initial_same_start_continuation_and_field_expansion_protected": true,
+  "finite_grammar_exhaustion_not_learned_stop": true,
+  "ranking": [
+    {
+      "config": {
+        "id": "W_expand_gaussian_integral",
+        "method": "weight_distribution",
+        "kind": "expand",
+        "decoder": "gaussian_integral",
+        "max_steps": 16,
+        "line": "weight_distribution"
+      },
+      "expected": -0.0016248851530455176,
+      "uncertainty": 1.025242046150055,
+      "ucb": 1.0236171609970095
+    },
+    {
+      "config": {
+        "id": "W_hidden_block_gaussian_integral",
+        "method": "weight_distribution",
+        "kind": "hidden_block",
+        "decoder": "gaussian_integral",
+        "max_steps": 16,
+        "line": "weight_distribution"
+      },
+      "expected": -0.002441712494499037,
+      "uncertainty": 1.025242046150055,
+      "ucb": 1.022800333655556
+    },
+    {
+      "config": {
+        "id": "W_continue_gaussian_integral",
+        "method": "weight_distribution",
+        "kind": "continue",
+        "decoder": "gaussian_integral",
+        "max_steps": 16,
+        "line": "weight_distribution"
+      },
+      "expected": -0.002505192818102047,
+      "uncertainty": 1.025242046150055,
+      "ucb": 1.022736853331953
+    }
+  ],
+  "program": {
+    "branch_order": [
+      "W_expand_gaussian_integral"
+    ],
+    "batch_width": 1,
+    "stop_after_feedback_wave": 3,
+    "protected_budget_one_unseen_branch_per_line": true
+  },
+  "outer_reward_used": false,
+  "noise_floor_calibrated": false
+}
