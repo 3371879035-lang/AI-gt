@@ -36,7 +36,8 @@ AGG.update({'AUDIT_LAUNCH.json','CORRECTION_JACOBIAN_RISK_PROPOSAL.json','CORREC
 AGG.update({'CHECKPOINT_2100_V44_REVIEW.json',
             'TRAINING_BUDGET_DIAGNOSTIC_2100.json',
             'RSI_ORCHESTRATION_CORRECTION_PROPOSAL.json',
-            'DELIVERY_2200_MANIFEST.json'})
+            'DELIVERY_2200_MANIFEST.json', 'DELIVERY_2200_FINAL.json',
+            'AUTOMATION_CLOSEOUT.json'})
 
 
 def git(*args,env=None,body=None):
