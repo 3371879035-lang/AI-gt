@@ -1,3 +1,5 @@
+Verified at2026-10-02T13:50:16Z: both E397 exact-teacher-aligned committee pilots are RUNNING, dev0PID43220/dev1PID19244; creationtime/exe/exactfrozenworker command verified. No new scores yet. Scientificresults remain unknown. This supersedes earlier queued/prepared notes below. Existing daemon only;22point prevents starts but these already-active tasks may finish.
+
 Batch45 dispatched 2026-10-02T13:47:36.852063+00:00: two tested/frozen E397 pilots queued on the existing owned daemon after source publication 8625be7b96e878e50a45e52204a0b8874375b721. No predictive results yet. Actual starts are resource-dependent; do not call queue running. No newstarts after22.
 
 Latest batch45: two E397 exact-teacher-aligned committee pilots are tested and frozen, pending source publication/dispatch. E396 parent branch completed2/2: conditional gates chooseepoch0, exactW07; not a new candidate. Newteacher/meta-fit/serving graph retains exact teacher functions, with separate global control and prospective code ancestry. Same reused dev0/dev1; effects unknown. Deadline22 prevents newstarts; actual queue/process states in snapshot. Full Dream/RRSI is still not integrated.
