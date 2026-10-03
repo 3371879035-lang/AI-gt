@@ -1,0 +1,272 @@
+{
+  "event_id": "MODEL_P10_complete_family",
+  "family": "MODEL_DREAM_PARALLEL_THIRD_COLD_IRON_BERNSTEIN_SHAPE",
+  "problem_id": "P2",
+  "expected_folds": [
+    "dev0",
+    "dev1"
+  ],
+  "completed_folds": [
+    "dev0",
+    "dev1"
+  ],
+  "complete_family": true,
+  "evidence_valid": true,
+  "metric_scope": "local_outer_matched_parent",
+  "training_matches_serving": true,
+  "decision": "reject_recipe",
+  "diagnosis": "Both cold Iron graphs learn from ~98t to24-25t fit error, but remain roughly5t worse than matched W07 on outer folds; monotone treatment also loses signed control on both. Signed trajectory stays positive, so reachability constraint is inactive and no isolated causal conclusion about monotonicity is warranted. Near-budget minimum is not convergence/noise-floor proof. Stop fixed graph without degree/channel/lr/seed/epoch rescue.",
+  "mean_delta_vs_exact_control": -0.019260922699835703,
+  "mean_delta_vs_matched_parent": -0.5112716224870653,
+  "rejected_module_sha256": "50494d74f82ad8af930ca9cb015f6a0be70ec303cc81528f6dd6a28a52b6c6b7",
+  "rejected_configs": [
+    {
+      "channels": 24,
+      "degree": 8,
+      "max_epochs": 180,
+      "patience": 25,
+      "batch_size": 128,
+      "lr": 0.001,
+      "weight_decay": 0.001,
+      "arm": "signed"
+    },
+    {
+      "channels": 24,
+      "degree": 8,
+      "max_epochs": 180,
+      "patience": 25,
+      "batch_size": 128,
+      "lr": 0.001,
+      "weight_decay": 0.001,
+      "arm": "monotone"
+    }
+  ],
+  "recipe_hash": "ee114c0247240d2cfd6671d21df4c234575e0129bd2249546e15d994e332b39e",
+  "rows": [
+    {
+      "fold": "dev0",
+      "control_delta_vs_W07": -0.4988903716030535,
+      "treatment_delta_vs_W07": -0.5177390935995305,
+      "treatment_delta_vs_control": -0.018848721996477025,
+      "control": {
+        "selected_epoch": 167,
+        "selection_epochs": 180,
+        "initial_fit_t": 98.79563229272726,
+        "last_fit_t": 23.79719196814453,
+        "selected_inner_t": 26.913340309110335,
+        "last_inner_t": 27.10231551765597,
+        "refit_last_fit_t": 23.96715034045836,
+        "outer_mae_t": 25.693100661922273,
+        "parent_outer_mae_t": 20.316170972605804,
+        "fresh_cold_bitwise": true,
+        "selection_diagnostics": {
+          "fit_rows": 1100,
+          "cold_full_Iron": true,
+          "parent_Iron_used": false,
+          "Time_exact_parent": true,
+          "selection_metric": "Iron MAE tonnes",
+          "fit_X_initial_channel_normalizer_frozen": true,
+          "min_increment": 0.2061561942100525,
+          "negative_increment_count": 0,
+          "per_ridge_monotonicity_is_not_global_feature_law": true,
+          "outer_labels_in_fit": false,
+          "target_units": {
+            "Iron": "t",
+            "Time": "min"
+          }
+        },
+        "refit_diagnostics": {
+          "fit_rows": 1376,
+          "cold_full_Iron": true,
+          "parent_Iron_used": false,
+          "Time_exact_parent": true,
+          "selection_metric": "Iron MAE tonnes",
+          "fit_X_initial_channel_normalizer_frozen": true,
+          "min_increment": 0.14358794689178467,
+          "negative_increment_count": 0,
+          "per_ridge_monotonicity_is_not_global_feature_law": true,
+          "outer_labels_in_fit": false,
+          "target_units": {
+            "Iron": "t",
+            "Time": "min"
+          }
+        }
+      },
+      "treatment": {
+        "selected_epoch": 179,
+        "selection_epochs": 180,
+        "initial_fit_t": 98.79563229272726,
+        "last_fit_t": 24.088771361605115,
+        "selected_inner_t": 26.97680735735111,
+        "last_inner_t": 27.533678042933367,
+        "refit_last_fit_t": 24.135071445526833,
+        "outer_mae_t": 25.89624800385806,
+        "parent_outer_mae_t": 20.316170972605804,
+        "fresh_cold_bitwise": true,
+        "selection_diagnostics": {
+          "fit_rows": 1100,
+          "cold_full_Iron": true,
+          "parent_Iron_used": false,
+          "Time_exact_parent": true,
+          "selection_metric": "Iron MAE tonnes",
+          "fit_X_initial_channel_normalizer_frozen": true,
+          "min_increment": 0.4570574462413788,
+          "negative_increment_count": 0,
+          "per_ridge_monotonicity_is_not_global_feature_law": true,
+          "outer_labels_in_fit": false,
+          "target_units": {
+            "Iron": "t",
+            "Time": "min"
+          }
+        },
+        "refit_diagnostics": {
+          "fit_rows": 1376,
+          "cold_full_Iron": true,
+          "parent_Iron_used": false,
+          "Time_exact_parent": true,
+          "selection_metric": "Iron MAE tonnes",
+          "fit_X_initial_channel_normalizer_frozen": true,
+          "min_increment": 0.43042320013046265,
+          "negative_increment_count": 0,
+          "per_ridge_monotonicity_is_not_global_feature_law": true,
+          "outer_labels_in_fit": false,
+          "target_units": {
+            "Iron": "t",
+            "Time": "min"
+          }
+        }
+      }
+    },
+    {
+      "fold": "dev1",
+      "control_delta_vs_W07": -0.4851310279714056,
+      "treatment_delta_vs_W07": -0.5048041513746,
+      "treatment_delta_vs_control": -0.01967312340319438,
+      "control": {
+        "selected_epoch": 171,
+        "selection_epochs": 180,
+        "initial_fit_t": 98.0111815710753,
+        "last_fit_t": 24.517656036202883,
+        "selected_inner_t": 26.540310472436875,
+        "last_inner_t": 26.917842494374153,
+        "refit_last_fit_t": 24.638855157293932,
+        "outer_mae_t": 25.293752281462904,
+        "parent_outer_mae_t": 20.08632081275903,
+        "fresh_cold_bitwise": true,
+        "selection_diagnostics": {
+          "fit_rows": 1101,
+          "cold_full_Iron": true,
+          "parent_Iron_used": false,
+          "Time_exact_parent": true,
+          "selection_metric": "Iron MAE tonnes",
+          "fit_X_initial_channel_normalizer_frozen": true,
+          "min_increment": 0.16408562660217285,
+          "negative_increment_count": 0,
+          "per_ridge_monotonicity_is_not_global_feature_law": true,
+          "outer_labels_in_fit": false,
+          "target_units": {
+            "Iron": "t",
+            "Time": "min"
+          }
+        },
+        "refit_diagnostics": {
+          "fit_rows": 1377,
+          "cold_full_Iron": true,
+          "parent_Iron_used": false,
+          "Time_exact_parent": true,
+          "selection_metric": "Iron MAE tonnes",
+          "fit_X_initial_channel_normalizer_frozen": true,
+          "min_increment": 0.2237275242805481,
+          "negative_increment_count": 0,
+          "per_ridge_monotonicity_is_not_global_feature_law": true,
+          "outer_labels_in_fit": false,
+          "target_units": {
+            "Iron": "t",
+            "Time": "min"
+          }
+        }
+      },
+      "treatment": {
+        "selected_epoch": 171,
+        "selection_epochs": 180,
+        "initial_fit_t": 98.0111815710753,
+        "last_fit_t": 24.545269993581826,
+        "selected_inner_t": 26.60520531413468,
+        "last_inner_t": 26.745169220490826,
+        "refit_last_fit_t": 24.777458600467504,
+        "outer_mae_t": 25.50492500798567,
+        "parent_outer_mae_t": 20.08632081275903,
+        "fresh_cold_bitwise": true,
+        "selection_diagnostics": {
+          "fit_rows": 1101,
+          "cold_full_Iron": true,
+          "parent_Iron_used": false,
+          "Time_exact_parent": true,
+          "selection_metric": "Iron MAE tonnes",
+          "fit_X_initial_channel_normalizer_frozen": true,
+          "min_increment": 0.4402097761631012,
+          "negative_increment_count": 0,
+          "per_ridge_monotonicity_is_not_global_feature_law": true,
+          "outer_labels_in_fit": false,
+          "target_units": {
+            "Iron": "t",
+            "Time": "min"
+          }
+        },
+        "refit_diagnostics": {
+          "fit_rows": 1377,
+          "cold_full_Iron": true,
+          "parent_Iron_used": false,
+          "Time_exact_parent": true,
+          "selection_metric": "Iron MAE tonnes",
+          "fit_X_initial_channel_normalizer_frozen": true,
+          "min_increment": 0.4709327518939972,
+          "negative_increment_count": 0,
+          "per_ridge_monotonicity_is_not_global_feature_law": true,
+          "outer_labels_in_fit": false,
+          "target_units": {
+            "Iron": "t",
+            "Time": "min"
+          }
+        }
+      }
+    }
+  ],
+  "result_bindings": [
+    {
+      "job": "DREAM_P10_Signed_dev0",
+      "result_sha256": "28b0a161109f3ca9d7d38a00143bb08f184f4454bab7ff903fde375d62f98771",
+      "curve_sha256": "1619499d32a244bc5541ec58c1533ec331a26182139689f69979fec225343a7d",
+      "cold_sha256": "a3fbbf251f2ed3bb914a2ae70d44d7c03d159f532a8445f5458901b8f035201d",
+      "source_hash": "3ab0e21aa3dcd508dc3b443c3b87c1c21dd94a34a5af1e7a40487877052f7128"
+    },
+    {
+      "job": "DREAM_P10_Monotone_dev0",
+      "result_sha256": "fde23e7a2663577198429c602b6b807ca973d7fe13a921283cb0110d4022dd37",
+      "curve_sha256": "144a96f2ddfaaaa8c6d35cee8bb7e2b24b8ba1f6b841756546133eb92fc35769",
+      "cold_sha256": "aa3f0a7d4e37fbdb9438c70aca27b86e59a30bcd2842e8d070d1fe9b7573a924",
+      "source_hash": "3ab0e21aa3dcd508dc3b443c3b87c1c21dd94a34a5af1e7a40487877052f7128"
+    },
+    {
+      "job": "DREAM_P10_Signed_dev1",
+      "result_sha256": "42b3011d5d02e9af88926417083c1d4391811fb11a9aaec5ef9e75fdf98eea70",
+      "curve_sha256": "38ca023dfcf069cbdc18b68334f9e786c30c39599ead9a2b37827302c24ea094",
+      "cold_sha256": "084aee4d24be0751084d433afe369a6c46fd7f062ea4b06a4cff629ffb7dfd28",
+      "source_hash": "3ab0e21aa3dcd508dc3b443c3b87c1c21dd94a34a5af1e7a40487877052f7128"
+    },
+    {
+      "job": "DREAM_P10_Monotone_dev1",
+      "result_sha256": "cb675e7464741b5dbaf132e461afa44a6e0cb0fc8d7742ae93963786b3b95acf",
+      "curve_sha256": "6b2f74bc21a916792528c1368cad6cf24c90d53d1f5ee060f8cc0e23c1480bab",
+      "cold_sha256": "f7bb144e3e596aab4128e9d4fdfdb88d6d1bcc53aa880a7f24648b7f2bc2d350",
+      "source_hash": "3ab0e21aa3dcd508dc3b443c3b87c1c21dd94a34a5af1e7a40487877052f7128"
+    }
+  ],
+  "local_only": true,
+  "official_feedback_used": false,
+  "all_development_reused": true,
+  "dev0_engineering_replay_not_independent": true,
+  "candidate": false,
+  "root_read_full_source_results_all_selection_refit_curves": true,
+  "time": "2026-10-03T09:09:07.958953+00:00"
+}

@@ -1,0 +1,35 @@
+"""Read-only process/artifact monitor for model-selected actual engineering."""
+from pathlib import Path
+import sys,os,json,hashlib
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from runner import read,put,sha,now
+import psutil
+CASES={
+ 'input_deformation':('model_dream/open_frontier_A/actual_engineering/COMPACT.json','reviews/INPUT_DEFORMATION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'input_deformation_recovery':('model_dream/open_frontier_A/reporting_repair/COMPACT.json','reviews/INPUT_DEFORMATION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'physical_curvature':('model_dream/open_frontier_C/actual_engineering/COMPACT.json','reviews/PHYSICAL_CURVATURE_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'hodge_potential':('model_dream/open_frontier_B/actual_engineering/COMPACT/PAIRED.json','reviews/HODGE_POTENTIAL_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'local_rfm':('model_dream/open_source_rfm/actual_engineering/COMPACT.json','reviews/LOCAL_RFM_ROOT_ENGINEERING_RESULT_REVIEW.json')}
+def identity(record):
+    if not record.get('pid'):return False
+    try:
+        q=psutil.Process(record['pid'])
+        return abs(q.create_time()-record['create_time'])<1e-5 and os.path.normcase(q.exe())==os.path.normcase(record['exe']) and q.cmdline()==record['cmdline']
+    except (psutil.NoSuchProcess,psutil.AccessDenied):return False
+def snapshot():
+    rows={}
+    for name,(compact,review) in CASES.items():
+        r=read(ROOT/'runtime'/(name+'_ACTUAL_PROCESS.json'),{});alive=identity(r);c=read(ROOT/compact,{})
+        valid=bool(c) and c.get('status') not in ('INCOMPLETE','FAIL_CLOSED_NO_OUTER_SCORE','FAIL_CLOSED_NO_RETRY')
+        children=[]
+        if alive:
+            for q in psutil.Process(r['pid']).children(recursive=True):
+                try:children.append(dict(pid=q.pid,create_time=q.create_time(),exe=q.exe(),cmdline=q.cmdline(),rss_gib=q.memory_info().rss/2**30))
+                except (psutil.NoSuchProcess,psutil.AccessDenied):pass
+        status='RUNNING' if alive else ('ROOT_REVIEWED' if valid and (ROOT/review).exists() else ('COMPLETED_PENDING_ROOT_REVIEW' if valid else ('EXITED_REQUIRES_DIAGNOSIS' if r.get('pid') else r.get('status','NOT_STARTED'))))
+        if name=='input_deformation' and (ROOT/'model_dream/open_frontier_A/reporting_repair/COMPACT.json').exists():status='OLD_REPORTING_FAILURE_PRESERVED_RECOVERY_SEPARATE'
+        rows[name]=dict(status=status,verified_launcher_alive=alive,launcher=r,children=children,compact_path=compact,compact_status=c.get('status'),compact_sha256=sha(ROOT/compact) if c else None,root_review=review if (ROOT/review).exists() else None,outer_scored=False)
+    v=dict(time=now(),formal_jobs=read(ROOT/'SNAPSHOT.json',{}).get('counts'),actual_engineering=rows,all_machine_used_cores=psutil.cpu_percent(interval=.5)/100*psutil.cpu_count(),available_gib=psutil.virtual_memory().available/2**30,logical_cores=psutil.cpu_count(),allowed_total_core_cap=20,memory_reserve_gib=5,foreign_processes_untouched=True,new_official_gain=False,new_candidate_packages=0)
+    put(ROOT/'runtime/OPEN_FRONTIERS_SNAPSHOT.json',v);return v
+if __name__=='__main__':
+    v=snapshot();print(json.dumps(dict(time=v['time'],used_cores=v['all_machine_used_cores'],available_gib=v['available_gib'],actual={k:dict(status=x['status'],children=len(x['children'])) for k,x in v['actual_engineering'].items()}),ensure_ascii=False))

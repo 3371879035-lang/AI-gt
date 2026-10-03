@@ -1,0 +1,59 @@
+{
+  "family": "MODEL_DREAM_OPEN_C_PHYSICAL_TIME_CURVATURE",
+  "module": "physical_curvature.py",
+  "control": "risk_only",
+  "treatment": "curvature",
+  "seed": 2026100301,
+  "config_common": {
+    "width": 32,
+    "curvature_weight": 0.001,
+    "max_epochs": 180,
+    "patience": 25,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.001
+  },
+  "target_units": {
+    "Iron": "t",
+    "Time": "min"
+  },
+  "input": "official22 feature schema, all21 numeric and nominalspout",
+  "risk": "physical Time MAE / fit mean Time",
+  "regularizer": ".001 * mean(||H(Time/fitmean) v||²)/21; v independent seeded Rademacher; fit-X rows only",
+  "initialization": "Identical seeded graph; zero head gives same positive fit-median physicalTime; own-fit preprocessing rebuilt independently on selection and refit.",
+  "selection": "minimum internal physical Time MAE, earliest improvement >1e-10, patience25; epoch0 eligible; selected fixed epochs for own refit",
+  "parent": "Iron exact legal samefold W07; parentTime entirely unused",
+  "training_matches_serving": false,
+  "serving": "deterministic full scalar Time function, no penalty/stochastic probes",
+  "label_boundary": "selective_targets only current train_idx, outer y NaN; no query-target access or external weights/data",
+  "budget": {
+    "actual_dev0_paired": {
+      "original_worker_calls": 2,
+      "fits": 4,
+      "max_epochs": 720
+    },
+    "prospective_two_fold_paired": {
+      "jobs": 4,
+      "fits": 8,
+      "max_epochs": 1440
+    },
+    "actual_execution_requires_root_helper_gate": true
+  },
+  "resources": {
+    "preimport_ram_gib": 5.9,
+    "runtime_ram_gib": 5,
+    "native_threads": 1,
+    "total_worker_cap": 20,
+    "resource_abort_is_not_scientific_failure": true
+  },
+  "actual_helper": "actual_engineering/run.py",
+  "history": "HISTORY_BINDINGS.json",
+  "source_files": {
+    "physical_curvature.py": "f99e41f58f2da80a53924ea28bf2261dc0074c0c25b04c5cbfdd6fcae2e82182",
+    "test_synthetic.py": "e68b9bcba7eb59207793af593dcb23096342a1fee560b5d353f392527be3ea46",
+    "MODEL_DECISION.json": "18d55a25a78d368f76ace770eba4523393966ff54ba0d7a05f19c5c20ac1674b",
+    "HISTORY_BINDINGS.json": "ae8864a9f2d0e264204a107b60f89cb8aab370761648ca9a8dda046cce545cac",
+    "SYNTHETIC_CONTRACT_RESULTS.json": "c53d2da8baacda88207430312ed24b190dc47ae213d7985f8158cc721608be95"
+  },
+  "state": "NOT_ACTUALLY_FITTED"
+}

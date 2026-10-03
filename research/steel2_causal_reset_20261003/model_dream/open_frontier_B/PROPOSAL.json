@@ -1,0 +1,101 @@
+{
+  "status": "SOURCE_AND_ENGINEERING_HELPER_READY_AWAIT_ROOT_GATE",
+  "hypothesis": "A reciprocal pair field can still contain large cycle components inconsistent with one scalar response. Projecting to a scalar potential may remove anchor-dependent nuisance before response aggregation, while preserving linear gradients and cold fullfunction origin.",
+  "architecture": "Complete uniform anchor graph. H_ab=h(a,b), u_a=mean_b H_ab then zero gauge. Project H to u_a-u_b. Query potential u_q=mean_a(h(q,a)+u_a); transported supports y_a+u_q-u_a. Exact closed-form complete-graph least-squares projection; no querygraph/population labels.",
+  "control": "Raw reciprocal h(q,a) with same paramgraph/inputpairs/init/optimizer/permutations/currentfitanchors; identical served median and pure physical MAE. Projection changes learned function class, not coefficient penalty strength.",
+  "config": {
+    "width": 32,
+    "max_epochs": 120,
+    "patience": 25,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "anchors": 64,
+    "component_scale": 0.25,
+    "linear_ridge": 0.01
+  },
+  "arms": [
+    "raw",
+    "potential"
+  ],
+  "origin": "cold fit-linear physical Time + learned pair potential; no parent Time or previous weights; matching legal W07 Iron copied",
+  "initial_function": "Linear transport is already integrable. Same initialized graph; numerically equivalent cold predictions up to float32 reduction roundoff, not bitwise identity claimed.",
+  "fit_boundary": {
+    "anchors": "X-only ownfit farthest landmarks64",
+    "anchor_labels": "ownfit only; ownsupport masked",
+    "linear_scale_prep": "independently rebuilt currentfit in selection/ownrefit",
+    "query_context": "fixed ownfit anchors only; no otherqueryrows",
+    "query_labels": false
+  },
+  "protocol": {
+    "seed": 2026100301,
+    "folds": [
+      "dev0",
+      "dev1"
+    ],
+    "selection": "physical Time MAE 0..120, priorbest restore/patience25",
+    "refit": "ownfit rebuilding fromscratch for selected integral epochs",
+    "all_development_reused": true
+  },
+  "budget": {
+    "engineering": {
+      "jobs": 2,
+      "fits": 4,
+      "maximum_epochs": 480,
+      "fold": "dev0"
+    },
+    "formal": {
+      "jobs": 4,
+      "fits": 8,
+      "maximum_epochs": 960
+    },
+    "combined": {
+      "fits": 12,
+      "maximum_epochs": 1440,
+      "maximum_optimizer_steps_original_max1376fitrows": 31680
+    },
+    "sweep": false
+  },
+  "diagnostics": [
+    "raw cycle component discardedRMS",
+    "projection normal-equation residual",
+    "served triangle cycle closure in actualfit/querydomains",
+    "actualmask/CDF/densityfloor/positivityclamp",
+    "selection/refit physicalMAE and legal W07 inner separately",
+    "actualtarget-free served backwardFD",
+    "same/freshcoldbitwise",
+    "phaseCPU/RAM/time"
+  ],
+  "risks": [
+    "Cycles are descriptive; causal harm unproven",
+    "Potential projection restricts more than reciprocity; true needed context dependence may be lost",
+    "Anchor residual median offset depends fit distribution and noisy labels",
+    "Float32 algebra has rounding residual; mathematical exactprojection tolerance must be explicit",
+    "No untouched development or official benefit claimed"
+  ],
+  "decision_rule": "Stop fixed recipe if real internal paired treatment fails parent/control gate; formal exactpaired2fold only after root gate. No lr/seed/anchor/epoch/temperature rescue.",
+  "resources": {
+    "native_threads": 1,
+    "total_core_cap": 20,
+    "reserved_logical_cores": 2,
+    "preimport_GiB": 5.9,
+    "runtime_reserve_GiB": 5,
+    "parallel_pair_admission_GiB": 7.5,
+    "parallel_idle_cores": 4,
+    "single_idle_cores": 3,
+    "no_GPU": true
+  },
+  "synthetic": {
+    "model_algebra_checks": 31,
+    "numeric_checks": 4,
+    "scope": "small synthetic only; hardprojection algebra, dynamicmedian gradients, replay/isolation/mechanicalbounds"
+  },
+  "boundaries": {
+    "actual_fit": false,
+    "official_reward": false,
+    "external_data": false,
+    "pretrained": false,
+    "paid_API_RL": false
+  },
+  "engineering_helper": "actual_engineering/SOURCE/launch.py; SOURCE/REPORTS/COMPACT separated; root approved code/input hashes before modeldata import; originalworker selection\u2192ownrefit, tr targets only/outerNaN/no score"
+}

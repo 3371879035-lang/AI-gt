@@ -1,0 +1,74 @@
+{
+  "family": "MODEL_DREAM_FROZEN_PHYSICAL_INPUT_DEFORMATION",
+  "status": "SOURCE_ONLY_REQUIRES_ROOT_GATE",
+  "module": "main.py",
+  "requires_warm_experts": true,
+  "seed": 2026100301,
+  "engineering_fold": "dev0",
+  "arms": [
+    "tangent",
+    "nonlinear"
+  ],
+  "graph": "Time=clip(parentTime+F13(x+u(x))-F13(x),1e-6), versus parentTime+inputJacobian(F13,x) dot u(x). Iron unchanged.",
+  "representation": "Own-fit numerical median/std smooth preprocessing and nominal onehot ->64unit tanh ->zero-initialized bounded numerical displacement head. Nominal spout displacement0.",
+  "teacher_scope": "13 existing own-stage frozen exported physical Time members, mass .4276785714285714, not full19. Source/checkpoint/metadata hashes and exact own-stage fit indices checked. Parent fit OOF and teacher in-fit discrepancy remains declared.",
+  "origin": "Exact supplied parent at epoch0; no prelearning or approximate compression. Both tangent and nonlinear equal first order at zero.",
+  "config": {
+    "width": 64,
+    "max_epochs": 120,
+    "patience": 25,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "max_displacement": 0.25
+  },
+  "objective": "Physical finalTime absolute error / currentfit meanTime; shared AdamW .001weightdecay is optimizerregularization, no teacher-value or Jacobian anchors.",
+  "budget": {
+    "engineering_arms": 2,
+    "fits_per_arm": 2,
+    "total_fits": 4,
+    "max_epochs_per_fit": 120,
+    "total_epochs_max": 480,
+    "formal_authorized": false
+  },
+  "unknowns": [
+    "In-fit teacher input geometry may overfit residuals to OOF parent",
+    "Bounded numerical input graph may lack useful displacement directions",
+    "Finite curvature may add variance rather than useful structure",
+    "All dev folds reused; no fresh holdout",
+    "Only13 component changes, remaining parent components unchanged"
+  ],
+  "resources": {
+    "native_threads": 1,
+    "preimport_available_gib": 5.9,
+    "runtime_reserve_gib": 5,
+    "total_busy_core_cap": 20,
+    "maximum_arm_workers": 2
+  },
+  "input_bindings": {
+    "worker_template.py": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+    "data/dataset.npz": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+    "data/protocol.json": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+    "data/parents_w07/dev0/predictions.npz": "359dd541c0391db5c7c445bae4ca0ef0248e9d73e55cce2ea6db5324c7ad891e",
+    "data/parents_w07/dev0/metadata.json": "afb9961381bf4cd242349a34146af036590396fc15835583a988b36a54a47434",
+    "service_objective/teacher_adapter.py": "2b83341b84f5badb28b2e5523872ba4acc7c3df6173e8c1bc89ff5b0a1e2ee42",
+    "data/warm_experts/dev0/manifest.json": "fa8a76a6dbb07d3f7beaa4f3bb265b63b16da5a09a9ce31b402b2e8f9c96110b"
+  },
+  "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+  "actual_helper": "actual_engineering/run.py",
+  "approval_gate": "reviews/INPUT_DEFORMATION_SOURCE_ROOT_REVIEW.json",
+  "root_gate_fields": [
+    "status=ROOT_SOURCE_APPROVED_FOR_ONE_PAIRED_INTERNAL_ENGINEERING",
+    "engineering_helper_sha256",
+    "proposal_sha256",
+    "source_files including main.py,frozen_teacher.py,SYNTHETIC_REPORT.json"
+  ],
+  "stop_rule": "One fixed paired dev0engineering. Bothzero or no supported internal advantage means stop currentrecipe; no seed/epoch/width/bound/lr sweeps and no automatic formal dispatch.",
+  "real_training_started": false,
+  "generalization_benefit_established": false,
+  "official_scores_used": false,
+  "units": {
+    "Iron": "t",
+    "Time": "min"
+  }
+}

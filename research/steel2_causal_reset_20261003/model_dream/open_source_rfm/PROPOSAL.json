@@ -1,0 +1,73 @@
+{
+  "family": "MODEL_DREAM_LOCAL_SUPERVISED_PARTITION_RFM",
+  "status": "SOURCE_ONLY_ROOT_REVIEW_REQUIRED",
+  "module": "main.py",
+  "requires_warm_experts": false,
+  "arms": [
+    "pca_split",
+    "agop_split"
+  ],
+  "seed": 2026100301,
+  "fold": "dev0",
+  "config": {
+    "depth": 2,
+    "max_iterations": 3,
+    "ridge": 0.01
+  },
+  "graph": "Fit-only hard median-projection tree, supervised numerical AGOP split vs unsupervised PCA split. Each leaf independently learns physical normalized-Time KRR+full numeric AGOP. Parent Iron unchanged.",
+  "origin": "Supplied parent epoch0; cold Time leaf predictors after1..3; exact same leaf learner acrossarms.",
+  "objective": "Normalized physical leaf target KRR squaredrisk with ridge .01, positiveTime clamp1e-6; inner physicalMAEselection. Not exactLAD.",
+  "budget": {
+    "fits": 4,
+    "trajectory_iterations_max": 12,
+    "node_split_solves_per_treatment_fit_max": 3,
+    "leaf_solves_per_fit_max": 12,
+    "total_predictor_solves_max": 54,
+    "formal_authorized": false
+  },
+  "queries": "No query X/y in tree splits, bandwidth, target normalization, metric updates or support. Authorized inner labels only select one global0..3 iteration, ownrefit rebuilds tree/prep/support/metrics.",
+  "unknowns": [
+    "Cold Time origin previously weak",
+    "Hard local partitions reduce effective sample size",
+    "Supervised splits may overfit",
+    "Leaf kernel bias may remain",
+    "Discontinuous hard routing",
+    "Squared training risk differs from physicalMAE",
+    "Reuseddev0notnewholdout"
+  ],
+  "resources": {
+    "native_threads": 1,
+    "preimport_gib": 5.9,
+    "reserve_gib": 5,
+    "total_busy_core_cap": 20,
+    "max_arm_workers": 2,
+    "no_external_dependencies_installed": true
+  },
+  "input_bindings": {
+    "worker_template.py": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+    "data/dataset.npz": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+    "data/protocol.json": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+    "data/parents_w07/dev0/predictions.npz": "359dd541c0391db5c7c445bae4ca0ef0248e9d73e55cce2ea6db5324c7ad891e",
+    "data/parents_w07/dev0/metadata.json": "afb9961381bf4cd242349a34146af036590396fc15835583a988b36a54a47434",
+    "service_objective/teacher_adapter.py": "2b83341b84f5badb28b2e5523872ba4acc7c3df6173e8c1bc89ff5b0a1e2ee42"
+  },
+  "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+  "approval_gate": "reviews/LOCAL_RFM_SOURCE_ROOT_REVIEW.json",
+  "root_gate_fields": [
+    "status=ROOT_SOURCE_APPROVED_FOR_ONE_PAIRED_INTERNAL_ENGINEERING",
+    "engineering_helper_sha256",
+    "proposal_sha256",
+    "source_files including main.py,leaf_core.py,SYNTHETIC_REPORT.json"
+  ],
+  "stop_rule": "One fixed paired dev0engineering; no depth/leaf/ridge/bandwidth/iteration/seed rescue grid. Formal requires separate root review.",
+  "primary_source": "https://github.com/dmbeaglehole/xRFM",
+  "paper": "https://arxiv.org/abs/2508.10053",
+  "attribution": "Independent restricted local-tree implementation; reused ourold tested globalRFM primitives; not author fullxRFM reproduction.",
+  "global_AGOP_previously_covered": true,
+  "real_training_started": false,
+  "benefit_established": false,
+  "units": {
+    "Iron": "t",
+    "Time": "min"
+  }
+}
