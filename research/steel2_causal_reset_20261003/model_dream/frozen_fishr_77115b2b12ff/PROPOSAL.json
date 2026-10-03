@@ -1,0 +1,56 @@
+{
+  "status": "SOURCE_ONLY_UNKNOWN_BENEFIT",
+  "mechanism": "fit_spout_readout_gradient_variance_alignment",
+  "arms": [
+    "detached",
+    "aligned"
+  ],
+  "served_graph": "p_Time+d(X)*(p_Time-ownfit_median_Time)+ownfit_MAD*b(X); positive floor; Iron exactparent",
+  "architecture": "shared64x64SiLU twozeroheads float64",
+  "primary_loss": "clipped physical Time absolute error / ownfitmedianTime",
+  "auxiliary_statistic_loss": "sqrt((clippedTime-yTime)^2+1minute^2)/ownfitMADTime",
+  "gradient_statistic": "Exact130-dimensional gradient of two64weight+bias head parameters perfitrow; centered biased diagonal variance each observedspout; equalspout mean squared variance distance",
+  "statistic_normalizer": "max(initial_samefit_domain_variance_mean^2,1e-8), fixed once beforetraining",
+  "fixed_prior_variance_weight": 0.01,
+  "prior_smoothing_min": 1.0,
+  "calibrated_from_feedback": false,
+  "control": "compute identical penalty then detach, same graph/fullbatch/init/cap; primary risk rowweighted, statistic domains equallyweighted",
+  "source_origin": "originallegalmatched W07 OOFA parents; rebuild ownTR OOF",
+  "domain_boundary": "fitX spoutonly finite; atleast2 each>=16; rejectunsupportedpilot no query fitting",
+  "budget": {
+    "arms": 2,
+    "workerfits": 4,
+    "max_epochs_each": 128,
+    "fullbatch_updates_each_epoch": 1,
+    "max_total_updates": 512,
+    "selection_patience": 32,
+    "selection_min_improvement": 1e-10,
+    "seed": 2026100301,
+    "native_threads": 1,
+    "cpu_total_cap": 20,
+    "preimport_gib": 5.9,
+    "reserve_gib": 5
+  },
+  "selection": "best reuseddev0 inner physicalTimeMAE includes parentepoch0; best-relative32stale; 128trajectory cap not convergence",
+  "ownrefit": "samearm ownfit prep/statisticnormalizer reconstructed; genuine integer selectedepochs; selected0 initializes nolearnednet/no optimizer",
+  "diagnostics": [
+    "allprefix curves and sameclock contrast",
+    "variance penalty plus globalvariance/hiddenvariance to disclose collapse",
+    "groupfit MAE",
+    "parameter motion/gradientnorm/parentresponse/floor counts",
+    "save bothstages before diagnostics; selected+terminal ownfit same/freshcold"
+  ],
+  "outer_labels": "NaN selectiveTR decoder only; no outer accuracy",
+  "actual_execution": "DEFERRED_ROOT_GATE",
+  "benefit": "UNKNOWN",
+  "author_method": "Fishr-inspired regression adaptation, no EMA/BackPACK/oracle selection",
+  "limitations": [
+    "spout domains not independentworlds",
+    "unequal selectedclocks confound best difference",
+    "sameclock curves describe trajectories not directtheoryproof",
+    "fixed coefficient and smooth1min statistic are unvalidatedpriors",
+    "fullbatch optimizer differs from old interval minibatches; only newpair is causal comparison",
+    "reuseddev not newholdout",
+    "constant normalization may encourage shrinkage; no collapse guarantee"
+  ]
+}
