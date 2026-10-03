@@ -1,0 +1,114 @@
+{
+  "status": "SOURCE_ONLY_PENDING_ROOT_FULL_REVIEW",
+  "question": "Can leaf-conditioned estimator competition jointly allocate hard-tree partition credit and improve a cold physical Time predictor over uniform same-tree aggregation?",
+  "mechanism": "GRANDE-inspired non-oblivious axis-aligned hard trees with constant leaves; active leaf logits softmax across64estimators jointly learned with selector/threshold/leaf values.",
+  "control": "Same64trees/depth4/all params/init/rng/optimizer/physical risk; multiply leaf competition logits by0 before softmax => fixed uniform weights. Weight gradients/control motion exactly0; treatment has additional active function, explicitly not equal active capacity.",
+  "origin": "Fit-median/std normalized full Time; no parent Time or fit-label anchor memory. Split selectors and constant leaves random; each per-feature split threshold drawn at current-fit X quantile in[.1,.9]. Both arms have exact same initial function due zero leaf logits.",
+  "author_source": {
+    "repository": "https://github.com/s-marton/GRANDE",
+    "commit": "07f7278b30ab9ebbbdc544e5f9a91f1b5df7fecb",
+    "raw_source_url": "https://raw.githubusercontent.com/s-marton/GRANDE/07f7278b30ab9ebbbdc544e5f9a91f1b5df7fecb/GRANDE/GRANDE.py",
+    "source_sha256": "53f58a980b751aca88ef61615d9e4b1904525952afcbed2678396c877f998064",
+    "license_sha256": "c433b2b805878f09d67ab901d67ee26168779f39ec192dabc414b5ccfc7ab99a",
+    "read_mechanism_lines": [
+      165,
+      377
+    ],
+    "read_optimizer_lines": [
+      725,
+      840
+    ],
+    "mechanism": "hard one-hot softmax feature STE; hard softsign branch STE; selected leaf weight logits softmax across estimators; joint leaf/split/weight optimization",
+    "full_author_benchmark_reproduction": false,
+    "source_only_no_external_weights_or_data": true
+  },
+  "adaptations": [
+    "CPU bounded64/depth4 versus author tuning; fit-only numerical imputation/std and categorical onehot; fit-X quantile threshold initialization instead of author Gaussian split values; zero initial leaf weight logits for exact initial control; pure clipped physical Time MAE rather than author MSE; one fixed Adam recipe, no dropout/embeddings/bootstrap/data subset/SWA/scheduler; not full author reproduction."
+  ],
+  "causal_reason": "Many active mechanisms improve weak controls without beating W07. Discrete supervised region specialization with context-dependent competing trees changes the cold function class and training credit assignment, rather than another pair field or dense regularity constraint. Author graph supplies a runnable architectural hypothesis; unknown local benefit is acceptable.",
+  "known_risks": [
+    "Partition/leaf weight overfit or starvation; STE is biased and not hard-forward true derivative; competition may collapse to few estimators. Random full-function origin may remain weak; no promise of convergence or gain."
+  ],
+  "stopped_predecessor": "Hodge actual4fits471epochs: potential6.2320069958 versus raw6.2368707758 and W074.9899357689min; cycle1e-6min versus25.87min. Structural effect true but tiny gain; selected120budgetlast still descending, no convergence claim. Stop fixed pilot, no rescue.",
+  "finite_config": {
+    "trees": 64,
+    "depth": 4,
+    "max_epochs": 200,
+    "patience": 35,
+    "batch_size": 128,
+    "leaf_lr": 0.02,
+    "route_lr": 0.005,
+    "weight_lr": 0.005,
+    "seed": 2026100301,
+    "arms": [
+      "uniform",
+      "competition"
+    ]
+  },
+  "budget": {
+    "engineering": {
+      "folds": [
+        "dev0"
+      ],
+      "jobs": 2,
+      "fits": 4,
+      "epochs": 800,
+      "optimizer_steps_upper": 8800
+    },
+    "formal_separate_conditional": {
+      "folds": [
+        "dev0",
+        "dev1"
+      ],
+      "jobs": 4,
+      "fits": 8,
+      "epochs": 1600,
+      "optimizer_steps_upper": 17600
+    },
+    "combined": {
+      "fits": 12,
+      "epochs": 2400,
+      "optimizer_steps_upper": 26400
+    },
+    "no_sweeps_no_retries": true,
+    "formal_requires_separate_root_gate": true
+  },
+  "protocol": "Original worker.learning_calls selection -> own refit. Only tr targets selectively decoded; outer y NaN; no outer scoring. Query labels used only inner checkpoint metric; not gradients/preprocessing/threshold initialization. Refit rebuilds prep/thresholds/leaves from its own current-fit world.",
+  "resources": {
+    "native_threads_per_worker": 1,
+    "core_cap": 20,
+    "reserved_cores": 2,
+    "preimport_available_gib": 5.9,
+    "runtime_available_gib": 5.0,
+    "parallel_admission_available_gib": 7.5,
+    "single_idle_min": 3,
+    "parallel_idle_min": 4,
+    "start_idle_min": 3,
+    "owned_ROOT_or_HERE_STOP_failclosed": true
+  },
+  "actual_helper": {
+    "source_only": true,
+    "gate": "reviews/LEAF_COMPETITION_SOURCE_ROOT_REVIEW.json",
+    "required_status": "ROOT_SOURCE_APPROVED_FOR_ONE_PAIRED_INTERNAL_ENGINEERING",
+    "original_learning_calls": true,
+    "guards": [
+      "source/helper/input/gate hash before import and after stages",
+      "same/fresh bitwise cold; Iron exact; finite positive",
+      "all-domain hard one-leaf routes/weights and clamp/occupancy/entropy",
+      "actual FD only continuous leafvalues/leafweights; independent split surrogate VJP",
+      "fullselection/refitcurves and private routing local-only; phaseRAM/timing",
+      "exact same initial snapshot verified byfit reconstruction"
+    ]
+  },
+  "synthetic": {
+    "model_contracts": 33,
+    "numeric_contracts": 4,
+    "official_data_model_loaded": false
+  },
+  "history_sha256": "dd7ee7ea8ae10ca9bd2c597430317a0b14f3393fc6f830cbae22b25e819b58fd",
+  "source_sha256": "fda49ff5826ae34edf17c0573ee4f3f9853fab410e55dcaa52eb6d938f6206ae",
+  "all_development_reused": true,
+  "benefit_unknown": true,
+  "candidate": false,
+  "official_reward_used": false
+}

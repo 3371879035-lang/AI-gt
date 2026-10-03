@@ -1,0 +1,74 @@
+{
+  "family": "MODEL_DREAM_JOINT_TARGET_OOB_FOREST_CASCADE",
+  "status": "SOURCE_ONLY_ROOT_GATE_REQUIRED",
+  "module": "main.py",
+  "requires_warm_experts": false,
+  "arms": [
+    "zero_features",
+    "cascade"
+  ],
+  "seed": 2026100301,
+  "fold": "dev0",
+  "config": {
+    "max_layers": 3,
+    "trees_per_forest": 64,
+    "max_depth": 10,
+    "min_samples_leaf": 8,
+    "max_features": 0.8
+  },
+  "graph": "Raw fit-encoded fields + four prior RF/ET OOB Iron/Time predictions -> next RF/ET jointtarget layer. Query recursively uses alltrees predictions. Control pads zeros instead. Last Time output; parent Iron unchanged.",
+  "origin": "Cold fullTime after1..3 forestlayers, parent exactepoch0 comparison. No parentTime in forestfeatures/teacher.",
+  "supervised_objective": "Native absolute_error split criterion averaged normalized Iron/Time; native tree-prediction ensemble means, positiveTime clip. Global inner physicalTimeMAE chooses layer0..3. Not pure final-MAE tree-training equivalence.",
+  "budget": {
+    "fits": 4,
+    "layers_per_fit_max": 3,
+    "total_layers_max": 12,
+    "total_native_forests_max": 24,
+    "total_tree_fits_max": 1536,
+    "formal_authorized": false
+  },
+  "query_boundary": "Only tr decoded by originalselective reader, outerNaN. No querylabels or querypopulation in prep/forest/OOB/layer features. Worker selection followed ownfit rebuild to fixedchosenlayers.",
+  "oob_caveat": "Direct inbag exclusion per contributing tree only. Upstream representation/targetnormalization can carry indirect labels; not fullpipeline honestOOF. Query alltrees differs from trainOOB.",
+  "resources": {
+    "native_threads": 1,
+    "preimport_gib": 5.9,
+    "reserve_gib": 5,
+    "total_busy_core_cap": 20,
+    "max_arm_workers": 2,
+    "installed_sklearn_version_verified": "1.8.0"
+  },
+  "input_bindings": {
+    "worker_template.py": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+    "data/dataset.npz": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+    "data/protocol.json": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+    "data/parents_w07/dev0/predictions.npz": "359dd541c0391db5c7c445bae4ca0ef0248e9d73e55cce2ea6db5324c7ad891e",
+    "data/parents_w07/dev0/metadata.json": "afb9961381bf4cd242349a34146af036590396fc15835583a988b36a54a47434",
+    "service_objective/teacher_adapter.py": "2b83341b84f5badb28b2e5523872ba4acc7c3df6173e8c1bc89ff5b0a1e2ee42"
+  },
+  "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+  "approval_gate": "reviews/FOREST_CASCADE_SOURCE_ROOT_REVIEW.json",
+  "root_gate_fields": [
+    "status=ROOT_SOURCE_APPROVED_FOR_ONE_PAIRED_INTERNAL_ENGINEERING",
+    "engineering_helper_sha256",
+    "proposal_sha256",
+    "source_files including main.py,MODEL_DECISION.md,SYNTHETIC_REPORT.json"
+  ],
+  "unknowns": [
+    "JointIron objective can conflict with Time",
+    "Cascade indirectlabelpaths/OOBservingvariancegap",
+    "Nativeforestmean not global conditionalmedian",
+    "Cold function may remain belowparent",
+    "Few samples/deep representation can overfit",
+    "Developmentfold reused"
+  ],
+  "stop_rule": "One fixedpaired engineering; no seed/layer/trees/depth/minleaf/featurefraction grid. No formal without separate fullrootreview.",
+  "primary_paper": "https://arxiv.org/abs/1702.08835",
+  "primary_repository": "https://github.com/LAMDA-NJU/Deep-Forest",
+  "author_full_reproduction": false,
+  "real_training_started": false,
+  "benefit_established": false,
+  "units": {
+    "Iron": "t",
+    "Time": "min"
+  }
+}

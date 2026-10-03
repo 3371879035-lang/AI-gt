@@ -9,7 +9,9 @@ CASES={
  'input_deformation_recovery':('model_dream/open_frontier_A/reporting_repair/COMPACT.json','reviews/INPUT_DEFORMATION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
  'physical_curvature':('model_dream/open_frontier_C/actual_engineering/COMPACT.json','reviews/PHYSICAL_CURVATURE_ROOT_ENGINEERING_RESULT_REVIEW.json'),
  'hodge_potential':('model_dream/open_frontier_B/actual_engineering/COMPACT/PAIRED.json','reviews/HODGE_POTENTIAL_ROOT_ENGINEERING_RESULT_REVIEW.json'),
- 'local_rfm':('model_dream/open_source_rfm/actual_engineering/COMPACT.json','reviews/LOCAL_RFM_ROOT_ENGINEERING_RESULT_REVIEW.json')}
+ 'local_rfm':('model_dream/open_source_rfm/actual_engineering/COMPACT.json','reviews/LOCAL_RFM_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'forest_cascade':('model_dream/after_local_rfm_feedback/actual_engineering/COMPACT.json','reviews/FOREST_CASCADE_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'leaf_competition':('model_dream/after_hodge_feedback/actual_engineering/COMPACT/PAIRED.json','reviews/LEAF_COMPETITION_ROOT_ENGINEERING_RESULT_REVIEW.json')}
 def identity(record):
     if not record.get('pid'):return False
     try:
