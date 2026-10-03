@@ -1,0 +1,102 @@
+{
+  "family": "MODEL_DREAM_FUNCTION_TRAIN_CHANNEL_TRANSITIONS",
+  "status": "SOURCE_ONLY_ROOT_GATE_REQUIRED",
+  "module": "main.py",
+  "requires_warm_experts": false,
+  "benefit_established": false,
+  "actual_training_started": false,
+  "author_full_reproduction": false,
+  "scope": "one paired dev0 selection→ownrefit internal engineering",
+  "input_bindings": {
+    "worker_template.py": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+    "data/dataset.npz": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+    "data/protocol.json": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+    "data/parents_w07/dev0/predictions.npz": "359dd541c0391db5c7c445bae4ca0ef0248e9d73e55cce2ea6db5324c7ad891e",
+    "data/parents_w07/dev0/metadata.json": "afb9961381bf4cd242349a34146af036590396fc15835583a988b36a54a47434",
+    "service_objective/teacher_adapter.py": "2b83341b84f5badb28b2e5523872ba4acc7c3df6173e8c1bc89ff5b0a1e2ee42"
+  },
+  "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+  "approval_gate": "reviews/FUNCTION_TRAIN_SOURCE_ROOT_REVIEW.json",
+  "protocol": {
+    "status": "SOURCE_ONLY_PENDING_ROOT_GATE",
+    "arms": [
+      "diagonal",
+      "transitions"
+    ],
+    "fold": "dev0",
+    "seed": 2026100301,
+    "worker": "worker_template.learning_calls",
+    "config": {
+      "max_epochs": 400,
+      "patience": 80
+    },
+    "representation": {
+      "rank": 6,
+      "basis": 8,
+      "fields": 22,
+      "order": "raw numeric schema then nominal spout",
+      "init": "identical additive24IRLS fit-only origin; identical diagonal factors; offdiagonal/readoutzero",
+      "control": "Offdiagonal masked exactzero",
+      "loss": "deployed positive physicalTimeL1, normalized by fitTimeSD"
+    },
+    "epochs": {
+      "stage0": "additive origin eligible",
+      "stage1to400": "joint fullTime updates",
+      "ownrefit": "selected exact update count; rebuild origin/support/targetscale",
+      "parent_Time": "reported comparator only; not training feature or anchor"
+    },
+    "budgets": {
+      "engineering_fits": 4,
+      "engineering_optimizer_epochs_max": 1600,
+      "engineering_origin_solves": 100,
+      "engineering_origin_IRLS_solves": 96,
+      "engineering_origin_ridge_initializations": 4,
+      "seconds_per_fit_max": 1800,
+      "formal_authorized": false,
+      "future_formal_budget_if_separately_reviewed": {
+        "fits": 8,
+        "optimizer_epochs_max": 3200,
+        "origin_solves": 200,
+        "origin_IRLS_solves": 192,
+        "origin_ridge_initializations": 8
+      }
+    },
+    "selection": "natural inner physicalTimeMAE; strict improvement then80 stale",
+    "units": {
+      "Iron": "t",
+      "Time": "min"
+    },
+    "query_boundary": "outeryNaN; selective tr labels; no queryX support/pretrain/calibration/weights; prediction uses only frozen fit state",
+    "resources": {
+      "native_threads": 1,
+      "logical_cores": 22,
+      "core_cap": 20,
+      "reserved_cores": 2,
+      "preimport_gib": 5.9,
+      "runtime_reserve_gib": 5,
+      "parallel_admission": {
+        "idle_min": 4,
+        "ram_gib_min": 7.5
+      },
+      "perstart_idle_min": 3,
+      "max_arm_workers": 2
+    },
+    "evidence": [
+      "full origin+selection/refit curves",
+      "ownfit support and target statistics",
+      "initial state/origin match",
+      "active transition and blocked control",
+      "all-domain floors/supportclip/core saturation/matrix rowsums",
+      "selected/refit/finallearned same+fresh cold",
+      "targetfree served finite differences",
+      "source/input hashes before+after",
+      "sameclock compared separately selectedclocks",
+      "no candidate merely from control win"
+    ]
+  },
+  "primary_urls": [
+    "https://arxiv.org/abs/1801.00885",
+    "https://github.com/goroda/Compressed-Continuous-Computation/blob/master/pyexamples/c3py_regress_example.py"
+  ],
+  "history_summary": "Oldpair/tripleCP differs from allorder diagonal control; full adds cross-channel paths. VIME/cloud reconstruction negatives motivate directtarget supervision. No global category-novelty claim."
+}

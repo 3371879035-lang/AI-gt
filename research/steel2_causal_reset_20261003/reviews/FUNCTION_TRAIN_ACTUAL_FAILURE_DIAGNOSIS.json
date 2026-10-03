@@ -1,0 +1,118 @@
+{
+  "status": "ACTUAL_EXECUTION_RESOURCE_FAILURE_NO_RETRY_NO_SCIENTIFIC_FEEDBACK",
+  "generated_at": "2026-10-03T11:49:54.772205+00:00",
+  "read_only_diagnosis": true,
+  "new_fits": 0,
+  "restarts": 0,
+  "source_modified": false,
+  "failure_bytes_preserved": true,
+  "reporting_repair_prepared": false,
+  "root_new_gate_required": true,
+  "root_gate_reason": "Resource/admission change or evidence salvage execution requires new explicit root authorization; original one-shot START receipts must remain. Do not rerun helper or reduce 5GiB runtime reserve.",
+  "root_cause": {
+    "classification": "fresh_child_resource_admission_failure",
+    "exact_exception": "MemoryError: Preimport5.9GiB",
+    "source_location": "main.py:14",
+    "chain": [
+      "selected fresh cold child passed helper bind preimport then imported numpy/torch",
+      "main.py repeated RAM admission after imports observed available memory below 5.9GiB and raised before model load/predict",
+      "parent diagonal arm recorded child returncode 1 then raised ValueError Fresh cold at run.py:113",
+      "sequential launcher stopped after diagonal nonzero exit; transitions never started; launcher raised Incomplete/no retry at run.py:146"
+    ],
+    "measured_at_failing_check_gib": null,
+    "attribution_limit": "Exact failing free-memory value and external memory consumers were not recorded; no attribution to another process is established. Parent periodic min5.9793243408203125GiB does not measure the child failure instant.",
+    "not_reporting_only": true,
+    "not_gradient_or_mathematical_failure_evidence": true
+  },
+  "executed_scope": {
+    "launch_mode": "sequential",
+    "launcher_pid": 35972,
+    "diagonal_pid": 43868,
+    "diagonal_completed_fit_calls": 2,
+    "phases": {
+      "selection": {
+        "fit_rows": 1100,
+        "optimizer_epochs": 202,
+        "optimizer_steps": 1818,
+        "actual_origin_solves": 25,
+        "actual_origin_IRLS_solves": 24,
+        "actual_origin_ridge_initializations": 1,
+        "curve_rows": 203,
+        "selected_settings": {
+          "arm": "diagonal",
+          "max_epochs": 400,
+          "patience": 80,
+          "epochs": 122
+        },
+        "seconds": 22.512226100021508
+      },
+      "refit": {
+        "fit_rows": 1376,
+        "optimizer_epochs": 122,
+        "optimizer_steps": 1342,
+        "actual_origin_solves": 25,
+        "actual_origin_IRLS_solves": 24,
+        "actual_origin_ridge_initializations": 1,
+        "curve_rows": 123,
+        "selected_settings": {
+          "arm": "diagonal",
+          "max_epochs": 400,
+          "patience": 80,
+          "epochs": 122
+        },
+        "seconds": 14.395645200042054
+      }
+    },
+    "total_optimizer_epochs": 324,
+    "total_optimizer_steps": 3160,
+    "total_origin_solves": 50,
+    "total_origin_IRLS_solves": 48,
+    "total_origin_ridge_initializations": 2,
+    "transitions_started": false,
+    "transitions_fits": 0,
+    "fresh_child_fit_calls": 0,
+    "selected_model_saved": true,
+    "selected_same_process_load_and_iron_checks_passed_by_control_flow": true,
+    "selected_FD_and_domain_calls_returned_by_control_flow": true,
+    "selected_fresh_predict_executed": false,
+    "refit_and_learned_postfit_diagnostics_not_reached": true,
+    "complete_arm_report": false,
+    "complete_paired_report": false,
+    "outer_scored": false,
+    "outer_targets_decoded": false,
+    "native_threads": 1,
+    "runtime_reserve_gib": 5,
+    "scientific_negative_feedback": false,
+    "benefit_established": false,
+    "candidate": false
+  },
+  "gate_binding": {
+    "source_sha256": "37f846a4926eeea1477780419ec498df3c0a5531efd3ed596f5504ba55f143cf",
+    "helper_sha256": "84f868aeb950925c2bc22983cd0dc6e4cf792bd0b6397504804a286a7ffee55d",
+    "all_gated_source_hashes_match": true,
+    "source_AST_sha256": "9cc5847c5fb58b198c256070417fea06530f397bd553a4a1b4bdc5c52afc9e85",
+    "helper_AST_sha256": "a7b128b53cba07583b21d07e6ed9cec6a26ee03232cd3425ae1dda39db5d99f8",
+    "no_new_repair_AST_exists": true
+  },
+  "evidence_sha256": {
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/diagonal.log": "5d186f46c80a829a00cddc16380df9df89b7d7bda5d1d0fda17fa03b87e3cdae",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/diagonal_PROCESS.json": "bdb63f38109b672ceef861c30a0dfed0b6e552b7b2ff70c8a8c29e86e8b04a95",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/ERROR.json": "c323196991a08639e83c05bdfe8080d83a61dda03a4b90aa7fe3062b5b9742f0",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/LAUNCH_STARTED.json": "fb04e3fb40b58ff752f72ec81b3f4c608db5fa80354e99a9410f0567e14307a5",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/run.py": "84f868aeb950925c2bc22983cd0dc6e4cf792bd0b6397504804a286a7ffee55d",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/PRIVATE/diagonal/ERROR.json": "daf85aefb96abfa127228672a86e8991cefeaf3a4f24f8fe4828ac77da3e60d6",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/PRIVATE/diagonal/refit_CURVES.json": "99167e3c88de51fa28bd81a1d0257f769e46367c18289d1361744abde5be52ab",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/PRIVATE/diagonal/selected_COLD_INPUT.npz": "c0a2195207f77b2b1325bbca8f1b31b8ec76d3c44b0ce7023e3971e5fe85115b",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/PRIVATE/diagonal/selected_COLD_PROCESS.json": "6136c23c1e80afda9247615681aa264ebcfd2157a7510bd03f54274546f7357b",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/PRIVATE/diagonal/selected_EXPECTED.npy": "9a88b15564cc3f42294abdb7d32d9f04180c6e5d83e80c22e2d8794d22770bbf",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/PRIVATE/diagonal/selected_model.pt": "e09990c4e373bb6add9c7eb6c19481adcaaa98103bca30e2fd8a08f451a49aff",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/PRIVATE/diagonal/selection_CURVES.json": "8236c5b93a82a2e0f5597993f1fad669c4c3d12ef6d6fb48741554ac78cea08b",
+    "model_dream/after_corruption_diagnostic_feedback/actual_engineering/PRIVATE/diagonal/START.json": "52a924b35b92ef5008f7cb2cf1ef87eac7cf99a2c8da09ee478489d5f32dbfcb",
+    "runtime/function_train_ACTUAL_LOG.txt": "c3a107d28da216f505eae0704eb05110352bf97fc126241f1fbb1bcaf053961c",
+    "runtime/function_train_ACTUAL_PROCESS.json": "12f3ad2e1db252cb8be7c2edbdf53bc927ea0e9f2a786e54a3bc6ace89f10ab2",
+    "reviews/FUNCTION_TRAIN_SOURCE_ROOT_REVIEW.json": "6f1beede634b016b73f8b7f43b155c09dd99c04f7ced7fcf04fbdf6e5f57d1d3",
+    "model_dream/after_corruption_diagnostic_feedback/main.py": "37f846a4926eeea1477780419ec498df3c0a5531efd3ed596f5504ba55f143cf",
+    "worker_template.py": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51"
+  },
+  "recommendation": "Preserve partial fit evidence as incomplete LOCAL ONLY engineering. Root must choose a newly gated evidence-only cold-validation salvage or a new separately bounded attempt; neither is authorized by this diagnosis. Existing original source, START, ERROR and process receipts remain unchanged."
+}

@@ -1,0 +1,68 @@
+{
+  "state": "SOURCE_ONLY_PENDING_ROOT_GATE",
+  "chosen": "Restricted Bayesian partition posterior integration for physical Iron",
+  "question": "Does continued posterior averaging over axis-aligned partitions reduce Iron conditional-estimation instability relative to committing to the same burn-in partition?",
+  "mechanism": "32 additive constant-leaf trees; collapsed reversible grow/prune topology MH, Gaussian leaf Gibbs, inverse-Gamma noise Gibbs; finite sampled predictive-mixture median.",
+  "control": "Exact same40-sweep burn-in; then topology frozen while leaf/noise posterior sampling and mixture median continue.",
+  "observed_cross_target": {
+    "total_actual_epochs": 470,
+    "private_inner": {
+      "iron_mae_t": 26.971583348350794,
+      "time_mae_min": 7.041389734135425,
+      "wmape_sum": 0.1065532528918817,
+      "score": 94.67233735540592
+    },
+    "exchange_inner": {
+      "iron_mae_t": 26.716978285461902,
+      "time_mae_min": 7.013180318062807,
+      "wmape_sum": 0.10585100360230883,
+      "score": 94.70744981988456
+    },
+    "W07_inner": {
+      "iron_mae_t": 20.111599685713596,
+      "time_mae_min": 4.989935768899487,
+      "wmape_sum": 0.07738501793459766,
+      "score": 96.13074910327012
+    },
+    "exchange_active": true,
+    "conclusion": "Both cold targets weak despite active exchange; STOP that fixed recipe. Does not refute posterior partition uncertainty."
+  },
+  "why_not_relaunch": {
+    "hard_affine": "CART bootstrapped affine leaves, gradient STE routed fixed architecture; no posterior topology law.",
+    "ordered_trend": "Greedy serial native boosting after supervised ridge trend; no reversible posterior backfitting or posterior partition mixture.",
+    "honest_forest": "Independent disjoint supervised CART regions and LAD affine leaves; not additive backfit posterior.",
+    "CDF_forest": "Fit-label empirical leaf CDF memory mixture; predictive-median concept already covered, novelty is not median readout.",
+    "NGBoost": "Location/scale likelihood gradients on weak CART boosting covered; no novelty claim for Gaussian or likelihood.",
+    "A": "Not adaptive KAN knots/function transport/depth.",
+    "B": "Not CP or functional tensor-train transitions."
+  },
+  "primary_sources": [
+    {
+      "url": "https://github.com/balajiln/pgbart",
+      "authors": "Balaji Lakshminarayanan, Daniel M. Roy, Yee Whye Teh",
+      "use": "author open-source grow/prune tree sampler and Bayesian backfitting origin"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/balajiln/pgbart/master/src/treemcmc.py",
+      "use": "read reversible grow/prune likelihood/prior acceptance source"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v38/lakshminarayanan15.pdf",
+      "use": "posterior tree inference/mixing limitation; NOT claiming Particle Gibbs or their empirical performance"
+    }
+  ],
+  "limitations": [
+    "Gaussian training likelihood is not physical MAE/WMAPE; exact finite-mixture median serves physical decision loss but does not fix misspecified training likelihood.",
+    "Only160sweeps, grow/prune, depth4 and fixed ownfit15-cutpoint support. No mixing/stationarity/convergence certification; source-ready is not fitted.",
+    "Control freezes initial random posterior partition; it isolates continued topology integration, not superiority to all tree models.",
+    "Cold direct Iron may fail W07. Fixed32-tree budget can underfit; no rescue sweep authorized.",
+    "All dev reused. No untouched or official improvement claim."
+  ],
+  "deepseek_audit": [
+    "Holdout exposed during recipe/seed selection; later retrain does not erase exposure.",
+    "Shared deployment weights and query-query/transductive prep prohibited.",
+    "Surrogate fitted/predicted feature mismatch, identity crossover, oracle fold blend not valid numerical reward.",
+    "Different partitions/parents preclude ranking raw DeepSeek MAE againstW07."
+  ],
+  "history_sha256": "216d1bd17a89094350f9c4558c907b48ff08090dbcc197d07c519cbd0d3ac471"
+}

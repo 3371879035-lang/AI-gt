@@ -1,0 +1,94 @@
+{
+  "status": "ROOT_REVIEWED_COMPLETE_DEV0_INTERNAL_PAIR",
+  "event_id": "MODEL_BAYESIAN_PARTITION_INTERNAL_PAIR",
+  "family": "MODEL_DREAM_IRON_BAYESIAN_PARTITION_INTEGRATION",
+  "problem_id": "P2",
+  "time": "2026-10-03T11:57:22.810098+00:00",
+  "metric_scope": "internal_selection_only",
+  "complete_internal_pair": true,
+  "complete_formal_family": false,
+  "outer_scored": false,
+  "policy_numeric_reward_emitted": false,
+  "root_read_source_and_all_selection_refit_curves": true,
+  "arms": {
+    "frozen_partition": {
+      "selected_epoch": 65,
+      "selected_metrics": {
+        "iron_mae_t": 29.890126287050816,
+        "time_mae_min": 4.989935768899487,
+        "wmape_sum": 0.09575912147281251,
+        "score": 95.21204392635937
+      },
+      "internal_gain_vs_W07_score": -0.9187051769107484,
+      "selected_ownrefit_cold_verified": true,
+      "terminal_selection_coefficients_retained": false,
+      "accepted_after_burn_in": 0,
+      "final_fit_iron_t": 27.22220990746196,
+      "final_inner_iron_t": 30.09856317219821,
+      "refit_final_fit_iron_t": 26.812639259937345,
+      "curves_sha256": "333646ec17fae007edf0299881d73c95c8b68b013f2763712f28fd9df6a5538b"
+    },
+    "moving_partition": {
+      "selected_epoch": 160,
+      "selected_metrics": {
+        "iron_mae_t": 27.207181154269332,
+        "time_mae_min": 4.989935768899487,
+        "wmape_sum": 0.0907177984118991,
+        "score": 95.46411007940505
+      },
+      "internal_gain_vs_W07_score": -0.6666390238650735,
+      "selected_ownrefit_cold_verified": true,
+      "terminal_selection_coefficients_retained": false,
+      "accepted_after_burn_in": 850,
+      "final_fit_iron_t": 24.47506772766183,
+      "final_inner_iron_t": 27.207181154269332,
+      "refit_final_fit_iron_t": 22.95831107226617,
+      "curves_sha256": "e019ac65e79c3dec3195822d98f3ec7ccc1a756784de35c5f267374f00695228"
+    }
+  },
+  "diagnosis": "Four real fits complete545 backfitting sweeps. Both arms reproduce identical first40sweep trajectories; control has no accepted later topology moves, learned arm has actual accepted moves. Continuing topology integration improves matched-clock Iron MAE as well as selected-clock control, but selected27.207t remains weaker than same-fold W07 20.112t; Time is exact parent copy. Learned arm selects terminal160 and its latter inner trajectory still decreases: this finite cap is not convergence evidence or proof that posterior learning is exhausted. Fixed pilot supplies mechanism progress within a weak cold function, no candidate or official gain. Feed the complete recorded graph and feedback to the independent model to decide substantive depth/representation/supervision, not automatic seed/depth/clock rescue. Gaussian physical-L1 mismatch, empiricalBayes and reused development remain limits. Cold evidence verifies selected and ownrefit only; terminal coefficients and fresh-child exact identities were not retained.",
+  "bindings": {
+    "source_sha256": "2ec5eec2cde0554f9c1407229165ff72fdf0727544e539d8a0da237fd6c148f7",
+    "helper_sha256": "1f908e185b6696f5b5cd7d0831e0ac96dad4cc636d6687f56107500f0cd97727",
+    "report_sha256": "106785f485d468e7bdaa744bd0381656c5b085b67f73f2dda9efac5063c52bd7",
+    "compact_sha256": "fe5918c49a3c7971479f397d8f6d6e7c275ffd30ce564d88d33147a678160611"
+  },
+  "decision": "STOP_CURRENT_FIXED_RECIPE_FEEDBACK_FOR_NEW_CAUSAL_CHOICE",
+  "candidate": false,
+  "official_feedback_used": false,
+  "development_reused": true,
+  "actual_fits": 4,
+  "actual_backfit_sweeps": 545,
+  "matched_clock_differences": {
+    "40": {
+      "frozen_iron_t": 30.328472965134658,
+      "moving_iron_t": 30.328472965134658,
+      "moving_minus_frozen_score": 0.0
+    },
+    "65": {
+      "frozen_iron_t": 29.890126287050816,
+      "moving_iron_t": 29.189189868482345,
+      "moving_minus_frozen_score": 0.06585387990212155
+    },
+    "80": {
+      "frozen_iron_t": 30.020898919504255,
+      "moving_iron_t": 28.45740952960001,
+      "moving_minus_frozen_score": 0.14689184323061966
+    },
+    "120": {
+      "frozen_iron_t": 30.07746661634749,
+      "moving_iron_t": 27.680165283977033,
+      "moving_minus_frozen_score": 0.22522954985494437
+    },
+    "160": {
+      "frozen_iron_t": 30.09856317219821,
+      "moving_iron_t": 27.207181154269332,
+      "moving_minus_frozen_score": 0.2716490670419205
+    }
+  },
+  "first40sweep_exact_recorded_prefix": true,
+  "measured_own_cpu_seconds": 28.0,
+  "measured_wall_seconds": 34.245767100015655,
+  "additional_diagnostic_fits": 0,
+  "convergence_established": false
+}

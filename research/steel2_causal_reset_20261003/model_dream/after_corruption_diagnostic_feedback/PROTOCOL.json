@@ -1,0 +1,77 @@
+{
+  "status": "SOURCE_ONLY_PENDING_ROOT_GATE",
+  "arms": [
+    "diagonal",
+    "transitions"
+  ],
+  "fold": "dev0",
+  "seed": 2026100301,
+  "worker": "worker_template.learning_calls",
+  "config": {
+    "max_epochs": 400,
+    "patience": 80
+  },
+  "representation": {
+    "rank": 6,
+    "basis": 8,
+    "fields": 22,
+    "order": "raw numeric schema then nominal spout",
+    "init": "identical additive24IRLS fit-only origin; identical diagonal factors; offdiagonal/readoutzero",
+    "control": "Offdiagonal masked exactzero",
+    "loss": "deployed positive physicalTimeL1, normalized by fitTimeSD"
+  },
+  "epochs": {
+    "stage0": "additive origin eligible",
+    "stage1to400": "joint fullTime updates",
+    "ownrefit": "selected exact update count; rebuild origin/support/targetscale",
+    "parent_Time": "reported comparator only; not training feature or anchor"
+  },
+  "budgets": {
+    "engineering_fits": 4,
+    "engineering_optimizer_epochs_max": 1600,
+    "engineering_origin_solves": 100,
+    "engineering_origin_IRLS_solves": 96,
+    "engineering_origin_ridge_initializations": 4,
+    "seconds_per_fit_max": 1800,
+    "formal_authorized": false,
+    "future_formal_budget_if_separately_reviewed": {
+      "fits": 8,
+      "optimizer_epochs_max": 3200,
+      "origin_solves": 200,
+      "origin_IRLS_solves": 192,
+      "origin_ridge_initializations": 8
+    }
+  },
+  "selection": "natural inner physicalTimeMAE; strict improvement then80 stale",
+  "units": {
+    "Iron": "t",
+    "Time": "min"
+  },
+  "query_boundary": "outeryNaN; selective tr labels; no queryX support/pretrain/calibration/weights; prediction uses only frozen fit state",
+  "resources": {
+    "native_threads": 1,
+    "logical_cores": 22,
+    "core_cap": 20,
+    "reserved_cores": 2,
+    "preimport_gib": 5.9,
+    "runtime_reserve_gib": 5,
+    "parallel_admission": {
+      "idle_min": 4,
+      "ram_gib_min": 7.5
+    },
+    "perstart_idle_min": 3,
+    "max_arm_workers": 2
+  },
+  "evidence": [
+    "full origin+selection/refit curves",
+    "ownfit support and target statistics",
+    "initial state/origin match",
+    "active transition and blocked control",
+    "all-domain floors/supportclip/core saturation/matrix rowsums",
+    "selected/refit/finallearned same+fresh cold",
+    "targetfree served finite differences",
+    "source/input hashes before+after",
+    "sameclock compared separately selectedclocks",
+    "no candidate merely from control win"
+  ]
+}

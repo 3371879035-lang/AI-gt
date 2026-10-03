@@ -1,0 +1,81 @@
+{
+  "status": "INDEPENDENT_READ_ONLY_SOURCE_REVIEW_ZERO_CONFIRMED_BLOCKERS",
+  "scope": "Static scientific/helper/test/history source review and hashes only. No imports, real labels/models loaded, fit or helper execution",
+  "blocker_count": 0,
+  "blockers": [],
+  "scientific_source_sha256": "2ec5eec2cde0554f9c1407229165ff72fdf0727544e539d8a0da237fd6c148f7",
+  "engineering_helper_sha256": "1f908e185b6696f5b5cd7d0831e0ac96dad4cc636d6687f56107500f0cd97727",
+  "hash_checks": [
+    "MANIFEST13source/evidence files current-equal",
+    "All6helper input hashes current-equal",
+    "History readonly_sources/completed_root_reviews/frozen_executed_sources and completed_old_cases/results/curves checked no mismatch"
+  ],
+  "scientific_checks": [
+    {
+      "lines": "bayesian_partition.py:94-127",
+      "finding": "Restricted tree prior includes p_split and uniform valid-rule probability; depth/minleaf-invalid nodes have splitprob0. Grow/prune proposal includes moveprob, eligible-node count and grow-rule count in both directions. CollapsedNormal evidence includes quadratic and normalization terms correctly; acceptance includes prior/evidence/reverse-forward logratio."
+    },
+    {
+      "lines": "bayesian_partition.py:208-224",
+      "finding": "Independent leaf prior tau2=.25/32; Gaussian conditional variance1/(n/sigma2+1/tau2), meanv*sumresidual/sigma2. Noise precisionGamma(shape3+n/2, scale1/(2targetvar+SSE/2)), matching inverseGamma prior. Target median/std and noise prior are ownfit empiricalBayes."
+    },
+    {
+      "lines": "bayesian_partition.py:210-230",
+      "finding": "Same seeded move/leaf/noise RNG and same40burn updates. Frozen control then vetoes topology acceptance while leaf/noiseGibbs remain active; later RNG paths may diverge. Retained draws40,45,...160: maximum25draws."
+    },
+    {
+      "lines": "bayesian_partition.py:185-245",
+      "finding": "OwnfitPrep/cutpoints/targets/trees/RNG rebuilt perfit; epoch0 predicts ownfitIronmedian and parentTimecopy. InnerIronMAE selects only0or40:5:160; positive fixedTime makes jointWMAPE ordering equivalent. Ownrefit executes selected exact sweep with no inner/outerlabels."
+    },
+    {
+      "lines": "bayesian_partition.py:141-172",
+      "finding": "Finite equalweightGaussian mixture median bracketed between componentmeans with60bisections; explicit sampleorderCDF sum supports querybatch numerical identity. PositiveIronfloor fixed1e-6; parentIron unused includingNaN test, Timeexactcopy."
+    },
+    {
+      "lines": "actual_engineering/run.py:44-90,108-159",
+      "finding": "Preimportroot/source/helper/inputgate, originalworker pairedcalls, trselectivedecoder and outerNaN. Fourfits640sweeps; selected+ownrefit same/fresh JSONcold planned. Exclusive root/arm/stagemarkers bind exactpid/create/exe/cmd/source/helper; root/source/ownedSTOP and no implicitretry."
+    }
+  ],
+  "history_mechanism_review": {
+    "sources": "Inspected concrete executed hard_affine_tree.py, ordered_trend_boost.py, conditional_laplace_boost.py, honest_affine_forest.py and distribution_forest.py training/readout sections",
+    "finding": "Prior graphs are bootstrapCART+affine/gradientrouting, orderednativeboost+ridge, gradientLaplace CARTboost, disjoint region/leafLAD, and empiricalleafCDFforest. They do not implement the present reversible grow/prune collapsed posterior backfit plus leaf/noiseGibbs mixture. Medianreadout/likelihood/trees are already covered; independence is specific inference graph, not algorithm-name or universal novelty claim."
+  },
+  "reported_tests": {
+    "synthetic_count": 39,
+    "helper_count": 38,
+    "test_sources_read": true,
+    "tests_rerun_by_reviewer": false,
+    "synthetic": "Quadrature conditional/reverseproposal/mixtureCDF, generatedworkerpair/cold/sourceboundPASS; not actualeffect",
+    "helper": "38 ASTisolated contracts and token-route checks; actualhelper never imported by contracts"
+  },
+  "limitations": [
+    {
+      "file": "bayesian_partition.py",
+      "lines": "240-245",
+      "issue": "Terminal selection coefficient/mixture model not retained. Evidence is terminal topology hash, sigma2 trajectory, acceptedsteps and chainfiterror; cold checks establish selected+ownrefit only. helper:140 explicitly terminal_selection_model_retained=false."
+    },
+    {
+      "file": "bayesian_partition.py",
+      "lines": "174-183",
+      "issue": "JSONmodel does not embed source/schema digest. Exact helper/module/root gates and outputmodel hashes supply execution provenance; standalone Model.load alone does not establish source-bound artifactidentity."
+    },
+    {
+      "file": "actual_engineering/run.py",
+      "lines": "61-76",
+      "issue": "Fresh child identity dict is formed but not saved in resource/coldreceipt; root/arm/stage identities are exact. Cold report hasreturncode/stdout/stderr and inferencechecks, not freshchildpid/create/exe/cmd. Do not claim all freshchild identities persisted."
+    },
+    {
+      "file": "actual_engineering/run.py",
+      "lines": "24-36,63,117",
+      "issue": "CPU is sampled admission busy+1<=min20,cores-2 at launch/stage/cold, not continuous/atomicglobal reservation. RAM5runtime callbacks remain active."
+    },
+    {
+      "file": "MODEL_DECISION.json",
+      "lines": "limitations",
+      "issue": "Gaussian likelihood and restricted grow/prune depth4/160sweeps do not establish physicalL1training optimum, posterior mixing/convergence, predictive calibration or gain. All dev reused; no official improvement/candidate from helperPASS."
+    }
+  ],
+  "actual_status": "SOURCE_ONLY_NO_ACTUAL_EXECUTION_VALIDATED_BY_THIS_REVIEW",
+  "authorization": "Independent0blockers is not root execution authorization; exact new rootgate required",
+  "verdict": "No confirmed mathematical MH/Gibbs, leakage, ownrefit, cap or selectedcold source blocker found. Specific inferencegraph differs from inspected prior graphs with evidence limits retained."
+}

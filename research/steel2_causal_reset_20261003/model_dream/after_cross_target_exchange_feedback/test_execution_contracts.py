@@ -1,0 +1,56 @@
+"""AST-isolated mechanical checks; never import or execute actual helper."""
+import ast,json,pathlib,hashlib,tempfile
+HERE=pathlib.Path(__file__).resolve().parent
+def main():
+    p=HERE/'actual_engineering/run.py';text=p.read_text('utf-8');tree=ast.parse(text)
+    funcs=[v for v in tree.body if isinstance(v,ast.FunctionDef) and v.name in ('resource_plan','exclusive_marker','stage_budget')]
+    ns=dict(json=json,pathlib=pathlib);exec(compile(ast.Module(body=funcs,type_ignores=[]),str(p),'exec'),ns)
+    checks=[]
+    def check(name,v):
+        if not v:raise AssertionError(name)
+        checks.append(name)
+    def reject(name,fn):
+        try:fn()
+        except (ValueError,RuntimeError,FileExistsError):checks.append(name)
+        else:raise AssertionError(name)
+    resource=ns['resource_plan'];stage=ns['stage_budget']
+    check('22core cap20',resource(22,0,5.9)['core_cap']==20)
+    check('16core reserve2',resource(16,0,5.9)['core_cap']==14)
+    check('accept exactly19busy+one',resource(22,100*19/22,5.9)['new_native_workers']==1)
+    reject('reject excess busy cores',lambda:resource(22,100*19.1/22,8))
+    reject('reject preimport below5.9',lambda:resource(22,0,5.89999))
+    reject('reject unknown native concurrency',lambda:resource(22,0,8,2))
+    reject('reject impossible cores',lambda:resource(2,0,8))
+    reject('reject NaN busy',lambda:resource(22,float('nan'),8))
+    for total in range(4):check('finite stage'+str(total),stage({},'selection' if total%2==0 else 'refit',total)==total+1)
+    reject('fifth fit blocked',lambda:stage({},'selection',4))
+    reject('duplicate stage blocked',lambda:stage({'selection':{}},'selection',0))
+    reject('unknown stage blocked',lambda:stage({},'outer',0))
+    with tempfile.TemporaryDirectory(dir=HERE/'SYNTHETIC') as td:
+        marker=pathlib.Path(td)/'START.json';ns['exclusive_marker'](marker,{'id':1})
+        reject('exclusive START duplicate fails',lambda:ns['exclusive_marker'](marker,{'id':2}))
+        check('exclusive marker preserves first identity',json.loads(marker.read_text('utf-8'))=={'id':1})
+    check('actual gate before numerical imports',text.index("gate.get('actual_training_authorized')")<text.index('import numpy as np'))
+    check('helper hash exact gate',"gate.get('engineering_helper_sha256')!=sha(HERE/'run.py')" in text)
+    check('source/hash pinned before decoder',text.index("sha(SOURCE/'bayesian_partition.py')")<text.index('decoder.selective_targets'))
+    check('whole-machine admission before numerical imports',text.index('admission=cpu_admission(')<text.index('import numpy as np'))
+    check('exact preimport RAM5.9',"if before_import<5.9" in text)
+    check('runtime RAM5',"if v<5:raise RuntimeError('RESERVE_5GIB_EXCEEDED')" in text)
+    check('source/root/owned STOP',all(s in text for s in ("ROOT/'STOP'","SOURCE/'STOP'","HERE/'STOP'")))
+    check('exclusive arm and phase markers',"exclusive_marker(folder/'START.json'" in text and "exclusive_marker(folder/(phase+'_START.json')" in text)
+    check('exact frozen seed route',"args[7]!=SEED" in text and 'SEED=2026100301' in text)
+    check('X/names only NPZ',"x=z['X'].astype(float);names=z['names'].tolist()" in text and "z['y']" not in text)
+    check('train-only selective targets',"decoder.selective_targets(ROOT/'data/dataset.npz',len(x),tr.tolist())" in text)
+    check('outer targets NaN checked',"np.isnan(y[va]).all()" in text)
+    check('parent fullweights forbidden',"meta.get('full_training_weights_used') is not False" in text)
+    check('original worker paired calls',"worker.learning_calls(types.SimpleNamespace(fit_predict=instrument)" in text)
+    check('finite4fit/640sweep enforcement',"total_epochs>640" in text and "if fit_calls!=4" in text)
+    check('fresh selected and ownrefit cold checked',"fresh_selection.npy" in text and "fresh.npy" in text)
+    check('parent Time exact checked',"np.array_equal(final['prediction'][:,1],parents['valid_pred'][:,1])" in text)
+    check('parent Iron NaN independence checked',"changed[:,0]=np.nan" in text)
+    check('fresh child targets not loaded',"targets_loaded=False" in text)
+    check('preserve failure unique file',"'ERROR_'+str(os.getpid())+'_'+str(time.time_ns())" in text)
+    check('actual helper not imported',len(funcs)==3 and 'main' not in ns)
+    result=dict(status='AST_ISOLATED_EXECUTION_CONTRACT_PASS',count=len(checks),checks=checks,helper_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),test_sha256=hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),actual_helper_imported=False,actual_data_or_weights_loaded=False,tests_execute_only_three_pure_or_tempmarker_functions=True)
+    (HERE/'EXECUTION_CONTRACT_RESULTS.json').write_text(json.dumps(result,indent=2)+'\n','utf-8');print(json.dumps(result))
+if __name__=='__main__':main()

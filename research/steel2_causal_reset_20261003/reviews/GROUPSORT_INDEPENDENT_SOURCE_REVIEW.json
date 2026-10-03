@@ -1,0 +1,121 @@
+{
+  "status": "STATIC_REVIEW_COMPLETE_SYNTHETIC_DEFERRED_RAM",
+  "timestamp_utc": "2026-10-03T11:45:40.108669+00:00",
+  "independent_review": true,
+  "training_authorized": false,
+  "actual_helper_executed": false,
+  "official_models_or_labels_loaded": false,
+  "source_files": {
+    "main.py": "cfd12fb922d39d84071aa64c539408ff599d1725ac0f5f07d9a630d8638079d0",
+    "actual_engineering/run.py": "d880836bc84f55fdc32d2c9c49916d72eaf00fb8ab963cafd8c8ba22a683ebf5",
+    "synthetic_contracts.py": "a4e06d42f9f57bb19ad818daf7cfef556ea8dfcadfd91f2134cb59b11d239cd9",
+    "PROTOCOL.md": "3f631fec79a557e98a7d2867ff0add9076cd351d8fc8c2d49c4de37fe6da889e",
+    "MODEL_DECISION.md": "83d5937e8ca778e48e9a30693f2b0f78a5a6aab3adcad73e0f285d9e29d70bc2",
+    "PROPOSAL.json": "4a76d6aca0c8df20a1a2b6ad93ef84cd468c62c4f374b9ecd18b0027a1e28cb1",
+    "HISTORY_BINDINGS.json": "fd8d4722d7bd480a878185bfa30c891c62aa4416a7ec4fd88e90c8c300e93b80",
+    "SYNTHETIC_REPORT.json": "c4fa5f012e1d9dd0580b04508b9da4c59c0c5796b6df9bd19db58c9f943a52a8",
+    "SYNTHETIC_ATTEMPT_1.json": "ebf0bbc90f53db39fc5e9b801792d03394197072d4f6a52ecb075ea82282c34f"
+  },
+  "expected_hashes_match": true,
+  "static_ast_parsed": [
+    "main.py",
+    "actual_engineering/run.py",
+    "synthetic_contracts.py"
+  ],
+  "numerical_test_execution": {
+    "status": "DEFERRED",
+    "available_gib_before_numerical_import": 5.554553985595703,
+    "required_preimport_gib": 5.9,
+    "logical_cores": 22,
+    "recent_processor_load_percent": 1,
+    "native_threads_required": 1,
+    "total_busy_core_admission_cap": 20,
+    "reserve_gib": 5,
+    "torch_imported": false,
+    "runner_started": false,
+    "synthetic_fits": 0,
+    "groups_executed": 0,
+    "groups_passed": 0,
+    "authored_groups": 10,
+    "no_wait": true,
+    "no_threshold_relaxation": true,
+    "no_foreign_process_control": true
+  },
+  "mathematics": {
+    "graph": "d -> 64 -> 64 -> 64 -> 1, three pair GroupSort blocks, float64 full-batch Adam",
+    "intervention": "Both arms initially unit spectral balls; treatment clips all singular values at 1 after every update; control computes identical diagnostics without projection. Biases and Adam moments remain trainable.",
+    "bound": "Nonexpansive GroupSort plus all affine spectral norms <=1 yields normalized encoded L2 Lipschitz <=1. Physical Time bound is ownfit MAD; positive clipping retains it. No global raw-feature/category physical bound.",
+    "objective": "Positive-clipped physical Time L1 / ownfit MAD; no parent Time, auxiliary risk, teacher target or query-label optimizer supervision.",
+    "constraint_lower_bound": "Greedy disjoint fit-pair excess sum / full fit count is valid for feasible MAD-scaled encoded Lipschitz regression, diagnostic only.",
+    "limits": [
+      "Unit radius and MAD can cause underfit.",
+      "No convergence/generalization proof.",
+      "Sensitivity has not been established as the causal KAN failure root."
+    ]
+  },
+  "target_boundary": {
+    "worker_sha256": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+    "decoder_sha256": "2b83341b84f5badb28b2e5523872ba4acc7c3df6173e8c1bc89ff5b0a1e2ee42",
+    "trace": "Helper loads dataset X/names and selectively decodes y only on tr; y[va] asserted NaN. Calls only worker.learning_calls: y[a] optimizer, y[b] checkpoint choice, ownrefit y[tr] and frozen selected settings. Never calls worker.run, which would decode and score outer labels.",
+    "prep": "Prep/category levels and median/MAD rebuilt only from each fit; query X only used in prediction.",
+    "Iron": "Parent Iron unchanged.",
+    "gates": "Root helper/source/proposal hashes then input bindings checked before data load and after execution."
+  },
+  "training_clock": {
+    "epoch0": "parent, no learned network/update",
+    "epoch1": "feasible cold network, zero Adam updates",
+    "epochs2_to1025": "1024 full-batch Adam updates; all selection prefixes retained, no early stopping",
+    "ownrefit": "exact selected epoch with fresh ownfit preprocessing/statistics/seed, including parent0",
+    "max_pair_worker_fits": 4,
+    "max_pair_network_initializations": 4,
+    "max_pair_optimizer_updates": 4096,
+    "max_pair_learning_svd_solves": 32832,
+    "svd_accounting": "Per learned fit U+2 rounds, 4 explicit SVD and 4 operator-norm solves per round. Cold constructor SVDs are additional inference work.",
+    "causal_limit": "Differently selected clocks are operational selection, not by themselves same-clock causal evidence."
+  },
+  "history": {
+    "bound_artifacts": 24,
+    "all_bound_artifact_hashes_match": true,
+    "semantic_coverage": "Read decision/protocol/bindings and root summaries. Huge COMPLETE_READ output truncated; no claim that all historical curves independently reread semantically.",
+    "novelty_scope": "Whole affine hard spectral constraint and GroupSort differ from bounded-state recurrence and latent-Jacobian penalties, within bounded project history only.",
+    "previous_evidence": "Both KAN arms selected parent0, improving fit while inner worsened motivates hypothesis, not proof of sensitivity cause."
+  },
+  "findings": [
+    {
+      "severity": "DOCUMENTATION_CORRECTION",
+      "where": "MODEL_DECISION.md",
+      "finding": "Global distance preservation statement is false: (1,2) and (2,1) sort identically. Sorting preserves vector norms and is nonexpansive; at distinct coordinates its Jacobian is a permutation. Implemented bound remains valid."
+    },
+    {
+      "severity": "RESOURCE_LIMITATION",
+      "where": "actual_engineering/run.py",
+      "finding": "CPU <=20 is sampled launch admission, not continuous hard enforcement of total system load. Fresh cold children overlap parent. Native1 limits own numeric threads. RAM guard is at boundaries, not proof no transient allocation dip."
+    },
+    {
+      "severity": "EVIDENCE_GAP",
+      "where": "synthetic_contracts.py",
+      "finding": "Authored tests execute at most128 updates and selected-settings ownrefit, not selection1024, real worker target boundary, or fresh-process persistence. Zero groups passed now."
+    },
+    {
+      "severity": "PRESERVATION_REQUIREMENT",
+      "where": "synthetic_contracts.py",
+      "finding": "Runner overwrites source-adjacent SYNTHETIC_REPORT.json. Future authorized execution must preserve failed report or use identical-hash copied runner/main in a new isolated review directory."
+    },
+    {
+      "severity": "STATUS_WORDING",
+      "where": "PROPOSAL.json",
+      "finding": "Source-and-synthetic wording is ambiguous; report authored source, deferred synthetic, 0 passing groups."
+    }
+  ],
+  "static_blocking_scientific_defect_found": false,
+  "readiness": "Coherent source mathematics with listed corrections and limits. Numerical approval and actual helper authorization are not established by this independent review.",
+  "review_execution_failure": {
+    "attempt": "Report construction via stdin Python only",
+    "error": "SyntaxError unterminated string literal in initial long report expression",
+    "scientific_execution": false,
+    "resolution": "Rebuilt report in short literal assignments; no source or old evidence modified."
+  },
+  "writes_only": [
+    "D:\\AI+钢铁2\\research\\20261003_causal_reset\\reviews\\GROUPSORT_INDEPENDENT_SOURCE_REVIEW.json"
+  ]
+}
