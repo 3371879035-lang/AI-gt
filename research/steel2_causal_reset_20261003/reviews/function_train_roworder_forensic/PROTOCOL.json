@@ -1,0 +1,48 @@
+{
+  "status": "SOURCE_ONLY_ROOT_GATE_REQUIRED",
+  "scope": "one zero-fit target-free forensic of three already saved transitions models",
+  "actual_fits_authorized_now": 0,
+  "proposed_fits": 0,
+  "proposed_labels": 0,
+  "allowed_models": [
+    "selected",
+    "refit",
+    "learned"
+  ],
+  "saved_input_keys": [
+    "X",
+    "parent"
+  ],
+  "comparisons": [
+    "same_order_vs_saved_expected",
+    "reversed_restored_vs_saved_expected_and_same_order",
+    "all_rows_singleton_and_batches_7_32_128_256_vs_saved_expected_and_same_order",
+    "three_sequential_fresh_processes_vs_saved_expected"
+  ],
+  "measurement": "per target maxAbs, maxRel=abs(delta)/abs(reference), array_equal, dtype-aware bytes bitwise_equal, different_rows; positive finite reference; no tolerance",
+  "dtype_evidence": "X,parent,expected, transformed Prep array, every network parameter/buffer and torch default dtype captured at actual execution; no dtype inferred as measured before actual",
+  "resources": {
+    "preimport_gib": 5.9,
+    "runtime_gib": 5,
+    "logical_cores": 22,
+    "observed_busy_cap": 20,
+    "native_threads": 1,
+    "cpu_sample_seconds": 15,
+    "continuous_OS_enforcement": false
+  },
+  "load_order": "unchanged main 5.9GiB preimport gate first, cached numpy/torch after",
+  "source_graph_explanation": "Prep uses saved numeric imputation/support/categories and saved mean, producing np.float64 packets without query population fitting. Net parameters/buffers/factors explicitly use torch.float64. Factors use einsum, tanh and mask; 22 sequential bmm operations; additive and interaction use matrix-vector reductions. raw_predict splits rows into256. Reversing row order or using singleton/batch sizes changes block membership, shape and memory layout, so floating reduction/kernel rounding can differ. This is a possible mechanism, not established causation before measurement. torch default may be float32 while explicit graph stays float64; actual dtype report is authoritative.",
+  "interpretation": "No tolerance, pass/fail fix, loss-of-function claim, scientific benefit or negative feedback defined. Quantify first; root interprets after. Original exact assertion remains unchanged.",
+  "persistence": "new ACTUAL exclusive START/process/error/report/npy files only; original bytes hashed before and after; no delete/retry/model edits",
+  "root_gate": "reviews/FUNCTION_TRAIN_ROWORDER_FORENSIC_ROOT_GATE.json",
+  "root_status": "ROOT_APPROVED_ONE_ZERO_FIT_ROWORDER_FORENSIC",
+  "required_gate_fields": [
+    "helper_sha256",
+    "protocol_sha256",
+    "manifest_sha256",
+    "AST_report_sha256",
+    "actual_fits_authorized=0",
+    "labels_authorized=0",
+    "root_read_entire_helper_and_protocol=true"
+  ]
+}

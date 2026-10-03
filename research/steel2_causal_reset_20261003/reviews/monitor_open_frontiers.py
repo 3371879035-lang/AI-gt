@@ -20,7 +20,13 @@ CASES={
  'cross_target_exchange':('model_dream/target_balance_frontier/actual_engineering/COMPACT.json','reviews/CROSS_TARGET_EXCHANGE_ROOT_ENGINEERING_RESULT_REVIEW.json'),
  'adaptive_knot_depth':('model_dream/after_cubic_depth_feedback/actual_engineering/COMPACT.json','reviews/ADAPTIVE_KNOT_DEPTH_ROOT_ENGINEERING_RESULT_REVIEW.json'),
  'function_train':('model_dream/after_corruption_diagnostic_feedback/actual_engineering/COMPACT/PAIRED.json','reviews/FUNCTION_TRAIN_ROOT_ENGINEERING_RESULT_REVIEW.json'),
- 'bayesian_partition':('model_dream/after_cross_target_exchange_feedback/actual_engineering/COMPACT.json','reviews/BAYESIAN_PARTITION_ROOT_ENGINEERING_RESULT_REVIEW.json')}
+ 'bayesian_partition':('model_dream/after_cross_target_exchange_feedback/actual_engineering/COMPACT.json','reviews/BAYESIAN_PARTITION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'whole_function_groupsort':('model_dream/frozen_groupsort_cfd12fb922d3/actual_engineering/COMPACT.json','reviews/WHOLE_FUNCTION_GROUPSORT_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'posterior_migration':('model_dream/frozen_cherry_2cc1982f1267/actual_engineering/COMPACT.json','reviews/POSTERIOR_MIGRATION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'function_train_cold_recovery':('model_dream/after_corruption_diagnostic_feedback/cold_evidence_recovery/REPORT.json','reviews/FUNCTION_TRAIN_COLD_RECOVERY_ROOT_REVIEW.json'),
+ 'function_train_transitions':('model_dream/after_corruption_diagnostic_feedback/frozen_unstarted_transitions_engineering_8addbbd965b2/PRIVATE/transitions/PARTIAL_FIT_STATUS.json','reviews/FUNCTION_TRAIN_ROWORDER_FORENSIC_ROOT_REVIEW.json'),
+ 'function_train_roworder_forensic':('reviews/function_train_roworder_forensic/ACTUAL/REPORT.json','reviews/FUNCTION_TRAIN_ROWORDER_FORENSIC_ROOT_REVIEW.json'),
+ 'information_candidate':('releases/information_candidate/FINAL_REVIEW.json','releases/information_candidate/FINAL_REVIEW.json')}
 def identity(record):
     if not record.get('pid'):return False
     try:
@@ -31,7 +37,7 @@ def snapshot():
     rows={}
     for name,(compact,review) in CASES.items():
         r=read(ROOT/'runtime'/(name+'_ACTUAL_PROCESS.json'),{});alive=identity(r);c=read(ROOT/compact,{})
-        valid=bool(c) and c.get('status') not in ('INCOMPLETE','FAIL_CLOSED_NO_OUTER_SCORE','FAIL_CLOSED_NO_RETRY')
+        valid=bool(c) and c.get('status') not in ('INCOMPLETE','FAIL_CLOSED_NO_OUTER_SCORE','FAIL_CLOSED_NO_RETRY','PARTIAL_PRESERVED_NO_RETRY','DEFERRED_RESOURCE')
         children=[]
         if alive:
             for q in psutil.Process(r['pid']).children(recursive=True):
@@ -39,8 +45,10 @@ def snapshot():
                 except (psutil.NoSuchProcess,psutil.AccessDenied):pass
         status='RUNNING' if alive else ('ROOT_REVIEWED' if valid and (ROOT/review).exists() else ('COMPLETED_PENDING_ROOT_REVIEW' if valid else ('EXITED_REQUIRES_DIAGNOSIS' if r.get('pid') else r.get('status','NOT_STARTED'))))
         if name=='input_deformation' and (ROOT/'model_dream/open_frontier_A/reporting_repair/COMPACT.json').exists():status='OLD_REPORTING_FAILURE_PRESERVED_RECOVERY_SEPARATE'
+        if name=='function_train_transitions' and not alive and (ROOT/review).exists():status='TWO_FITS_RECOVERED_ROW_ORDER_COMPATIBILITY_PAIR_INCOMPLETE'
+        if name=='information_candidate' and not alive and valid:status='MANUAL_INFORMATION_PACKAGE_READY_SCORE_UNKNOWN'
         rows[name]=dict(status=status,verified_launcher_alive=alive,launcher=r,children=children,compact_path=compact,compact_status=c.get('status'),compact_sha256=sha(ROOT/compact) if c else None,root_review=review if (ROOT/review).exists() else None,outer_scored=False)
-    v=dict(time=now(),formal_jobs=read(ROOT/'SNAPSHOT.json',{}).get('counts'),actual_engineering=rows,all_machine_used_cores=psutil.cpu_percent(interval=.5)/100*psutil.cpu_count(),available_gib=psutil.virtual_memory().available/2**30,logical_cores=psutil.cpu_count(),allowed_total_core_cap=20,memory_reserve_gib=5,foreign_processes_untouched=True,new_official_gain=False,new_candidate_packages=0)
+    v=dict(time=now(),formal_jobs=read(ROOT/'SNAPSHOT.json',{}).get('counts'),actual_engineering=rows,all_machine_used_cores=psutil.cpu_percent(interval=.5)/100*psutil.cpu_count(),available_gib=psutil.virtual_memory().available/2**30,logical_cores=psutil.cpu_count(),allowed_total_core_cap=20,memory_reserve_gib=5,foreign_processes_untouched=True,new_official_gain=False,new_candidate_packages=int((ROOT/'releases/information_candidate/FINAL_REVIEW.json').exists()))
     put(ROOT/'runtime/OPEN_FRONTIERS_SNAPSHOT.json',v);return v
 if __name__=='__main__':
     v=snapshot();print(json.dumps(dict(time=v['time'],used_cores=v['all_machine_used_cores'],available_gib=v['available_gib'],actual={k:dict(status=x['status'],children=len(x['children'])) for k,x in v['actual_engineering'].items()}),ensure_ascii=False))

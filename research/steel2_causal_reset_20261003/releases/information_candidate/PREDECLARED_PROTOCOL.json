@@ -1,0 +1,66 @@
+{
+  "candidate_id": "IC01_E235ExactGraph_NoSharpness_Fixed11",
+  "status": "PREDECLARED_SOURCE_ONLY_NOT_TRAINED_NOT_SUBMITTABLE",
+  "reference_candidate": "E235_WarmExpertSharpness_FullRefit",
+  "reference_zip_sha256": "010e0e6acd4cf612dd646fa9c77d6196f9af3f22444b02a343c8891a15cd4d7a",
+  "sole_intervention": {
+    "config.sharp_radius": {
+      "reference": 0.05,
+      "candidate": 0.0
+    },
+    "selected_settings.sharp_radius": {
+      "reference": 0.05,
+      "candidate": 0.0
+    }
+  },
+  "fixed": {
+    "epochs": 11,
+    "seed": 261002,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0,
+    "batch_size": 128,
+    "experts": 13,
+    "objective": "pooled",
+    "freeze_bodies": false,
+    "training_rows": 2754,
+    "dataset_sha256": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+    "train_zip_sha256": "ff2638023a5aeaba75c98caf6f462c9793f79b2824fece478bc502a295ce585e",
+    "test_zip_sha256": "fbd32a5f3c0568292821fd2974e10978bf262c73660abaebb6ea86e0f9a32eab",
+    "dataset_version": "synthetic_round2_v2",
+    "epoch_rule": "Borrow the already frozen E235 11-step update clock solely for mechanism identification; no epoch selection or additional clocks.",
+    "training_parent": "EXACT saved E235 row-excluding full-training baseline evidence/full_training_row_excluding_baseline.npz, byte verified",
+    "initializers": "EXACT existing E235 13 checkpoints, coefficients, preprocessing, source/distribution.py and *_FULL_REFIT_ORIGIN.json, verified against original manifests",
+    "optimizer": "AdamW; same 11 passes and same number of optimizer updates. radius0 skips perturbation evaluation.",
+    "clock_definition": "optimizer updates / minibatch order, not compute-time or forward-backward evaluation count",
+    "randomness": "Same seed, bag RNG consumption and permutations. Positive-radius SAM restores Torch RNG before second closure; radius0 one closure consumes same intended dropout draw per update. Confirm same graph and no mutable running buffers before fit.",
+    "serving": "Same W07 function and fixed coefficients; exact unchanged Iron; only learned Time correction changes"
+  },
+  "source_sha256": {
+    "warm_sharpness.py": "87791ef9ecdb8de4138708e93e6bf2f385a535f5287210cf75ea047e145a9c86",
+    "sharpness.py": "0d434594faa7ed8a51d8a96028816778838481a6b8ddda468fa0ae272fee84b9"
+  },
+  "required_preflight": [
+    "Verify every original E235_ARTIFACT_MANIFEST entry and PARAMETER_MANIFEST checkpoint binding.",
+    "Inspect distribution source for nonparameter mutable running buffers; if found, withhold single intervention claim and return for protocol review.",
+    "Record exact input row order, initial state_dict hash, parameter shape/requires_grad hashes, parent NPZ SHA, coefficient hash and permutation schedule SHA before training.",
+    "Do not retrain/reselect 13 initializers or OOF parent. Reuse frozen exact bytes.",
+    "Use only verified current V2 query data and sample ordering at serving; never query labels.",
+    "Enforce all output under this new release. No use of old exporter train entrypoint because it writes old release paths."
+  ],
+  "execution": "Exactly one new full fit from frozen full-training initializers; no training now. Source review must precede real fit.",
+  "validation": [
+    "Record fixed 11 completed update clocks and full-fit train curves; no validation-gain interpretation.",
+    "Save model/source/config manifest; reload consistency, 322 exact IDs, three columns, finite positive values, one result.csv in ZIP.",
+    "Confirm numeric Iron equals E235 exactly. Hash candidate ZIP, CSV and numeric Time, deduplicate against all archived receipts/submitted CSVs before recommending manual submission.",
+    "If candidate numeric predictions duplicate any known submitted package, spend no slot.",
+    "Never auto-upload."
+  ],
+  "prohibited": [
+    "official-score or receipt numerical fitting",
+    "weight calibration",
+    "hidden label inference",
+    "query-target load",
+    "epoch sweep",
+    "post-feedback re-export of weights"
+  ]
+}
