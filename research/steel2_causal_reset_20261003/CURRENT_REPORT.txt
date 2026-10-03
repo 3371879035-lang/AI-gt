@@ -1,11 +1,11 @@
-钢铁2 CPU并行与模型自主研究实时记录
+钢铁2：CPU并行与模型自主研究当前记录
 
-起初本任务只使用约1.94/22逻辑核，任务排队太串行是实际执行缺口。已接入模型自主whole-family并行调度，本轮新增P3/P4/P5三个不同结构共12个正式训练任务，累计16completed、0failed；每批四任务实际并行，旧D1另独立运行。短任务完成后CPU会回落，尚未持续满载，不能把其他AI占用算自己的成果。
+起初本任务实际仅用约1.94/22逻辑核，过度串行是执行缺口。已实际接入模型whole-family动态并行；本轮P3至P7五个不同机制共20新正式训练任务，累计24completed、0failed。P6按当时RAM分两波各2任务，P7四任务同时完成；没有为了占CPU重跑失败参数。短任务完成会回落，目前未持续满载。
 
-P3无收益；P4一折+0.0001256本地分、另一折选回原函数；P5一折-0.0283284、另一折零。已亲读所有正式selection/refit曲线，P4/P5各四fresh冷加载逐位一致。固定失败配方停止，实际完整负反馈交给独立模型设计实质新机制，不用seed/lr/rank轮换填CPU。当前没有新候选ZIP或官方成绩。
+P3无收益；P4一折+0.0001256本地分、另一折零；P5一折−0.0283284、另一折零；P6学习后两折选回原函数，PCA内部改善但外层小退；P7重分工况梯度确实发生，一折−0.00731323，另一折零。所有完整family已root亲读实际source/results/selection-refitcurves并交给独立提案模型；P4/P5/P6/P7各四fresh冷加载逐位。不把工程PASS或微小控制差当候选。没有新官方收益/新候选ZIP。
 
-D1 fullimplicit真实接受两次BODY更新，降低fit cross风险，但innerMAE5.08433原父到5.58280/5.61365反而升；选择zero并refit跳body/head。该arm完成且root审阅，另一stopped臂仍以实时snapshot为准，partial不冒充全family反馈。完整目标/服务边界及cold证据已留证。
+这次已实测解决一项计算瓶颈：同一57教师重复求HEAD方向时改为BODY一次并复用。真实模型/64fit-X forward逐位，合成probe完整gradient通过事先固定数值门槛。有限full+stopped梯度段145.992秒→9.926秒，约14.7倍；完整训练加速尚未测，未改旧在训snapshot。增加线程并非单调更快，auto15线程平均只用2.473核。
 
-CPU加速已从只做合成合同进入真57teacher/64fit-X基准：分析式HEAD复用前网络，并按空余CPU/RAM动态4/8/auto线程。当前在真实工程验证，未接入在训源码。原两进程基准仅raw几何1.113x单次改善；新加速实际倍率和完整gradient一致性仍待root亲读。不能将synthetic约21x称真模型加速。
+D1三臂已全部完成、完整审阅：fullimplicit2步、stopped4步真实接受，仍全部inner输zero并选zero；固定配方停止，无outer评分或新候选。两独立gpt-6.1-sol提案模型正在根据P6/P7全反馈设计不同新函数/起点，旧配方封禁，不预设有限菜单，也不声称完整DreamRSI/RRSI论文。后续预算按机制提供的信息价值分配，保持真实对照。
 
-所有新内容仅本次钢铁2目录，充分使用空余CPU且native worker线程1、至少5GiB内存；不暂停修改别人的进程/监督/Git。官方train、吨/分钟，query目标不进fit/teacher/epoch/校准，官方96.5136只归档。自动监督2-dream继续。
+新增只本次钢铁2root；充分用空余CPU且每worker native线程1、保留5GiB，按实际他人占用动态启动，不改停其他AI/监督/Git。官方train与吨/分钟已绑定；query不fit/teacher/epoch/校准，官方96.5136只归档。自动监督2-dream继续，无固定截止。

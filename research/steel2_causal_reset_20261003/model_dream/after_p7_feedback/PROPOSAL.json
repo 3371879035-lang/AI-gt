@@ -1,0 +1,95 @@
+{
+  "status": "SOURCE_READY_AWAIT_ROOT_GATE",
+  "hypothesis": "In fit-label retrieval, an MAE-trained weighted mean can retain tail influence that a conditional distribution median avoids. Learning geometry directly through the served memory median tests this output-support bottleneck independently of weak parent residual heads.",
+  "causal_change": "Same metric graph, fit memory, init, optimizer and permutations; weighted mean versus implicit median of fixed label-support logistic mixture. Physical Time MAE only; no likelihood/balance/group loss.",
+  "origin": "Cold complete Time function; exact foldlegal W07 Iron copy only; parent Time ignored",
+  "config": {
+    "width": 32,
+    "max_epochs": 80,
+    "patience": 20,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "temperature": 0.12,
+    "component_scale": 0.25
+  },
+  "numerics": {
+    "cdf_bisections": 40,
+    "implicit_density_floor": 1e-07,
+    "gradient_clip_norm": 5
+  },
+  "protocol": {
+    "folds": [
+      "dev0",
+      "dev1"
+    ],
+    "arms": [
+      "mean",
+      "median"
+    ],
+    "seed": 2026100301,
+    "selection": "overall physical Time MAE including cold epoch0; prior-best checkpoint restore",
+    "refit": "rebuild prep/scale/support memory from owntr; same initialized geometry and exactly selected epoch count",
+    "training_self_support_mask": true,
+    "training_scale_uses_all_current_fit_labels": true,
+    "query_labels_in_fit": false,
+    "query_batch_independent": true,
+    "query_memories": "current fit only; no other query rows"
+  },
+  "budget": {
+    "engineering": {
+      "jobs": 2,
+      "fits": 4,
+      "maximum_epochs": 320,
+      "fold": "dev0"
+    },
+    "formal": {
+      "jobs": 4,
+      "fits": 8,
+      "maximum_epochs": 640
+    },
+    "combined": {
+      "fits": 12,
+      "maximum_epochs": 960
+    },
+    "optimizer_steps": "maximum_epochs * ceil(own fit rows /128); original protocol maximum1376 fitrows implies <=10560 combined steps",
+    "cdf_cost": "40 vectorized root rounds per training batch; finite actual RAM/time gate needed before formal jobs",
+    "scientific_sweep": false
+  },
+  "discriminating_question": "Does replacing mean readout with learned conditional memory median improve paired serving Time MAE and transfer across two previously reused development folds?",
+  "diagnostics": [
+    "support_count",
+    "neighbor entropy",
+    "median-minus-weighted-mean in minutes",
+    "CDFrootresidual",
+    "train/inner/refit physicalMAE",
+    "selectedepochs",
+    "same/freshcoldbitwise",
+    "Ironcopy",
+    "RAM/time"
+  ],
+  "limitations": [
+    "Cold retrieval support constrains predictions inside fit Time range; extrapolation absent",
+    "All devrows reused; inner improvements are not independent evidence",
+    "Fixed smoothing broadens empirical point supports; no claim exact unsmoothed sample median",
+    "Implicit gradient density floor and clipping explicitly declared; gradient check and root residual required",
+    "Fit center/scale use all fit labels; self masking removes direct own support from context, not all supervised influence",
+    "No promise cold predictor improves W07; prior cold mean retrieval failed"
+  ],
+  "decision_rule": "Stop fixed recipe if treatment fails paired-control/parent transfer; no temperature/bandwidth/lr/seed rescue. No submission/candidate until root result review.",
+  "boundaries": {
+    "actual_fit_performed": false,
+    "official_scores_used": false,
+    "no_external_data": true,
+    "no_pretrained": true,
+    "no_teacher_Time_load": true,
+    "no_paid_API_RL": true,
+    "no_official_receipt_or_querylabel_fitting": true
+  },
+  "resources": {
+    "native_threads": 1,
+    "preimport_available_gib": 5.9,
+    "runtime_available_gib": 5,
+    "no_gpu": true
+  }
+}

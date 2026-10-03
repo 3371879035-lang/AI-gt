@@ -1,0 +1,52 @@
+{
+  "status": "SOURCE_READY_AWAIT_ROOT_GATE; no actual fit",
+  "hypothesis": "Mean MAE can neglect persistently poor covariate regimes. Entropic regime-risk redistributes gradient toward fit-local hard regimes while retaining empirical group frequencies as KL prior.",
+  "mechanism": "tau log sum_g p_g exp(L_g/tau), L_g normalized physical Time MAE; tau=.02; p_g empirical fit frequency",
+  "counterhypothesis": "Regime difficulty may be irreducible noise; robust weighting can harm overall MAE, especially when fit groups are unstable.",
+  "samegraph_control": "mean physical Time MAE; identical fit prep/centers/MLP/init/AdamW/full-batch steps/seed/epoch-zero parent",
+  "config": {
+    "width": 32,
+    "max_epochs": 100,
+    "patience": 20,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "groups": 4,
+    "temperature": 0.02,
+    "min_group": 16
+  },
+  "protocol": {
+    "folds": [
+      "dev0",
+      "dev1"
+    ],
+    "arms": [
+      "mean",
+      "entropic"
+    ],
+    "selection": "inner overall physical Time MAE including epoch0; choose prior-best and own refit selected epochs",
+    "maximum_actual_fits": 8,
+    "maximum_optimizer_steps": 800,
+    "sweep": false,
+    "refit_clusters": "re-estimate only from own refit-X; query uses saved own-fit centers",
+    "all_development_reused": true,
+    "official_feedback_used": false,
+    "teacher": "fold-legal W07 only supplied by root",
+    "Iron": "bitwise parent"
+  },
+  "risk_scope_disclosure": "Treatment training is KL robust regime risk, serving selection/evaluation is overall mean physical MAE. Gap intentional and recorded.",
+  "resource": {
+    "native_workers": 1,
+    "preimport_ram_gib": 5.9,
+    "runtime_ram_gib": 5.0,
+    "fullbatch": true,
+    "no_gpu": true
+  },
+  "decision_rule": "No positive family/candidate claim until both folds source-bound exactcontrol and W07 comparisons including own-refit/cold replay. Stop fixed recipe if gains fail; no seed/lr/tau/groups rescue.",
+  "boundaries": [
+    "no actual targets/dataset/teacher/model loaded",
+    "no query labels in optimizer/prep/clustering",
+    "no external data or pretrained weights",
+    "no paid API/RL/hidden label reconstruction",
+    "no official receipt fitting"
+  ]
+}

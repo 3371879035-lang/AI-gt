@@ -535,5 +535,321 @@
     "candidate": false,
     "large_gain_established": false,
     "time": "2026-10-03T07:43:01.074975+00:00"
+  },
+  {
+    "event_id": "MODEL_P6_complete_family",
+    "family": "MODEL_DREAM_P6_INVERSE_RESIDUAL_COVARIANCE_REPRESENTATION",
+    "problem_id": "P2",
+    "expected_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "completed_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "complete_family": true,
+    "evidence_valid": true,
+    "metric_scope": "local_outer_matched_parent",
+    "training_matches_serving": true,
+    "primary_empirical_risk_matches_physical_serving": true,
+    "training_objective_explanation": "P6 pure physical serving L1; P7 declared KL robust group risk intentionally differs from overall mean evaluation.",
+    "decision": "reject_recipe",
+    "diagnosis": "Supervised covariance directions are actually rebuilt and learn lower selection-fit risk, but both folds select unchanged epoch0. PCA control selects4 in dev0, improves inner0.0523875min but degrades outer0.0010711min; dev1 zero. Fixed covariance recipe has no transfer; do not rescue with slices/ridge/rank/seed. Projector motion is descriptive, not a causal instability proof.",
+    "mean_delta_vs_exact_control": 0.00020719120152534742,
+    "mean_delta_vs_matched_parent": 0.0,
+    "rejected_module_sha256": "679c5fa2a11e6b3edc5848d7880320d5bec361a08afe031e2b70f81693bfbd61",
+    "rejected_configs": [
+      {
+        "projection_dim": 8,
+        "slices": 8,
+        "cov_ridge": 0.01,
+        "width": 64,
+        "max_epochs": 180,
+        "patience": 25,
+        "batch_size": 128,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "arm": "pca"
+      },
+      {
+        "projection_dim": 8,
+        "slices": 8,
+        "cov_ridge": 0.01,
+        "width": 64,
+        "max_epochs": 180,
+        "patience": 25,
+        "batch_size": 128,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "arm": "slice_covariance"
+      }
+    ],
+    "recipe_hash": "d4aa7f355e4a386f1220fc7522c6b812bab8e6b2b76d987457c9fa6447aa65ce",
+    "rows": [
+      {
+        "fold": "dev0",
+        "control_delta_vs_W07": -0.00041438240305069485,
+        "treatment_delta_vs_W07": 0.0,
+        "treatment_delta_vs_control": 0.00041438240305069485,
+        "control": {
+          "selected_epoch": 4,
+          "selection_epochs": 29,
+          "initial_fit_min": 4.639264018794911,
+          "last_fit_min": 4.45519776137334,
+          "initial_inner_min": 4.989935768899486,
+          "selected_inner_min": 4.937548309123644,
+          "last_inner_min": 5.091388584730988,
+          "refit_initial_fit_min": 4.693392584672359,
+          "refit_last_fit_min": 4.675273389795092,
+          "outer_mae_min": 4.836322617309839,
+          "parent_outer_mae_min": 4.835251530470556,
+          "fresh_cold_bitwise": true
+        },
+        "treatment": {
+          "selected_epoch": 0,
+          "selection_epochs": 25,
+          "initial_fit_min": 4.639264018794911,
+          "last_fit_min": 4.349564466488724,
+          "initial_inner_min": 4.989935768899486,
+          "selected_inner_min": 4.989935768899486,
+          "last_inner_min": 5.179836556163253,
+          "refit_initial_fit_min": 4.693392584672359,
+          "refit_last_fit_min": 4.693392584672359,
+          "outer_mae_min": 4.835251530470556,
+          "parent_outer_mae_min": 4.835251530470556,
+          "fresh_cold_bitwise": true
+        }
+      },
+      {
+        "fold": "dev1",
+        "control_delta_vs_W07": 0.0,
+        "treatment_delta_vs_W07": 0.0,
+        "treatment_delta_vs_control": 0.0,
+        "control": {
+          "selected_epoch": 0,
+          "selection_epochs": 25,
+          "initial_fit_min": 4.881478125298654,
+          "last_fit_min": 4.629484095230584,
+          "initial_inner_min": 4.711316955400858,
+          "selected_inner_min": 4.711316955400858,
+          "last_inner_min": 4.956909394627506,
+          "refit_initial_fit_min": 4.86851518715573,
+          "refit_last_fit_min": 4.86851518715573,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116,
+          "fresh_cold_bitwise": true
+        },
+        "treatment": {
+          "selected_epoch": 0,
+          "selection_epochs": 25,
+          "initial_fit_min": 4.881478125298654,
+          "last_fit_min": 4.646028235520299,
+          "initial_inner_min": 4.711316955400858,
+          "selected_inner_min": 4.711316955400858,
+          "last_inner_min": 5.003562627545032,
+          "refit_initial_fit_min": 4.86851518715573,
+          "refit_last_fit_min": 4.86851518715573,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116,
+          "fresh_cold_bitwise": true
+        }
+      }
+    ],
+    "result_bindings": [
+      {
+        "job": "DREAM_P6_PCA_dev0",
+        "result_sha256": "b09fbded50ed87d2701cf6ee2d7cd2812da303003017112318863e974a6f9a6e",
+        "curve_sha256": "32ceee40c00efda6a29c6864c1e2c642229c849a306b87ba5341a221bcc31c42",
+        "cold_sha256": "50ffc110454feb1cf52df45c433f563753af6c11f00f1678577694f02130b906",
+        "source_hash": "e347e1f83b14bb70b73b08dd3693f726892ad4d611eb348df5d63b84eee2efd5"
+      },
+      {
+        "job": "DREAM_P6_SliceCovariance_dev0",
+        "result_sha256": "f4df075135bdaadf74d314a224eb3a22cab61682f4a0cfab3d52a207e124d577",
+        "curve_sha256": "09545e8e47cc5be6627fb61b8aba2a4afc708c112826f0e4b0f4f108fcfd50a0",
+        "cold_sha256": "3ca34ceee135759af248b8091db61fa442af9c46e58fb61715fe517d1f20634a",
+        "source_hash": "e347e1f83b14bb70b73b08dd3693f726892ad4d611eb348df5d63b84eee2efd5"
+      },
+      {
+        "job": "DREAM_P6_PCA_dev1",
+        "result_sha256": "784506fcbc5260de190bcb03ac50b6e4d7c536f136c3abbee84468885b307513",
+        "curve_sha256": "941c4724048c93bcb71ca5a107785e5e133789ce34864c6b734b66372645438b",
+        "cold_sha256": "cc490e44af193cc09330153ba80022504710eb6e6bf2cf5f369098b7b5dd49c7",
+        "source_hash": "e347e1f83b14bb70b73b08dd3693f726892ad4d611eb348df5d63b84eee2efd5"
+      },
+      {
+        "job": "DREAM_P6_SliceCovariance_dev1",
+        "result_sha256": "e110b91382b4bb97bc6d2ed9264eecf9232d1ff8069d92775311c04a6bf785d7",
+        "curve_sha256": "0246a93c2914e6271973ea5656a20399eaba56392d8ca9b1cf0a540e328e0fe3",
+        "cold_sha256": "59ab32461323d564b5f1be3c6e110c6c66d8128c28b2458d2378ad1ee57b80d7",
+        "source_hash": "e347e1f83b14bb70b73b08dd3693f726892ad4d611eb348df5d63b84eee2efd5"
+      }
+    ],
+    "source_proposal_sha256": "4f0266aa9e6dbbf555f33e0f7f8b48e7f46380fb1ba6edf90924fd1192504fb8",
+    "local_only": true,
+    "official_feedback_used": false,
+    "all_development_rows_previously_reused": true,
+    "dev0_engineering_replay_not_independent": true,
+    "candidate": false,
+    "large_gain_established": false,
+    "time": "2026-10-03T08:05:44.762187+00:00"
+  },
+  {
+    "event_id": "MODEL_P7_complete_family",
+    "family": "MODEL_DREAM_P7_COVARIATE_REGIME_ENTROPIC_RISK",
+    "problem_id": "P2",
+    "expected_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "completed_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "complete_family": true,
+    "evidence_valid": true,
+    "metric_scope": "local_outer_matched_parent",
+    "training_matches_serving": false,
+    "primary_empirical_risk_matches_physical_serving": false,
+    "training_objective_explanation": "P6 pure physical serving L1; P7 declared KL robust group risk intentionally differs from overall mean evaluation.",
+    "decision": "reject_recipe",
+    "diagnosis": "Actual regime weights and physical errors reviewed under the fixed empirical-frequency entropic objective; selection and final serving use overall physical MAE. Stop current fixed recipe if it fails matched-parent/control transfer; this does not rule out all regime supervision.",
+    "mean_delta_vs_exact_control": -0.00175203393126111,
+    "mean_delta_vs_matched_parent": -0.0036566142054965667,
+    "rejected_module_sha256": "92269169b04ea6d604bd0ed0220f9b18d2881ac65e59f1bbbffd666fd162d6aa",
+    "rejected_configs": [
+      {
+        "width": 32,
+        "max_epochs": 100,
+        "patience": 20,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "groups": 4,
+        "temperature": 0.02,
+        "min_group": 16,
+        "arm": "mean"
+      },
+      {
+        "width": 32,
+        "max_epochs": 100,
+        "patience": 20,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "groups": 4,
+        "temperature": 0.02,
+        "min_group": 16,
+        "arm": "entropic"
+      }
+    ],
+    "recipe_hash": "20f6a3004a2c5402e97be51877e3b2ebb87527441278bee40243b78641bac771",
+    "rows": [
+      {
+        "fold": "dev0",
+        "control_delta_vs_W07": -0.0038091605484709135,
+        "treatment_delta_vs_W07": -0.007313228410993133,
+        "treatment_delta_vs_control": -0.00350406786252222,
+        "control": {
+          "selected_epoch": 4,
+          "selection_epochs": 24,
+          "initial_fit_min": 4.639264106750488,
+          "last_fit_min": 4.588819980621338,
+          "initial_inner_min": 4.989935768899486,
+          "selected_inner_min": 4.96543881819343,
+          "last_inner_min": 5.029672356863035,
+          "refit_initial_fit_min": 4.693392753601074,
+          "refit_last_fit_min": 4.681175231933594,
+          "outer_mae_min": 4.845097367799,
+          "parent_outer_mae_min": 4.835251530470556,
+          "fresh_cold_bitwise": true
+        },
+        "treatment": {
+          "selected_epoch": 4,
+          "selection_epochs": 24,
+          "initial_fit_min": 4.639264106750488,
+          "last_fit_min": 4.588766098022461,
+          "initial_inner_min": 4.989935768899486,
+          "selected_inner_min": 4.969618413405324,
+          "last_inner_min": 5.038898469133537,
+          "refit_initial_fit_min": 4.693392753601074,
+          "refit_last_fit_min": 4.682384967803955,
+          "outer_mae_min": 4.854154608028998,
+          "parent_outer_mae_min": 4.835251530470556,
+          "fresh_cold_bitwise": true
+        }
+      },
+      {
+        "fold": "dev1",
+        "control_delta_vs_W07": 0.0,
+        "treatment_delta_vs_W07": 0.0,
+        "treatment_delta_vs_control": 0.0,
+        "control": {
+          "selected_epoch": 0,
+          "selection_epochs": 20,
+          "initial_fit_min": 4.881478309631348,
+          "last_fit_min": 4.815678596496582,
+          "initial_inner_min": 4.711316955400858,
+          "selected_inner_min": 4.711316955400858,
+          "last_inner_min": 4.793834825725497,
+          "refit_initial_fit_min": 4.868515491485596,
+          "refit_last_fit_min": 4.868515491485596,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116,
+          "fresh_cold_bitwise": true
+        },
+        "treatment": {
+          "selected_epoch": 0,
+          "selection_epochs": 20,
+          "initial_fit_min": 4.881478309631348,
+          "last_fit_min": 4.816420078277588,
+          "initial_inner_min": 4.711316955400858,
+          "selected_inner_min": 4.711316955400858,
+          "last_inner_min": 4.787312251054079,
+          "refit_initial_fit_min": 4.868515491485596,
+          "refit_last_fit_min": 4.868515491485596,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116,
+          "fresh_cold_bitwise": true
+        }
+      }
+    ],
+    "result_bindings": [
+      {
+        "job": "DREAM_P7_Mean_dev0",
+        "result_sha256": "a3c2aaa13330e88873ecda1331d3b3226053670d988af3db81ccb8371a3d20de",
+        "curve_sha256": "275a6c64cf5c4f55ffaf6c08725a066f012b077d3ecd54d7aa820862e008bb8f",
+        "cold_sha256": "b0bf62dfd448acbb9406bf652352fb566fd632ca95722d326b36e12858a8945d",
+        "source_hash": "3514dd21e2a6b1bb0fbbe5391726be4307042b138a5e99d5d85af768ca3028ad"
+      },
+      {
+        "job": "DREAM_P7_Entropic_dev0",
+        "result_sha256": "161450bf349d55122d86c58fdfd3faf9ada6f3e8a5a6d900b712fd446aeed755",
+        "curve_sha256": "158288f1230714b9871c1773298b3f5ce1d70bdaebe5e31316f06d56d93a2d29",
+        "cold_sha256": "8fdda337404290026e3a6822311a31f54c99ed00bf293daa589371354daabb29",
+        "source_hash": "3514dd21e2a6b1bb0fbbe5391726be4307042b138a5e99d5d85af768ca3028ad"
+      },
+      {
+        "job": "DREAM_P7_Mean_dev1",
+        "result_sha256": "d45a27a3457570b4b02562c1c66cce865521b9e165d92b170261de125bc94ab2",
+        "curve_sha256": "f2b8ba0ad0819e596f1985e8b1412159d42fadec48e2ed6a7a61679cb7ff40bc",
+        "cold_sha256": "0a882cbf4866230348432eb37e34372346ee3548f6202b28cca5e2be8ee4dc3d",
+        "source_hash": "3514dd21e2a6b1bb0fbbe5391726be4307042b138a5e99d5d85af768ca3028ad"
+      },
+      {
+        "job": "DREAM_P7_Entropic_dev1",
+        "result_sha256": "becebd2f822fc5dcb40a44928467c26c0dbae56562cca9f2883ff1ff260d34be",
+        "curve_sha256": "15e1d555a5a7354f6e9954beb031377a69cca6b1abcf657a9053a130a97c1ff3",
+        "cold_sha256": "8c10cf6780d557c21415d706b3fd84fdebf76d2694ee6fb39e538f1e5661c04e",
+        "source_hash": "3514dd21e2a6b1bb0fbbe5391726be4307042b138a5e99d5d85af768ca3028ad"
+      }
+    ],
+    "source_proposal_sha256": "2f6582b83a16daaf355dfae34181f1216098b2674a60cfab50d26f1652aadb9b",
+    "local_only": true,
+    "official_feedback_used": false,
+    "all_development_rows_previously_reused": true,
+    "dev0_engineering_replay_not_independent": true,
+    "candidate": false,
+    "large_gain_established": false,
+    "time": "2026-10-03T08:07:12.351311+00:00"
   }
 ]
