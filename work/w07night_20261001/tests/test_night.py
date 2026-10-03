@@ -7,11 +7,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 def test_time_contract_single_source():
     from night import allowed
-    d='2026-10-02T22:00:00+08:00'
-    assert allowed(d,'2026-10-02T21:59:59+08:00')
+    d='2026-10-03T22:00:00+08:00'
+    assert allowed(d,'2026-10-03T21:59:59+08:00')
     assert not allowed(d,d)
-    assert not allowed(d,'2026-10-02T14:00:00+00:00')
-    with pytest.raises(ValueError):allowed(d,'2026-10-02T13:00:00')
+    assert not allowed(d,'2026-10-03T14:00:00+00:00')
+    with pytest.raises(ValueError):allowed(d,'2026-10-03T13:00:00')
 
 
 def test_w07_index_formula_and_baseline_lineage():
