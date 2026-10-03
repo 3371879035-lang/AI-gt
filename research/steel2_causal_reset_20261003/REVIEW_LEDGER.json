@@ -378,5 +378,162 @@
     "time": "2026-10-03T07:26:28.664726+00:00",
     "primary_empirical_risk_matches_physical_serving": true,
     "training_loss_is_pure_serving_risk": false
+  },
+  {
+    "event_id": "MODEL_HEREDITY_complete_family",
+    "family": "MODEL_DREAM_P5_MAIN_ELIGIBILITY_PAIR_TOPOLOGY",
+    "problem_id": "P2",
+    "expected_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "completed_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "complete_family": true,
+    "evidence_valid": true,
+    "metric_scope": "local_outer_matched_parent",
+    "training_matches_serving": true,
+    "primary_empirical_risk_matches_physical_serving": true,
+    "training_loss_is_pure_serving_risk": false,
+    "training_objective_explanation": "Declared stochastic topology regularizer; deterministic physical serving evaluation. This gap is explicit, not an unreported implementation defect.",
+    "decision": "reject_recipe",
+    "diagnosis": "Heredity improves dev0 against samegraphcontrol by0.00132109 score, yet both degrade matchedW07; dev1 selects exactepoch0. Genuine topology movement does not establish generalization.",
+    "root_reason": "Initial fit decrease during selection did not persist after ownrefit: selected1 refit TimeMAE slightly rises, then dev0 outer worsens. Stop this fixed recipe, not every interaction topology; no rank/lr/cost/seed rescue.",
+    "mean_delta_vs_exact_control": 0.0006605451114083394,
+    "mean_delta_vs_matched_parent": -0.014164224221239863,
+    "rejected_module_sha256": "ad233c9f8fa44962bceace8a1540b2249b3fd93db9e92d179acdeb80851e39ec",
+    "rejected_configs": [
+      {
+        "hidden": 8,
+        "max_epochs": 180,
+        "patience": 25,
+        "batch_size": 128,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "edge_cost": 0.003,
+        "arm": "independent"
+      },
+      {
+        "hidden": 8,
+        "max_epochs": 180,
+        "patience": 25,
+        "batch_size": 128,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "edge_cost": 0.003,
+        "arm": "heredity"
+      }
+    ],
+    "recipe_hash": "ee3cba5921d1bb3eed1ecda2ec0da474ad43292c1a1aa02739bc52ff575bfda4",
+    "rows": [
+      {
+        "fold": "dev0",
+        "control_delta_vs_W07": -0.029649538665296404,
+        "treatment_delta_vs_W07": -0.028328448442479726,
+        "treatment_delta_vs_control": 0.0013210902228166788,
+        "control": {
+          "selected_epoch": 1,
+          "selection_epochs": 26,
+          "initial_fit_min": 4.639264018794911,
+          "last_fit_min": 4.112215753964042,
+          "initial_inner_min": 4.989935768899486,
+          "selected_inner_min": 4.961055600763306,
+          "last_inner_min": 5.2092130285688825,
+          "refit_initial_fit_min": 4.693392584672359,
+          "refit_last_fit_min": 4.720266371926176,
+          "outer_mae_min": 4.911889028640273,
+          "parent_outer_mae_min": 4.835251530470556,
+          "fresh_cold_bitwise": true
+        },
+        "treatment": {
+          "selected_epoch": 1,
+          "selection_epochs": 26,
+          "initial_fit_min": 4.639264018794911,
+          "last_fit_min": 4.182224520849693,
+          "initial_inner_min": 4.989935768899486,
+          "selected_inner_min": 4.977743452449466,
+          "last_inner_min": 5.217299454015859,
+          "refit_initial_fit_min": 4.693392584672359,
+          "refit_last_fit_min": 4.717566090260217,
+          "outer_mae_min": 4.908474302675171,
+          "parent_outer_mae_min": 4.835251530470556,
+          "fresh_cold_bitwise": true
+        }
+      },
+      {
+        "fold": "dev1",
+        "control_delta_vs_W07": 0.0,
+        "treatment_delta_vs_W07": 0.0,
+        "treatment_delta_vs_control": 0.0,
+        "control": {
+          "selected_epoch": 0,
+          "selection_epochs": 25,
+          "initial_fit_min": 4.881478125298654,
+          "last_fit_min": 4.26916087561683,
+          "initial_inner_min": 4.711316955400858,
+          "selected_inner_min": 4.711316955400858,
+          "last_inner_min": 5.1470574055605445,
+          "refit_initial_fit_min": 4.86851518715573,
+          "refit_last_fit_min": 4.86851518715573,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116,
+          "fresh_cold_bitwise": true
+        },
+        "treatment": {
+          "selected_epoch": 0,
+          "selection_epochs": 25,
+          "initial_fit_min": 4.881478125298654,
+          "last_fit_min": 4.3544889811465355,
+          "initial_inner_min": 4.711316955400858,
+          "selected_inner_min": 4.711316955400858,
+          "last_inner_min": 5.021552196872593,
+          "refit_initial_fit_min": 4.86851518715573,
+          "refit_last_fit_min": 4.86851518715573,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116,
+          "fresh_cold_bitwise": true
+        }
+      }
+    ],
+    "result_bindings": [
+      {
+        "job": "DREAM_P5_Independent_dev0",
+        "result_sha256": "b77701b9a12754f87156934ccf4512ce8e7545e47c8232ac647a3f48c7f1e386",
+        "curve_sha256": "8b182eff797a4935b82f41f729c1b0639e768357cf90a2e2bf598120a4b3140c",
+        "cold_sha256": "a799f0730b52c203884809acc0eb5608be36369a2e8550a955ea3bd48f181555",
+        "source_hash": "978706109b9475eb29071baf04ad5fa9eb9b39f2217956d090fdd6bc275dec6c"
+      },
+      {
+        "job": "DREAM_P5_Heredity_dev0",
+        "result_sha256": "0ac5c7eda2dc7e79b6e48cc9714f61ae4eb004b782ab7396c2cace3f1da840d8",
+        "curve_sha256": "4191c0fe397a12015c800c2dfab76bf9028522d3892662595cab7671771d3f42",
+        "cold_sha256": "48deeda9c19858a3c6c167e41b386a76aa96fb3735aa7bba9d0f7a177bb79fb0",
+        "source_hash": "978706109b9475eb29071baf04ad5fa9eb9b39f2217956d090fdd6bc275dec6c"
+      },
+      {
+        "job": "DREAM_P5_Independent_dev1",
+        "result_sha256": "f0286878cc946e29bdae05866d28f31a4966df3de8b3a2a7c5fe26107d459945",
+        "curve_sha256": "d86d52e67735cf431afe45c9e89215d724d3bcf8db26183efef43b3d763ef198",
+        "cold_sha256": "b7d956592160aa93e571b5abe48e3ae326441293253167a90ba57206363335c2",
+        "source_hash": "978706109b9475eb29071baf04ad5fa9eb9b39f2217956d090fdd6bc275dec6c"
+      },
+      {
+        "job": "DREAM_P5_Heredity_dev1",
+        "result_sha256": "af5dab0371fd7199c11973ae4eeaa081902293a9827f2200e54ee1f912510934",
+        "curve_sha256": "ec2bb91476cacdd1ffd9301b81e785f28f1f5eeee745b9d501fe3cb0b3e96324",
+        "cold_sha256": "63f9253129f817253e25cc6d112239d8f7bc0809cd2a6b08acb396e7fb4b4262",
+        "source_hash": "978706109b9475eb29071baf04ad5fa9eb9b39f2217956d090fdd6bc275dec6c"
+      }
+    ],
+    "source_proposal_sha256": "e91cbe8f102607182a55656d8c650623b1bfa2be0d1ca3b035ad5254f10b1402",
+    "local_only": true,
+    "official_feedback_used": false,
+    "all_development_rows_previously_reused": true,
+    "dev0_engineering_replay_not_independent": true,
+    "candidate": false,
+    "large_gain_established": false,
+    "time": "2026-10-03T07:43:01.074975+00:00"
   }
 ]
