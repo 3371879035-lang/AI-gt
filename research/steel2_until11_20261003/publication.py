@@ -122,6 +122,18 @@ def collect():
                      'HISTORICAL_PARAMETER_TANGENT.json'):
             p=audit/name
             if p.is_file():paths.append(p)
+    tangent_gate=ROOT/'reviews/PARENT_TANGENT_SOURCE_ROOT_REVIEW.json'
+    if tangent_gate.is_file():
+        # Root-read immutable source/synthetic evidence only, not the ongoing
+        # actual benchmark/worker helper, arrays, labels or serialized models.
+        gate=json.loads(tangent_gate.read_text('utf-8'))
+        if gate['status']=='ROOT_PERSONALLY_READ_SOURCE_SYNTHETIC_APPROVED_BOUNDED_ACTUAL_ENGINEERING_ONLY':
+            tangent=ROOT/'line_parent_audit/tangent_audit/implementation'
+            for name in ('parent_tangent.py','lad_map.py','stage_binding.py',
+                         'test_contracts.py','README.md','SOURCE_BINDINGS.json',
+                         'TEST_REPORT.json','ENGINEERING_REPORT.json','review/SOURCE_REVIEW.json'):
+                p=tangent/name
+                if p.is_file():paths.append(p)
     if (ROOT/'reviews/OBLIVIOUS_TREE_HISTORY_ROOT_REVIEW.json').is_file():
         p=ROOT/'line_mechanism/oblivious_tree/HISTORICAL_COVERAGE_AUDIT.json'
         if p.is_file():paths.append(p)

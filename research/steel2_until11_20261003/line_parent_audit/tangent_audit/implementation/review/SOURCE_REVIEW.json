@@ -1,0 +1,51 @@
+{
+  "status": "READ_ONLY_SOURCE_REVIEW_COMPLETE_ACTUAL_RUNTIME_UNVERIFIED",
+  "confirmed_source_blockers": [],
+  "scope": "Source text and metadata only; no torch/scipy import, checkpoint/data load, training, daemon, Git or external AI action",
+  "reviewed_hashes": {
+    "parent_tangent.py": "8989c3036f8f1d41222e846a929a5af9be17e5d57594befc507c105c67836173",
+    "lad_map.py": "9cbbb8fe6436e1e5bedb698a411fd191da6859bd23b6f026cdf228a4ad902cc7",
+    "stage_binding.py": "0dfdff3f289ba73cc379af984904ac6178f54b1f98eba217149bc7e1a9f09e75",
+    "test_contracts.py": "def3ddbed3515ba2ffa4da96f0b859607f5d789df048d46d40097655414be54e",
+    "README.md": "6db64a343581434c104613763b1b3d3ae79aebf15cafa2340a761853f042cfba",
+    "SOURCE_BINDINGS.json": "468075d805ae7cb26a9e1a8ea0f64a9500bffa1e28d1c8c86deaf08f7dbaa4f3",
+    "ENGINEERING_REPORT.json": "37620303e029551a6e5d2bf7a2e54b14b6e16198afd4cba5593648243cc052a9"
+  },
+  "findings": [
+    {
+      "finding": "Anchor/equality and cold-load contracts use FakeBaseline; stage isolation also replaces loader and derivative extraction. These tests do not establish actual canonical baseline compatibility, actual 19 checkpoint strict state loading, original GELU/einsum/softmax forward-mode support, or actual-parent anchor equality.",
+      "id": "R1",
+      "severity": "validation_gate",
+      "required": "Do not label synthetic pass actual runtime certification. Any separately authorized actual benchmark must validate original stage anchor and real cold-load equality.",
+      "lines": "56-58,195-207,265-286",
+      "path": "test_contracts.py"
+    },
+    {
+      "finding": "Stage loader depends on live absolute full19 bindings; baseline predict requires live cache source, FIT.json, canonical model artifacts and runtime imports. ParentTangentModel.load does not call verify_loader_binding, but embedded expert sources have digest checks and baseline predict rechecks its hashes. Serialization is not portable or a complete sealed standalone artifact.",
+      "id": "R2",
+      "severity": "explicit_dependency",
+      "required": "A frozen worker snapshot must preserve or explicitly inventory these external dependencies. Existing README correctly discloses this.",
+      "lines": "5,16-20",
+      "path": "stage_binding.py"
+    },
+    {
+      "finding": "Worker only supplies fit_idx/query_idx when warm_manifest is present. Tangent load_stage unconditionally requires these fields. Reusing the worker with requires_warm_experts false and no supplied indices produces KeyError before fitting.",
+      "id": "R3",
+      "severity": "integration_gate",
+      "required": "Any future concrete job must enable verified warm manifest injection or explicitly supply correct stage-specific fit/query indices; no worker or job was created in this review.",
+      "lines": "24-38",
+      "path": "full19/worker_template.py"
+    }
+  ],
+  "checked_reasoning": [
+    "Physical median output remains original exp/clamp with untouched buffers and auxiliary parameters. JVP scope is backbone.* or median_head.*; eval and strict functional_call preserve original graph. Original distribution.py uses those names and Time-only output shape.",
+    "Canonical member ordinal seeds SHA256 signs; parameter values and labels do not create direction. Rank32 scaling and current-fit RMS/mean agree with described objective.",
+    "ADMM beta update, shrinkage and dual signs match phi beta + z = r. beta stationarity lambda beta + A^T y and z stationarity sign(z)/n + y are correct; failure raises rather than selecting fallback.",
+    "Selection labels first enter after fit features, RMS, mean and solve; comparison only chooses zero or certified solution. Refit stage0 skips extraction/solve and stage1 independently rebuilds current-fit normalization and solve.",
+    "Binding checks retain original fit/query/calibration row hashes, checkpoint/source hashes, fit preprocessing and coefficient checks. Actual partition provenance relies on audited upstream bindings and canonical FIT metadata; source review alone does not freshly establish training data provenance.",
+    "No observed direct source defect proves real runtime incompatibility. Tests are explicitly synthetic; patched equality is limited evidence, not contradictory claims of actual equality."
+  ],
+  "real_checkpoint_loads": 0,
+  "real_data_loads": 0,
+  "scientific_signal": "UNKNOWN"
+}
