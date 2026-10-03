@@ -1,0 +1,123 @@
+[
+  {
+    "event_id": "RESET_B01_complete_family",
+    "family": "retained_complete_residual_function",
+    "problem_id": "P2",
+    "expected_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "completed_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "evidence_valid": true,
+    "training_matches_serving": true,
+    "deployed_prediction_moves": true,
+    "mechanism_changed": true,
+    "fit_improved": true,
+    "mean_delta_vs_exact_control": 0.9873425798133866,
+    "mean_delta_vs_matched_parent": -1.0378740527957149,
+    "outer_to_fit_error_ratio": 0.9997120772993531,
+    "fit_to_parent_error_ratio": 1.570286705621107,
+    "parent_ratio_scope": "Diagnostic fit versus matched-parent outer errors, NOT equivalent fit sets or a representation lower bound",
+    "recipe_hash": "5b6505ea00c7d2b8f7c01537676cf49d9cc104fc2082cf79c23dd762d2e0628f",
+    "decision": "reject_recipe",
+    "diagnostic_depth_evidence": true,
+    "root_reason": "Real improvement of weak control in both folds, yet fit and outer7s remain well behind W07. Do not increase the same width/depth/seed; concentrate on common-excluded final-serving objective. Preserve child as function-bottleneck evidence.",
+    "rows": [
+      {
+        "fold": "dev0",
+        "control_outer_Time_MAE": 9.88737733411816,
+        "residual_outer_Time_MAE": 7.580040090461151,
+        "residual_fit_Time_MAE": 7.421036847252627,
+        "W07_outer_Time_MAE": 4.835251530470556,
+        "residual_delta_vs_exact_control": 0.8926633365326495,
+        "residual_delta_vs_W07": -1.0619046352125139,
+        "selection_inner_Time_MAE": 8.358437229600618,
+        "accepted_layers": [
+          4,
+          4
+        ]
+      },
+      {
+        "fold": "dev1",
+        "control_outer_Time_MAE": 9.849110535249887,
+        "residual_outer_Time_MAE": 7.097571515995617,
+        "residual_fit_Time_MAE": 7.2572443904556065,
+        "W07_outer_Time_MAE": 4.519407371222116,
+        "residual_delta_vs_exact_control": 1.0820218230941236,
+        "residual_delta_vs_W07": -1.0138434703789159,
+        "selection_inner_Time_MAE": 7.349474220427095,
+        "accepted_layers": [
+          4,
+          4
+        ]
+      }
+    ],
+    "result_bindings": [
+      {
+        "job": "RESET_R0_Replacement_dev0",
+        "result_sha256": "24f758fbe6c67e73a960589b5367b7c4d2ea456963104f4376e760d3ba6d7d95",
+        "curve_sha256": "80b55f12b255022dbeae04099db5e10e8162ee498efe04e67f58df43fed17b45",
+        "source_hash": "b7ba97ea71b972516217d1d0e1622660b6823f79ca8298869906d822f80fadb9"
+      },
+      {
+        "job": "RESET_R0_Replacement_dev1",
+        "result_sha256": "a226f00ca0e08197a822f58ce553be9626e8a904e080b9dc58ad2647137d43ec",
+        "curve_sha256": "bac11cd34bcb8326fd2b9bd0926777ab2e3538ff47af65bb71f39c6982fbbc46",
+        "source_hash": "b7ba97ea71b972516217d1d0e1622660b6823f79ca8298869906d822f80fadb9"
+      },
+      {
+        "job": "RESET_R1_ResidualFunction_dev0",
+        "result_sha256": "7cda67467f17ad9c48b81e20b0621358b552578df9c1b10fd2965590ca4a81fe",
+        "curve_sha256": "4fe08a21ac22ef505e2559d57d42cde6ea056e2a3d4c3aa144086c25466faf23",
+        "source_hash": "b7ba97ea71b972516217d1d0e1622660b6823f79ca8298869906d822f80fadb9"
+      },
+      {
+        "job": "RESET_R1_ResidualFunction_dev1",
+        "result_sha256": "4414b4506e6c28fe30197425f1e7e9223386743e59b6bcfbf4240934eaea875e",
+        "curve_sha256": "5800534318ca8e2ab47af2b5a3bc8e394142562341ba71864bd07641ab7adee2",
+        "source_hash": "b7ba97ea71b972516217d1d0e1622660b6823f79ca8298869906d822f80fadb9"
+      }
+    ],
+    "local_only": true,
+    "all_development_rows_previously_reused": true,
+    "official_feedback_used": false,
+    "time": "2026-10-03T04:39:37.087347+00:00",
+    "diagnosis": "active_but_weak_requires_new_causal_child",
+    "matched_fit_comparison": false,
+    "diagnostic_correction": "Fit-to-parent ratio compared our fit with parent outer; it cannot establish matched underfit. Keep observed weak-control improvement and deficit, not a representation lower bound."
+  },
+  {
+    "event_id": "RESET_SERVING_INTERNAL_joint_v2",
+    "family": "same_A_final_mean_physical_LAD",
+    "problem_id": "P1",
+    "expected_folds": [
+      "dev0"
+    ],
+    "completed_folds": [
+      "dev0"
+    ],
+    "evidence_valid": true,
+    "training_matches_serving": true,
+    "deployed_prediction_moves": true,
+    "mechanism_changed": true,
+    "fit_improved": true,
+    "decision": "reject_recipe",
+    "metric": "inner_Time_MAE_seconds",
+    "negative_feedback_scope": "Internal selection, no outer evaluation or score reward",
+    "inner_Time_MAE": {
+      "zero": 5.084326402900871,
+      "own": 5.4466321753828195,
+      "joint": 5.542943654559424
+    },
+    "rejected_module_sha256": "495819443e9ebf83006510f157725ecdf51dfd90efcb2f1fb2d699b614c05a46",
+    "rejected_config": {
+      "arm": "joint"
+    },
+    "root_review_sha256": "87ad4093d885a48bd46c53e98a3d20fc66efae37eab2123e39c998d2f7b9c22c",
+    "local_only": true,
+    "time": "2026-10-03T05:01:46.280820+00:00"
+  }
+]

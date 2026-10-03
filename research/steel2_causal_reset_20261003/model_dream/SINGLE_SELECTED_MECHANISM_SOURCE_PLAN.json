@@ -1,0 +1,77 @@
+{
+  "id": "MODEL_DREAM_D1_EXCLUDED_BILEVEL_BODY",
+  "status": "SINGLE_MODEL_SELECTED_IMPLEMENTABLE_SOURCE_PLAN_NOT_TRAINED",
+  "priority": 1,
+  "model_decision": "KeepD1 because it changes learnedcompletephysicalfunction and actual transfer derivative; demoteD2 as possibly rank/metric disguise.",
+  "input_feedback": [
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\reviews\\SERVICE_OBJECTIVE_ROOT_V2_REVIEW.json",
+      "sha256": "87ad4093d885a48bd46c53e98a3d20fc66efae37eab2123e39c998d2f7b9c22c"
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\model_dream\\D1_D2_EXACT_COVERAGE_SELF_AUDIT.json",
+      "sha256": "f4c6a39cddbe6b5c07b420578b6285cb25cdf785df89cec22beb0b88f63813c3"
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\model_dream\\policy_v1_replay.json",
+      "sha256": "797d41a6249d7a8800d6a34fd030bbbf2f9107acc0ce37f5555d23c6a1a51714"
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\reviews\\DIAGNOSTIC_SCOPE_CORRECTION.json",
+      "sha256": "5ab4c61190f24b1de28e3de253d254dc56596af9977d79cfde18d23cddf0fcf2"
+    }
+  ],
+  "fixed_start": "Reuse existingdev0 selection/refit57 frozen A-only teacher snapshots verified byP1V2, no newteacherfit, nohistoricaldeploymentmodel. Originalmeancomplete19 anchor and Ironreference remain stage0option. Noexistingteacher/source modified.",
+  "partition": "Existingcurrentfit=A\u222aC. Use deterministic source-frozen C1\u222aC2=C, nominalspout-balanced fromC metadata only; innerB distinct fromA/C. Existingstagebindings and rowhashes retained. C labels intentionally train\u03b8/heads; never label C2 an untouched holdout. Refitalso deterministic C1/C2 from its ownC.",
+  "mathematics": {
+    "f_theta": "f_theta(x, beta)=a_theta(x)+D_theta(x) beta. a_theta is mean3 complete19 physical anchors; D_theta concatenates branchHEADresponse/rms/3. theta containsBODYparameters only; originalmedianheads/fixedbaseline/shift retained. RMS and normalization scales frozen fromCfit geometry at initialtheta for derivative attribution; do not differentiate a moving normalization unknowingly.",
+    "inner_smooth": "For k\u2208{1,2}, beta_k(theta)=argmin_beta mean_{i\u2208Ck}[sqrt(((f_theta(x_i,beta)-t_i)/m)^2+epsilon^2)] + (lambda/2)||beta||\u00b2. lambda=.002 retained fromP1 to isolate actualBODY/transferchange; m fixedCtargetmean. epsilon fixed once bysynthetic derivative conditioning, not selectedfromB/outcome.",
+    "outer_transfer": "J(theta)=0.5[mean_{C2}|f_theta(x,beta_1(theta))-t|/m + mean_{C1}|f_theta(x,beta_2(theta))-t|/m]. For proposalderivative only outerabsolute may use samefixedsmoothloss. ExactphysicalWMAPE evaluated separately.",
+    "adjoint": "H_k=\u2202\u00b2_beta F_k positive definitefromlambda. SolveH_k\u1d40v_k=\u2202_beta J_k. Fulltheta derivative =\u2202_theta J_k - v_k\u1d40(\u2202_theta\u2207_beta F_k). Do not materialize d\u03b2/d\u03b8 or hold beta fixed. Keep all derivative paths through anchor/BODY/physicalHEADfeature.",
+    "acceptance": "For eachactualbodytrial, re-solve both exactLADheads onC1/C2 atthat\u03b8 and evaluateopposite-half physicalfinalmean risk. Acceptonly realdecrease andfinitepositive finalmeans. Smoothproposallossdescent alone insufficient. Signed intermediatecomponents allowed.",
+    "final_serving": "Atacceptedtheta, exactLADhead refitonwholeC; serveactualfinalmean3 usingthe same\u03b8/features andnormalized96design. InternalB comparesfullcandidateincludingrefithead againstoriginalzeroanchor. Ifstage0selected, storeexactoriginal\u03b80/beta0; no learnedbenefit claim.",
+    "no_false_honesty": "Base\u03b80 teacher is A-only. Adapted\u03b8 intentionally seesCcrossrisk; C2/ownfitmetrics are training diagnostics. B is selection only, reused development. Formalouter labels remain finalevaluationonly if laterauthorized."
+  },
+  "planned_source_interfaces": [
+    {
+      "file": "differentiable_world_view.py",
+      "functions": [
+        "build_view_from_bound_checkpoints(names,binding,checkpoints,sources)",
+        "physical_anchor_and_head_design(theta,fit_X,normalization)",
+        "functional_predict(theta,beta,X)"
+      ],
+      "contract": "No teacherfit. Expert BODY clonedintonewfunctionalstate. Retain torchgraph, no detach/numpy onderivativepath. Names/bodyparameter whitelist; sourceandcheckpoint hashes preserved. Mutabletrial\u03b8 neveraliasesfrozenweights."
+    },
+    {
+      "file": "implicit_transfer.py",
+      "functions": [
+        "solve_smooth_head(design,anchor,fit_time,scale,lambda_l2,epsilon)",
+        "head_adjoint_vjp(theta,split_data,solution)",
+        "solve_exact_cross_risk(theta,split_data)",
+        "propose_body_trial(theta,gradient)",
+        "accept_re_solved_transfer(trial,risk_before)"
+      ],
+      "contract": "Syntheticderivativefixturesfirst. Reportstationarity/HSPD/adjointresidual, centeredfinitedifferencevsfullderivative, stoppedheadcontrast. ExactLADcertificates retainoriginaltolerances; no fakeconvergence."
+    },
+    {
+      "file": "bilevel_service_model.py",
+      "functions": [
+        "fit_predict(config,x,y,parent,query_x,query_parent,names,seed,selection_y=None,selected_settings=None,callback=None)",
+        "save(path)",
+        "load(path)"
+      ],
+      "contract": "Samecurrentstage interface; formaltraining initiallydisabled untilsourcecontract+syntheticengineeringreview. InternalB onlystagechoice; frozenrefitsettings. Geometrycache keyincludesactual\u03b8state ordisabled. Coldloadpredictionmust matchsavedgraph."
+    }
+  ],
+  "first_executable_gate": "Implementonlysyntheticpositivefunctionfixture withsmallBODY/96head surrogate, exactgradientandactualre-solve acceptance contracts. No realX/y/checkpointloads atthisgate. This source-onlyplan has notexecuted thosefixtures.",
+  "minimum_controls": [
+    "theta0 originalcompletefrozenanchor stage0",
+    "frozenBODY exact sameheadtransferbudget",
+    "trainableBODY stoppedheadgradient withsamere-solvedacceptance",
+    "trainableBODY trueimplicitadjoint, sameopportunitiesandbudget"
+  ],
+  "attribution": "Threeproposalarms share fixedstarting\u03b80/Csplits/lambda/headgeometry/acceptancerule. Differencebetween stoppedhead andimplicit arms is derivative; differencefrozenvsadaptive is representation. Record actualaccepted\u03b8displacement andcandidateopportunitycounts.",
+  "stop": "Failderivative/positivity/coldreplay =>engineeringinvalid, notscientificnegative. Source-equivalentactualoldgraphfound =>stopduplicate. InternalB rejectslearned\u03b8 =>retirefixedrecipe, noseed/lr/rank/\u03bbrepeat. Nofuturepredictiongainorirreduciblenoiseclaim.",
+  "scope": "No training, no teacher reconstruction, no imports/APIs/externalweights, no officialscorefitting performed bythisplan.",
+  "B01_diagnostic_scope_boundary": "Do not inferrepresentationunderfit fromnonmatchingfit-vs-parentouter ratios. D1 is ahypothesis aboutfeaturelearning/transfer, notprovenrootcause."
+}

@@ -1,0 +1,127 @@
+{
+  "status": "D1_RETAINED_FIRST_D2_DEMOTED_AFTER_ACTUAL_SOURCE_EQUIVALENCE_REVIEW",
+  "actual_read_source_bindings": [
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_until11\\snapshots\\43e69711021ca58d0cc6\\cross_transfer_cp.py",
+      "sha256": "af672906be42fc9d59c4c3037b9e07651ffac68e917a768c7edb9d5e72756d99"
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_until11\\snapshots\\8312197c8dd5f5125d78\\parent_tangent.py",
+      "sha256": "8989c3036f8f1d41222e846a929a5af9be17e5d57594befc507c105c67836173"
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\service_objective\\parent_tangent.py",
+      "sha256": "8989c3036f8f1d41222e846a929a5af9be17e5d57594befc507c105c67836173"
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\service_objective\\service_model_v2.py",
+      "sha256": "495819443e9ebf83006510f157725ecdf51dfd90efcb2f1fb2d699b614c05a46"
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\service_objective\\exact_lad.py",
+      "sha256": "43195a332dd99f3701d83650a7b8b5b789fe7fe7bd0679f412db571b89ae5063"
+    },
+    {
+      "path": "D:\\AI+\u94a2\u94c12\\research\\20261002_until22\\snapshots\\74012a16a2866c52da99\\tangent_specialization.py",
+      "sha256": "e7b5def47fd9b6ae70d3dd8b0f426214c378804bad0c4861ddb7e82548020ebb"
+    }
+  ],
+  "source_locations": {
+    "D:\\AI+\u94a2\u94c12\\research\\20261003_until11\\snapshots\\43e69711021ca58d0cc6\\cross_transfer_cp.py": {
+      "def stopped_head_gradient": [
+        36
+      ],
+      "def attempt_step": [
+        42
+      ],
+      "warm_and_body_see_all_fit_labels": [
+        130
+      ],
+      "not_complete_implicit_gradient": [
+        131
+      ]
+    },
+    "D:\\AI+\u94a2\u94c12\\research\\20261003_until11\\snapshots\\8312197c8dd5f5125d78\\parent_tangent.py": {
+      "def direction": [
+        19
+      ],
+      "def prepare_member_jvp": [
+        49
+      ],
+      "return derivative.detach": [
+        63
+      ],
+      "def raw_features": [
+        140
+      ]
+    },
+    "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\service_objective\\parent_tangent.py": {
+      "def direction": [
+        19
+      ],
+      "def prepare_member_jvp": [
+        49
+      ],
+      "return derivative.detach": [
+        63
+      ],
+      "def raw_features": [
+        140
+      ]
+    },
+    "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\service_objective\\service_model_v2.py": {
+      "def geometry": [
+        21
+      ],
+      "def solve_control": [
+        72
+      ],
+      "lambda_l2=.002": [
+        79,
+        171
+      ],
+      "branch_pred.mean(1)<=0": [
+        87
+      ]
+    },
+    "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\service_objective\\exact_lad.py": {
+      "def solve_lad": [
+        15
+      ]
+    },
+    "D:\\AI+\u94a2\u94c12\\research\\20261002_until22\\snapshots\\74012a16a2866c52da99\\tangent_specialization.py": {
+      "def attribution_penalties": [
+        22
+      ],
+      "def hidden_jacobians": [
+        34
+      ]
+    }
+  },
+  "P1_root_feedback": {
+    "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\reviews\\SERVICE_OBJECTIVE_ROOT_V2_REVIEW.json",
+    "sha256": "87ad4093d885a48bd46c53e98a3d20fc66efae37eab2123e39c998d2f7b9c22c"
+  },
+  "D1": {
+    "overlap": "B15 complementary halftransfer risk, exactLAD re-solves and actual descent gate already exist. They cannot be called new.",
+    "actual_difference": [
+      "B15 warm_model(c,x,y...) used all currentfit targets, and stopped_head_gradient explicitly holds fittedheads fixed.",
+      "P1 complete19 source computes detached fixed physicalHEAD features; only beta learns.",
+      "D1 starts exact approved A-only teacher snapshot then makes BODY representation trainable via full smooth-head implicit adjoint. C1/C2 only fit adaptation/transfer; B remains selection. This changes both actual function and derivative supervision, rather than rank/lambda/seed."
+    ],
+    "boundaries": "After BODY learns from C1/C2 it is not C-excluded teacher. Only original starting point excludes C. Do not claim body-training C2 is untouched evaluation or honest OOF.",
+    "feasibility_blocks": [
+      "parent_tangent.prepare_member_jvp returns derivative.detach(), raw_features goes numpy; cannot reuse for differentiable training.",
+      "Existing geometry cache binds base checkpoint hashes and X but not mutable trialtheta; must disable or include trial-state hash.",
+      "Nonsmooth exactLAD does not have globally smooth ordinary implicit derivative; proposal derivative must be smoothed convex surrogate and exactLAD acceptance clearly separated.",
+      "B-only selection must preserve original frozen anchor zero as an option and actual finalmean positivity; do not require every signedcomponent positive."
+    ]
+  },
+  "D2": {
+    "actual_difference": "Cross-branch alignment not shown in read TANGOS/parenttangent/P1 sources. TANGOS regularizes per-row latent inputJacobian sparsity/cosines, not parameterresponseCCA.",
+    "reason_demoted": "A pure orthogonal fullsubspace rotation with invariant L2 penalty leaves fittedphysical predictions equivalent. Truncating or reweighting CCA may principally change geometry/rank/regularization, contrary to requested structural priority; no target-transfer mechanism demonstrated.",
+    "decision": "Do not implement or rank-sweep D2. Retain original proposal as superseded record; selectednextone isD1."
+  },
+  "search_scope": "Exact identified sources plus targeted snapshots search, not exhaustive mathematical novelty proof; no generic graph renaming as new.",
+  "training_started": false
+}

@@ -1,0 +1,155 @@
+{
+  "status": "CORRECTION_OF_PRIOR_HISTORY_COVERAGE_NOT_NEW_GAIN",
+  "previous_audit": "D:\\AI+钢铁2\\research\\20261003_causal_reset\\cloud_history_audit\\INDEPENDENT_HISTORY_MECHANISM_AUDIT.json",
+  "previous_claim": "8k workers complete quality not found in audited continuation directory",
+  "correction": "continuation directory lacks own seal/quality, but sibling sealed_readout_8000_20261002 contains complete24vector sealed snapshot with exact source/snapshot hashes and already-completed quality; all relevant bytes checked",
+  "omission_cause": "prior targeted directory audit covered continuation_8000 only and missed sibling sealed_readout_8000; stale incomplete-history interpretation, not missing training",
+  "root_audit_original_bytes_unchanged": true,
+  "cloud_bytes_unchanged": true,
+  "pooled": {
+    "historical": {
+      "actual_only": {
+        "score": 94.85172521479865,
+        "wmape": [
+          0.05163500806787772,
+          0.05133048763614938
+        ],
+        "mae": [
+          27.7004174456629,
+          6.568654956229207
+        ]
+      },
+      "multi_column": {
+        "score": 94.93023970606596,
+        "wmape": [
+          0.04881980517286847,
+          0.052575400705812236
+        ],
+        "mae": [
+          26.190157288765434,
+          6.727963873438022
+        ]
+      },
+      "cold_fixed30": {
+        "score": 96.30268981813282,
+        "wmape": [
+          0.037387955216903496,
+          0.0365582484204403
+        ],
+        "mae": [
+          20.057360416919636,
+          4.6782824542829164
+        ]
+      },
+      "multi_minus_actual": 0.07851449126731325,
+      "conditional95_multi_actual": [
+        -0.046843230380119394,
+        0.20323333030177057
+      ],
+      "actual_only_vs6000": {
+        "delta": -0.28734635981832923,
+        "conditional95": [
+          -0.3531882026061773,
+          -0.21983908575486816
+        ],
+        "measured_replay_score_bound": 1.161475862229795e-07
+      },
+      "actual_only_vs_cold": {
+        "delta": -1.450964603334171,
+        "conditional95": [
+          -1.5681790831911648,
+          -1.3400327274466495
+        ]
+      },
+      "multi_column_vs6000": {
+        "delta": 0.06948545906421089,
+        "conditional95": [
+          -0.014772695688270332,
+          0.1501361403694573
+        ],
+        "measured_replay_score_bound": 1.5188485434913048e-07
+      },
+      "multi_column_vs_cold": {
+        "delta": -1.3724501120668577,
+        "conditional95": [
+          -1.486104343068695,
+          -1.2579061833736394
+        ]
+      }
+    },
+    "repeat": {
+      "actual_only": {
+        "score": 95.416276016702,
+        "wmape": [
+          0.04397136885781379,
+          0.04770311080814599
+        ],
+        "mae": [
+          23.64034669887452,
+          6.107826686966118
+        ]
+      },
+      "multi_column": {
+        "score": 95.40656321358748,
+        "wmape": [
+          0.04396734297511507,
+          0.0479013927531355
+        ],
+        "mae": [
+          23.638182261759216,
+          6.133214376251649
+        ]
+      },
+      "cold_fixed30": {
+        "score": 96.35582659070188,
+        "wmape": [
+          0.03656558908885321,
+          0.0363178790971092
+        ],
+        "mae": [
+          19.658774010522162,
+          4.650080621690882
+        ]
+      },
+      "multi_minus_actual": -0.009712803114524604,
+      "conditional95_multi_actual": [
+        -0.09625650296463846,
+        0.07635544696709111
+      ],
+      "actual_only_vs6000": {
+        "delta": -0.21025069406432806,
+        "conditional95": [
+          -0.26108960449179863,
+          -0.16270736402158587
+        ],
+        "measured_replay_score_bound": 7.49472449430542e-08
+      },
+      "actual_only_vs_cold": {
+        "delta": -0.9395505739998811,
+        "conditional95": [
+          -1.0220157856036827,
+          -0.8612013443276784
+        ]
+      },
+      "multi_column_vs6000": {
+        "delta": 0.04773759172533687,
+        "conditional95": [
+          -0.011381993839399128,
+          0.10603953338870581
+        ],
+        "measured_replay_score_bound": 7.58217389786927e-08
+      },
+      "multi_column_vs_cold": {
+        "delta": -0.9492633771144057,
+        "conditional95": [
+          -1.0321615875731216,
+          -0.8709812535291377
+        ]
+      }
+    }
+  },
+  "conclusion": "8k actual_only worse than6k in both protocols;multi gains tiny with CI spanning0 and still loses coldfixed30 by1.37245/.94926 points; no further fixedrecipe depth warranted",
+  "no_repeat_score": true,
+  "no_new_query_y_read": true,
+  "no_new_training": true
+}
