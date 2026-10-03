@@ -41,6 +41,9 @@ def collect():
                          'review/INDEPENDENT_ACTUAL_REVIEW.json'):
                 p=pdir/name
                 if p.is_file():paths.append(p)
+    if (ROOT/'reviews/PHYSICAL_LINK_HANDOFF_ROOT_REVIEW.json').is_file():
+        p=ROOT/'line_mechanism/constructive_polynomial/PHYSICAL_LINK_NEXT_PROPOSAL.json'
+        if p.is_file():paths.append(p)
     full19=ROOT/'line_parent_audit/full19'
     # Root has personally reviewed this completed implementation and its gates.
     paths+=list(full19.glob('*.py'))
