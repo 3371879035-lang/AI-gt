@@ -37,24 +37,21 @@ def validate_job(job):
     proposal=read(job['proposal_path'])
     if proposal['status']!='ROOT_APPROVED_FROZEN_BATCH':raise ValueError('Root engineering gate absent')
     if job['source_hash']!=proposal['source_hash']:raise ValueError('Wrong root-reviewed snapshot')
+    if 'job_seed' in proposal and job.get('seed')!=proposal['job_seed']:raise ValueError('Wrong proposal job seed')
     return source/job.get('entrypoint','experiment_worker.py')
 
 def model_selected_queue(queue,states):
     """A model-written policy selects complete families; executor admits resources."""
     settings=read(ROOT/'SETTINGS.json')
-    gate=read(ROOT/'reviews/MODEL_RUNTIME_ROOT_REVIEW.json')
-    if not gate or gate.get('status')!='ROOT_MODEL_POLICY_AND_RUNTIME_APPROVED':
-        raise ValueError('Model runtime source review required before dispatch')
-    for name,bound in gate['source_files'].items():
-        path=(ROOT/name).resolve()
-        if not path.is_relative_to(ROOT) or sha(path)!=bound:
-            raise ValueError('Model policy/runtime source changed; review required')
-    from dream_runtime.adapter import Adapter
+    from dream_runtime.parallel_next.runtime_gate import validate, external_pending
+    gate=validate(ROOT)
+    from dream_runtime.parallel_next.adapter_v2 import Adapter
     policy=ROOT/gate['policy_path']
     adapter=Adapter(ROOT,policy,gate['source_files'][gate['policy_path']])
-    prior=read(ROOT/'dream_runtime/STATE.json',{})
-    attempts=sum(bool(r.get('action',{}).get('select')) for r in prior.get('trace',[]))
-    response=adapter.tick(states,max(0,settings.get('model_family_attempt_cap',12)-attempts))
+    prior=read(adapter.state_path,{})
+    attempts=sum(len(r.get('action',{}).get('select',[])) for r in prior.get('trace',[]))
+    response=adapter.tick(states,max(0,settings.get('model_family_attempt_cap',12)-attempts),
+                          external_pending_families=external_pending(ROOT))
     put(ROOT/'runtime/MODEL_DISPATCH.json',dict(time=now(),**response))
     allowed=set(response['job_ids'])
     return [job for job in queue if job['job_id'] in allowed],response
@@ -129,6 +126,8 @@ def snapshot():
         new_hypotheses_generated_by_executor=False,official_scores_used_for_training=False)
     put(ROOT/'SNAPSHOT.json',result);return result
 def run_batch():
+    from dream_runtime.parallel_next.runtime_gate import validate
+    validate(ROOT)
     if alive(read(ROOT/'runtime/controller.json')):raise RuntimeError('Verified owned controller already live')
     lock=ROOT/'runtime/controller.lock'
     if lock.exists():
@@ -200,6 +199,8 @@ def run_batch():
     finally:
         if lock.exists() and read(lock,{}).get('pid')==os.getpid():lock.unlink()
 def launch():
+    from dream_runtime.parallel_next.runtime_gate import validate
+    validate(ROOT)
     if alive(read(ROOT/'runtime/controller.json')):return dict(status='already_running_no_duplicate')
     cmd=[PYTHON,'-X','utf8','-B',str(ROOT/'runner.py'),'run_batch']
     with (ROOT/'logs/controller.log').open('ab') as log:

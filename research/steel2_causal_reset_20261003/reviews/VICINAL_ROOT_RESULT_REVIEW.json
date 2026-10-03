@@ -1,0 +1,139 @@
+{
+  "event_id": "MODEL_VICINAL_complete_family",
+  "family": "MODEL_DREAM_P4_LOCAL_RESIDUAL_VICINAL_CONSISTENCY",
+  "problem_id": "P2",
+  "expected_folds": [
+    "dev0",
+    "dev1"
+  ],
+  "completed_folds": [
+    "dev0",
+    "dev1"
+  ],
+  "complete_family": true,
+  "evidence_valid": true,
+  "metric_scope": "local_outer_matched_parent",
+  "training_matches_serving": true,
+  "training_objective_explanation": "Real endpoint serving L1 plus explicitly declared auxiliary midpoint residual regularization; no observed physical truth at virtual points.",
+  "decision": "reject_recipe",
+  "diagnosis": "Midpoint improves dev0 outer slightly, but dev1 selects epoch0 and ties both W07 and endpoint. Fails model-authored requirement of beating both on both folds.",
+  "root_reason": "Engineering adverse inner contrast was not a universal outer failure: dev0 transfer sign reversed, now recorded. Fixed recipe stops after one complete comparison, not a fifth nuisance setting. No noise-floor inference.",
+  "mean_delta_vs_exact_control": 0.0008879247560074077,
+  "mean_delta_vs_matched_parent": 6.280296366867333e-05,
+  "rejected_module_sha256": "ff0abf9f5a7b229576329b99d0777cd7cb8823829bdb76f1693284c0d04988d2",
+  "rejected_configs": [
+    {
+      "arm": "midpoint"
+    },
+    {
+      "arm": "endpoint"
+    }
+  ],
+  "recipe_hash": "1ed6e599f227709968299ae62b1205140604d00029a481fb0c8167e15f557e9d",
+  "model_decision_sha256": "dec78c162574232b78da3630383dc426e9e4f04458883d9cf7840766b208b2f0",
+  "rows": [
+    {
+      "fold": "dev0",
+      "endpoint_delta_vs_W07": -0.0016502435846774688,
+      "midpoint_delta_vs_W07": 0.00012560592733734666,
+      "midpoint_delta_vs_endpoint": 0.0017758495120148154,
+      "endpoint": {
+        "selected_epoch": 3,
+        "selection_steps": 28,
+        "initial_fit_mae_min": 4.639264018794911,
+        "last_fit_mae_min": 4.272126902585655,
+        "initial_inner_mae_min": 4.989935768899486,
+        "selected_inner_mae_min": 4.975751939977629,
+        "last_inner_mae_min": 5.313061571164281,
+        "outer_mae_min": 4.839517045058404,
+        "parent_outer_mae_min": 4.835251530470556,
+        "fresh_cold_bitwise": true,
+        "Iron_exact": true
+      },
+      "midpoint": {
+        "selected_epoch": 1,
+        "selection_steps": 26,
+        "initial_fit_mae_min": 4.639264018794911,
+        "last_fit_mae_min": 4.371544239323372,
+        "initial_inner_mae_min": 4.989935768899486,
+        "selected_inner_mae_min": 4.9869878673552135,
+        "last_inner_mae_min": 5.199635764060363,
+        "outer_mae_min": 4.834926866935827,
+        "parent_outer_mae_min": 4.835251530470556,
+        "fresh_cold_bitwise": true,
+        "Iron_exact": true
+      }
+    },
+    {
+      "fold": "dev1",
+      "endpoint_delta_vs_W07": 0.0,
+      "midpoint_delta_vs_W07": 0.0,
+      "midpoint_delta_vs_endpoint": 0.0,
+      "endpoint": {
+        "selected_epoch": 0,
+        "selection_steps": 25,
+        "initial_fit_mae_min": 4.881478125298654,
+        "last_fit_mae_min": 4.649139055204678,
+        "initial_inner_mae_min": 4.711316955400858,
+        "selected_inner_mae_min": 4.711316955400858,
+        "last_inner_mae_min": 4.935590846855465,
+        "outer_mae_min": 4.519407371222116,
+        "parent_outer_mae_min": 4.519407371222116,
+        "fresh_cold_bitwise": true,
+        "Iron_exact": true
+      },
+      "midpoint": {
+        "selected_epoch": 0,
+        "selection_steps": 25,
+        "initial_fit_mae_min": 4.881478125298654,
+        "last_fit_mae_min": 4.6536042546997285,
+        "initial_inner_mae_min": 4.711316955400858,
+        "selected_inner_mae_min": 4.711316955400858,
+        "last_inner_mae_min": 4.959494559476309,
+        "outer_mae_min": 4.519407371222116,
+        "parent_outer_mae_min": 4.519407371222116,
+        "fresh_cold_bitwise": true,
+        "Iron_exact": true
+      }
+    }
+  ],
+  "result_bindings": [
+    {
+      "job": "DREAM_P4_Endpoint_dev0",
+      "result_sha256": "d722fc1a809017d88306bec1728964184175870cd2f3d2ebeb1b034949a4c0f8",
+      "curve_sha256": "fcc196f357579697a0d7499ec114609730ff2bc86b9e70764aa4c9b102c86069",
+      "fresh_replay_sha256": "6e48a776ae65cb3f9fae45db47e3703ade754964e7b6b07c9495642e96cd5b01",
+      "source_hash": "9f256228b0c6e8023d8a33ad5e0870ad1234872ca0d29a7d9b6b5815b58f4d12"
+    },
+    {
+      "job": "DREAM_P4_Endpoint_dev1",
+      "result_sha256": "0b0a7d6b921d9ef0112b452638204a338d5ad1b0faf17e79350275b96920e414",
+      "curve_sha256": "57717690d66c6ea4bce6d9f8ddec0ad0abc6400653a534a8eb6ac80e8c0ca6c7",
+      "fresh_replay_sha256": "84bbe5465aabbba70f69baf53b3101ffcf85a570b72a4cdbf39eaa225d7924b0",
+      "source_hash": "9f256228b0c6e8023d8a33ad5e0870ad1234872ca0d29a7d9b6b5815b58f4d12"
+    },
+    {
+      "job": "DREAM_P4_Midpoint_dev0",
+      "result_sha256": "126eba443c7d4825f8b48a91c5f97b5dfb18ffaa6f3a705510642f91dbd52ca1",
+      "curve_sha256": "ad346dbe6449ff262b02da6508267e25ab00793b2e8ccb634955c7f6aee9a616",
+      "fresh_replay_sha256": "ce050e4f123ce9cb18599e0507c3310593e84cb29d0b1706ca8582051224be45",
+      "source_hash": "9f256228b0c6e8023d8a33ad5e0870ad1234872ca0d29a7d9b6b5815b58f4d12"
+    },
+    {
+      "job": "DREAM_P4_Midpoint_dev1",
+      "result_sha256": "eea63b6a88bd005375df6d84e62632b78de9f6fd804906c6e94253a63471a665",
+      "curve_sha256": "045002bd8f07e7ea7b3ae3f2c76f003d3947cd4f9c04fc820951543d08b2efc8",
+      "fresh_replay_sha256": "c0d354afdb73d8598a97b09040d80deed693597ee529492ac0b8d59933f4df12",
+      "source_hash": "9f256228b0c6e8023d8a33ad5e0870ad1234872ca0d29a7d9b6b5815b58f4d12"
+    }
+  ],
+  "local_only": true,
+  "official_feedback_used": false,
+  "all_development_rows_previously_reused": true,
+  "dev0_engineering_replay_not_independent": true,
+  "candidate": false,
+  "large_gain_established": false,
+  "time": "2026-10-03T07:26:28.664726+00:00",
+  "primary_empirical_risk_matches_physical_serving": true,
+  "training_loss_is_pure_serving_risk": false
+}

@@ -19,8 +19,9 @@ def check_feedback_gate(candidates,hashes,review):
         for event in history:
             if event.get('decision')!='reject_recipe':continue
             # Actual internal-selection pilots can stop before an outer job.
-            if event.get('rejected_module_sha256')==module_hash and same_scientific_recipe(
-                    event.get('rejected_config',{}),candidate['config']):
+            rejected_configs=event.get('rejected_configs',[event.get('rejected_config',{})])
+            if event.get('rejected_module_sha256')==module_hash and any(same_scientific_recipe(
+                    prior,candidate['config']) for prior in rejected_configs):
                 raise ValueError('Already rejected scientific recipe; worker/seed changes cannot rescue it')
             for binding in event.get('result_bindings',[]):
                 previous=read(ROOT/'jobs'/(binding['job']+'.json'))
@@ -34,7 +35,9 @@ def check_feedback_gate(candidates,hashes,review):
             one_causal_change=bool(review.get('causal_change')),official_feedback_for_fit=review.get('official_feedback_for_fit',False),
             repeat_seed_or_parameter_only=review.get('repeat_seed_or_parameter_only',False))
         if not eligible(proposal,history):raise ValueError('Feedback/causal proposal gate rejected batch')
-def freeze(candidates,files,batch,root_review,folds=('dev0','dev1'),worker_name='experiment_worker_v2.py'):
+def freeze(candidates,files,batch,root_review,folds=('dev0','dev1'),worker_name='experiment_worker_v2.py',seed=261003):
+    if isinstance(seed,bool) or not isinstance(seed,int) or not 0<=seed<2**32:
+        raise ValueError('Explicit frozen integer seed must fit uint32')
     gate=ROOT/'reviews'/root_review
     review=json.loads(gate.read_text(encoding='utf-8'))
     if review['status']!='ROOT_SOURCE_TESTS_REAL_SMOKE_APPROVED':raise ValueError('Engineering review absent')
@@ -56,13 +59,13 @@ def freeze(candidates,files,batch,root_review,folds=('dev0','dev1'),worker_name=
     proposal=ROOT/'proposals'/(batch+'.json')
     put(proposal,dict(status='ROOT_APPROVED_FROZEN_BATCH',batch=batch,source_hash=digest,
         source_files=hashes,root_review_path=str(gate),root_review_sha256=sha(gate),candidates=candidates,time=now(),
-        official_scores_for_fit=False,reused_development_folds=True,expected_folds=list(folds)))
+        official_scores_for_fit=False,reused_development_folds=True,expected_folds=list(folds),job_seed=seed))
     jobs=[]
     for fold in folds:
         parent=ROOT/'data/parents_w07'/fold;meta=json.loads((parent/'metadata.json').read_text(encoding='utf-8'))
         for c in candidates:
             key=c['experiment_id']+'_'+fold
-            job=dict(**c,job_id=key,root=str(ROOT),fold=fold,seed=261003,source_directory=str(folder),
+            job=dict(c,job_id=key,root=str(ROOT),fold=fold,seed=seed,source_directory=str(folder),
                 source_files=hashes,source_hash=digest,proposal_path=str(proposal),proposal_sha256=sha(proposal),
                 dataset_sha256=sha(ROOT/'data/dataset.npz'),protocol_sha256=sha(ROOT/'data/protocol.json'),
                 parent_prediction_sha256=sha(parent/'predictions.npz'),parent_metadata_sha256=sha(parent/'metadata.json'),

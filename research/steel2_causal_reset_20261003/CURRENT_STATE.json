@@ -1,8 +1,8 @@
 {
-  "time": "2026-10-03T06:21:09.676901+00:00",
+  "time": "2026-10-03T07:32:30.028399+00:00",
   "session": "20261003_causal_reset",
   "status": "ACTIVE_D1_THREE_ARM_ACTUAL_LEARNING",
-  "formal_jobs_completed": 4,
+  "formal_jobs_completed": 12,
   "formal_jobs_running": 0,
   "new_official_score": null,
   "new_candidate_packages": 0,
@@ -16,10 +16,14 @@
     "actual_model_source_rewrite": true,
     "actual_model_future_score_gain": false,
     "runtime_wired": true,
-    "runtime_fixture_tests": 7,
-    "new_formal_model_dispatch_occurred": false,
+    "runtime_fixture_tests": 10,
+    "new_formal_model_dispatch_occurred": true,
     "model_source_plan": "MODEL_DREAM_D1_EXCLUDED_BILEVEL_BODY",
-    "model_selected_actual_mechanism_execution_started": true
+    "model_selected_actual_mechanism_execution_started": true,
+    "policy_revision": "policy_v2_model_authored",
+    "parallel_runtime_gate": "reviews/MODEL_PARALLEL_RUNTIME_ROOT_REVIEW.json",
+    "partial_family_reward": false,
+    "full_paper_reproduction": false
   },
   "D1": {
     "source_synthetic_pass": true,
@@ -30,19 +34,19 @@
     "actual_label_worker_pending": false,
     "actual_label_training_launched": true,
     "actual_training_arms": [
-      "full_implicit_body",
       "stopped_head_body"
     ],
     "queued_actual_arms": [],
     "completed_actual_arms": [
-      "frozen_body"
+      "frozen_body",
+      "full_implicit_body"
     ],
     "new_teacher_fit_needed": false,
     "family_feedback_pending": true,
     "frozen_control_review": "reviews/D1_frozen_body_ROOT_REVIEW.json"
   },
-  "execution_contract_tests": 20,
-  "reviewed_family_events": 2,
+  "execution_contract_tests": 32,
+  "reviewed_family_events": 4,
   "automation": "2-dream",
   "unbounded_user_window": true,
   "gpu_enabled": false,
@@ -63,5 +67,66 @@
     "tap_time_len": "min",
     "numeric_scale_changed": false
   },
-  "fresh_data_binding": "reviews/FRESH_OFFICIAL_DATA_BINDING_20261003.json"
+  "fresh_data_binding": "reviews/FRESH_OFFICIAL_DATA_BINDING_20261003.json",
+  "P3": {
+    "status": "complete_fixed_recipe_rejected",
+    "jobs": 4,
+    "root_review": "reviews/POWER_ALGEBRA_ROOT_RESULT_REVIEW.json",
+    "product_local_score_delta": [
+      -0.004299047072663598,
+      0.0
+    ],
+    "additive_local_score_delta": [
+      -0.004358857940673033,
+      0.0
+    ],
+    "root_feedback_sent_to_proposer": true,
+    "next_model_source": "model_dream/next_after_power",
+    "next_training_started": false
+  },
+  "cpu_parallel": {
+    "status": "ROOT_READ_SOURCE_SYNTHETIC_ACTUAL64_RAW_GEOMETRY_APPROVED",
+    "time": "2026-10-03T07:08:40.891065+00:00",
+    "source_files": {
+      "source_factory_parallel.py": "0ae37e2a68fec812328ae51e60453d7be83d362cdc1644af35a3bfdc030fead9",
+      "parallel_geometry.py": "f0110b87f74015354586658fc7c6a9f9e0e19ec7968a674148760b33f298a5a9",
+      "actual_benchmark.py": "6472798b233c038238b2420b9fa43765a06a8434f4fe0e5285a580d8fc69e78b"
+    },
+    "synthetic_report_sha256": "cc36630dc3f01ee27a2f56a90bcd14cdf379089bcdddcd84902a8d13f675e382",
+    "actual_public_sha256": "9e5cb99c58f1c0bc4326aa3a07e81de4768d6919b5ba63386f6310e504f57811",
+    "actual_raw_bitwise": true,
+    "actual_vjp_and_full_training_speed_tested": false,
+    "warm_geometry_ratio": 1.1134409544458008,
+    "ratio_scope": "Single raw64-X warmed geometry round under concurrent load; not full-fit/VJP/scientific gain.",
+    "live_D1_source_unchanged": true,
+    "actual_children_drained": true,
+    "worker_budget_mib": 640,
+    "minimum_observed_ram_gib": 6.144580841064453,
+    "thread_jvp_backend": "Not approved: installed PyTorch module-global forward AD nesting; analytic response source is separately being implemented.",
+    "scientific_benefit_established": false,
+    "actual_benchmark_scope": "64 fit-X features only",
+    "analytic_head_status": "SOURCE_AND_SYNTHETIC_IN_PROGRESS_NO_ACTUAL_SOURCE_GATE_YET"
+  },
+  "P4": {
+    "status": "complete_fixed_recipe_rejected",
+    "jobs": 4,
+    "root_review": "reviews/VICINAL_ROOT_RESULT_REVIEW.json",
+    "midpoint_local_score_delta": [
+      0.00012560592733734666,
+      0.0
+    ],
+    "endpoint_local_score_delta": [
+      -0.0016502435846774688,
+      0.0
+    ],
+    "fresh_process_replay_jobs": 4,
+    "large_gain_established": false
+  },
+  "next_open_source": {
+    "family": "MODEL_DREAM_P5_MAIN_ELIGIBILITY_PAIR_TOPOLOGY",
+    "source": "model_dream/independent_frontier/next_open_source",
+    "actual_engineering_in_progress": true,
+    "formal_freeze": false,
+    "benefit_unknown": true
+  }
 }

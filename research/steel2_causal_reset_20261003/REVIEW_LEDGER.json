@@ -119,5 +119,264 @@
     "root_review_sha256": "87ad4093d885a48bd46c53e98a3d20fc66efae37eab2123e39c998d2f7b9c22c",
     "local_only": true,
     "time": "2026-10-03T05:01:46.280820+00:00"
+  },
+  {
+    "event_id": "MODEL_POWER_ALGEBRA_complete_family",
+    "family": "MODEL_DREAM_P3_NONINTEGER_POWER_ALGEBRA",
+    "problem_id": "P2",
+    "expected_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "completed_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "evidence_valid": true,
+    "metric_scope": "local_outer_matched_parent",
+    "training_matches_serving": true,
+    "decision": "reject_recipe",
+    "diagnosis": "Inner early gain did not transfer on dev0; dev1 selected exact zero. Product interaction does not provide useful control-relative effect.",
+    "root_reason": "Both stages executed; selection fit risk decreased while later inner worsened. Not inert, not short-run failure. No seed/lr/rank/epoch repeat. Does not establish noise floor or all interaction models impossible.",
+    "mean_delta_vs_exact_control": 2.990543400471779e-05,
+    "mean_delta_vs_matched_parent": -0.002149523536331799,
+    "rejected_module_sha256": "1307b4fd0a0edcf0ed4ca45f05c60e342ea40ec6050eea164294d0cda6d1a257",
+    "rejected_configs": [
+      {
+        "arm": "product"
+      },
+      {
+        "arm": "additive"
+      }
+    ],
+    "recipe_hash": "5a58466ab80a52e5b60507ab21a61d77de67d1fa313783a9d666a42f3335897a",
+    "rows": [
+      {
+        "fold": "dev0",
+        "product_delta_vs_W07": -0.004299047072663598,
+        "additive_delta_vs_W07": -0.004358857940673033,
+        "product_delta_vs_additive": 5.981086800943558e-05,
+        "additive": {
+          "selected_epoch": 2,
+          "selection_steps": 27,
+          "initial_fit_mae_min": 4.639264018794911,
+          "last_fit_mae_min": 4.61134324877671,
+          "initial_inner_mae_min": 4.989935768899486,
+          "selected_inner_mae_min": 4.9476155413806815,
+          "last_inner_mae_min": 5.020072718184372,
+          "outer_mae_min": 4.846518213949879,
+          "parent_outer_mae_min": 4.835251530470556
+        },
+        "product": {
+          "selected_epoch": 2,
+          "selection_steps": 27,
+          "initial_fit_mae_min": 4.639264018794911,
+          "last_fit_mae_min": 4.610751742796022,
+          "initial_inner_mae_min": 4.989935768899486,
+          "selected_inner_mae_min": 4.949737489756713,
+          "last_inner_mae_min": 5.014880027944792,
+          "outer_mae_min": 4.846363616087872,
+          "parent_outer_mae_min": 4.835251530470556
+        }
+      },
+      {
+        "fold": "dev1",
+        "product_delta_vs_W07": 0.0,
+        "additive_delta_vs_W07": 0.0,
+        "product_delta_vs_additive": 0.0,
+        "additive": {
+          "selected_epoch": 0,
+          "selection_steps": 25,
+          "initial_fit_mae_min": 4.881478125298654,
+          "last_fit_mae_min": 4.830582757936269,
+          "initial_inner_mae_min": 4.711316955400858,
+          "selected_inner_mae_min": 4.711316955400858,
+          "last_inner_mae_min": 4.761252084654857,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116
+        },
+        "product": {
+          "selected_epoch": 0,
+          "selection_steps": 25,
+          "initial_fit_mae_min": 4.881478125298654,
+          "last_fit_mae_min": 4.830275833302958,
+          "initial_inner_mae_min": 4.711316955400858,
+          "selected_inner_mae_min": 4.711316955400858,
+          "last_inner_mae_min": 4.767626026384044,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116
+        }
+      }
+    ],
+    "result_bindings": [
+      {
+        "job": "DREAM_P3_Additive_dev0",
+        "result_sha256": "d5e375fe11a6ad8a1041c71b93bd3638a57f26d52e834d7a9dd763da63d66772",
+        "curve_sha256": "5ed91b8232cb798bdf14291506439bf48d788c4c62922f1f4ef12dda335edd12",
+        "source_hash": "917d0807fb36551b27ddb6b8c661832482dbd36fee516c3fb80782a00b1ebe69"
+      },
+      {
+        "job": "DREAM_P3_Additive_dev1",
+        "result_sha256": "060347772d7a91e4a9caff5464df7b2feb808e48334355a2e9139a54edf11720",
+        "curve_sha256": "b1f8fd21867b564dc5de59e061f78a800562c7443300bcb51f2abb38b5d4f451",
+        "source_hash": "917d0807fb36551b27ddb6b8c661832482dbd36fee516c3fb80782a00b1ebe69"
+      },
+      {
+        "job": "DREAM_P3_Product_dev0",
+        "result_sha256": "9cfaad8490c24e9721b0c0bd63b2ed96f800a9314f2ffe296543dba982782305",
+        "curve_sha256": "a4c8b8dad2277bc08bb65141f2ea9ed6e82076ef0f9a1c00dbb7e2867e206b50",
+        "source_hash": "917d0807fb36551b27ddb6b8c661832482dbd36fee516c3fb80782a00b1ebe69"
+      },
+      {
+        "job": "DREAM_P3_Product_dev1",
+        "result_sha256": "a6c2661c3d2c28140a56fcf0c3aa4e8d460317332af2427f55c240accf0e54a9",
+        "curve_sha256": "b0f567e7b64a3ff36aa2acbbff70b4b48112bc6ca1da0d93e22ed40decd28e01",
+        "source_hash": "917d0807fb36551b27ddb6b8c661832482dbd36fee516c3fb80782a00b1ebe69"
+      }
+    ],
+    "local_only": true,
+    "all_development_rows_previously_reused": true,
+    "dev0_engineering_replay_not_independent": true,
+    "official_feedback_used": false,
+    "time": "2026-10-03T07:03:04.343484+00:00"
+  },
+  {
+    "event_id": "MODEL_VICINAL_complete_family",
+    "family": "MODEL_DREAM_P4_LOCAL_RESIDUAL_VICINAL_CONSISTENCY",
+    "problem_id": "P2",
+    "expected_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "completed_folds": [
+      "dev0",
+      "dev1"
+    ],
+    "complete_family": true,
+    "evidence_valid": true,
+    "metric_scope": "local_outer_matched_parent",
+    "training_matches_serving": true,
+    "training_objective_explanation": "Real endpoint serving L1 plus explicitly declared auxiliary midpoint residual regularization; no observed physical truth at virtual points.",
+    "decision": "reject_recipe",
+    "diagnosis": "Midpoint improves dev0 outer slightly, but dev1 selects epoch0 and ties both W07 and endpoint. Fails model-authored requirement of beating both on both folds.",
+    "root_reason": "Engineering adverse inner contrast was not a universal outer failure: dev0 transfer sign reversed, now recorded. Fixed recipe stops after one complete comparison, not a fifth nuisance setting. No noise-floor inference.",
+    "mean_delta_vs_exact_control": 0.0008879247560074077,
+    "mean_delta_vs_matched_parent": 6.280296366867333e-05,
+    "rejected_module_sha256": "ff0abf9f5a7b229576329b99d0777cd7cb8823829bdb76f1693284c0d04988d2",
+    "rejected_configs": [
+      {
+        "arm": "midpoint"
+      },
+      {
+        "arm": "endpoint"
+      }
+    ],
+    "recipe_hash": "1ed6e599f227709968299ae62b1205140604d00029a481fb0c8167e15f557e9d",
+    "model_decision_sha256": "dec78c162574232b78da3630383dc426e9e4f04458883d9cf7840766b208b2f0",
+    "rows": [
+      {
+        "fold": "dev0",
+        "endpoint_delta_vs_W07": -0.0016502435846774688,
+        "midpoint_delta_vs_W07": 0.00012560592733734666,
+        "midpoint_delta_vs_endpoint": 0.0017758495120148154,
+        "endpoint": {
+          "selected_epoch": 3,
+          "selection_steps": 28,
+          "initial_fit_mae_min": 4.639264018794911,
+          "last_fit_mae_min": 4.272126902585655,
+          "initial_inner_mae_min": 4.989935768899486,
+          "selected_inner_mae_min": 4.975751939977629,
+          "last_inner_mae_min": 5.313061571164281,
+          "outer_mae_min": 4.839517045058404,
+          "parent_outer_mae_min": 4.835251530470556,
+          "fresh_cold_bitwise": true,
+          "Iron_exact": true
+        },
+        "midpoint": {
+          "selected_epoch": 1,
+          "selection_steps": 26,
+          "initial_fit_mae_min": 4.639264018794911,
+          "last_fit_mae_min": 4.371544239323372,
+          "initial_inner_mae_min": 4.989935768899486,
+          "selected_inner_mae_min": 4.9869878673552135,
+          "last_inner_mae_min": 5.199635764060363,
+          "outer_mae_min": 4.834926866935827,
+          "parent_outer_mae_min": 4.835251530470556,
+          "fresh_cold_bitwise": true,
+          "Iron_exact": true
+        }
+      },
+      {
+        "fold": "dev1",
+        "endpoint_delta_vs_W07": 0.0,
+        "midpoint_delta_vs_W07": 0.0,
+        "midpoint_delta_vs_endpoint": 0.0,
+        "endpoint": {
+          "selected_epoch": 0,
+          "selection_steps": 25,
+          "initial_fit_mae_min": 4.881478125298654,
+          "last_fit_mae_min": 4.649139055204678,
+          "initial_inner_mae_min": 4.711316955400858,
+          "selected_inner_mae_min": 4.711316955400858,
+          "last_inner_mae_min": 4.935590846855465,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116,
+          "fresh_cold_bitwise": true,
+          "Iron_exact": true
+        },
+        "midpoint": {
+          "selected_epoch": 0,
+          "selection_steps": 25,
+          "initial_fit_mae_min": 4.881478125298654,
+          "last_fit_mae_min": 4.6536042546997285,
+          "initial_inner_mae_min": 4.711316955400858,
+          "selected_inner_mae_min": 4.711316955400858,
+          "last_inner_mae_min": 4.959494559476309,
+          "outer_mae_min": 4.519407371222116,
+          "parent_outer_mae_min": 4.519407371222116,
+          "fresh_cold_bitwise": true,
+          "Iron_exact": true
+        }
+      }
+    ],
+    "result_bindings": [
+      {
+        "job": "DREAM_P4_Endpoint_dev0",
+        "result_sha256": "d722fc1a809017d88306bec1728964184175870cd2f3d2ebeb1b034949a4c0f8",
+        "curve_sha256": "fcc196f357579697a0d7499ec114609730ff2bc86b9e70764aa4c9b102c86069",
+        "fresh_replay_sha256": "6e48a776ae65cb3f9fae45db47e3703ade754964e7b6b07c9495642e96cd5b01",
+        "source_hash": "9f256228b0c6e8023d8a33ad5e0870ad1234872ca0d29a7d9b6b5815b58f4d12"
+      },
+      {
+        "job": "DREAM_P4_Endpoint_dev1",
+        "result_sha256": "0b0a7d6b921d9ef0112b452638204a338d5ad1b0faf17e79350275b96920e414",
+        "curve_sha256": "57717690d66c6ea4bce6d9f8ddec0ad0abc6400653a534a8eb6ac80e8c0ca6c7",
+        "fresh_replay_sha256": "84bbe5465aabbba70f69baf53b3101ffcf85a570b72a4cdbf39eaa225d7924b0",
+        "source_hash": "9f256228b0c6e8023d8a33ad5e0870ad1234872ca0d29a7d9b6b5815b58f4d12"
+      },
+      {
+        "job": "DREAM_P4_Midpoint_dev0",
+        "result_sha256": "126eba443c7d4825f8b48a91c5f97b5dfb18ffaa6f3a705510642f91dbd52ca1",
+        "curve_sha256": "ad346dbe6449ff262b02da6508267e25ab00793b2e8ccb634955c7f6aee9a616",
+        "fresh_replay_sha256": "ce050e4f123ce9cb18599e0507c3310593e84cb29d0b1706ca8582051224be45",
+        "source_hash": "9f256228b0c6e8023d8a33ad5e0870ad1234872ca0d29a7d9b6b5815b58f4d12"
+      },
+      {
+        "job": "DREAM_P4_Midpoint_dev1",
+        "result_sha256": "eea63b6a88bd005375df6d84e62632b78de9f6fd804906c6e94253a63471a665",
+        "curve_sha256": "045002bd8f07e7ea7b3ae3f2c76f003d3947cd4f9c04fc820951543d08b2efc8",
+        "fresh_replay_sha256": "c0d354afdb73d8598a97b09040d80deed693597ee529492ac0b8d59933f4df12",
+        "source_hash": "9f256228b0c6e8023d8a33ad5e0870ad1234872ca0d29a7d9b6b5815b58f4d12"
+      }
+    ],
+    "local_only": true,
+    "official_feedback_used": false,
+    "all_development_rows_previously_reused": true,
+    "dev0_engineering_replay_not_independent": true,
+    "candidate": false,
+    "large_gain_established": false,
+    "time": "2026-10-03T07:26:28.664726+00:00",
+    "primary_empirical_risk_matches_physical_serving": true,
+    "training_loss_is_pure_serving_risk": false
   }
 ]
