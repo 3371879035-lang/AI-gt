@@ -1,0 +1,12 @@
+{
+  "time": "2026-10-03T01:54:18.325352+00:00",
+  "fault": "New engineering ledger row lacked required family, causing own idle controller replay KeyError",
+  "recorded_log": "D:\\AI+钢铁2\\research\\20261003_until11\\logs\\controller.log",
+  "log_tail": "Traceback (most recent call last):\n  File \"D:\\AI+钢铁2\\research\\20261003_until11\\runner.py\", line 5, in <module>\n    if p.parse_args().action=='daemon':run()\n                                       ~~~^^\n  File \"D:\\AI+钢铁2\\research\\20261003_until11\\controller.py\", line 104, in run\n    save(ROOT/'POLICY_REPLAY.json',replay(ROOT))\n                                   ~~~~~~^^^^^^\n  File \"D:\\AI+钢铁2\\research\\20261003_until11\\research_policy.py\", line 56, in replay\n    family=r['family'],decision=r['decision'],prior_family_state=before.get(r['family']),\n           ~^^^^^^^^^^\nKeyError: 'family'\n",
+  "repair": "Add required family and recipe metadata; preserve valid_evidence=False and exclude all engineering numeric reward",
+  "replay_passed": true,
+  "numeric_summary_unchanged": true,
+  "own_workers_at_fault": 0,
+  "foreign_processes_untouched": true,
+  "invalid_experiment_evidence_added": false
+}

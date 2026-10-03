@@ -1,7 +1,11 @@
-当前全部真实训练只在CPU D:\python\python.exe中进行；没有租GPU，没有新收费API，没有云端训练任务。
-上午用户租好GPU之后，要先取得其明确给出的主机/连接资料，检查GPU型号、可用显存、Python/PyTorch CUDA版本和原有进程，不预占另一AI环境。
-迁移先在独立目录运行相同数据/协议/recipe边界，核对官方训练dataset和折内W07 SHA256，保留同划分匹配父及内部selection。旧开发fold均为reused development，不能迁移后称新holdout。
-需要区别性能瓶颈：当前低维凸曲面和局部小模型CPU数秒至分钟结束，GPU并不自动改善其泛化。适合GPU的是得到机制根据后更深的表示/Attention、全函数共同基函数联合学习，以及对应控制的更充分训练，不是把明确失败配方放大seed网格。
-模型从CPU迁移到CUDA前需要显式改所有tensor/device、序列化map_location、检索mask等并做训练/保存/加载/数值协议测试。现有源码并非已经GPU-ready；不可直接把CPU脚本里的device写成cuda就宣布完成。
-供迁移的真实根目录：D:\AI+钢铁2\research\20261003_until11。data/dataset.npz、protocol.json、parents_w07和warm_experts都是本地私有输入，不随GitHub源码发布。fold内warm是13个Time专家表示子集，不是完整19成员部署包。
-训练租赁/上传比赛由用户操作。11点检查点后不开新CPU训练，先交付实际结果、失败因果账本、适当候选及运行中的收尾状态。GPU研究是用户之后授权的新阶段，不能把待办写成已经运行。
+2026-10-03 北京时间10:00前的CPU到GPU交接状态
+本任务只写D:\AI+钢铁2\research\20261003_until11，官方训练来源与合法折内父已绑定；未使用GPU、云端或外部预训练权重。GPU租借和机器连接由用户处理。
+
+98个先前正式job全部完成审阅，没有新增候选。B16新增4个正式job：完整19 teacher-world的zero控制和teacher-excluded physical head-JVP校准，各dev0/dev1。两zero已完成审阅，HEAD实际状态看runner.py snapshot，不把工程tiny inner改善当正式收益。BODY已在真实工程内部失败，停止当前配方，不能增加rank/lambda/seed扫描。
+冻结B16 source8312197c8dd5f5125d7877eed56611814b72b15ba8b89d0db279bae4e5176b6b。每world独立32坐标，held-block内RMS/mean/beta，三个物理Time输出平均，Iron保持匹配父；zero vs一个收敛解仅用内部selection，refit重建本划分teacher和校准。原teacher-size与self-exclusion共变，不可分别因果归因。所有dev重复使用。
+
+已有gpu_handoff/GPU_HANDOFF.md是72source/84job旧时点的实际耗时、精度和依赖审计。它不是GPU运行报告。该审计不支持“GPU能自动改善泛化”：多条已完整执行的配方fit风险下降、internal/outer不改善，主要证据是信息/表示/泛化边界，而不是训练从未完成。GPU可用于确有新机制的完整预算和更大合法fold-contained计算，但CPU结果不能冒称GPU结果。
+迁移必须包含冻结snapshot、完整来源hash与合法官方训练数据、protocol和每fold教师/校准依赖；模型的canonical/cache绝对路径目前仍为本地hash绑定依赖，不是自足portable比赛包。不得拿全量部署teacher代替fold teacher，不能跨world对齐参数坐标，不能复制官方测试标签或把历史回执用于目标校准。
+GPU启动前验证合法数据/划分hash、source/模型hash及依赖，先做自己的save/load和CPU/GPU数值误差对比。CPU微小浮点兼容及冷加载逐位复现需分开报告，不能宣称跨设备逐位相同。每worker1线程；任何迁移用独立路径与任务身份，不停止其他AI训练。
+
+当前两种候选状态：官方已有最高96.5136只归档；本会话未知新HEAD尚不能交付为官方收益候选。10:00优先合适候选/迁移说明，11:00不新增训练，已在训完成后收尾。最终以最新CURRENT_STATE、FINAL_REPORT和publication实绩为准。

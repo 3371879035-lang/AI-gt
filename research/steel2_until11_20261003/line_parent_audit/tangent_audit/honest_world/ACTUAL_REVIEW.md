@@ -1,0 +1,23 @@
+# Actual honest-world dev0 engineering — completed, root review pending
+
+Status: ACTUAL_ENGINEERING_PASS_PENDING_ROOT_REVIEW_NO_FORMAL_FREEZE. Science source remained SHA25666d0393d0c2529ee7fc3f1d3ee207b46f3f3ad5fcad6780bd1c737354537c7bd. This task used one bounded main process with numerical libraries1 thread and fresh inference subprocesses for explicitly authorized cold checks. No controller, daemon, queue, Git, formal freeze or worker.run action occurred.
+
+| Arm | Internal zero Time MAE | Internal all3-converged Time MAE | Accepted stage | Complete smoke time |
+|---|---:|---:|---:|---:|
+| exact zero-world committee |5.0450705005|5.0450705005|0|38.69s|
+| median-head JVP |5.0450705005|5.0434141375|1|415.90s|
+| backbone BODY JVP |5.0450705005|5.2299020113|0|151.84s|
+
+HEAD internal reduction is only0.0016563630s on the reused internal query. BODY correction loses that selection by0.1848315108s. Calibration-block fit reductions are recorded separately per world in curves; they are fitted quantities, not OOF evidence or independent gains. No outer target values or outer score were materialized. HEAD stage1 shows that the calibration recipe can activate a nonzero solution; it does not establish a better candidate or useful BODY signal. Since HEAD selected1, the authorization condition that both learned arms select0 was false, so no extra forced BODY model was run.
+
+All9 required world solves certified convergence: head selection4728/7060/13647 iterations, head refit5659/6645/10903, BODY selection12888/5702/18629. Zero and rejected BODY refits correctly skip solves. Three independent beta/RMS/mean states are retained and serialized per selected/refit model. All57 teacher checkpoints per stage passed actual source/hash/seed/recipe/teacher-fit-center-scale checks. The same stage checkpoint sets are reused across arms; this is not171 unique teachers. Each world uses its own excluded calibration block, exact bound source/calibration shift, unchanged original readout/body, and no parameter-coordinate pooling. Original full-current-fit Iron was bitwise unchanged.
+
+Numerical replay distinction is explicit. Original B12 saved refit graph equals its stored refit predictions bitwise. The new zero committee matches the original B12 selection graph with Time max difference5.68434e-14 and Iron0, passing strict1e-8. New refit zero committee differs from original saved graph/stored output by7.947286e-7 for Time and0 for Iron: strict1e-8 FAIL, inherited1e-3 engineering compatibility PASS. No science source or arithmetic was changed to conceal this difference. This may reflect original float32 batch/log-exp evaluation differences; that explanation is an inference, not a proved cause.
+
+Each of the3 actual selected/refit models passed same-process and independent fresh-process cold prediction bitwise (max difference0). HEAD cold tests include all3 nonzero calibrated betas. No FakeBaseline or synthetic source was used. Cold input files contain only official outer query X; no target arrays. Cold reports bind exact checkpoint/source/model hashes, teacher/calibration identities, RMS/beta hashes and actual baseline metadata paths. Canonical baseline runtime/models remain local external hash-bound dependencies.
+
+Only1376 train target rows were selectively decoded from the Fortran-order NPZ y member. Outer slots remainNaN in the full array passed to original worker.learning_calls; it only indexes y[a], y[b], y[tr]. INTERNAL y[b] selects zero versus one all3-certified solution. The selective Fortran/C reader is AST-identical to the prior helper, proven in READER_SOURCE_AUDIT.json. ZIP may internally decompress skipped bytes; those bytes never become outer label values/arrays. Original B12 NPZ access selects pred only, never truth. Dataset/protocol/indices/checkpoint/source hashes were checked.
+
+Gate passed at9.8672GiB available RAM and22 cores. Callback reserve remained at least8.8738GiB, above5GiB; one-thread execution leaves2-core reserve. Selection1100+inner276 and refit1376+outerX689 were complete with all32 directions; no truncation, parameter/rank/penalty search or model fallback occurred. Each arm stayed within the15-minute engineering bound.
+
+Root should personally read actual_engineering.py, ACTUAL_COMPACT.json, actual/head/curves.json, actual/body/curves.json and each selected_refit_COLD_REPORT.json before any next action. Teacher-size reduction and exclusion/calibration boundary remain jointly changed. These are real engineering outcomes and an internal selection comparison; no official or outer improvement has been evaluated, and no formal experiment was frozen.

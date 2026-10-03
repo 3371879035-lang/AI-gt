@@ -1,0 +1,73 @@
+{
+  "status": "ACTUAL_SOURCE_AND_RECORDED_EVIDENCE_REVIEW_PASS",
+  "blockers": [],
+  "scope": "Read-only source/JSON/file hashing; no numerical imports or model/data deserialization, training or reruns",
+  "hashes": {
+    "honest_world.py": "66d0393d0c2529ee7fc3f1d3ee207b46f3f3ad5fcad6780bd1c737354537c7bd",
+    "actual_engineering.py": "e590125f0f39d8f1da7dff2ba9bd12b096ad8fcc23035f4fcf1353e239da0c76",
+    "READER_SOURCE_AUDIT.json": "37353690a8ee9ce51cd689e96355987bfaba86e4d08515c5ab70d203f3259849",
+    "ACTUAL_COMPACT.json": "ceed168f3f25c863cd9c18986743a6ae4ba156f89367d98f67fa0a5d4d99be54",
+    "ACTUAL_SUMMARY.json": "4c62e734d2cd4151e2731a1d6e80fa4b50d36fc65d1f6d19b9ff275b30829472",
+    "actual\\zero_world\\curves.json": "5c6f32ab0616812c833ec36c294fa3fab1ba6c153b30d17f31570e54ca4f57b1",
+    "actual\\head\\curves.json": "8ec821f02843dadce8f79c31b1023167df05583b5742fb9557eb4486af20795d",
+    "actual\\body\\curves.json": "e97ea04d7a8978db6641fd4b29eb354a4cb5b2111d73643fc9e534f2757c5a13",
+    "actual\\zero_world\\selected_refit_COLD_REPORT.json": "9a72a40c472e5ed076b51f4280bbf59e253e18ffc4f19e0fe8833faca61a5336",
+    "actual\\head\\selected_refit_COLD_REPORT.json": "05d0c90af51b08d61bb645cbdc1a86dba0359fa63b724fc011589bf4891045d0",
+    "actual\\body\\selected_refit_COLD_REPORT.json": "d732f213584b80f1771e12779c305f2e900078c590f4138f6e3ca58a27239cf2"
+  },
+  "all_compact_referenced_hashes_match": true,
+  "all_three_model_hashes_rechecked": true,
+  "target_boundary": "actual_engineering.py:32-53 reads only authorized1376 train rows through selective Fortran/C offsets; outer rows remain NaN. learning_calls at146 receives None parent tuple and correct warm stage indices, fit/internal targets only. fit_risk at140 and158 uses1100 or1376 training rows. No worker.run, outer score or official score fit path executes.",
+  "B12_control": "actual_engineering.py:124 reads pred only, never truth, from checksum-bound old B12 artifact. Original model load at133 is for graph/zero replay, not fitting. Old saved graph exactly reproduces stored predictions. Labels are not read from that artifact.",
+  "world_state": "Three independent world beta/RMS objects are checked by identity; head cold metadata contains three distinct beta hashes, separate teacher/held bindings and nonzero beta norms. Serving averages outputs and preserves original Iron.",
+  "certificates": {
+    "head_selection": 3,
+    "head_refit": 3,
+    "body_selection": 3,
+    "total": 9,
+    "all_primal_dual_and_both_stationarity_bounds_pass": true,
+    "zero_or_body_stage0_refit_certificates": "none as intended"
+  },
+  "cold": {
+    "actual_reports": 3,
+    "same_process_bitwise_all": true,
+    "fresh_process_bitwise_all": true,
+    "head_stage1_actual_refit": true,
+    "head_refit_beta_l2": [
+      0.22166521543274417,
+      0.13201870144264313,
+      0.1840068911516435
+    ],
+    "canonical_dependencies": "Actual source/cache dependency remains local and hash-bound"
+  },
+  "zero_replay": {
+    "selection_max_time": 5.684341886080802E-14,
+    "selection_strict1e8": "PASS",
+    "refit_max_time": 7.947286064791115E-07,
+    "refit_strict1e8": "FAIL",
+    "refit_engineering1e3": "PASS",
+    "interpretation": "New zero committee is numerically compatible at inherited1e-3, not bitwise or strict1e-8 identical to original B12 refit. Cold equality of the new models is separately bitwise."
+  },
+  "internal_selection": {
+    "zero": 5.04507050053306,
+    "head": 5.043414137502028,
+    "body": 5.229902011311002,
+    "head_stage": 1,
+    "body_stage": 0,
+    "head_improvement": 0.00165636303103156,
+    "interpretation": "Tiny reused internal change supports selected stage1 engineering evidence only; no outer or official gain established. BODY negative need not be repeated in proposed head+zero pilot."
+  },
+  "resources": {
+    "start_available_gib": 9.67251205444336,
+    "minimum_callback_sampled_available_gib": 8.873786926269531,
+    "guard_threshold_gib": 5.0,
+    "limitation": "Minimum is sampled in reserve callbacks, not continuous system or cold-subprocess peak telemetry. Do not describe it as globally measured minimum."
+  },
+  "pilot_scope": "Proposed head+zero twofold pilot is separate future work; this review neither executes nor proves its results. Retain teacher-size/exclusion confound and reused development boundary.",
+  "synthetic_tests_separate": 11,
+  "actual_worker_arms": 3,
+  "extra_forced_body_executed": false,
+  "outer_targets_exported": false,
+  "explicitrowlists_exported": false,
+  "reviewer_model_data_loads": 0
+}

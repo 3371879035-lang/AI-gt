@@ -169,6 +169,18 @@ def collect():
                          'review/HONEST_WORLD_SOURCE_REVIEW.json'):
                 p=honest/name
                 if p.is_file():paths.append(p)
+    honest_actual_gate=ROOT/'reviews/HONEST_WORLD_TANGENT_ACTUAL_ROOT_REVIEW.json'
+    if honest_actual_gate.is_file():
+        gate=json.loads(honest_actual_gate.read_text('utf-8'))
+        if gate['status']=='ROOT_READ_ACTUAL_ENGINEERING_APPROVED_HEAD_ZERO_PILOT':
+            honest=ROOT/'line_parent_audit/tangent_audit/honest_world'
+            # Completed root-read source and compact aggregate evidence only.
+            # Full actual summary, cold bindings, row indices and models stay local.
+            for name in ('actual_engineering.py','worker_template.py','ACTUAL_COMPACT.json',
+                         'ACTUAL_REVIEW.md','ACTUAL_RESOURCE_GATE.json',
+                         'READER_SOURCE_AUDIT.json','review/HONEST_WORLD_ACTUAL_REVIEW.json'):
+                p=honest/name
+                if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
                  'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):

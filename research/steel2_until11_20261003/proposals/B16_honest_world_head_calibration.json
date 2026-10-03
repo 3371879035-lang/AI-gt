@@ -1,0 +1,48 @@
+{
+  "batch": "B16_honest_world_head_calibration",
+  "created_at": "2026-10-03T01:54:28.079963+00:00",
+  "source_hash": "8312197c8dd5f5125d7877eed56611814b72b15ba8b89d0db279bae4e5176b6b",
+  "candidates": [
+    {
+      "experiment_id": "WORLDJVP_M0_ZeroCommittee",
+      "module": "honest_world.py",
+      "config": {
+        "arm": "zero_world",
+        "rank": 32,
+        "direction_seed": 261003,
+        "lambda_l2": 0.003,
+        "required_expert_count": 13
+      },
+      "family": "per_teacher_excluded_physical_head_calibration",
+      "requires_warm_experts": true,
+      "exact_control": null,
+      "order": 1600,
+      "estimated_seconds": 60,
+      "research_parent": "B12 epoch0 complete19 teacher committee and certified in-fit tangent STOP",
+      "causal_change": "Calibrate each original teacher physical head derivative only on its own excluded block with separate32-coordinate beta; average three corrected outputs. Exactzero committee control; fixed solver, no body/rank/lambda sweep."
+    },
+    {
+      "experiment_id": "WORLDJVP_M1_HeldHead",
+      "module": "honest_world.py",
+      "config": {
+        "arm": "head",
+        "rank": 32,
+        "direction_seed": 261003,
+        "lambda_l2": 0.003,
+        "required_expert_count": 13
+      },
+      "family": "per_teacher_excluded_physical_head_calibration",
+      "requires_warm_experts": true,
+      "exact_control": "WORLDJVP_M0_ZeroCommittee",
+      "order": 1601,
+      "estimated_seconds": 700,
+      "research_parent": "B12 epoch0 complete19 teacher committee and certified in-fit tangent STOP",
+      "causal_change": "Calibrate each original teacher physical head derivative only on its own excluded block with separate32-coordinate beta; average three corrected outputs. Exactzero committee control; fixed solver, no body/rank/lambda sweep."
+    }
+  ],
+  "stage": "structural_child",
+  "origin": "Codex designs code and causal controls from historical evidence",
+  "official_scores_used_for_fitting_reward": false,
+  "not_full_paper_reproduction": true,
+  "research_parent": "historical failure diagnosis; no invented predecessor model checkpoint"
+}
