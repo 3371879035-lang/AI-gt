@@ -1,0 +1,76 @@
+{
+  "status": "SCIENTIFIC_FINITE_PILOT_LEGITIMATE_ENGINEERING_NOT_REVIEWED",
+  "time_utc": "2026-10-03T13:54:22.921357+00:00",
+  "source_sha256": "84408fc55507bd4c8339adc58641b0bb47cf84bbe9550365437b6af254e872a9",
+  "scope": "Concrete forward graph/static history comparison only. No torch import, tensor test run, adapter review, target decode, checkpoint load or fit.",
+  "scientific_launch_blockers_found": 0,
+  "graph": "zq+E_w[L(y)+T(relative_key)]+tanh(gate)*Cov_w(tanh(L(y)),tanh(T(relative_key))); common nonlinear decoder",
+  "findings": [
+    {
+      "id": "G1",
+      "classification": "substantive_narrow_graph_distinction",
+      "finding": "At fixed keys/attention, a reassociation preserving weighted marginal summaries (for example two equal-weight supports with unchanged label and relative-feature marginal multisets) can change the centered coordinatewise covariance while leaving original affine label mean and transfer mean unchanged. This is more than the old pooled marginal means, not merely a renamed pooling-order/temperature/width change. Unequal-weight arbitrary label swaps need not preserve weighted label means; the witness must check the actual invariant."
+    },
+    {
+      "id": "G2",
+      "classification": "history_limit",
+      "finding": "Old context_attention and pair_context already concatenate relative latent plus memory targets inside nonlinear pair_value before pooling; joint-PC also already adds nonlinear state updates after target pooling. New source is not first joint association or first postpool nonlinearity. The inspected graphs do not implement this exact covariance-as-extra-latent-statistic plus zero-gate intervention. Expressive overlap of older MLP pair functions is possible; no strict function-family novelty or superiority theorem is established."
+    },
+    {
+      "id": "G3",
+      "classification": "effective_capacity_confound_disclosed",
+      "finding": "Both arms store48 extra gate parameters, but fixed0 control disables all gate effects/gradients while treatment can learn them. This is not active capacity matching; a benefit cannot isolate association semantics versus additional useful capacity/optimization. Protocol explicitly discloses this, so the finite presence-versus-mask intervention is legitimate; interpretation must remain narrow."
+    },
+    {
+      "id": "G4",
+      "classification": "label_scope_and_dependence",
+      "finding": "Graph accepts only query X and currentfit support raw-Time labels; attention uses X only. With an explicit identity mask, excluded support label cannot affect its gathered values at fixed parameters/normalizer. Fit-wide supervised normalizer/learned weights still depend on fit labels; no pipeline LOO. Old support-parent residual dependence route is absent, but OOF origin versus fullcurrentfit serving target shift remains. No TR-OOF B teacher replacement is introduced in this graph."
+    },
+    {
+      "id": "G5",
+      "classification": "staged_activation_unproven",
+      "finding": "Zero last decoder head makes gate and upstream gradients zero initially. After decoder head moves, gate gradient may activate through nonzero covariance; this must be measured for selected and terminal models. Parameter motion alone, especially AdamW decay, is not branch usefulness evidence. A nearzero gate can leave treatment effectively the pooled control."
+    },
+    {
+      "id": "G6",
+      "classification": "bounded_statistic_not_bounded_predictor",
+      "finding": "Each coordinate is a weighted covariance of tanh-bounded values, bounded in magnitude by1 through Cauchy-Schwarz; tanh gate magnitude <=1. This bounds the added latent coordinate, not learned decoder Lipschitz constant, parent-scaled physical correction or final model risk. Coordinates are diagonal joint statistics, not a full covariance matrix or48 independent label targets."
+    },
+    {
+      "id": "G7",
+      "classification": "inherited_mechanical_limits",
+      "finding": "Detached top-k identity retains selected distance/key gradients away from ties. No tie-stable support ordering and batch-min available support count are inherited. Actual train mask excludes one self support and serving excludes none, so heterogeneous-mask batch coupling is not by itself an actual boundary defect; tests must scope roworder/ties honestly."
+    },
+    {
+      "id": "E1",
+      "classification": "transient_return_interface_defect_repaired",
+      "finding": "An earlier read observed a reachable default tuple return plus unreachable Tensor return. Latest independently reread source now returns prediction Tensor when return_trace=False; AST confirms the repair. The old transient error is not a current scientific or launch blocker.",
+      "current_default_tensor_return": true
+    }
+  ],
+  "source_default_tensor_contract_pass": true,
+  "unknown_gain_is_not_blocker": true,
+  "remaining_before_actual": [
+    "Freeze and review final tensor contracts for same-init pooled-control equality, staged gradients, label reassociation/equal marginal witness, exclusion sensitivity and finite differences away from ties.",
+    "Independent final adapter/helper gate must certify selective labels, fit-only normalization/refit, common recipe/initialization/permutation evidence, resource/STOP/duplicate launch and stage persistence.",
+    "Retention of selected/terminal/refit branch sensitivity and complete matched-epoch fit/inner trajectories; no checkpoint reselection by these ablations.",
+    "Do not claim crossmoment fixes parent-world shift, untouched generalization or official gain; current dev has repeated exposure."
+  ],
+  "source_only_scientific_decision": "Eligible to continue engineering for a finite gated presence/mask comparison; no actual fit authorization from this static report.",
+  "protocol_capacity_disclosure": "treatment can learn48 gate coefficients, control effective capacity excludes them; same stored graph/parameters/init but not same active function class",
+  "bindings": {
+    "D:\\AI+钢铁2\\research\\20261003_causal_reset\\model_dream\\after_latent_pool_feedback\\source.py": "84408fc55507bd4c8339adc58641b0bb47cf84bbe9550365437b6af254e872a9",
+    "D:\\AI+钢铁2\\research\\20261003_causal_reset\\model_dream\\after_latent_pool_feedback\\PROTOCOL.json": "240eef820d37bea0794a0372c34beb7aa738c6c0c5e32257b3e93f231cf03c29",
+    "D:\\AI+钢铁2\\research\\20261003_causal_reset\\model_dream\\after_latent_pool_feedback\\MODEL_DECISION.md": "46ffda51d5beccee95b8d3fb3ed8bab873fb82df7baeb394b90b995c2c19c3a6",
+    "D:\\AI+钢铁2\\research\\20261003_causal_reset\\model_dream\\after_latent_pool_feedback\\GENERATED_ALGEBRA_REPORT.json": "ea04dd60dde707b9b4be76ba39e2511d636e348ae634325000c7a3e37d073b1f",
+    "D:\\AI+钢铁2\\research\\20261003_causal_reset\\model_dream\\after_latent_pool_feedback\\SAME_EPOCH_COMPARISON.json": "5e7fdaa0e125a530911271c16091dbb0e6173ad9d93002011af012ff69a4f6d9",
+    "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\b8f2f31c6768beed5e66\\context_attention.py": "af3ccf721eab5558514a6e4f4dd1e52382adb4f0cae24669a760005e5795ec88",
+    "D:\\AI+钢铁2\\research\\20261002_until22\\snapshots\\14c51113c340155454b4\\pair_context.py": "685f8897753705a634be182e1c83437cbe1742aadccecc43dca5a1168d7939e0",
+    "D:\\AI+钢铁2\\research\\20261003_causal_reset\\model_dream\\parent_world_causal_diagnostic\\INDEPENDENT_ACTUAL_REVIEW.json": "5cc13f73bfd88f5f65b54a60dab1f46be7b40f1087705bcfce36cfc4e3e6f1cc"
+  },
+  "reviewer_new_fits": 0,
+  "reviewer_official_target_decodes": 0,
+  "reviewer_checkpoint_loads": 0,
+  "reviewer_torch_imports": 0,
+  "helper_under_construction_not_reviewed": true
+}

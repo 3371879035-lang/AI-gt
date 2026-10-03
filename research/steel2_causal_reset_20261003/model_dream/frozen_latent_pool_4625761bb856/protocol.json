@@ -1,0 +1,72 @@
+{
+  "status": "SOURCE_GRAPH_AND_ACTUAL_ADAPTER_READY_PENDING_ROOT_FULL_REVIEW_AND_SEPARATE_GATE",
+  "arms": [
+    "decode_then_pool",
+    "pool_then_decode"
+  ],
+  "single_intervention": "Common nonlinear decoder before versus after the same latent support aggregation",
+  "config": {
+    "width": 48,
+    "neighbors": 32,
+    "seed": 2026100307,
+    "max_epochs": 180,
+    "patience": 25,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "gradient_clip_norm": 5.0,
+    "head_initialization": "exact zero"
+  },
+  "budget": {
+    "folds": [
+      "dev0"
+    ],
+    "worker_calls": 4,
+    "selection_fits": 2,
+    "own_refit_fits": 2,
+    "epoch_cap_total": 720,
+    "optimizer_steps_cap_total": 23040,
+    "batch_count_per_epoch_max": 32,
+    "no_sweeps_or_retry_fits": true,
+    "formal_dispatch_authorized": false,
+    "maximum_fit_rows": 4096
+  },
+  "objective": "Same served positive-floor physical Time MAE divided by own-fit mean Time; parent Iron preserved bitwise. Both arms same objective.",
+  "support": "All current-fit encoded X and raw fit Time labels only, normalized using own-fit Time center/std. No residual parent_s support. Explicit stable row-identity mask excludes every training query's own support. query_x never joins candidate memory.",
+  "parent": "Original worker-provided legal matched parent; audit its fit query OOF and internal query exclusion bindings before fitting. Never load an old fullfit teacher for fit query origin. No parent inside support construction.",
+  "encoding": "Own-fit-only original context_training Preprocessor mathematical encoding: 21 numeric linear+4-bin ramps, nominal spout onehot+unknown. Copy bound source into new adapter or independently implement with synthetic equivalence; do not import mutable old module. Only read schema/dictionaries prior root gate.",
+  "selection": "Original worker.learning_calls selection -> own-refit scope. Check epoch0 parent exact. Inner query labels only checkpoint MAE, no optimizer/feature transform/memory/teacher/normalization. Selection best state and terminal state saved separately. Fixed stale patience independent of previous best. Ownrefit rebuilds prep/memory/scales/net with own-fit rows and selected epoch count; epoch0 skips learning.",
+  "serving": "Time=max(parent_Time + ownfit_std_Time * net_output,1e-6); label center used only to normalize support label embeddings, never added directly to output. Constant/near-zero std floored at1e-3. Iron exact parent. No query-label access; query batch invariant. Fit floor/clamp rates and raw correction magnitude measured.",
+  "root_gate": [
+    "Read whole graph and new actual adapter/helper",
+    "Verify history/source/author bytes and no uninspected equivalent",
+    "Run helper synthetic preprocessing/scale/floor/refit/selection boundary contracts",
+    "Bind official input manifests and parent provenance without labels from query/outer",
+    "Freeze immutable graph+adapter+helper and root approval hash",
+    "Run resource admission then exactly one paired internal batch"
+  ],
+  "required_actual_evidence": [
+    "all selection/refit curves including fit MAE and inner MAE",
+    "same epoch0 predictions and initial parameter digest",
+    "parameter/encoder/label/transfer/decoder motion and gradients",
+    "aggregation-order output gap with shared parameters on fit-X-only probe",
+    "all self identity exclusions with row provenance",
+    "support label and parent indirect dependency audit",
+    "same-process and fresh-child cold predictions for selected, terminal and ownrefit models",
+    "all preprocessing/source/helper/input hash bindings",
+    "RAM per phase, CPU native threads, exact process identity and measured training time"
+  ],
+  "resources": {
+    "native_threads": 1,
+    "logical_total": 22,
+    "measured_total_cap": 20,
+    "reserve_cores": 2,
+    "preimport_free_gib": 5.9,
+    "runtime_free_gib": 5.0,
+    "no_foreign_process_changes": true
+  },
+  "stopping": "Resource/source/identity/boundary failure drains owned worker and reports engineering failure. Complete negative fixed recipe stops locally. No automatic full-family dispatch or parameter rescue. No global research termination.",
+  "new_actual_fits": 0,
+  "development_reused": true,
+  "official_reward_used": false
+}

@@ -1,0 +1,104 @@
+{
+  "status": "INDEPENDENT_V3_FINAL_BOUNDED_REVIEW_PASS_NO_CONCRETE_LAUNCH_BLOCKERS",
+  "completed_utc": "2026-10-03T13:37:22.6138237Z",
+  "root": "D:\\AI+钢铁2\\research\\20261003_causal_reset\\model_dream\\latent_pool_runtime_fix_v3",
+  "scope": "Focused final review of child execution mutex, management/stale lock handling, retained zero-fit recovery and version-bound evidence. Text/JSON/raw-byte hashes only. No target data decode, source imports, model loads, fits, test reruns, or scientific subprocess launches. Only this review written.",
+  "bindings": {
+    "adapter\\run.py": "4625761bb856e9ec1991e8176748f3be357b31be88d38680ce8b84d6ecb8a018",
+    "adapter\\execution_mutex.py": "f6fd3588694111a9adbbe313198822d6b0b05d69c411855cfb2ef27bdbb02c01",
+    "adapter\\cold_attempts.py": "91df6b911792dfec761fbb54ccf3c1832e0855951c835e026dcc8405bd4de006",
+    "adapter\\resource_guard.py": "d53e09f2f7bcff764c6e5a1e84d1a86c82588686457b720ac34951f5523b54b7",
+    "adapter\\main.py": "527e4d70bf5b7f051bf05654e6bf5f79a213f911043fa6a1d4cdcee0616c7500",
+    "source.py": "89733d92cf2ebcac9ff478f0209376c7e464e21d66e296aa32c63ecd45dfafc4",
+    "protocol.json": "481f97ec245f8f6ceb829ced2c4fcdd72508521e232614b7021bc8810f4eda85",
+    "adapter\\test_execution_mutex_real.py": "f6901588a2b30d8bb7b7ae69eadf3ac4af2ef448d5afb1b9ce0e25cdd44372a8",
+    "adapter\\test_cold_recovery_mechanical.py": "9dab6e25b0e3470c12db1e2d515471a7aaa4151e2fa87035290af01221db3721",
+    "adapter\\test_mechanical.py": "ad872e42da8abf5b3ae510571369b65b11773f7028a57760e657b7f5b8969ab7",
+    "adapter\\test_engineering.py": "fd19696971cc4dff66968f41829997f9f74caf05c3fb95eebadad7f67158fbb2",
+    "adapter\\EXECUTION_MUTEX_REAL_REPORT.json": "a75d0333b4d40336ce7398c21f4ad9f1caa041f674e44fb6138359dd53febf27",
+    "adapter\\COLD_RECOVERY_MECHANICAL_REPORT.json": "a0205c8d1619437bf81b32b4fbba92ba6d1c4e5f88eab7c7827a676160c99040",
+    "adapter\\MECHANICAL_REPORT.json": "26b9251bab6653cddf879f99cba905d42e459ae06c0d3afb8dd71eb56d453f1f",
+    "adapter\\SYNTHETIC_REPORT.json": "4007301d40575b4475acecda724c3a33fcba497d091fa26b410aba80406d1151",
+    "V3_REPAIR_MANIFEST.json": "773af2158bb135d6d126b9f03228f14a9273c2517ee98a0288f0f5bec25123d5",
+    "V2_BYTES_UNCHANGED_PROOF.json": "ba4bbcf2b3e0741905b5f60cf0d87f7431fe7ba02ca0d823692b7c32abea67e5",
+    "V3_UNCHANGED_COMPONENTS_PROOF.json": "a1e0216582a776f2a88dfed2379aa0c8b85dc9bed2058411c8106a07de0fa07f"
+  },
+  "worker_template_sha256": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+  "blockers": [],
+  "previous_blocker_resolution": {
+    "id": "GLOBAL_COLD_LOCK_STALE_RECOVERY_IGNORES_LIVE_ORPHAN_CHILD",
+    "resolved": true,
+    "evidence": "run.py:206-231 actual --cold obtains execution.acquire(H) at line216 before main/numerical import at221; the same held descriptor encloses model load/predict at225 and FRESH/gate/receipt at226 and is released only in finally at231. execution_mutex.py uses nonblocking kernel byte lock on Windows and descriptor lifetime; actual children from both arms/labels use the same adapter home/path. A parent exit, interrupted wait, or release/archive of COLD_RESOURCE_LOCK.json cannot release another process descriptor. ExecutionBusy writes a unique failure and exits75 before numerical imports.",
+    "management_separation": "cold_attempts.py:4-25 ownership_mutex is separate COLD_LOCK_MUTEX.bin; acquire/release hold it only during metadata inspection/archive/token update. Existing PID/create-time stale-owner recovery remains metadata management, not permission to bypass child execution mutex."
+  },
+  "confirmed": [
+    "Actual --cold validates root gate, private attempt scope and persisted stage hashes and creates exclusive START before requesting the execution mutex. On contention it defers with new_fit_calls=0; otherwise it obtains resource admission before main import and authenticates the gate before completed receipt.",
+    "The mutex is held through the complete heavy cold section, including normal return, model/predict failure, resource deferral and receipt write. Natural process exit releases kernel ownership. No parent metadata operation removes/truncates this execution lock.",
+    "Existing zero-fit resume still requires FIT_COMPLETE, both authenticated persisted stage receipts, original same-arm worker exit and a distinct same-arm metadata lock; each cold invocation uses a new UUID attempt and independently loads its checkpoint. Legacy/orphan FRESH is preserved and never used as a success cache. Incomplete identities fail closed; PID creation time protects against reuse; wrong release token refuses removal.",
+    "The only run.py changes from V2 are execution helper loading, gate binding of execution helper/report, and acquisition/deferral/finally release around the existing --cold body. Scientific source.py, protocol.json, adapter/main.py, resource_guard.py and cold_attempts.py are byte-identical to V2. Worker hash matches retained mechanical evidence. No fit call/budget/protocol/diagnostic alteration is present in this V3 delta.",
+    "Current root approval remains explicit and version-bound. Gate requires current helper/source/input hashes plus execution_mutex.py and EXECUTION_MUTEX_REAL_REPORT.json. This review neither creates ROOT_GATE nor starts an arm/pair."
+  ],
+  "hash_verification": {
+    "v3_manifest_files_checked": 42,
+    "v3_manifest_mismatches": 0,
+    "v2_original_files_checked": 230,
+    "v2_original_byte_mismatches": 0,
+    "v3_unchanged_components_checked": [
+      "source.py",
+      "protocol.json",
+      "adapter/main.py",
+      "adapter/resource_guard.py",
+      "adapter/cold_attempts.py"
+    ],
+    "unchanged_component_mismatches": 0,
+    "real_report_helper_mutex_test_hashes_match_current": true,
+    "real_receipt_files_checked": 6,
+    "real_receipt_hash_mismatches": 0,
+    "real_receipt_sha256": {
+      "CONTENDER_ACQUIRED.json": "06f878c24ae9834f0f7b1ff4fa7184b8e81c3c982a486eacc8bc8e9ac26fadf8",
+      "CONTENDER_BLOCKED.json": "3ac9b9b89baa0fd769c59e6565c71077dde2310fd46c259afe7f5643dab7e785",
+      "HOLDER_EXITING.json": "dc5d550ff81655c0d1808873a7beb437f328c197bda62d201f3ead1cedd50f3a",
+      "HOLDER_READY.json": "dc5d550ff81655c0d1808873a7beb437f328c197bda62d201f3ead1cedd50f3a",
+      "PARENT_IDENTITY.json": "db153926d5b7e08163ba44e38adf0abfcb7c169e9725622eaace9635cdfa2d55",
+      "PARENT_LAUNCH.json": "d13e81dd058cf9602e013e111fbb2e944d9edd548acf92cc433519c045c23679"
+    }
+  },
+  "actual_test_evidence": {
+    "report_status": "REAL_STDLIB_CHILD_EXECUTION_MUTEX_TEST_PASSED",
+    "contracts": 5,
+    "parent_exit_code": 0,
+    "blocked_contender_exit_code": 75,
+    "released_contender_exit_code": 0,
+    "test_root": "D:\\AI+钢铁2\\research\\20261003_causal_reset\\model_dream\\latent_pool_runtime_fix_v3\\adapter\\REAL_LOCK_TESTS\\15368d3c309a4d6db6a896a6136d644c",
+    "identity_link": "PARENT_LAUNCH child_pid10104 matches HOLDER_READY/HOLDER_EXITING PID10104 and matching create_time/executable/cmdline/argv; separate blocked contender PID48696 and subsequent acquired contender PID11684 use the same test lock home. Receipts bind current mutex SHA256. Test orchestrator waits for natural parent exit before initial contention and signals holder natural exit without explicit unlock before subsequent acquire.",
+    "scope": "Existing owned stdlib subprocess test of execution mutex primitive and orphan lifecycle. It does not execute run.py --cold, load actual saved models, decode official data, or fit. Cross-arm behavior is established by actual code using common H and this same primitive; actual model cold output equality is still pending.",
+    "numerical_imports": 0,
+    "model_loads": 0,
+    "fits": 0,
+    "official_data_decodes": 0
+  },
+  "inherited_evidence": {
+    "cold_recovery_mock_contracts": 30,
+    "mechanical_mock_static_contracts": 27,
+    "new_v3_reexecution": false,
+    "note": "Copied reports bind previous helper revisions (cold recovery to V2 c112140d..., mechanical to V1 ded131fe...). They are retained historical/mock evidence, not fresh V3 run certification. Current unchanged components and limited helper delta were verified directly; current real mutex report binds final V3 helper4625761b..., mutexf6fd3588..., and testf6901588... ."
+  },
+  "limitations": [
+    "No actual scientific or model cold run occurred in this review. Successful saved-model reload, numerical equality, arm completion, paired engineering result, mechanism contribution and official gain remain unestablished.",
+    "The real mutex receipts demonstrate the lock primitive and natural owned-process lifecycle. They do not certify uninterrupted actual model execution or continuous machine resource bounds. Resource protection remains periodic/bounded-phase as disclosed in resource_guard.py.",
+    "This PASS applies to the final bound V3 adapter for the requested execution/recovery gate only. Source/input changes invalidate its bindings; scientific approval, target ancestry verification and any root launch gate remain separate."
+  ],
+  "review_actions": {
+    "official_data_decodes": 0,
+    "source_imports": 0,
+    "model_loads": 0,
+    "fits": 0,
+    "test_reruns": 0,
+    "scientific_subprocess_launches": 0,
+    "foreign_process_mutations": 0,
+    "writes": [
+      "D:\\AI+钢铁2\\research\\20261003_causal_reset\\reviews\\LATENT_POOL_RUNTIME_V3_INDEPENDENT_REVIEW.json"
+    ]
+  },
+  "approval": "PASS_BOUNDED_V3_EXECUTION_RECOVERY_GATE; previous concrete orphan-child blocker resolved; no concrete blocker identified. Version-specific and not scientific completion or future-version preapproval."
+}

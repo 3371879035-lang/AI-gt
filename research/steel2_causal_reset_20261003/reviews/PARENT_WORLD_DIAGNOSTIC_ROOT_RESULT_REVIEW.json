@@ -1,0 +1,123 @@
+{
+  "status": "ROOT_REVIEWED_ZERO_FIT_DESCRIPTIVE_SAME_ROW_PARENT_CHANGE",
+  "time": "2026-10-03T13:56:21.973425+00:00",
+  "source_sha256": "5dc5b8fa919ae4e7774813c9be8e89dfe57520540ecfedd3af7236b0587c0597",
+  "helper_sha256": "177c6bc30b36ab586a940d72da469b0daaa0997f32d55d64e743b935b825ca56",
+  "recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+  "actual_fit_calls": 0,
+  "checkpoint_loads": 0,
+  "outer_target_values_decoded": 0,
+  "official_scores_used": false,
+  "evidence_sha256": {
+    "AGGREGATE_REPORT.json": "1be447ba21c3c5c8c94571f7194b5eef26a01d76138083d29244aaf0def8848b",
+    "COMPLETE.json": "cdd548bdd244db7a99d5d3f92e8cc0611a1d281d7df3ca3bfabd068df0576a2e",
+    "DECODE_RECEIPT.json": "b6ab63ea66e091ea85e8c3cabb81d517fd870a6156363882ac276472538468c6",
+    "START.json": "751aa83deaa6bd17fcaa1f7f0418ef724d3e62599720d552deff9348ed70b662",
+    "ROOT_GATE.json": "f4f697ca16011e49fb35525a95e822827b69b3788aef293ff68c1344f11378c1"
+  },
+  "parent_world_origins": {
+    "selection_train_oof": [
+      {
+        "block": 0,
+        "query_rows": 367,
+        "fit_rows": 733,
+        "fit_A_rows": 733,
+        "fit_B_rows": 0
+      },
+      {
+        "block": 1,
+        "query_rows": 367,
+        "fit_rows": 733,
+        "fit_A_rows": 733,
+        "fit_B_rows": 0
+      },
+      {
+        "block": 2,
+        "query_rows": 366,
+        "fit_rows": 734,
+        "fit_A_rows": 734,
+        "fit_B_rows": 0
+      }
+    ],
+    "selection_valid_full_a": [
+      {
+        "block": 0,
+        "query_rows": 276,
+        "fit_rows": 1100,
+        "fit_A_rows": 1100,
+        "fit_B_rows": 0
+      }
+    ],
+    "train_oof": [
+      {
+        "block": 0,
+        "query_rows": 459,
+        "fit_rows": 917,
+        "fit_A_rows": 744,
+        "fit_B_rows": 173
+      },
+      {
+        "block": 1,
+        "query_rows": 459,
+        "fit_rows": 917,
+        "fit_A_rows": 723,
+        "fit_B_rows": 194
+      },
+      {
+        "block": 2,
+        "query_rows": 458,
+        "fit_rows": 918,
+        "fit_A_rows": 733,
+        "fit_B_rows": 185
+      }
+    ]
+  },
+  "same_row_bridges": {
+    "A": {
+      "rows": 1100,
+      "mean_absolute_parent_change_min": 1.1493177024418477,
+      "mean_signed_residual_change_min": -0.07548582048775619,
+      "residual_sign_flip_fraction": 0.07454545454545454,
+      "original_parent_mae_min": 4.63926401879491,
+      "alternate_parent_mae_min": 4.603784659452007
+    },
+    "B": {
+      "rows": 276,
+      "mean_absolute_parent_change_min": 0.9111867529837155,
+      "mean_signed_residual_change_min": -0.09495617612253043,
+      "residual_sign_flip_fraction": 0.057971014492753624,
+      "original_parent_mae_min": 4.989935768899485,
+      "alternate_parent_mae_min": 5.050525619970864
+    }
+  },
+  "signed_A_B_gap_min": 0.5279539661265337,
+  "alternate_TR_OOF_signed_A_B_gap_min": 0.5084836104917594,
+  "paired_world_change_of_signed_A_B_gap_min": -0.019470355634774283,
+  "independent_review": {
+    "path": "model_dream/parent_world_causal_diagnostic/INDEPENDENT_ACTUAL_REVIEW.json",
+    "sha256": "5cc13f73bfd88f5f65b54a60dab1f46be7b40f1087705bcfce36cfc4e3e6f1cc",
+    "check_count": 186,
+    "failed_checks": 0,
+    "scope": "Read-only source/hash and scalar arithmetic; no regeneration or new target decoding"
+  },
+  "literal_spout_composition_term_min": 0.04876173812995292,
+  "within_spout_term_min": 0.47919222799658057,
+  "direct_findings": [
+    "On identical rows parent predictions change with recipe-bound fit populations; residual labels cancel in the difference",
+    "The alternate parent slightly improves A MAE and worsens B MAE; parent movement is not uniformly helpful",
+    "Literal spout mixture proportions explain only the stated arithmetic composition term; within-group term is not a causal attribution",
+    "A/B signed residual gap remains about0.508min in the common TR-OOF population versus0.528min originally; a simple global parent-origin mean offset does not explain the gap",
+    "Both signed mean changes are much smaller than mean absolute parent movement; a global offset cannot reproduce the pointwise change"
+  ],
+  "boundaries": [
+    "Retrospective TR-OOF B predictions depend on other B labels; never replace internal-selection parent or teacher with them",
+    "Size, membership, preprocessing and fit-only calibration change together; causal size effect or unique root cause not established",
+    "Overlapping OOF fits and reused development exposure prevent independent-trial or noise-bound claims",
+    "No correction was fitted or served and no outer, test or official label/score was used"
+  ],
+  "next_research": "Feed descriptive evidence to autonomous proposer; require any next mechanism to state its parent-origin dependence and exact control",
+  "sole_root_cause_established": false,
+  "official_gain": false,
+  "candidate_created": false,
+  "policy_reward_emitted": false
+}
