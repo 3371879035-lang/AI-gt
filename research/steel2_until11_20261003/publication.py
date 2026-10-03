@@ -153,6 +153,22 @@ def collect():
     if (ROOT/'reviews/OBLIVIOUS_TREE_HISTORY_ROOT_REVIEW.json').is_file():
         p=ROOT/'line_mechanism/oblivious_tree/HISTORICAL_COVERAGE_AUDIT.json'
         if p.is_file():paths.append(p)
+    honest_gate=ROOT/'reviews/HONEST_WORLD_TANGENT_SOURCE_ROOT_REVIEW.json'
+    if honest_gate.is_file():
+        gate=json.loads(honest_gate.read_text('utf-8'))
+        if (gate['status']=='ROOT_READ_SOURCE_SYNTHETIC_APPROVED_ONCE_BOUNDED_HONEST_WORLD_ACTUAL_ENGINEERING'
+                and gate.get('independent_source_review_blockers')==0):
+            honest=ROOT/'line_parent_audit/tangent_audit/honest_world'
+            # Root-read fixed source and compact provenance only. Actual helper
+            # is still being written; 854KB explicit world row bindings remain
+            # local even after future formal source freezing.
+            for name in ('honest_world.py','audit_bindings.py','test_honest_world.py',
+                         'README.md','AUDIT_REPORT.json','SOURCE_GATE_REPORT.json',
+                         'FREEZE_DEPENDENCIES.json','HELPER_BINDINGS.json',
+                         'TEST_REPORT.json','RESOURCE_GATE.json',
+                         'review/HONEST_WORLD_SOURCE_REVIEW.json'):
+                p=honest/name
+                if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
                  'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):
