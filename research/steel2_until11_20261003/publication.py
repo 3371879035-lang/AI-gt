@@ -114,6 +114,17 @@ def collect():
                          'WORKER_SMOKE.json','ACCEPTED_BODY_COLD.json','review/SOURCE_REVIEW.json'):
                 p=cross/name
                 if p.is_file():paths.append(p)
+    # Completed flat coverage evidence only. Active tangent implementation and
+    # any serialized weights/row bindings remain local until a separate gate.
+    if (ROOT/'reviews/PARENT_TANGENT_COVERAGE_ROOT_REVIEW.json').is_file():
+        audit=ROOT/'line_parent_audit/tangent_audit'
+        for name in ('AUDIT_AND_PROPOSAL.md','COVERAGE_AND_BINDINGS.json',
+                     'HISTORICAL_PARAMETER_TANGENT.json'):
+            p=audit/name
+            if p.is_file():paths.append(p)
+    if (ROOT/'reviews/OBLIVIOUS_TREE_HISTORY_ROOT_REVIEW.json').is_file():
+        p=ROOT/'line_mechanism/oblivious_tree/HISTORICAL_COVERAGE_AUDIT.json'
+        if p.is_file():paths.append(p)
     for name in ('SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json','INPUT_PROVENANCE.json',
                  'RESEARCH_GRAPH.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','FINAL_REPORT.md',
                  'METADATA_CORRECTIONS.json','CPU_GPU_HANDOFF.txt'):

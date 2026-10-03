@@ -1,0 +1,263 @@
+{
+  "review_id": "cross_transfer_CP_two_fold",
+  "created_at": "2026-10-02T23:48:35.036972+00:00",
+  "family": "fit_internal_cross_transfer_CP_body",
+  "job_ids": [
+    "CPK0_CrossHeadFrozen_dev0",
+    "CPK0_CrossHeadFrozen_dev1",
+    "CPK1_CrossTransferBody_dev0",
+    "CPK1_CrossTransferBody_dev1"
+  ],
+  "valid_evidence": true,
+  "evidence_scope": "two reused development folds, one family-depth decision event",
+  "recipe_hash": "929c62c79d888be770008b01a2d759f01266c8c2f1c00f232a67498ecd4d5051",
+  "source_hash": "43e69711021ca58d0cc63f2a9a5a9393a38b00c95b7972f9864577dbe6963f35",
+  "decision": "reject_recipe",
+  "delta_vs_matched_parent": -0.31748309368948924,
+  "seconds": 137.73710970001412,
+  "causal_diagnosis": "B15 changes same-CP training objective to complementary fit-half head transfer; stopped-head body proposals are validated by actual re-solved cross fit-risk. Selection accepts4/6 steps then rejects trial5/7; cross risk drops0.03583410 to0.03556904 and0.03751634 to0.03697704. All convex certificates pass. Dev0 internally chooses native-1 and exactly retains its weak control; dev1 chooses5 and fresh refit accepts5. Dev1 body improves fixed bounded-head control by0.0016092507 local points, but worsens native warm control by0.0004555108. Absolute matched W07 deltas-0.2640341173/-0.3709320701 remain negative. This is active learning with limited control improvement on one reused fold, not a strong-parent gain, robust candidate or official improvement. Retire this cross-transfer recipe without radius/step/seed/width/lr sweeps. Full-fit warm/body already saw all training labels; complementary head labels do not make the criterion honest OOF. The smooth CP starting point remains weak, and improving its head/body fit does not reliably transfer. No inference of an irreducible-noise bound or failure of all independent models. Next source-only hypotheses are conditional branching via differentiable oblivious trees and the lawful strong parent body-tangent feature space, each requiring completed-source history audit before claiming a new graph or implementing formal training.",
+  "metrics": [
+    {
+      "job_id": "CPK0_CrossHeadFrozen_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.042693954081313074,
+        "score": 95.98029678689582,
+        "mae": [
+          20.316170972605804,
+          5.517721312126103
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03194024223768475,
+        "score": 96.50457813346725,
+        "mae": [
+          20.322572586713456,
+          4.066997810743897
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04523271735994603,
+        "score": 95.84885342139167,
+        "mae": [
+          20.111599685713596,
+          5.700453924749622
+        ]
+      },
+      "selected_settings": {
+        "arm": "cross_fixed",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 3,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": -1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "budget_semantics": "selected step budget; refit can stop earlier on actual cross fit stagnation",
+        "warm_and_body_see_all_fit_labels": true,
+        "not_OOF_teacher_or_new_holdout_or_strict_sample_exclusion": true,
+        "query_labels_only_internal_checkpoint_selection": true,
+        "not_complete_implicit_gradient": true
+      }
+    },
+    {
+      "job_id": "CPK0_CrossHeadFrozen_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.04299527894873131,
+        "score": 95.97896851450353,
+        "mae": [
+          20.08632081275903,
+          5.466765325160387
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.03149218459752017,
+        "score": 96.50655195603015,
+        "mae": [
+          20.58326984681991,
+          4.042889217906894
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.043378447397411056,
+        "score": 95.96790789037604,
+        "mae": [
+          19.817127129842564,
+          5.463579431970824
+        ]
+      },
+      "selected_settings": {
+        "arm": "cross_fixed",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 3,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": 0,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "budget_semantics": "selected step budget; refit can stop earlier on actual cross fit stagnation",
+        "warm_and_body_see_all_fit_labels": true,
+        "not_OOF_teacher_or_new_holdout_or_strict_sample_exclusion": true,
+        "query_labels_only_internal_checkpoint_selection": true,
+        "not_complete_implicit_gradient": true
+      }
+    },
+    {
+      "job_id": "CPK1_CrossTransferBody_dev0",
+      "local": {
+        "wmape_iron": 0.03770011018077062,
+        "wmape_time": 0.042693954081313074,
+        "score": 95.98029678689582,
+        "mae": [
+          20.316170972605804,
+          5.517721312126103
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.03796819509297032,
+        "wmape_time": 0.03194024223768475,
+        "score": 96.50457813346725,
+        "mae": [
+          20.322572586713456,
+          4.066997810743897
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03779021421222057,
+        "wmape_time": 0.04523271735994603,
+        "score": 95.84885342139167,
+        "mae": [
+          20.111599685713596,
+          5.700453924749622
+        ]
+      },
+      "selected_settings": {
+        "arm": "cross_body",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 3,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": -1,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "budget_semantics": "selected step budget; refit can stop earlier on actual cross fit stagnation",
+        "warm_and_body_see_all_fit_labels": true,
+        "not_OOF_teacher_or_new_holdout_or_strict_sample_exclusion": true,
+        "query_labels_only_internal_checkpoint_selection": true,
+        "not_complete_implicit_gradient": true
+      }
+    },
+    {
+      "job_id": "CPK1_CrossTransferBody_dev1",
+      "local": {
+        "wmape_iron": 0.0374253507611979,
+        "wmape_time": 0.042963093935057144,
+        "score": 95.98057776518725,
+        "mae": [
+          20.08632081275903,
+          5.462673063845987
+        ]
+      },
+      "train": {
+        "wmape_iron": 0.038376776281876836,
+        "wmape_time": 0.031386491729640455,
+        "score": 96.51183659942413,
+        "mae": [
+          20.58326984681991,
+          4.029320627432095
+        ]
+      },
+      "inner": {
+        "wmape_iron": 0.03726339479506804,
+        "wmape_time": 0.0433110351972143,
+        "score": 95.97127850038588,
+        "mae": [
+          19.817127129842564,
+          5.455088765924512
+        ]
+      },
+      "selected_settings": {
+        "arm": "cross_body",
+        "warm_epochs": 40,
+        "max_profile_steps": 8,
+        "max_body_radius": 0.1,
+        "backtracks": 3,
+        "lp_time_limit": 45.0,
+        "n_bins": 8,
+        "field_hidden": 16,
+        "rank": 8,
+        "interaction_order": 3,
+        "target_schema": "time_recipe",
+        "target_mode": "direct",
+        "lr": 0.003,
+        "weight_decay": 0.0003,
+        "batch_size": 128,
+        "epochs": 5,
+        "target_order": [
+          "Iron",
+          "Time"
+        ],
+        "parent_Iron_retained": true,
+        "current_partition_random_init": true,
+        "old_checkpoint_used": false,
+        "budget_semantics": "selected step budget; refit can stop earlier on actual cross fit stagnation",
+        "warm_and_body_see_all_fit_labels": true,
+        "not_OOF_teacher_or_new_holdout_or_strict_sample_exclusion": true,
+        "query_labels_only_internal_checkpoint_selection": true,
+        "not_complete_implicit_gradient": true
+      }
+    }
+  ],
+  "official_scores_used_in_numeric_reward": false,
+  "proposer": "Codex after reading actual results and curves"
+}
