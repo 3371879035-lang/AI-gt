@@ -1,0 +1,67 @@
+{
+  "status": "READ_ONLY_SOURCE_REVIEW_COMPLETE_ONE_RESOURCE_IMPLEMENTATION_BLOCKER",
+  "review_scope": "Independent static source/JSON/hash review only. No official numerical NPZ decode, checkpoint load, fit, test run, installation, external weights, or author mutation.",
+  "blocking_count": 1,
+  "source_boundary_blocking_count": 0,
+  "bindings": {
+    "source.py": "89733d92cf2ebcac9ff478f0209376c7e464e21d66e296aa32c63ecd45dfafc4",
+    "MODEL_DECISION.md": "e375027de7167562cdbc986b70bc7aa9fb2ce3f497bdf717d7a98d815d87eb63",
+    "SYNTHETIC_REPORT.json": "ce38dd5e68873ba527e44cd9e46285b3b9baa34477b98c4f5f90c5b5a8ca286d",
+    "protocol.json": "481f97ec245f8f6ceb829ced2c4fcdd72508521e232614b7021bc8810f4eda85",
+    "adapter\\main.py": "527e4d70bf5b7f051bf05654e6bf5f79a213f911043fa6a1d4cdcee0616c7500",
+    "HISTORY_BINDINGS.json": "68565042ab3bcb64a56ccea284c37134d5a3c928187fa0a9d9a6c64eee33fd4a",
+    "adapter\\test_engineering.py": "fd19696971cc4dff66968f41829997f9f74caf05c3fb95eebadad7f67158fbb2",
+    "adapter\\SYNTHETIC_REPORT.json": "4007301d40575b4475acecda724c3a33fcba497d091fa26b410aba80406d1151",
+    "adapter\\run.py": "92b6f2695c41c7de186381b4c8097b40f0a0616ef4faaf1fd62a9c2c1a725c9d"
+  },
+  "worker_sha256": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+  "synthetic_report_current_hash_matches": true,
+  "synthetic_evidence": {
+    "independently_rerun": false,
+    "test_script_hash_bound_by_this_review": "fd19696971cc4dff66968f41829997f9f74caf05c3fb95eebadad7f67158fbb2",
+    "limitation": "Author report binds adapter/graph/worker but does not bind test script/run helper; review separately binds current bytes. Refuse reuse of this review after any bound-file drift.",
+    "status": "GENERATED_SYNTHETIC_ADAPTER_ENGINEERING_PASSED",
+    "count": 57
+  },
+  "history": {
+    "bound_artifacts": 127,
+    "scope": "Hash audit of all listed bindings, source inspection of E218 ContextNet/context_training and pair_context. Not exhaustive archived-family novelty proof.",
+    "sha_mismatches": 0
+  },
+  "blockers": [
+    {
+      "id": "RUNTIME_TOTAL_CPU_CAP_NOT_ENFORCED",
+      "file": "adapter/run.py",
+      "sha256": "92b6f2695c41c7de186381b4c8097b40f0a0616ef4faaf1fd62a9c2c1a725c9d",
+      "resolution": "Root must provide a verified owned-worker runtime resource supervisor or implement/runtime-bind measured total CPU guard before dispatch. Do not touch foreign processes.",
+      "confirmed": "Total CPU is sampled once before imports/training; callback during every epoch/batch checks only RAM and STOP. No runtime total CPU sampling or cap enforcement exists. Therefore helper alone does not implement protocol.resources.measured_total_cap=20 / stopping resource failure behavior when foreign load rises after admission.",
+      "lines": "57-58,64-68"
+    }
+  ],
+  "confirmed": [
+    "source.py lines 47-60: identical latent supports/keys/weights; only nonlinear decoder aggregation order differs. Shared head zero initialization gives common parent origin.",
+    "adapter/main.py lines 88-90,95,105: prep and raw Time memory originate in current fit; each fit query masks its own memory position; parent_s residual is absent from support embedding. Unique original row partitions are checked in helper before fit.",
+    "Global fit Time center/std and trained parameters depend on all fit labels. This is disclosed and allowed supervised training; it is not whole-pipeline LOO or unbiased fit-risk estimation.",
+    "selection_y appears only in validation/epoch-choice path; worker.learning_calls passes y[A] for selection and y[TR] for ownrefit, never y[outer]. run.py uses selective_targets(TR), checks outer NaN, and does not call worker.run.",
+    "Ownrefit recreates prep, memory, label scales, net and optimizer using TR; selected settings contain fixed recipe and epochs. Epoch0 returns parent copy. Positive floor applies only Time; Iron copied bitwise.",
+    "180 maximum epochs with <=4096 rows / batch128 gives <=5760 optimizer steps per fit, four fits <=720 epochs/23040 steps. Actual counters enforce per-fit, per-arm, and pair caps; no implicit retry markers.",
+    "run.py lines 83-88 saves curves/diagnostics and all selected/terminal/refit model+target-free inputs+expectations before any cold equality assertion. Same-order same/fresh cold exact is distinct from row-order compatibility tolerance.",
+    "Process identity includes pid/create_time/executable/command, native training threads=1, RAM admission5.9GiB and repeated runtime5GiB guards. RAM minimum and peak RSS recorded; no foreign process mutation.",
+    "E218 ContextNet computes two-target pair values then weighted target-space initial=(weights*values).sum(1); pair_context shares this initializer, unlike this scalar-Time latent post-pool nonlinear decoder. This supports a narrow inspected-graph distinction, not a new retrieval family."
+  ],
+  "parent_origin_scope": {
+    "kind": "W07b_19_unique_members_fold_internal_calibration_v1",
+    "remaining_root_gate": "Helper requires root_verified_fit_parent_row_excluded/root_verified_query_parent_excluded booleans. Static adapter does not prove full ancestral teacher/calibration dependency closure. Root must audit parent provenance and input identities before approving gate; no positive origin certification is inferred from metadata alone.",
+    "recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+    "metadata_sha256": "afb9961381bf4cd242349a34146af036590396fc15835583a988b36a54a47434",
+    "metadata_fit_eval_disjoint_stages": 8,
+    "full_training_weights_used": false
+  },
+  "limitations": [
+    "No official numerical gain/convergence established; reused dev0 and early selection do not provide independent scientific improvement.",
+    "Synthetic report57 and graph report30 are author-executed generated-data evidence, currently hash-matched, not independently rerun.",
+    "No parent checkpoint or numerical official input was loaded by reviewer. Exact parent origin ancestral closure remains a required root-gate task.",
+    "Zero source-boundary blockers does not waive runtime CPU blocker or root approval."
+  ],
+  "completed_utc": "2026-10-03T13:07:11.5185056Z"
+}
