@@ -1,0 +1,49 @@
+{
+  "status": "ROOT_APPROVED_MEASURED_FINITE_SAME_GRAPH_RESOURCE_PROFILE",
+  "time": "2026-10-03T14:51:22.613525+00:00",
+  "scope": "Unchanged companion graph/backend, canonical maximum1376fit rows, batch128, one native thread, fixed26 ownfit stages; no other graph and no simultaneous cold",
+  "graph_sha256": "7bf7ae2f2ef5db12611cf0f8a4f83891923f3c6c55fe06be18696db873de904a",
+  "backend_sha256": "28deed47d36d0022e874a624e7ee317f2fa852705ee02ee06895bd0c81e58b68",
+  "max_fit_rows": 1376,
+  "batch_size": 128,
+  "native_threads": 1,
+  "worker_budget_gib": 0.7,
+  "unknown_graph_default_gib": 1.4,
+  "preimport_minimum_gib": 5.9,
+  "runtime_reserve_gib": 5,
+  "total_logical_core_cap": 20,
+  "max_initial_owned_workers": 2,
+  "measured_fit_peak_rss": [
+    {
+      "arm": "detached_companion",
+      "peak_rss_gib": 0.5213737487792969,
+      "seconds": 22.13860999996541
+    },
+    {
+      "arm": "shared_companion",
+      "peak_rss_gib": 0.5364227294921875,
+      "seconds": 53.76248769997619
+    }
+  ],
+  "evidence_sha256": {
+    "model_dream/frozen_physical_companion_76c9c22153a6/adapter/PRIVATE/detached_companion/FIT_ONLY_REPORT.json": "c63533a10bed50bf4d2ae02f4e0e734eec93807df0b114fb3b5d1d5c0f826eb0",
+    "model_dream/frozen_physical_companion_76c9c22153a6/adapter/PRIVATE/shared_companion/FIT_ONLY_REPORT.json": "74c0b17c8fbfcf02c625a1801acc0c096dd229740fa190feb9270a1c3ee24b84"
+  },
+  "admission_contract": {
+    "atomic_owned_start_mutex": true,
+    "unmaterialized_memory_gib": "For each verified live owned child: max(0,.7-current_RSS_gib); unlaunched reservations use full .7GiB budget",
+    "new_worker_condition": "available_gib - outstanding_unmaterialized_memory_gib - .7 >=5 AND available_gib>=5.9 AND all_machine_busy_cores+outstanding_native_reservations+1<=20",
+    "pending_identity": "Bind PID/create/exe/exactcmd plus exclusive START; never accept PID alone or stale process",
+    "cold": "After all fit processes exit, serial zero-fit cold with same preimport/runtime limits",
+    "resource_failure": "Defer new start or stop only owned callback, preserve all persisted evidence; no fit retry"
+  },
+  "limitations": [
+    "Two observed peaks are finite sampled evidence, not a guarantee of future peak or continuous memory reserve",
+    "Requires runtime periodic guards and truthful new fit outcomes",
+    "This approves profile semantics, not any unreviewed helper implementation",
+    "A budget with measured margin is not a hard RSS upper bound. Only samegraph fixed26, no other newgraph admitted under.7; no claim twenty such workers fit in present RAM."
+  ],
+  "previous_profile_sha256": "55ad42d58ee66247b6aec900ab50ac5ecff11d9aae6bb52b253045a08f2538cb",
+  "observed_peak_margin_ratio": 0.30494097567913525,
+  "revision_reason": "Two actually completed samegraph peaks .521/.536GiB. .7GiB includes >30percent margin. Prior.9GiB perlearner requires1.8GiB spare and still serializes two workers at current1.6GiB usable spare. This is finite bounded samegraph engineering admission; runtimeguard5 remains mandatory."
+}

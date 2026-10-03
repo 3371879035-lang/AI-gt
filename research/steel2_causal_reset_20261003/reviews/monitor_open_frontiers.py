@@ -29,7 +29,9 @@ CASES={
  'information_candidate':('releases/information_candidate/FINAL_REVIEW.json','releases/information_candidate/FINAL_REVIEW.json'),
  'latent_pool':('model_dream/frozen_latent_pool_4625761bb856/adapter/PAIR_REPORT.json','reviews/LATENT_POOL_ROOT_ENGINEERING_RESULT_REVIEW.json'),
  'parent_world_diagnostic':('model_dream/parent_world_causal_diagnostic/actual_caller/COMPLETE.json','reviews/PARENT_WORLD_DIAGNOSTIC_ROOT_RESULT_REVIEW.json'),
- 'cross_moment':('model_dream/frozen_cross_moment_fccea6af28bc/adapter/PAIR_REPORT.json','reviews/CROSS_MOMENT_ROOT_ENGINEERING_RESULT_REVIEW.json')}
+ 'cross_moment':('model_dream/frozen_cross_moment_fccea6af28bc/adapter/PAIR_REPORT.json','reviews/CROSS_MOMENT_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'physical_companion':('model_dream/frozen_physical_companion_76c9c22153a6/adapter/PAIR_REPORT.json','reviews/PHYSICAL_COMPANION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'parent_interval':('model_dream/frozen_parent_interval_cd1ee4848593/actual_engineering/PAIR_REPORT.json','reviews/PARENT_INTERVAL_ROOT_ENGINEERING_RESULT_REVIEW.json')}
 def identity(record):
     if not record.get('pid'):return False
     try:
@@ -51,11 +53,11 @@ def snapshot():
         if name=='function_train_transitions' and not alive and (ROOT/review).exists():status='TWO_FITS_RECOVERED_ROW_ORDER_COMPATIBILITY_PAIR_INCOMPLETE'
         if name=='information_candidate' and not alive and valid:status='MANUAL_INFORMATION_PACKAGE_READY_SCORE_UNKNOWN'
         rows[name]=dict(status=status,verified_launcher_alive=alive,launcher=r,children=children,compact_path=compact,compact_status=c.get('status'),compact_sha256=sha(ROOT/compact) if c else None,root_review=review if (ROOT/review).exists() else None,outer_scored=False)
-        if name in ('latent_pool','cross_moment'):
-            directory='frozen_latent_pool_4625761bb856' if name=='latent_pool' else 'frozen_cross_moment_fccea6af28bc'
-            home=ROOT/'model_dream'/directory/'adapter'
+        if name in ('latent_pool','cross_moment','physical_companion','parent_interval'):
+            directory={'latent_pool':'frozen_latent_pool_4625761bb856','cross_moment':'frozen_cross_moment_fccea6af28bc','physical_companion':'frozen_physical_companion_76c9c22153a6','parent_interval':'frozen_parent_interval_cd1ee4848593'}[name]
+            home=ROOT/'model_dream'/directory/('actual_engineering' if name=='parent_interval' else 'adapter')
             arms={}
-            arm_names=('decode_then_pool','pool_then_decode') if name=='latent_pool' else ('masked_cross_moment','active_cross_moment')
+            arm_names={'latent_pool':('decode_then_pool','pool_then_decode'),'cross_moment':('masked_cross_moment','active_cross_moment'),'physical_companion':('detached_companion','shared_companion'),'parent_interval':('nominal','interval')}[name]
             for arm in arm_names:
                 d=home/'PRIVATE'/arm; start=read(d/'START.json',{})
                 rec={**start,'exe':start.get('executable')}
@@ -68,7 +70,7 @@ def snapshot():
             if any(a['worker_verified_alive'] for a in arms.values()) and not alive: rows[name]['status']='OWNED_ARM_RUNNING_LAUNCHER_EXITED'
             if not alive and c.get('status')=='INCOMPLETE_OR_DEFERRED_NO_RETRAIN': rows[name]['status']='PERSISTED_PAIR_REQUIRES_PHASE_DIAGNOSIS_NO_RETRAIN'
             if not alive and all(a['report_status'] in ('COMPLETE_AFTER_ZERO_FIT_COLD_RESUME','COMPLETE_INTERNAL_PAIR_ARM_LOCAL_ONLY') for a in arms.values()) and (ROOT/review).exists():
-                rows[name]['status']='ROOT_REVIEWED_AFTER_ZERO_FIT_REPORT_RECOVERY' if name=='latent_pool' else 'ROOT_REVIEWED_COMPLETE_AFTER_ONE_ZERO_FIT_COLD_RECOVERY'
+                rows[name]['status']={'latent_pool':'ROOT_REVIEWED_AFTER_ZERO_FIT_REPORT_RECOVERY','cross_moment':'ROOT_REVIEWED_COMPLETE_AFTER_ONE_ZERO_FIT_COLD_RECOVERY','physical_companion':'ROOT_REVIEWED_COMPLETE_FIT_EXIT_THEN_ZERO_FIT_COLD','parent_interval':'ROOT_REVIEWED_COMPLETE_EIGHT_COLD_STATES'}[name]
                 rows[name]['original_launcher_report_preserved_status']=c.get('status')
     v=dict(time=now(),formal_jobs=read(ROOT/'SNAPSHOT.json',{}).get('counts'),actual_engineering=rows,all_machine_used_cores=psutil.cpu_percent(interval=.5)/100*psutil.cpu_count(),available_gib=psutil.virtual_memory().available/2**30,logical_cores=psutil.cpu_count(),allowed_total_core_cap=20,memory_reserve_gib=5,foreign_processes_untouched=True,new_official_gain=False,new_candidate_packages=int((ROOT/'releases/information_candidate/FINAL_REVIEW.json').exists()))
     put(ROOT/'runtime/OPEN_FRONTIERS_SNAPSHOT.json',v);return v

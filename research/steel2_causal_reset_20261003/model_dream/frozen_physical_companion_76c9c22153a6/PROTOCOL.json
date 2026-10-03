@@ -1,0 +1,68 @@
+{
+  "status": "SOURCE_AND_GENERATED_CONTRACTS_READY_ROOT_GATE_ABSENT",
+  "family": "PHYSICAL_TIME_COMPANION_SHARED_GRADIENT",
+  "arms": [
+    "detached_companion",
+    "shared_companion"
+  ],
+  "intervention": "companion input stopgrad vs shared gradient; companion trained in both and never served",
+  "config": {
+    "width": 48,
+    "neighbors": 32,
+    "seed": 2026100307,
+    "max_epochs": 180,
+    "patience": 25,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "gradient_clip_norm": 5.0,
+    "auxiliary_weight": 1.0
+  },
+  "loss": {
+    "primary": "physical minuteL1(parent+fitSD*r) / fitMeanTime",
+    "companion": "physical minuteL1(fitMedian+fitSD*a) / same fitMeanTime",
+    "positive_floor": 1e-06,
+    "inner_backprop": false,
+    "auxiliary_query_labels": false
+  },
+  "budget": {
+    "fit_calls": 4,
+    "max_epochs": 720,
+    "optimizer_updates": 23040,
+    "extra_first_minibatch_VJPs": 1440,
+    "total_backward_VJP_cap": 24480
+  },
+  "serving": "parentIron exact copy; only original pooled zero-head correction plus legal parentTime; companion omitted",
+  "selection": "only deployed inner Time MAE, epoch0 exactparent eligible; own selected clock fresh refit",
+  "support": "current-fit rawTime only, stable selfmask; global supervised fit normalizer explicitly not pipelineLOO",
+  "runtime": {
+    "native_threads": 1,
+    "logical": 22,
+    "cpu_cap": 20,
+    "reserve": 2,
+    "preimport_ram_gib": 5.9,
+    "runtime_ram_gib": 5,
+    "second_parallel_fit_ram_gib": 7.5,
+    "parallel_fits_then_sequential_zero_fit_cold": true,
+    "no_fit_retry": true
+  },
+  "boundary": "root full source/helper review and independent gate before actual datasets/checkpoints/launch",
+  "data_reuse": "all development reused; no outer scoring/official gain/candidate",
+  "history_distinction": "not first raw supervision; simultaneous residual-serving/rawTimecompanion matched detach edge differs from old direct/raw pair-PC",
+  "private": [
+    "all checkpoints/support labels/per-row predictions/actual coefficients",
+    "actual full curves/gradient-route diagnostics"
+  ],
+  "generated_contracts": {
+    "tensor_and_adapter": 49,
+    "real_stdlib_mutex": 5,
+    "synthetic_training_calls": 2,
+    "synthetic_optimizer_updates": 4,
+    "synthetic_extra_VJPs": 8,
+    "actual_official_fits": 0,
+    "checkpoint_loads": 0,
+    "official_target_decodes": 0,
+    "actual_training_launches": 0,
+    "stdlib_runtime_test_children": 4
+  }
+}

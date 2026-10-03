@@ -1,0 +1,45 @@
+{
+  "status": "ROOT_APPROVED_MEASURED_FINITE_SAME_GRAPH_RESOURCE_PROFILE",
+  "time": "2026-10-03T14:44:20.634895+00:00",
+  "scope": "Unchanged companion graph/backend, canonical maximum1376fit rows, batch128, one native thread, fixed26 ownfit stages; no other graph and no simultaneous cold",
+  "graph_sha256": "7bf7ae2f2ef5db12611cf0f8a4f83891923f3c6c55fe06be18696db873de904a",
+  "backend_sha256": "28deed47d36d0022e874a624e7ee317f2fa852705ee02ee06895bd0c81e58b68",
+  "max_fit_rows": 1376,
+  "batch_size": 128,
+  "native_threads": 1,
+  "worker_budget_gib": 0.9,
+  "unknown_graph_default_gib": 1.4,
+  "preimport_minimum_gib": 5.9,
+  "runtime_reserve_gib": 5,
+  "total_logical_core_cap": 20,
+  "max_initial_owned_workers": 2,
+  "measured_fit_peak_rss": [
+    {
+      "arm": "detached_companion",
+      "peak_rss_gib": 0.5213737487792969,
+      "seconds": 22.13860999996541
+    },
+    {
+      "arm": "shared_companion",
+      "peak_rss_gib": 0.5364227294921875,
+      "seconds": 53.76248769997619
+    }
+  ],
+  "evidence_sha256": {
+    "model_dream/frozen_physical_companion_76c9c22153a6/adapter/PRIVATE/detached_companion/FIT_ONLY_REPORT.json": "c63533a10bed50bf4d2ae02f4e0e734eec93807df0b114fb3b5d1d5c0f826eb0",
+    "model_dream/frozen_physical_companion_76c9c22153a6/adapter/PRIVATE/shared_companion/FIT_ONLY_REPORT.json": "74c0b17c8fbfcf02c625a1801acc0c096dd229740fa190feb9270a1c3ee24b84"
+  },
+  "admission_contract": {
+    "atomic_owned_start_mutex": true,
+    "unmaterialized_memory_gib": "For each verified live owned child: max(0, worker_budget_gib-current_RSS_gib); unlaunched reservations use full budget",
+    "new_worker_condition": "available_gib - outstanding_unmaterialized_memory_gib - .9 >=5 AND available_gib>=5.9 AND all_machine_busy_cores+outstanding_native_reservations+1<=20",
+    "pending_identity": "Bind PID/create/exe/exactcmd plus exclusive START; never accept PID alone or stale process",
+    "cold": "After all fit processes exit, serial zero-fit cold with same preimport/runtime limits",
+    "resource_failure": "Defer new start or stop only owned callback, preserve all persisted evidence; no fit retry"
+  },
+  "limitations": [
+    "Two observed peaks are finite sampled evidence, not a guarantee of future peak or continuous memory reserve",
+    "Requires runtime periodic guards and truthful new fit outcomes",
+    "This approves profile semantics, not any unreviewed helper implementation"
+  ]
+}
