@@ -58,6 +58,23 @@ def model_selected_queue(queue,states):
     put(ROOT/'runtime/MODEL_DISPATCH.json',dict(time=now(),**response))
     allowed=set(response['job_ids'])
     return [job for job in queue if job['job_id'] in allowed],response
+def actual_arm_state(folder,record,queued=False):
+    """Engineering completion is distinct from a source-bound root review."""
+    completed=read(folder/'ACTUAL_REPORT.json')
+    error=read(folder/'ERROR.json')
+    process_alive=alive(record)
+    review_path=ROOT/'reviews'/('D1_'+folder.name+'_ROOT_REVIEW.json')
+    review=read(review_path)
+    review_matches=bool(completed and review and review.get('actual_report_sha256')==sha(folder/'ACTUAL_REPORT.json'))
+    return dict(status='completed' if completed else 'engineering_invalid' if error else 'running' if process_alive else 'queued' if queued else 'attention',
+        completion_scope='internal_selection_refit_engineering_only',
+        process_verified_alive=process_alive,live=read(folder/'LIVE.json') if process_alive else None,
+        selected_settings=None if completed is None else completed['selected_settings'],
+        outer_labels_scored=None if completed is None else completed.get('outer_scored'),
+        root_review_pending=bool(completed and not review_matches),
+        root_review_path=str(review_path) if review_matches else None,
+        error=None if error is None else error.get('error'))
+
 def snapshot():
     jobs=[read(p) for p in sorted((ROOT/'jobs').glob('*.json'))]
     states={j['job_id']:read(ROOT/'status'/(j['job_id']+'.json'),dict(status='queued')) for j in jobs}
@@ -76,12 +93,26 @@ def snapshot():
     actual_process=read(ROOT/'runtime/service_actual_process.json')
     actual_v2_review=read(ROOT/'reviews/SERVICE_OBJECTIVE_ROOT_V2_REVIEW.json')
     actual_v2_process=read(ROOT/'runtime/service_actual_v2_process.json')
+    d1_dispatch=read(ROOT/'model_execution/ACTUAL_DISPATCH_STATE.json')
+    d1_arms={}
+    if d1_dispatch is not None:
+        names=set(d1_dispatch.get('queued',[]))|set(d1_dispatch.get('active',{}))|set(d1_dispatch.get('finished',{}))
+        for arm in sorted(names):
+            folder=ROOT/'model_execution/actual_d1'/arm
+            record=read(folder/'PROCESS.json') or d1_dispatch.get('active',{}).get(arm)
+            d1_arms[arm]=actual_arm_state(folder,record,arm in d1_dispatch.get('queued',[]))
+    d1_live=None if d1_dispatch is None else dict(controller_alive=alive(read(ROOT/'model_execution/ACTUAL_CONTROLLER.json')),
+        arms=d1_arms,queued=d1_dispatch.get('queued',[]),counts={s:sum(a['status']==s for a in d1_arms.values()) for s in ('running','queued','completed','engineering_invalid','attention')},
+        model_selected_protocol_sha256=d1_dispatch['model_decision_protocol_sha256'],
+        completion_scope='internal_selection_refit_engineering_only',
+        formal_outer_jobs=False,actual_training_started=True,scientific_benefit_established=False)
     settings=read(ROOT/'SETTINGS.json')
     live=dict(time=now(),available_gib=psutil.virtual_memory().available/2**30,
         used_cpu_cores=psutil.cpu_percent(.2)*(psutil.cpu_count() or 1)/100,
         logical_cores=psutil.cpu_count() or 1,memory_reserve_gib=settings['memory_reserve_gb'],
         cpu_reserve_cores=settings['cpu_reserve_cores'],threads_per_worker=1,foreign_processes_untouched=True)
     result=dict(time=now(),root=str(ROOT),controller_alive=alive(read(ROOT/'runtime/controller.json')),
+        controller_scope='formal_frozen_queue; actual model-selected D1 has its own controller below',
         counts={s:sum(x['status']==s for x in states.values()) for s in ['queued','running','completed','failed','cancelled']},
         active=[dict(job_id=k,**s,process_verified_alive=alive(s)) for k,s in states.items() if s['status']=='running'],
         unreviewed_results=sorted(set(results)-reviewed),resources=live,teacher_construction=builders,
@@ -93,6 +124,8 @@ def snapshot():
             outer_labels_scored=False,benefit_established=False),
         model_dispatch=read(ROOT/'runtime/MODEL_DISPATCH.json'),
         model_implementation=read(ROOT/'model_execution/ENGINEERING_REPORT.json'),
+        model_implementation_is_historical_64X_gate=True,
+        model_selected_actual=d1_live,
         new_hypotheses_generated_by_executor=False,official_scores_used_for_training=False)
     put(ROOT/'SNAPSHOT.json',result);return result
 def run_batch():

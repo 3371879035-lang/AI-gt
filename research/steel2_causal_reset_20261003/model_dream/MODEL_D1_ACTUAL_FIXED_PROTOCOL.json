@@ -1,0 +1,85 @@
+{
+  "id": "MODEL_D1_ACTUAL_FIXED_V1",
+  "status": "FROZEN_BY_MODEL_BEFORE_ANY_NEW_D1_REAL_INTERNAL_READOUT",
+  "author": "independentlivegpt-6.1-solproposer; rootsetsresource/evidenceboundariesonly",
+  "frozen_at": "2026-10-03T05:24:17.935148+00:00",
+  "synthetic_binding": {
+    "path": "D:\\AI+\u94a2\u94c12\\research\\20261003_causal_reset\\model_execution\\SYNTHETIC_REPORT.json",
+    "sha256": "3be0529d47d150aacc971707b38d01541a0c43e4495743599b710211f9b05fc3"
+  },
+  "scope": "firstdev0only internalselection\u2192refit; noouterquerylabels/metrics; reuseexisting57teachersperstage; nonteacherreconstruction; actuallaunchawaitsrootengineering/sourcegate",
+  "fixed_mechanism": {
+    "arms": [
+      "frozen_body",
+      "stopped_head_body",
+      "full_implicit_body"
+    ],
+    "head_dimension": 96,
+    "head_rank_per_branch": 32,
+    "head_lambda_l2": 0.002,
+    "proposal_smooth_epsilon": 0.01,
+    "base_function": "exactP1v2finalmean physicalcomplete19 perbranch, Ironreferenceunchanged",
+    "theta_scope": "cloneBODYparametersonly, originalmedianHEADparametersfixed; no alias/checkpointoverwrite",
+    "normalization": "CmeanTime+initialtheta C-head RMS frozenperstage andsharedacrossarms. Gradientdoesnotdifferentiate normalization. ExactC1/C2heads usethesameCmean/RMS/HEADgeometrycontract."
+  },
+  "C_partition": {
+    "algorithm": "nominal-spout-balanced SHA256 orderedalternation",
+    "identity_literal": "MODEL_D1_C_PARTITION_V1",
+    "row_key": "SHA256 UTF8 string MODEL_D1_C_PARTITION_V1|fold|stage|integer_absolute_row_id, hexadecimal lexicographic sort within each nominalspoutcategory; tiesabsolute_row_id",
+    "category_processing": "Groupby exact rawspoutcategory withoutordinalmeaning. Sortcategory canonicalJSON representations, then within eachgroup assign alternating orderedrows toC1/C2. Odd-category extra alternates bycategoryordinal: firstcategoryextraC1, secondextraC2; maskscomputedfromC rowIDs+spoutfeaturesonly.",
+    "constraints": "C1\u2229C2=empty,C1\u222aC2=C,nonemptyeachhalf; eachcategorycountdiff<=1. Persistexactindices andorderedhashes. No resplitseed/sweep. A/B/querydisjointunchanged."
+  },
+  "body_trial_budget": {
+    "maximum_proposed_body_opportunities_per_arm_per_stage": 4,
+    "maximum_accepted_body_steps": 4,
+    "candidate_per_opportunity": 1,
+    "backtracking_body_trials": 0,
+    "restart_trials": 0,
+    "policy": "Atcurrenttheta solvebothsmoothheadcertificates; derivechosenfull/stoppedgradient. Proposeonescalednegativegradient. Certifybothexactheadre-solves andactualrisk/functionaltrust. Onfirstvalidscientificrejection orstationarity stopthatarm. Engineeringinvalidabortreportedseparately; noadjustedstepsize/numericaltolerance retryasnewscientificarm.",
+    "frozen_arm": "Same4-bodyopportunitycapofferedbut thetafixed/no-bodymove. Evaluateoneunique exactwholeCheadcandidateonly; repeat-identical frozen statesare recordedasno-op, notre-solvedorcalledlearning. Reportactualopportunities/cost, equalcapdoesnotmean equalcompute.",
+    "gradient_recompute": "Aftereachacceptedstep recomputetheheadsolutionsandfull/stoppedgradientatnewtheta. No momentum/AdamW/preconditioner/scheduler."
+  },
+  "step_rule": {
+    "parameter_metric": "globalEuclidean norm across whitelistedBODYtensors, noHEAD/fixedbaselineparameters. d=-g/||g||. theta0_BODYnormcomputedoncefromboundstageclone; currentderivativedirection d changesonlyfromactualgradient.",
+    "parameter_radius_cap": ".001 * ||theta0||_2, fixedinitialparameterrelativecap; preserveallzeroparametersinsameglobalvector",
+    "directional_function_radius": ".0025 relativeRMS oforiginalfullmeananchor onA features, targetfree. Compute u_i= D_theta a_theta(x_i)[d]/a_theta(x_i) onAonly. r=min(.001||theta0||_2, .0025/RMS_A(u)). IfRMS_A(u)<=1e-12 useparametercap; ifg norm<=1e-12 stopstationary.",
+    "trial": "theta_trial=theta_current+r*d. No scan/reduction/backtracking ofr; full/stopped armsapplyidenticalalgorithm separatelytotheirgradient. Linearanchortrustonlysetsinitialradius; finiteexactrefit-servingtrustchecksbelowdecideacceptance.",
+    "fixed_constants": {
+      "parameter_relative_cap": 0.001,
+      "linear_anchor_relative_RMS_radius": 0.0025,
+      "finite_serving_relative_RMS_ceiling": 0.005,
+      "finite_serving_max_relative_ceiling": 0.02,
+      "gradient_stationary_L2": 1e-12,
+      "directional_RMS_floor": 1e-12
+    },
+    "why_this_scale": "Onequarterpercentanchorresponseisboundedfunctionmovement, smallerthanprior multi-unitexplosions. Parameterrelativecaplimitsdirectionswhoseanchorresponsecancelstozerowhilefeaturesmove. Thisisaoneoffmodelprotocolchoice, notclaimofoptimalstepsize orsuccess. Finitechecksrejectcurvature/HEAD-re-solveamplification."
+  },
+  "exact_acceptance": {
+    "metric": "J_exact(theta)=0.5[mean_C2|a\u03b8+D\u03b8\u03b21exact-t|/m + mean_C1|a\u03b8+D\u03b8\u03b22exact-t|/m], exactLADheadsfitoppositeCkwithlambda.002. Equalhalfmeanobjectiveintentional, notpooledWMAPEinference.",
+    "risk_rule": "J_exact_trial < J_exact_current - 1e-8. Absolute normalizedriskmarginfixedandnotstatisticalsignificance. Bothbefore/aftercertificatespass originalexactsolver tolerances.",
+    "functional_trust": "Forcurrent/trial alsoexactwholeCheadsolveonceeachcachedbyfulltheta+split+geometryhash. OnAfeatures evaluatepositivefinalmeanservingcurrent/trial. z_i=(f_trial_allC(x_i)-f_current_allC(x_i))/f_current_allC(x_i). RequireRMS_A(z)<=.005 andmax_A|z|<=.02. OnlyAfeatures/teacherderivedcurrentoutputs,nolabelselection. AlsoallfitA/Cfinalmeansfinitepositive. Noindividualsignedcomponentpositivityconstraint.",
+    "penalty": "Exactheadregularizationfixed\u03bb.002; outertransferacceptancecomparesunpenalizedphysicalrisk. NoouterB labels usedacceptance/trust/radius.",
+    "frozen_teacher_integrity": "Source/checkpointhashesbefore/afterunchanged. Trialstate savedseparately. Streaming VJP/anchorJVP exactscientificformula, no detachedshortcut."
+  },
+  "internal_selection": {
+    "candidate_zero": "originaltheta0,beta=0frozencompleteanchor; genuinezero nottheta0fittedhead",
+    "candidate_head_only": "theta0 plus exactwholeChead; samecommonheadtrainingforarms",
+    "candidate_body": "EachacceptedBODYtheta plus exactwholeChead; noothercheckpoint/\u03b5/\u03bb/rank/stepsizeseligible",
+    "selection_metric": "innerB physicalTimeMAE, comparecompleteactualmodelcandidate. Strictimprovement1e-8overbest selects; tieskeep earliercandidate, zerofirst.",
+    "allowed_labels": "Btime readonlyforsinglefixedcheckpointselection; notgradients/steps/acceptance/smoothing/partition. Noouterquerylabels accessed.",
+    "selected_settings": "arm,selectedcandidate_kind,selectedaccepted_steps\u22080..4,protocolhash,splitidentity,\u03bb/\u03b5/rank/directionseed hashes. Zerochoice indicatesoldfunction only."
+  },
+  "refit": {
+    "geometry": "newstageexistingA-onlyrefitteachers/Cpartition mean/RMS; nolatestselectionweightsusedaswarmstart.",
+    "selectedzero": "SkipBODY/HEADnumericaltraining; exactoriginalrefitcommittee serving/coldreplay only.",
+    "selectedhead_only": "SolveoneexactwholeChead atoriginalrefittheta; noBODYsteps.",
+    "selectedbody": "Recomputechosenfull/stoppedgradientfromoriginalrefittheta, executeatmostselectedacceptedstepcount, stopfirstactualrisk/trustrejection. No B labels usedrefit. HeadwholeCrefitacceptedfinaltheta, recordrequestedvsactualacceptedbudget.",
+    "short_refit": "Actualrefitmayacceptfewerstepsthanselection; reportnotidenticaltrajectory/certificates. Neverretrylargerbudgettosatisfyselectedcount."
+  },
+  "resources_and_start_gates": {
+    "memory": "Root5GiBprocessbudget, streaming per-member mixedVJP exactfullimplicit; limitsengineeringonly",
+    "first_real_X_only": "Source-reviewed64X-only anchor/JVP/gradientresourcefixture fromallowedfitX, notactualtargetlearning. Bindsource/hash andresourcebeforeactualC targets.",
+    "actualstart": "Onlyafterrootboundteacher/scienceformula/coldgraph/resourcegate. Currentfilefreezesscientificbudget, isnotstatementtrainingstarted."
+  },
+  "honesty": "C1/C2labels jointlysuperviseBODY throughtransfer. OnlyinitialteacherA-only/perHEADblockexclusion. NeitheradaptedBODY norC2isfullyhonestOOF/newholdout; B developmenthistoricallyreused. No officialfeedbackorouterlabelrisk fitting. No promisedgain."
+}

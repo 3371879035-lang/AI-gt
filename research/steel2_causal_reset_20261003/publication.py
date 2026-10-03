@@ -12,7 +12,7 @@ ROOT_NAMES=('bootstrap.py','runner.py','research_policy.py','freeze.py','experim
     'review_first_mechanism.py','review_service_objective.py','review_model_dream.py','publication.py','git_transport_source.py','SUPERVISOR.txt','SETTINGS.json','RESEARCH_PLAN.json',
     'INPUT_PROVENANCE.json','REVIEW_LEDGER.json','POLICY_REPLAY.json','CURRENT_STATE.json','CURRENT_REPORT.txt')
 PRIVATE_FIELDS={'truth','memory_y','memory_x','fit_idx','query_idx','valid_idx','train_idx','teacher_fit_idx',
-    'teacher_hold_idx','correction_calibration_idx','beta','rms','weights','row_targets','train_prediction','prediction'}
+    'teacher_hold_idx','correction_calibration_idx','C1','C2','fit_row_indices','beta','rms','weights','row_targets','train_prediction','prediction'}
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def check_json(value):
     if isinstance(value,dict):
