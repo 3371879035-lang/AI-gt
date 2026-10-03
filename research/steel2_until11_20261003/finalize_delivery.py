@@ -13,6 +13,10 @@ def main(supervision_deleted):
     assert s['counts']==dict(queued=0,running=0,completed=106,failed=0,cancelled=0)
     assert not s['active'] and not s['unreviewed_results'] and s['reviewed_count']==106
     assert datetime.fromisoformat(closed['time'])>=deadline
+    # SNAPSHOT.json is refreshed by routine status reads. Preserve this exact
+    # closure timepoint separately so later reads cannot invalidate its binding.
+    closure_snapshot=ROOT/'reviews/FINAL_CLOSURE_SNAPSHOT.json'
+    save(closure_snapshot,s)
     review_paths=sorted((ROOT/'reviews').glob('*.json'))
     closure=dict(status='COMPLETE_NO_NEW_CANDIDATE',time=datetime.now(timezone.utc).isoformat(),
         controller_exit=closed,controller_identity=read(ROOT/'controller.json'),
@@ -24,7 +28,7 @@ def main(supervision_deleted):
         source_aggregate_branch=settings['git_branch'],
         report_path=str(ROOT/'FINAL_REPORT.md'),handoff_path=str(ROOT/'CPU_GPU_HANDOFF.txt'),
         complete_ledger_sha256=sha(ROOT/'REVIEW_LEDGER.json'),reviewed_jobs_sha256=sha(ROOT/'reviewed_jobs.json'),
-        final_snapshot_sha256=sha(ROOT/'SNAPSHOT.json'),review_files=len(review_paths),
+        final_snapshot_path=str(closure_snapshot),final_snapshot_sha256=sha(closure_snapshot),review_files=len(review_paths),
         future_proposal_status='Source-only, not implemented or trained; no continued session')
     assert datetime.fromisoformat(closure['last_dispatch_at'])<deadline
     save(ROOT/'reviews/FINAL_SESSION_CLOSURE.json',closure)

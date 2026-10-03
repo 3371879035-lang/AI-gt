@@ -27,6 +27,8 @@ def main():
         automated_hypothesis_generation=False,
         scheduler_scope='Resource allocation, causal branch ancestry, rejected recipe exclusion and chronological prefix replay; not full Dream-RSI/RRSI paper reproduction',
         supervision_automation='2-10-3-11', check_interval_minutes=30,
+        supervision_active=not read(ROOT/'reviews/FINAL_SESSION_CLOSURE.json',{}).get('supervision_deleted',False),
+        session_closed=(ROOT/'SESSION_CLOSED.json').exists(),
         publication_branch='codex/steel2-until11-20261003',
         result_aggregates=[dict(job=r['job_id'],same_fold_parent_delta=r['score_delta_vs_same_local_parent'],
             metrics=r['metrics'],selected_settings=r['selected_settings'],seconds=r['seconds'],
