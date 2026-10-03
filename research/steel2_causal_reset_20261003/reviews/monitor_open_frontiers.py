@@ -13,7 +13,8 @@ CASES={
  'forest_cascade':('model_dream/after_local_rfm_feedback/actual_engineering/COMPACT.json','reviews/FOREST_CASCADE_ROOT_ENGINEERING_RESULT_REVIEW.json'),
  'leaf_competition':('model_dream/after_hodge_feedback/actual_engineering/COMPACT/PAIRED.json','reviews/LEAF_COMPETITION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
  'privileged_distillation':('model_dream/after_forest_cascade_feedback/actual_engineering/COMPACT.json','reviews/PRIVILEGED_DISTILLATION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
- 'adaptive_hinge':('model_dream/after_leaf_competition_feedback/actual_engineering/COMPACT/PAIRED.json','reviews/ADAPTIVE_HINGE_ROOT_ENGINEERING_RESULT_REVIEW.json')}
+ 'adaptive_hinge':('model_dream/after_leaf_competition_feedback/actual_engineering/COMPACT/PAIRED.json','reviews/ADAPTIVE_HINGE_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'symbolic_topology':('model_dream/after_privileged_distillation_feedback/actual_engineering/COMPACT.json','reviews/SYMBOLIC_TOPOLOGY_ROOT_ENGINEERING_RESULT_REVIEW.json')}
 def identity(record):
     if not record.get('pid'):return False
     try:

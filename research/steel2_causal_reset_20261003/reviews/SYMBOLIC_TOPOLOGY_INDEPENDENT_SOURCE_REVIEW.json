@@ -1,0 +1,31 @@
+{
+  "status": "INDEPENDENT_SOURCE_REVIEW_NO_BLOCKERS",
+  "scope": "Source-only review; no imports, execution, actual data/model loads, process inspection or Git changes",
+  "inspected_sha256": {
+    "main.py": "edbc5b4afdf564eb34306491ba69b98c5874065e802e9ddeb24a56beec0e508a",
+    "actual_engineering/run.py": "a7c370ec31e45249e6faaebb2f82d57fa2a32d2af6af28770d6ded8b65545cc3",
+    "PROTOCOL.md": "223c29954d2ddebb910644bfd166bfa8804a6f2476c1c68332b8b9fcea990c08",
+    "PROPOSAL.json": "f44a4f11546096ceac239e7eb8187178dca4a4a6a239db1586115a02e2242e24",
+    "test_synthetic.py": "12ef87127993e4831fcc5bf7bc59b291bbd4c416c5d3b5a05ba764deaaf6a12b",
+    "SYNTHETIC_REPORT.json": "567faae370697d4840d8d7f3f815d377895ea3d0f2a49457605d6de6e359bf55",
+    "MODEL_DECISION.md": "ab019531ff7cf47a70f3ca7094960e490240decb4eaedf0ef7f2f0b722669798"
+  },
+  "blocker_count": 0,
+  "blockers": [],
+  "findings": [
+    "Fit-only Prep, target median/MAD, expression gene statistics, IRLS coefficients and supervised tournament/fitness use only current-fit x and hard Time. Query labels select a generation; query metrics do not feed population, RNG or coefficients. Original worker ownrefit repeats search to selected generation using ownfit.",
+    "Arms have identical seeded first generation, grammar, readout, fit-count and champion retention. random_search subsequently generates independent trees; evolution uses fit-fitness tournament, subtree crossover/mutation. This is an equal-budget control with different later search distributions, not paired-identical later candidates.",
+    "Generated ASTs are bounded by15 nodes/depth4 per gene, inputs clip8, internal expression values clip64, log1p(abs) and a/(1+abs(b)) have finite real domains. Time fitness and serving explicitly apply positivity floor1e-6. No dimensional physical-law claim is made.",
+    "Readout executes12 finite IRLS updates of smoothL1+ridge after one initial ridge solve; decision explicitly calls this approximate rather than exact LAD. Synthetic test checks champion objective descent and matched first generation; source/report read without running them.",
+    "Model JSON persists candidate AST, coefficients, fit gene stats, target normalization and prep. Helper separately checks full24-generation learned selection champion and selected ownrefit with same/fresh cold processes containing only X and parent; epoch0 remains exact parent with no candidate fit.",
+    "Four worker fits maximum,384 candidates each and1536 paired total.18432 counts IRLS updates only. No hyperparameter, seed or automatic fit rescue. START uses exclusive creation, process identity is recorded, root/source/input hash gates are checked, native1 and reserve/admission controls implemented.",
+    "Outer labels remain NaN via selective tr decoder and original learning_calls does not pass them. Parent Iron is preserved. Helper strict JSON serializer handles NumPy and preserves logs/START and pre-persistence curves on failures."
+  ],
+  "limits": [
+    "No actual fitting, persistence execution, benefit or runtime resource condition was verified by this independent reviewer.",
+    "18432 IRLS solves excludes1536 initial ridge solves; maximum total linear-system solves is19968. This is not a budget breach if the stated IRLS allowance means updates, as implemented.",
+    "Source positivity floor is explicit but clipping incidence is not reported. Finite fit coefficients/risk are checked; serving does not separately reject a nonfinite affine output. Bounded features and ridge greatly limit practical exposure, but no formal universal floating-point guarantee is claimed.",
+    "No old GMDH implementation read in this review; historical distinction is limited to inspected decision claims.",
+    "CPU admission is sampled and RAM guards occur at fit/candidate boundaries; controls are not an OS-enforced global lock."
+  ]
+}

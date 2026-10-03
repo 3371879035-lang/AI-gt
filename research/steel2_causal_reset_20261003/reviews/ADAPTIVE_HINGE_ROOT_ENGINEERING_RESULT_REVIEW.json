@@ -1,0 +1,121 @@
+{
+  "status": "ROOT_REVIEWED_COMPLETE_DEV0_INTERNAL_PAIR",
+  "event_id": "MODEL_ADAPTIVE_HINGE_INTERNAL_PAIR",
+  "family": "MODEL_DREAM_ADAPTIVE_CONDITIONAL_HINGE",
+  "problem_id": "P2",
+  "time": "2026-10-03T10:28:19.752946+00:00",
+  "metric_scope": "internal_selection_only",
+  "complete_internal_pair": true,
+  "complete_formal_family": false,
+  "outer_scored": false,
+  "policy_numeric_reward_emitted": false,
+  "root_read_source_and_all_selection_refit_curves": true,
+  "arms": {
+    "additive": {
+      "selected_settings": {
+        "arm": "additive",
+        "max_growth": 12,
+        "min_support": 24,
+        "shortlist": 4,
+        "epochs": 9,
+        "forward_steps": 9,
+        "prune_steps": 0
+      },
+      "parent_inner_min": 4.989935768899486,
+      "cold_origin_inner_min": 22.25298313768116,
+      "selected_inner_min": 8.88688746888678,
+      "selected_fit_min": 8.461947461381978,
+      "selection_last_forward_fit_min": 8.338604979588691,
+      "selection_last_forward_inner_min": 9.050433834450871,
+      "refit_fit_min": 8.486657721893968,
+      "selection_interaction_terms": 0,
+      "refit_interaction_terms": 0,
+      "actual_LP_calls": 386,
+      "actual_structural_epochs": 45,
+      "selected_field_names": [
+        "air_press_ratio",
+        "air_volume",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "spout_no",
+        "total_press_diff"
+      ],
+      "all_domains_clamp_zero": true,
+      "actual_same_fresh_bitwise": true,
+      "report_sha256": "18424682514615293c2891881fc95d7fae7f2a1477d31d851d2a94bc2fe3b81d"
+    },
+    "interaction": {
+      "selected_settings": {
+        "arm": "interaction",
+        "max_growth": 12,
+        "min_support": 24,
+        "shortlist": 4,
+        "epochs": 25,
+        "forward_steps": 12,
+        "prune_steps": 13
+      },
+      "parent_inner_min": 4.989935768899486,
+      "cold_origin_inner_min": 22.25298313768116,
+      "selected_inner_min": 7.770439624536167,
+      "selected_fit_min": 7.897958427558095,
+      "selection_last_forward_fit_min": 7.697751820397883,
+      "selection_last_forward_inner_min": 7.893697739587491,
+      "refit_fit_min": 7.87846120313433,
+      "selection_interaction_terms": 3,
+      "refit_interaction_terms": 3,
+      "actual_LP_calls": 632,
+      "actual_structural_epochs": 61,
+      "selected_field_names": [
+        "air_press_ratio",
+        "all_quality",
+        "furnace_throat_temp",
+        "hot_air_temp",
+        "spout_no",
+        "total_press_diff"
+      ],
+      "all_domains_clamp_zero": true,
+      "actual_same_fresh_bitwise": true,
+      "report_sha256": "9df068acbe089c2bcf74c250be420e4d49685e73bba13d27971908fda8bc6bd3"
+    }
+  },
+  "diagnosis": "Actual sparse dictionary growth and deletion work, all1018 fixed-dictionary LP certificates and actual cold/fit-state/served-function checks pass. Both selection paths are identical through8 forward steps. At9, adding conditional quality products changes the treatment: same19-term count and37LP calls gives inner8.55740 versus additive8.88689min. At12, same25-term count/49LP calls gives7.89370 versus9.05043min; treatment contains8 interaction terms. At25, same12 remaining terms/283LP calls gives7.77044 versus9.00314min. These paired stages support useful conditional interactions within this weak cold function, with differing search spaces/active capacity still confounded. Selected recipe comparison7.77044 versus8.88689 is not the matched-clock result. Parent remains4.98994min, neither a candidate. Own refit rebuilt different knots/terms and retained3 interaction terms; no query labels used. Lower selected fit/inner risk is not optimizer convergence, physical causation, or official gain. Fixed pilot stops; mechanism evidence may justify a genuinely different deeper child if independently chosen after historical audit, not depth/term-count/seed/shortlist/penalty sweep.",
+  "bindings": {
+    "source_sha256": "7429c47d7283e8670d2478bb66ef09b894b22fb39c8987cae5917519bab330df",
+    "helper_gate_sha256": "9177967d50c0eb9382524cef0f02c821bb2c8c8d563421fb1f95ca18fdfcd003",
+    "compact_sha256": "3c0b087c78e5f49fa68b5a2364d73d364e761ea3c27cc5d0da0f1193825959d7"
+  },
+  "decision": "STOP_CURRENT_FIXED_RECIPE_FEEDBACK_FOR_NEW_CAUSAL_CHOICE",
+  "candidate": false,
+  "official_feedback_used": false,
+  "development_reused": true,
+  "actual_worker_fits": 4,
+  "actual_structural_transitions": 106,
+  "actual_LP_calls": 1018,
+  "all_solver_certificate_maxima": {
+    "max_primal_violation": 5.089832999516375e-10,
+    "dual_gap_abs": 2.708944180085382e-14,
+    "objective_abs_agreement": 6.835088051104776e-13
+  },
+  "matched_structure_stage_inner_min": {
+    "8": {
+      "additive": 8.96523602769394,
+      "interaction": 8.96523602769394
+    },
+    "9": {
+      "additive": 8.88688746888678,
+      "interaction": 8.557400815782986
+    },
+    "12": {
+      "additive": 9.050433834450871,
+      "interaction": 7.893697739587491
+    },
+    "25": {
+      "additive": 9.003136043348361,
+      "interaction": 7.770439624536167
+    }
+  },
+  "equal_active_capacity_not_proven": true,
+  "full_author_reproduction": false,
+  "fixed_recipe_stopped": true,
+  "distinct_mechanism_deepening_eligible": true
+}
