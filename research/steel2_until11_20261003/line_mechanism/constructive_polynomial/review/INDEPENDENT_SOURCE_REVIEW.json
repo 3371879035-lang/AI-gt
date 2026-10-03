@@ -1,0 +1,38 @@
+{
+  "status": "SCIENTIFIC_SOURCE_PASS_ACTUAL_HELPER_KNOWN_CLASS_FIX_PENDING",
+  "hashes": {
+    "gmdh_model.py": "29a0f3734e84d7b605c352d9b4f25dc6b2fa955a9c9addab42fb0d0fda6f445c",
+    "test_contracts.py": "0c37fe82cc51a9a3e119a484caa12ab05fd4d6addc845598513633a4fcd52296",
+    "TEST_REPORT.json": "1a5b3b9c8246624296108b3d684d03d86cce3fe58f1bb3ac71cec71dd96f3585",
+    "README.md": "2e50b053e60e15ddf8748012f08774801c1fe17d69c3dfc6692c7c69630bca04",
+    "SOURCE_BINDINGS.json": "84741d1f77a991088649ab0887b7deac28d81b4080509c0923c751ec4d206823",
+    "HISTORY_AUDIT_AND_PROPOSAL.json": "40ae545a1845ab902cc064762c38b76ae9ad2f531bef4493f7c549044d17fbae",
+    "actual_engineering.py": "cfe338e62bed62228509b1cc0c680ce2b93a83e84c698d4c9c9338320870eabd"
+  },
+  "source_bindings_all_match": true,
+  "confirmed_scientific_blockers": [],
+  "integration_blockers": [
+    {
+      "file": "actual_engineering.py",
+      "finding": "Fresh-process code invokes PolynomialModel.load; scientific module exposes Model. Root already plans Model substitution before run.",
+      "required": "Change helper reference and bind final helper hash; scientific source remains unchanged."
+    }
+  ],
+  "review_scope": "Source/JSON/hash only. No numerical imports, model/data loads or training.",
+  "findings": [
+    "Numeric/target normalization, nominal spout vocabulary, median/affine and every quadratic coefficient/input/design normalization use build rows only. Unknown categories yield allzero indicators.",
+    "Regularity labels train retained-node topology and stopping; higher-layer coefficients depend indirectly on regularity-selected parents, so coefficient separation means fixedunit coefficient estimation is build-only, not global graph label independence.",
+    "Worker query labels are read only after construct/predict to report selection metric. They do not select topology, change coefficients or selected_settings. Refit rebuilds the same fixed algorithm on currentfit rather than transferring graph or epochs.",
+    "Flat/composed share exact firstlayer candidates and statistics. Composition also increases effectivedegree/candidate opportunities/capacity; README acknowledges this limitation.",
+    "Source rejects nonfinite design/coefficient/candidate risk and final nonpositive Time; no query fallback/clipping. Intermediate polynomial signs may be negative.",
+    "Nine synthetic tests include a nonzero L4 chosen graph, fixedunit coefficient/stat invariance to regularity target changes, querylabel/model invariance, separate-process JSON state load and prediction parity. Tests are synthetic, not actual worker evidence.",
+    "Saved JSON contains build-trained coefficients/scales, regularity MAE/topology diagnostics and fit schema, no query labels or prediction cache.",
+    "Helper selective ZIP reader decodes tr targets only with both Fortran/C support; y[outer] remainsNaN. It calls original learning_calls with matching parents and no warm injection, which is appropriate because this fit_predict accepts onlyarm config. Inner and train metrics do not scoreouter. ParentTime arrays are passed but not used in graph construction.",
+    "Proposal stopping tolerance is described as physical1e-10 while code compares normalized target MAE with1e-10; this is a documentation unit detail, not an evidence blocker. Actual fixed implementation is explicit.",
+    "Actual helper resource/time checks occur in model callback before construction, not continuously per candidate or cold subprocess; any reported minimumRAM is sampled. No actual runtime result is implied."
+  ],
+  "history": "Source-only proposal distinguishes recursive bivariate output composition from bounded reviewed constructive, CP/globalquadratic and symbolic graphs, acknowledges completed prior mechanisms and capacity/statistical limitations. No global absence proof or gain claim.",
+  "synthetic_tests": 9,
+  "real_data_model_loads_by_reviewer": 0,
+  "training_runs_by_reviewer": 0
+}

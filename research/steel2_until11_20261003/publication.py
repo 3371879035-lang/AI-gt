@@ -26,6 +26,21 @@ def collect():
         if (ROOT/'reviews'/gate_name).is_file():
             p=ROOT/'line_mechanism'/family/'HISTORY_AUDIT_AND_PROPOSAL.json'
             if p.is_file():paths.append(p)
+    # Explicit completed polynomial generations only. Model/curve files contain
+    # fitted coefficients and must stay local, even when a compact report passes.
+    for child,gate_name in (
+            ('','POLYNOMIAL_ACTUAL_V1_ROOT_REVIEW.json'),
+            ('recursion_boundary','POLYNOMIAL_RECURSION_ACTUAL_ROOT_REVIEW.json'),
+            ('raw_retention','POLYNOMIAL_RAW_RETENTION_ACTUAL_ROOT_REVIEW.json')):
+        if (ROOT/'reviews'/gate_name).is_file():
+            pdir=ROOT/'line_mechanism/constructive_polynomial'/child
+            for name in ('gmdh_model.py','test_contracts.py','actual_engineering.py',
+                         'README.md','TEST_REPORT.json','SOURCE_BINDINGS.json',
+                         'PARENT_BINDINGS.json','RESOURCE_GATE.json','ACTUAL_COMPACT.json',
+                         'ACTUAL_RESOURCE_GATE.json','review/INDEPENDENT_SOURCE_REVIEW.json',
+                         'review/INDEPENDENT_ACTUAL_REVIEW.json'):
+                p=pdir/name
+                if p.is_file():paths.append(p)
     full19=ROOT/'line_parent_audit/full19'
     # Root has personally reviewed this completed implementation and its gates.
     paths+=list(full19.glob('*.py'))

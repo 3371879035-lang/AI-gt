@@ -1,0 +1,28 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PASS",
+  "confirmed_scientific_blockers": [],
+  "hashes": {
+    "gmdh_model.py": "ced1946affa4aa6d3753c2fbd703e5bcc42b1dd5b0468f6ef09777239be0e0d5",
+    "test_contracts.py": "863b31d14f91821cd9106af88284a2c3991c85292862488f42457c788271fd47",
+    "TEST_REPORT.json": "94547404a5019fe852f638ffcceaeeea223fee398e5d44d411e5eff7ea572354",
+    "README.md": "566314feb4a8957a898923c42629db6b878433d4b327ca81340e67d56bb10cf2",
+    "SOURCE_BINDINGS.json": "e53391a034b34443916251fef1d12189d8c09d2ab4d70216a5088993af2af420",
+    "PARENT_BINDINGS.json": "a5859c04aa0caf6dd0e5877aea989c41ec8cf0d1daaa613cb1afe66c31aa0bd0"
+  },
+  "source_bindings_all_match": true,
+  "v1_v2_recorded_parent_bytes_unchanged": true,
+  "exact_model_diff": "--- recursion_boundary\n+++ raw_retention\n@@ -123,7 +123,7 @@\n         # affine/median serving incumbent. First layer always supplies a pool.\n         if layer>1 and layer_best>=previous_polynomial_best-1e-10:break\n         previous_polynomial_best=layer_best\n-        pool=[q[1] for q in retained]\n+        pool=sorted(set([f'x{i}' for i in range(f.shape[1])]+[q[1] for q in retained]))\n     state['diagnostics']['chosen_regular_mae']=best*scale\n     state['diagnostics']['coefficient_rows']='build_only; regularity trains topology, not coefficients'\n     return model\n",
+  "executable_contracts": 11,
+  "descriptive_observations": 2,
+  "findings": [
+    "Only nextlayer candidatepool differs: sorted unique rawfeatureIDs plus preceding retained8. Firstlayer/flat unchanged; width8/layers4/ridge/split/solver/progress/globalserved incumbent remain identical.",
+    "Raw IDs remain available at eachlater attemptedlayer, so initially excluded fields can reenter; fields entering a retainednode do not guarantee finalserved use or conditionalusefulness.",
+    "New synthetic test proves retainedlater nodes have omittedraw operands and a nonzero overall slopevector. It does not specifically assert the coefficient terms involving the restoredoperand are nonzero; therefore README nonzero slopes should be read as node overallslopes, not proved restoredfield contribution.",
+    "Candidate opportunities increase from C(d,2) to C(d+8,2) eachlater layer. Rawaccess/effectivecapacity covary; no equalcapacity causal isolation.",
+    "README correctly acknowledges historical genericrawskip access in priorcascades/MLPs and restricts novelty to this selectedpolynomial DAG boundary. Realv2 ancestry observation motivates graphaccess hypothesis, not inevitablegain.",
+    "Inherited querylabels/regularity/buildnormalization/JSONcold/failclosed contracts remain unchanged and substantive.11 executable checks plus2 observations are accurately counted.",
+    "No actual childhelper reviewed because absent at reviewtime; any upcoming helper requires independentrootgate and Model freshload reference. Sourcepass supplies no actualdata outcome."
+  ],
+  "scope": "Read-only source/JSON/hashes; no numericalimports, actualdata/model/worker/training or sourceedits.",
+  "actual_effect": "UNKNOWN"
+}

@@ -1,13 +1,6 @@
-2026-10-03 北京时间10:25 CPU到GPU交接状态（后续以snapshot/FINAL_REPORT为准）
-本任务只写D:\AI+钢铁2\research\20261003_until11，官方训练来源及合法折内父已绑定；未使用GPU、云端、外部数据或预训练权重。GPU租借与连接由用户处理。
-
-当前102正式job全部完成并由root读source/results及代表selection-refit曲线审阅。B16四job也已完成，没有新候选/queue/在训。HEAD两fold均内部选stage1，12正式selection/refit凸证书通过，确实学到了修正；对exactzero分差-0.01894549/-0.01370408，对同fold W07 -0.02314158/-0.01036347。独立teacher自己的held-calibration MAE下降，但whole-fit平均委员会和outer误差都升，当前配方STOP，不扫rank/lambda/seed/tolerance。源8312197c8dd5f5125d7877eed56611814b72b15ba8b89d0db279bae4e5176b6b。内部改善、冷加载通过、旧static dev1略正，都不等于新候选/官方收益。
-
-普通hard model-tree/Cubist命名方向经两实际冻结source及13 completed jobs审计已覆盖：监督CART硬分区+物理LAD仿射叶，以及STE硬路由+raw affine叶共同学习，当前已STOP。递归构造多项式网络正在仅source/completed-history审计，尚未实现/加载模型/冻结或训练，不是迁移候选。
-
-gpu_handoff/GPU_HANDOFF.md为72source/84job旧时点的实际耗时、精度和依赖审计；不是GPU执行报告。当前102状态见CURRENT_STATE。此次大量配方实际fit下降而internal/outer不改善，GPU可缩短确有新机制的计算，但这些证据不支持“GPU本身能改善泛化”，也不能证明所有模型都受噪声下界限制。B16 HEAD实际单fold391–395秒完成，不是未训完。
-
-迁移需冻结snapshot、source/模型/官方数据与划分hash、当前fit内父/teacher及校准来源。现模型依赖canonical/cache/source的绝对路径及其hash，未打成自足portable比赛包；需显式复制和验证依赖/路径重定位。不得用全量部署teacher替代fold teacher，不跨world对齐参数，不迁移测试标签或回执拟合。
-GPU开始先验证自己的保存加载及CPU/GPU误差/预测单位、源与数据身份；同设备逐位冷加载和跨设备数值兼容分开报告，不能宣称跨设备逐位相同。运行用独立目录与任务身份，不停止其他AI。CPU进程继续每worker1线程且保留5GiB和2逻辑核。
-
-官方已有最高96.5136仅归档。本会话没有新官方成绩，不以负实验伪造候选ZIP。11:00不新开训练，已开始的本任务训练可完成后收尾；随后保存自足报告/账本、推本分支source与精简聚合，并仅删除本任务监督2-10-3-11。当前pipeline不是完整Dream-RSI/RRSI论文系统，假说仍由当前Codex读取反馈设计。
+2026-10-03 北京时间交付前快照：106正式job全部完成/root审阅，无queue/在训，无新候选或官方收益。
+本地完整报告：D:\AI+钢铁2\research\20261003_until11\FINAL_REPORT.md。
+B16完整19 held-head修正学到但失去exactzero及W07；B17 raw保留多项式图真实4层，对flat+0.68137/+0.54557，对W07-1.95180/-2.12585。前者transfer失败，后者fit约9.8s仍弱，不可将两者当GPU未跑够。
+本任务没有GPU/云端执行。GPU_HANDOFF.md是72source/84job旧时点审计；迁移完整19需teacher/baseline/source/cache重定位、身份验证、精度及合法fold边界检查。B17是NumPy+JSON，但Iron父依赖仍在，不是比赛包。
+GPU可缩短适当新机制计算，不能据现有证据承诺提升泛化。最后physical-coordinate提案如存在仅source/history状态、未实现或训练；11:00后本任务不新开。
+控制器现健康空闲，将按11:00期限自然退出；收尾确认SESSION_CLOSED/最终snapshot后只删除2-10-3-11。其他AI/监督/Git HEAD/index未碰。

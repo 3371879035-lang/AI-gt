@@ -1,0 +1,29 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PASS",
+  "confirmed_blockers": [],
+  "hashes": {
+    "gmdh_model.py": "a3b26dae78eb6a1a2e1d005e3d6b5955cbfdec30e1a62db4a62a8f55160c20eb",
+    "test_contracts.py": "ac10eebe92b01f1ab1dde83d32478fbfab9e9ae8464a688215a63c9a65928f57",
+    "TEST_REPORT.json": "99a09230d190162712ef4905862cfd41dbf7406923e5730b8e2325759e2d9dc9",
+    "README.md": "a85b10d3bc3b5ebd72bdf5b2cb9d9c307a2fc73b76cc63665980c3cfd56f01b1",
+    "SOURCE_BINDINGS.json": "81f0a5c5835d938f9f2902fec641dbc275fd587d9df31d4d8b9be377422e1e52",
+    "PARENT_BINDINGS.json": "8e72e73436081f4580f18592e7f1af6248be657c94c2dc3983380aa11e8dc790"
+  },
+  "source_bindings_all_match": true,
+  "v1_recorded_parent_bytes_all_unchanged": true,
+  "model_diff": "--- v1\n+++ child\n@@ -116,8 +116,14 @@\n         # Store every first-layer candidate for exact-control/label-separation audit.\n         state['diagnostics']['layers'].append(dict(layer=layer,candidates=len(candidates),retained=[q[1] for q in retained],best_regular_mae=candidates[0][0]*scale,candidate_bindings=[q[2] for q in sorted(candidates,key=lambda q:q[1])]))\n         for risk,ident,node,pred in retained:state['nodes'].append(node);values[ident]=pred\n-        if candidates[0][0]>=best-1e-10:break\n-        best=candidates[0][0];state['chosen']=candidates[0][1];pool=[q[1] for q in retained]\n+        layer_best=candidates[0][0]\n+        if layer_best<best-1e-10:\n+            best=layer_best;state['chosen']=candidates[0][1]\n+        # Progress is relative to previous polynomial layer, not the global\n+        # affine/median serving incumbent. First layer always supplies a pool.\n+        if layer>1 and layer_best>=previous_polynomial_best-1e-10:break\n+        previous_polynomial_best=layer_best\n+        pool=[q[1] for q in retained]\n     state['diagnostics']['chosen_regular_mae']=best*scale\n     state['diagnostics']['coefficient_rows']='build_only; regularity trains topology, not coefficients'\n     return model\n",
+  "executable_contracts": 10,
+  "descriptive_observation_rows": 1,
+  "findings": [
+    "Only expansion stopping source differs. Layer1 always constructs retained polynomial pool; layers2..4 compare polynomial best with previous polynomial best. previous_polynomial_best is initialized afterlayer1 before first read; flat arm neverreads it.",
+    "Served incumbent still starts with global affine/median and changes only when attemptedlayer polynomial MAE improves it by fixed1e-10 normalized tolerance. Worse polynomial layers cannot force worse serving output.",
+    "Width8/layers4/ridge1e-6, raw-X duplicate-group split, build-only coefficient/normalization/nominal vocabulary and querylabel exclusion unchanged; refit rebuilds fixedalgorithm.",
+    "New synthetic contract demonstrates v1 stops1layer while child attempts4 despite both servingaffine. This establishes mechanism activation on fixture, not actual gain or nonzero actualrecursive output.",
+    "Inherited same/fresh-process JSON contracts remain substantive; model runtime is standalone childsource plus NumPy, v1 imported only by boundary test.",
+    "Recursion/adaptive regularity adds candidateopportunities and effectivecapacity; flat comparison does not isolate composition alone. Regularity labels train topology, not unbiasedvalidation.",
+    "No child actual_engineering.py exists at review time. Future helper must bind thischild and independent rootgate, use Model for freshload; no actual execution authorized by thissource review."
+  ],
+  "scope": "Source/JSON/hash only; no numerical import, model/data loading, training, source edits or agent spawn.",
+  "actual_signal": "UNKNOWN",
+  "reviewer_real_loads": 0
+}
