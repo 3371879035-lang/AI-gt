@@ -11,12 +11,21 @@ def collect():
     for line in ('line_history','line_mechanism'):
         paths+=[p for p in (ROOT/line).rglob('*.py')
                 if not {'context_reset','independent_dataaware','independent_additive',
-                        'interaction_depth','robust_interaction_gp'}.intersection(p.parts)]
+                        'interaction_depth','robust_interaction_gp','hard_model_tree',
+                        'constructive_polynomial'}.intersection(p.parts)]
     # New full19 implementation is local until root review/freeze; the completed
     # independent read-only replay and its aggregate provenance may be published.
     for name in ('replay_full_parent.py','FULL_PARENT_REPLAY.json'):
         p=ROOT/'line_parent_audit'/name
         if p.is_file():paths.append(p)
+    # Root-read completed history/proposal only; active new implementation is
+    # excluded above until a separate source and real-worker engineering gate.
+    for family,gate_name in (
+            ('hard_model_tree','HARD_MODEL_TREE_HISTORY_ROOT_REVIEW.json'),
+            ('constructive_polynomial','CONSTRUCTIVE_POLYNOMIAL_HISTORY_ROOT_REVIEW.json')):
+        if (ROOT/'reviews'/gate_name).is_file():
+            p=ROOT/'line_mechanism'/family/'HISTORY_AUDIT_AND_PROPOSAL.json'
+            if p.is_file():paths.append(p)
     full19=ROOT/'line_parent_audit/full19'
     # Root has personally reviewed this completed implementation and its gates.
     paths+=list(full19.glob('*.py'))

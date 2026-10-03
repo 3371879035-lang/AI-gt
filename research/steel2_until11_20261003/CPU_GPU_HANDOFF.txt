@@ -1,11 +1,13 @@
-2026-10-03 北京时间10:00前的CPU到GPU交接状态
-本任务只写D:\AI+钢铁2\research\20261003_until11，官方训练来源与合法折内父已绑定；未使用GPU、云端或外部预训练权重。GPU租借和机器连接由用户处理。
+2026-10-03 北京时间10:25 CPU到GPU交接状态（后续以snapshot/FINAL_REPORT为准）
+本任务只写D:\AI+钢铁2\research\20261003_until11，官方训练来源及合法折内父已绑定；未使用GPU、云端、外部数据或预训练权重。GPU租借与连接由用户处理。
 
-98个先前正式job全部完成审阅，没有新增候选。B16新增4个正式job：完整19 teacher-world的zero控制和teacher-excluded physical head-JVP校准，各dev0/dev1。两zero已完成审阅，HEAD实际状态看runner.py snapshot，不把工程tiny inner改善当正式收益。BODY已在真实工程内部失败，停止当前配方，不能增加rank/lambda/seed扫描。
-冻结B16 source8312197c8dd5f5125d7877eed56611814b72b15ba8b89d0db279bae4e5176b6b。每world独立32坐标，held-block内RMS/mean/beta，三个物理Time输出平均，Iron保持匹配父；zero vs一个收敛解仅用内部selection，refit重建本划分teacher和校准。原teacher-size与self-exclusion共变，不可分别因果归因。所有dev重复使用。
+当前102正式job全部完成并由root读source/results及代表selection-refit曲线审阅。B16四job也已完成，没有新候选/queue/在训。HEAD两fold均内部选stage1，12正式selection/refit凸证书通过，确实学到了修正；对exactzero分差-0.01894549/-0.01370408，对同fold W07 -0.02314158/-0.01036347。独立teacher自己的held-calibration MAE下降，但whole-fit平均委员会和outer误差都升，当前配方STOP，不扫rank/lambda/seed/tolerance。源8312197c8dd5f5125d7877eed56611814b72b15ba8b89d0db279bae4e5176b6b。内部改善、冷加载通过、旧static dev1略正，都不等于新候选/官方收益。
 
-已有gpu_handoff/GPU_HANDOFF.md是72source/84job旧时点的实际耗时、精度和依赖审计。它不是GPU运行报告。该审计不支持“GPU能自动改善泛化”：多条已完整执行的配方fit风险下降、internal/outer不改善，主要证据是信息/表示/泛化边界，而不是训练从未完成。GPU可用于确有新机制的完整预算和更大合法fold-contained计算，但CPU结果不能冒称GPU结果。
-迁移必须包含冻结snapshot、完整来源hash与合法官方训练数据、protocol和每fold教师/校准依赖；模型的canonical/cache绝对路径目前仍为本地hash绑定依赖，不是自足portable比赛包。不得拿全量部署teacher代替fold teacher，不能跨world对齐参数坐标，不能复制官方测试标签或把历史回执用于目标校准。
-GPU启动前验证合法数据/划分hash、source/模型hash及依赖，先做自己的save/load和CPU/GPU数值误差对比。CPU微小浮点兼容及冷加载逐位复现需分开报告，不能宣称跨设备逐位相同。每worker1线程；任何迁移用独立路径与任务身份，不停止其他AI训练。
+普通hard model-tree/Cubist命名方向经两实际冻结source及13 completed jobs审计已覆盖：监督CART硬分区+物理LAD仿射叶，以及STE硬路由+raw affine叶共同学习，当前已STOP。递归构造多项式网络正在仅source/completed-history审计，尚未实现/加载模型/冻结或训练，不是迁移候选。
 
-当前两种候选状态：官方已有最高96.5136只归档；本会话未知新HEAD尚不能交付为官方收益候选。10:00优先合适候选/迁移说明，11:00不新增训练，已在训完成后收尾。最终以最新CURRENT_STATE、FINAL_REPORT和publication实绩为准。
+gpu_handoff/GPU_HANDOFF.md为72source/84job旧时点的实际耗时、精度和依赖审计；不是GPU执行报告。当前102状态见CURRENT_STATE。此次大量配方实际fit下降而internal/outer不改善，GPU可缩短确有新机制的计算，但这些证据不支持“GPU本身能改善泛化”，也不能证明所有模型都受噪声下界限制。B16 HEAD实际单fold391–395秒完成，不是未训完。
+
+迁移需冻结snapshot、source/模型/官方数据与划分hash、当前fit内父/teacher及校准来源。现模型依赖canonical/cache/source的绝对路径及其hash，未打成自足portable比赛包；需显式复制和验证依赖/路径重定位。不得用全量部署teacher替代fold teacher，不跨world对齐参数，不迁移测试标签或回执拟合。
+GPU开始先验证自己的保存加载及CPU/GPU误差/预测单位、源与数据身份；同设备逐位冷加载和跨设备数值兼容分开报告，不能宣称跨设备逐位相同。运行用独立目录与任务身份，不停止其他AI。CPU进程继续每worker1线程且保留5GiB和2逻辑核。
+
+官方已有最高96.5136仅归档。本会话没有新官方成绩，不以负实验伪造候选ZIP。11:00不新开训练，已开始的本任务训练可完成后收尾；随后保存自足报告/账本、推本分支source与精简聚合，并仅删除本任务监督2-10-3-11。当前pipeline不是完整Dream-RSI/RRSI论文系统，假说仍由当前Codex读取反馈设计。
