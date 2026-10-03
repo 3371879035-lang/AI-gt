@@ -1,0 +1,60 @@
+{
+  "status": "ROOT_REVIEWED_COMPLETE_DEV0_INTERNAL_PAIR",
+  "event_id": "MODEL_CORRUPTION_ORIGIN_INTERNAL_PAIR",
+  "family": "MODEL_DREAM_CORRUPTION_ORIGIN",
+  "problem_id": "P2",
+  "time": "2026-10-03T11:06:39.106045+00:00",
+  "metric_scope": "internal_selection_only",
+  "complete_internal_pair": true,
+  "complete_formal_family": false,
+  "outer_scored": false,
+  "policy_numeric_reward_emitted": false,
+  "root_read_source_and_all_selection_refit_curves": true,
+  "arms": {
+    "aligned": {
+      "selected_epoch": 118,
+      "parent_inner_min": 4.989935768899486,
+      "selected_inner_min": 6.9008193854703705,
+      "selection_last_fit_min": 4.991009233936278,
+      "selection_last_inner_min": 7.142364958611264,
+      "refit_final_fit_min": 4.996804018895943,
+      "pretext_initial_reconstruction": 0.9878286719322205,
+      "pretext_final_reconstruction": 0.40166720747947693,
+      "pretext_final_accuracy": 0.7078925371170044,
+      "field_majority_accuracy": 0.7078925615007227,
+      "pretext_accuracy_above_majority": -2.4383718266740573e-08,
+      "report_sha256": "feac9c76b31bf6c3719220942bb40cdfe2314e7d1c91b5f328ba3a1acdc9f671",
+      "actual_epochs": 318,
+      "same_fresh_cold": true
+    },
+    "shuffled": {
+      "selected_epoch": 105,
+      "parent_inner_min": 4.989935768899486,
+      "selected_inner_min": 6.886404254602547,
+      "selection_last_fit_min": 4.983841607047407,
+      "selection_last_inner_min": 7.014180882730676,
+      "refit_final_fit_min": 5.129294779712825,
+      "pretext_initial_reconstruction": 0.9878528714179993,
+      "pretext_final_reconstruction": 0.4014182984828949,
+      "pretext_final_accuracy": 0.7078925371170044,
+      "field_majority_accuracy": 0.7078925615007227,
+      "pretext_accuracy_above_majority": -2.4383718266740573e-08,
+      "report_sha256": "4128b9182f45097e51ff8723c08ef2a3f823d27f78eb5fd54f34c0ade236017c",
+      "actual_epochs": 305,
+      "same_fresh_cold": true
+    }
+  },
+  "diagnosis": "Four realfit phases execute623 pretrain/fineepochs. Reconstruction and detector gradients are active, identical corruption/init and shuffled marginalcontrol verified, but aligned internal6.90082min is slightly worse than shuffled6.88640min and both weak againstW074.98994. Actual detection accuracy is close to field-majority; it does not establish informative representation or a reliable alignment gain. Ownfit scales/prep and4FD probes plus ownrefit fresh replay pass; no outer reward. Stop this fixed alignedpretext pilot, not all selfsupervision. Selected epochs105/118 and still improving fit do not prove global convergence. Consider separate source-level supervision/origin decision from complete feedback and cloud maskedTransformer coverage.",
+  "bindings": {
+    "source_sha256": "94a32f3335b8d765cb391dbfe40896acf02e90e07b656186cc6d8454f858ddba",
+    "compact_sha256": "0def51199811a4091fc87314ace139e88fef8fe3ab78f3664ba0e0b7987f0ab0"
+  },
+  "decision": "STOP_CURRENT_FIXED_RECIPE_FEEDBACK_FOR_NEW_CAUSAL_CHOICE",
+  "candidate": false,
+  "official_feedback_used": false,
+  "development_reused": true,
+  "actual_fits": 4,
+  "actual_epochs": 623,
+  "convergence_established": false,
+  "full_VIME_reproduction": false
+}

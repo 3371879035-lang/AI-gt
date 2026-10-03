@@ -1,0 +1,80 @@
+{
+  "status": "ROOT_REVIEWED_COMPLETE_DEV0_INTERNAL_PAIR",
+  "event_id": "MODEL_CROSS_TARGET_EXCHANGE_INTERNAL_PAIR",
+  "family": "MODEL_DREAM_TARGET_BALANCE_CROSS_STITCH",
+  "problem_id": "P2",
+  "time": "2026-10-03T11:16:44.831984+00:00",
+  "metric_scope": "internal_selection_only",
+  "complete_internal_pair": true,
+  "complete_formal_family": false,
+  "outer_scored": false,
+  "policy_numeric_reward_emitted": false,
+  "root_read_source_and_all_selection_refit_curves": true,
+  "arms": {
+    "private": {
+      "selected_epoch": 106,
+      "selected_metrics": {
+        "iron_mae_t": 26.971583348350794,
+        "time_mae_min": 7.041389734135425,
+        "wmape_sum": 0.1065532528918817,
+        "score": 94.67233735540592
+      },
+      "internal_gain_vs_W07_score": -1.4584117478642042,
+      "final_fit_iron_t": 18.110218441433393,
+      "final_fit_time_min": 4.825770881557328,
+      "final_inner_time_min": 7.246073543246797,
+      "offdiagonal_active": 0,
+      "selected_and_ownrefit_activity_verified": true,
+      "terminal_weight_activity_not_verified": true,
+      "same_fresh_cold": true,
+      "curves_sha256": "d7ca92be395599294f7b24422211a9ba9bd271706ff29a6bc3ae148fdb7320d4"
+    },
+    "exchange": {
+      "selected_epoch": 104,
+      "selected_metrics": {
+        "iron_mae_t": 26.716978285461902,
+        "time_mae_min": 7.013180318062807,
+        "wmape_sum": 0.10585100360230883,
+        "score": 94.70744981988456
+      },
+      "internal_gain_vs_W07_score": -1.4232992833855604,
+      "final_fit_iron_t": 18.479608501740966,
+      "final_fit_time_min": 4.752238606662734,
+      "final_inner_time_min": 7.028518117268575,
+      "offdiagonal_active": 192,
+      "selected_and_ownrefit_activity_verified": true,
+      "terminal_weight_activity_not_verified": true,
+      "same_fresh_cold": true,
+      "curves_sha256": "32b7850965e5bb0067bdd4b1c18aad10339b5bac6685917ef5d31be324c38e6b"
+    }
+  },
+  "diagnosis": "Four real fits execute470 epochs with identical cold functions and fit-only phase rebuild. Signed channel exchange is active at selected and ownrefit states, not merely nominal multitask supervision. Exchange selected104 improves weak private selected106 by0.03511246 local score; matched104 and106 also positive, but both Iron and Time remain substantially weaker than same-fold W07 (score gaps-1.4233/-1.4584). Fit continues improving while inner plateaus; missing execution or inert cross paths is not the cause. This fixed cold recipe stops without seed/lr/width rescue. No outer scores or candidate; selected-clock contrast alone is not equal-clock evidence, finite pilot does not prove global convergence or reject all target sharing. Terminal selection weights were not saved: do not claim terminal activation or cold replay.",
+  "bindings": {
+    "source_sha256": "c65ed2a285263747e552b06a1e5cb187b8ae0d2ccf2ebeaacac2ebda06c8cc5a",
+    "helper_sha256": "09799b08874dea41e76fb600e379467138124a5e350e1125560f5504ad5ce867",
+    "report_sha256": "5abe8a1d1ed190819aeadb0a0c61a82cec20e1b4f6ea365b80b20a353e0439ee",
+    "compact_sha256": "f5e24a84ddf482c47b108bd624bda3b76a825f52dcab75f7ee175ec5df3b287a"
+  },
+  "decision": "STOP_CURRENT_FIXED_RECIPE_FEEDBACK_FOR_NEW_CAUSAL_CHOICE",
+  "candidate": false,
+  "official_feedback_used": false,
+  "development_reused": true,
+  "actual_fits": 4,
+  "actual_epochs": 470,
+  "matched_clock_differences": {
+    "104": {
+      "private_score": 94.62923007432164,
+      "exchange_score": 94.70744981988456,
+      "exchange_minus_private": 0.07821974556291877
+    },
+    "106": {
+      "private_score": 94.67233735540592,
+      "exchange_score": 94.67413672469443,
+      "exchange_minus_private": 0.0017993692885198698
+    }
+  },
+  "measured_own_cpu_seconds": 33.359375,
+  "measured_wall_seconds": 44.247120600019116,
+  "additional_diagnostic_fits": 0,
+  "convergence_established": false
+}

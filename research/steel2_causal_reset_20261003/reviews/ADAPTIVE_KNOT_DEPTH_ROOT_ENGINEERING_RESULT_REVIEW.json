@@ -1,0 +1,93 @@
+{
+  "status": "ROOT_REVIEWED_COMPLETE_DEV0_INTERNAL_PAIR",
+  "event_id": "MODEL_ADAPTIVE_KNOT_DEPTH_INTERNAL_PAIR",
+  "family": "MODEL_DREAM_ADAPTIVE_KNOT_DEPTH",
+  "problem_id": "P2",
+  "time": "2026-10-03T11:30:08.677952+00:00",
+  "metric_scope": "internal_selection_only",
+  "complete_internal_pair": true,
+  "complete_formal_family": false,
+  "outer_scored": false,
+  "policy_numeric_reward_emitted": false,
+  "root_read_source_and_all_selection_refit_curves": true,
+  "arms": {
+    "uniform_transport": {
+      "selected_epoch": 0,
+      "parent_inner_min": 4.989935768899486,
+      "best_student_epoch": 171,
+      "best_student_inner_min": 5.717855672826083,
+      "last_fit_min": 1.2459971446370344,
+      "last_inner_min": 7.0690817910739945,
+      "last200_fit_change": -0.08713340267805592,
+      "last200_inner_change": 0.0719487675942947,
+      "maximum_fit_floor_count": 0,
+      "transport_fit_MAE_jumps_min": [
+        3.11734476616204e-14,
+        2.652262248209974e-14,
+        3.97257984084056e-14,
+        4.156029056254986e-14,
+        4.419575816427823e-14,
+        3.4939324161148925e-14,
+        3.148350267358844e-14,
+        4.916955731459893e-14
+      ],
+      "same_selected_and_terminal_fresh_cold": true,
+      "cap_exhausted": true,
+      "convergence_established": false,
+      "actual_updates": 1600,
+      "curve_sha256": "759ec9c00c9ef6bf6a0e3b2a843e16f5c72bcad458516e2f1da809a3b322d937"
+    },
+    "adaptive_transport": {
+      "selected_epoch": 0,
+      "parent_inner_min": 4.989935768899486,
+      "best_student_epoch": 158,
+      "best_student_inner_min": 5.802475800111796,
+      "last_fit_min": 0.5222346042685988,
+      "last_inner_min": 7.604594360318901,
+      "last200_fit_change": -0.32379644435112287,
+      "last200_inner_change": 0.0523707104074953,
+      "maximum_fit_floor_count": 0,
+      "transport_fit_MAE_jumps_min": [
+        0.815743881233793,
+        0.42271503433549357,
+        0.5541046000162367,
+        0.5167405886148547,
+        0.47137393330614485,
+        0.383098505073159,
+        0.276862464747631,
+        0.25028614688089645
+      ],
+      "same_selected_and_terminal_fresh_cold": true,
+      "cap_exhausted": true,
+      "convergence_established": false,
+      "actual_updates": 1600,
+      "curve_sha256": "dadb4d34fa94a2d673f3c03cbf767c0ed13ba216b47c778702ccd3a6047727c6"
+    }
+  },
+  "diagnosis": "Both learned KAN arms actually execute1600 updates and8 transports each, both selectedparent0. Best students5.71786 uniform /5.80248 adaptive are still weaker than4.98994 W07. Deep fit risks fall to1.246/.522min while inner errors rise to7.069/7.605min; late200fit improves while inner worsens. Thus this bounded extension supplies genuine overfitting/transfer evidence, not a missing execution or120-clock-only explanation. Adaptive transport is active but first real fit prediction drift0.81574min is substantial, not exact preservation; intervention includes this drift. Neither fit-stationarity criterion is met, cap exhausted, no global convergence/noise-floor claim. Stop this fixed density-relocation continuation; return complete curves to independent model for a materially different causal decision, not seed/clock/lr rescue. All3204selection rows and two ownrefit origins parsed,16 transports read; selectedownrefit and terminal learned cold are distinct. Fit floors zero does not prove every unseen input or query floor-free. No outer labels/scoring or candidate.",
+  "bindings": {
+    "source_sha256": "ec7183b07cefba4e85b61b688def6782133a75e513c0eb297df76955b7e2f1a2",
+    "helper_sha256": "13a10e22510005ca24409774145204a224e48df2937a1d429b64a935a82ae9dd",
+    "compact_sha256": "23e8482e2681e0d5316f7404ccb0b6dd48dd6b73886e28092468bf4aaa13bd5e"
+  },
+  "decision": "STOP_CURRENT_FIXED_RECIPE_FEEDBACK_FOR_NEW_CAUSAL_CHOICE",
+  "candidate": false,
+  "official_feedback_used": false,
+  "development_reused": true,
+  "actual_fits": 4,
+  "actual_optimizer_updates": 3200,
+  "additional_diagnostic_fits": 0,
+  "prefix_comparison": {
+    "uniform_transport": {
+      "all_shared_fields_exact": true,
+      "rows": 122,
+      "numerical_MAE_pass": true
+    },
+    "adaptive_transport": {
+      "all_shared_fields_exact": true,
+      "rows": 122,
+      "numerical_MAE_pass": true
+    }
+  },
+  "convergence_established": false
+}

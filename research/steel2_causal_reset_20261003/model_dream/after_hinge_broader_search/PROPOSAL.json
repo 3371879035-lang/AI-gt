@@ -1,0 +1,72 @@
+{
+  "status": "SOURCE_ONLY_NEW_PRETEXT_SUPERVISION_PILOT",
+  "family": "MODEL_DREAM_CORRUPTION_IDENTIFICATION_ORIGIN",
+  "arms": [
+    "aligned",
+    "shuffled"
+  ],
+  "question": "Does learning empirical field compatibility by identifying replaced fields create a useful Time representation beyond the same reconstruction origin with nonaligned mask supervision?",
+  "hypothesis": "Physical inputs contain dependent measured quantities. A corruption discriminator may encode their consistency before scarce target gradients select the representation. Such consistency may be irrelevant to Time or favor nuisance relations; benefit is unknown.",
+  "scientific_recipe": {
+    "encoder": "2 hidden48 SiLU layers",
+    "preprocessing": "fit numeric median/std clip8; nominal spout onehot unknown",
+    "corruption": "per-original-field Bernoulli.3 empirical column permutations within current fit; actualchanged labels correct collisions",
+    "pretraining": "40epochs AdamW.001 decay.001 batch128 clip5; BCE(mask)+2 field-averaged reconstruction; both arms identical corruption and init; control rowshuffles each label column keeping prevalence",
+    "supervision": "No labels/parent/query in pretraining. Finelearning120epochs max with25stale; deployed physical Time MAE; zero Time head; encoder+Time head train, otherheads unused",
+    "origin": "fit median Time head at fineepoch0 after fit-only pretraining",
+    "query": "clean X encoder->Time, Iron exact parentcopy; no reconstruction/mask estimation/labels/calibration at serving",
+    "refit": "selected supervised clock only; ownfit recomputes prep/donors/pretraining40/weights; fresh optimizer, no retainedselectionstate"
+  },
+  "controls": "Samegraph/init/optimizer/order/corruptions/reconstruction/labelmarginals and fixedpretrainingclock. Mask alignment is only treatment. Gradient spectra and actual learned capacity are not equal by proof; placebo mask noise can hurt.",
+  "novelty_boundary": "Old masked_context already trains100epoch wholefield denoising, frozen/adapted encoder, parentresidual labelmemory context/PC. Oldmask is explicitly supplied through indicator+learnedtoken; no corruption identification head/loss. Proposed hiddenmask empirical replacements and detection supervision change origin; shared reconstruction itself is not new. Not fullVIME, semiVIME, externalunlabelleddata or classification reproduction.",
+  "author": {
+    "repository": "https://github.com/jsyoon0823/VIME",
+    "commit": "996c58cf4c570061b30c38ecf2a754a9af85aafd",
+    "read_sources": [
+      "vime_self.py",
+      "vime_utils.py"
+    ],
+    "adaptations": [
+      "whole-original-field nominal handling",
+      "unboundednumeric reconstruction MSE plus categoricalCE",
+      "2layerencoder48",
+      "repeated fitlocal corruption",
+      "shuffledmask counterfactual",
+      "physicalTime finelearning"
+    ]
+  },
+  "engineering": {
+    "fold": "dev0",
+    "worker": "original worker_template.learning_calls",
+    "fits": 4,
+    "pretraining_epoch_cap": 160,
+    "supervised_epoch_cap": 480,
+    "total_epoch_cap": 640,
+    "seed": 2026100301,
+    "selection_labels": "inner only",
+    "outer_targets": "NaN selective tr-only decoder",
+    "outer_scored": false,
+    "root_source_gate_required": true
+  },
+  "formal": {
+    "status": "NOT_QUEUED_SEPARATE_ROOT_GATE",
+    "fits": 8,
+    "total_epoch_cap": 1280,
+    "twofold": true
+  },
+  "resources": {
+    "native_threads": 1,
+    "core_cap": 20,
+    "reserved_logical_cores": 2,
+    "preimport_gib": 5.9,
+    "runtime_reserve_gib": 5,
+    "parallel_preimport_gib": 7.5,
+    "idle_one": 3,
+    "idle_two": 4
+  },
+  "official_reward_used": false,
+  "external_data_weights": false,
+  "unknown_gain": true,
+  "reused_development": true,
+  "no_parameter_sweep": true
+}

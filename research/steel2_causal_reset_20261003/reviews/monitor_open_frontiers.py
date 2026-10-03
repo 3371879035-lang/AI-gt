@@ -14,7 +14,12 @@ CASES={
  'leaf_competition':('model_dream/after_hodge_feedback/actual_engineering/COMPACT/PAIRED.json','reviews/LEAF_COMPETITION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
  'privileged_distillation':('model_dream/after_forest_cascade_feedback/actual_engineering/COMPACT.json','reviews/PRIVILEGED_DISTILLATION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
  'adaptive_hinge':('model_dream/after_leaf_competition_feedback/actual_engineering/COMPACT/PAIRED.json','reviews/ADAPTIVE_HINGE_ROOT_ENGINEERING_RESULT_REVIEW.json'),
- 'symbolic_topology':('model_dream/after_privileged_distillation_feedback/actual_engineering/COMPACT.json','reviews/SYMBOLIC_TOPOLOGY_ROOT_ENGINEERING_RESULT_REVIEW.json')}
+ 'symbolic_topology':('model_dream/after_privileged_distillation_feedback/actual_engineering/COMPACT.json','reviews/SYMBOLIC_TOPOLOGY_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'cubic_edge_function':('model_dream/after_symbolic_topology_feedback/actual_engineering/COMPACT.json','reviews/CUBIC_EDGE_FUNCTION_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'corruption_origin':('model_dream/after_hinge_broader_search/actual_engineering/COMPACT/PAIRED.json','reviews/CORRUPTION_ORIGIN_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'cross_target_exchange':('model_dream/target_balance_frontier/actual_engineering/COMPACT.json','reviews/CROSS_TARGET_EXCHANGE_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'adaptive_knot_depth':('model_dream/after_cubic_depth_feedback/actual_engineering/COMPACT.json','reviews/ADAPTIVE_KNOT_DEPTH_ROOT_ENGINEERING_RESULT_REVIEW.json'),
+ 'function_train':('model_dream/after_corruption_diagnostic_feedback/actual_engineering/COMPACT/PAIRED.json','reviews/FUNCTION_TRAIN_ROOT_ENGINEERING_RESULT_REVIEW.json')}
 def identity(record):
     if not record.get('pid'):return False
     try:

@@ -1,0 +1,47 @@
+{
+  "status": "INDEPENDENT_READ_ONLY_SOURCE_REVIEW_ZERO_SCIENTIFIC_BLOCKERS",
+  "scope": "Static source and hash review only; no model import, dataset decoding, fitting or helper launch",
+  "source_sha256": "ec7183b07cefba4e85b61b688def6782133a75e513c0eb297df76955b7e2f1a2",
+  "engineering_helper_sha256": "13a10e22510005ca24409774145204a224e48df2937a1d429b64a935a82ae9dd",
+  "source_blockers": [],
+  "blocker_count": 0,
+  "authorization": "Independent review is not an execution authorization; exact root gate remains required",
+  "checked": [
+    "Manifest source files all verified without drift",
+    "All 8 proposal input bindings verified without drift",
+    "All 103 history bindings verified without drift",
+    "Fit-only Prep and ownfit MAD target normalization rebuilt for selection and ownrefit",
+    "Uniform and adaptive architectures share original learned trainable spline cold origin and first 120 updates",
+    "Treatment quantiles use ownfit transformed X and post-first-transport ownfit hidden values only; transport receives no labels or query features",
+    "Same-clock control transport and both coefficient Adam moment resets are explicit",
+    "At most1600 updates perfit and fourfits6400total; ownrefit exact selected epoch and selection-only fit stationarity",
+    "Worker learning_calls passes inner labels only to selection; ownrefit no outer labels; selective decoder keeps outer y NaN",
+    "Selected ownrefit plus terminal selection learned snapshot each same-process and fresh-process exact cold check",
+    "Serving Iron copied from matched parent; Time clipped to1e-6; finite checks explicit",
+    "Native thread1 preimport5.9GiB runtime5GiB; measured machine20core admission cap on22logical, two arm workers; exclusive START records pid creationtime executable argv and helper digest",
+    "Engineering completion remains LOCAL ONLY with outer_scored=false benefit_established=false convergence_proved=false"
+  ],
+  "limitations": [
+    {
+      "file": "actual_engineering/run.py",
+      "lines": "61-63",
+      "issue": "Actual common-prefix helper compares epoch and two MAE fields with tolerance1e-10 using zip. It does not establish bitwise equality of all common curve fields. Frozen prior selection length is122 and source training graph is identical; synthetic reported oldprefix max_error0.0",
+      "required_interpretation": "Call helper result numerical common-prefix replay only. If actual bitwise replay is a root requirement, independently compare the122 complete shared-field rows before accepting engineering result."
+    },
+    {
+      "file": "actual_engineering/run.py",
+      "lines": "113-119",
+      "issue": "PROCESS receipt omits argv, but exclusive parent/arm START receipts record executable plus sys.argv, pid and create_time. CPU bound is launch admission, not continuous control of unrelated external machine load",
+      "required_interpretation": "Associate START and PROCESS pid/create_time for exact executable+argv evidence; do not claim continuously enforced global CPU utilization."
+    },
+    {
+      "file": "main.py",
+      "lines": "54-74,80-85",
+      "issue": "Spline transport is finite-anchor least squares and serving floor applies to all learned query predictions. Anchor and fit prediction jumps are measured; no exact function-preservation or convergence guarantee",
+      "required_interpretation": "Retain drift, floor and cap-exhaustion diagnostics in any actual result review."
+    }
+  ],
+  "synthetic_evidence": "Authored report has9PASS groups; source hash binds it. This reviewer did not rerun synthetic work",
+  "actual_evidence": "No actual execution or scientific benefit validated in this independent review",
+  "verdict": "No causal-mechanism, label-leakage, ownrefit, budget or persistence source blocker found. Root should retain the numerical-versus-bitwise evidence distinction."
+}
