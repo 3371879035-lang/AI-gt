@@ -1,0 +1,121 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_COMPLETE_CONDITIONAL_ENGINEERING_NO_SCIENTIFIC_APPROVAL",
+  "scope": "Read text/source and SHA256 only within approved root. No numeric modules imported; no actual data/model decoded; no fit/process/API/Git/source changes.",
+  "source_sha256": "7429c47d7283e8670d2478bb66ef09b894b22fb39c8987cae5917519bab330df",
+  "hash_checks": [
+    {
+      "expected": "7d60b2235bb1061a2f7c4812dde457da5389dd67b3919f31d8fb1e7e63708fcc",
+      "path": "actual_engineering/SOURCE/common.py",
+      "match": true,
+      "actual": "7d60b2235bb1061a2f7c4812dde457da5389dd67b3919f31d8fb1e7e63708fcc"
+    },
+    {
+      "expected": "9534d465a7b1fb0276340aef4e72a380d55ba3d68d61cdacce96a0f440f4c9c0",
+      "path": "actual_engineering/SOURCE/launch.py",
+      "match": true,
+      "actual": "9534d465a7b1fb0276340aef4e72a380d55ba3d68d61cdacce96a0f440f4c9c0"
+    },
+    {
+      "expected": "978959bc531c7973f6318b1787466e0a7fdbd0a45889836418c47e0a578cf78d",
+      "path": "actual_engineering/SOURCE/worker.py",
+      "match": true,
+      "actual": "978959bc531c7973f6318b1787466e0a7fdbd0a45889836418c47e0a578cf78d"
+    },
+    {
+      "expected": "3a99a374bf719e5b3c78e41532d194316a3ec8ef5676cd355c205a0ef6144d77",
+      "path": "actual_engineering/SOURCE_CHECKS.json",
+      "match": true,
+      "actual": "3a99a374bf719e5b3c78e41532d194316a3ec8ef5676cd355c205a0ef6144d77"
+    },
+    {
+      "expected": "fd8fa7e01a8f3ad7279c14fea3c4ad36ac4fb7fbd874284b370ea0a2bf973f65",
+      "path": "actual_engineering/SOURCE_HASHES.json",
+      "match": true,
+      "actual": "fd8fa7e01a8f3ad7279c14fea3c4ad36ac4fb7fbd874284b370ea0a2bf973f65"
+    },
+    {
+      "expected": "7429c47d7283e8670d2478bb66ef09b894b22fb39c8987cae5917519bab330df",
+      "path": "adaptive_hinge.py",
+      "match": true,
+      "actual": "7429c47d7283e8670d2478bb66ef09b894b22fb39c8987cae5917519bab330df"
+    },
+    {
+      "expected": "d60830c1de32f4e03edc489047275f028977456d398b1b553c197c3dba46d2a3",
+      "path": "numeric_contracts.py",
+      "match": true,
+      "actual": "d60830c1de32f4e03edc489047275f028977456d398b1b553c197c3dba46d2a3"
+    },
+    {
+      "expected": "e5e66541775387f0793f8cf20567db47973f531ed1e9f687b7d7d2df2492d051",
+      "path": "PROPOSAL.json",
+      "match": true,
+      "actual": "e5e66541775387f0793f8cf20567db47973f531ed1e9f687b7d7d2df2492d051"
+    },
+    {
+      "expected": "38eff6d7e5a63b09a4d0b724adc7862830617e791bd206001cada9a791fa2348",
+      "path": "synthetic_contracts.py",
+      "match": true,
+      "actual": "38eff6d7e5a63b09a4d0b724adc7862830617e791bd206001cada9a791fa2348"
+    }
+  ],
+  "blockers": [],
+  "findings": [
+    {
+      "topic": "query/outer boundary",
+      "assessment": "Dataset access selects X and names, not y. Allowed target decoder decodes only tr rows into initially NaN matrix, with forbidden rows checked. a/b partition outer train; outer y never passed by learning_calls. selection_y only participates in checkpoint MAE, not screen or LP. Zip seeks can decompress bytes while seeking but no forbidden numeric targets are decoded.",
+      "lines": "worker.py:22-31,47-48; worker_template.py:21-37; teacher_adapter.py:61-82"
+    },
+    {
+      "topic": "fit-only preprocessing and dictionary",
+      "assessment": "Median imputation, standard deviations, nominal categories/unknown slot, clipped transforms, target center/scale, term means/scales computed from current fit only. Active parent support and quantiles depend on fit X, LS screening and augmented/deletion LAD on fit Time. Query features and labels do not change complete grown/pruned path. Pruning removes a standalone expanded product; no requirement that a retained product retain its separately represented ancestor. This remains a valid globally summed continuous product function.",
+      "lines": "adaptive_hinge.py:34-47,80-101,146-176"
+    },
+    {
+      "topic": "selection/refit recipe",
+      "assessment": "Full selection path includes initial intercept, accepted growth and all bounded backward deletions. Inner physical MAE picks earliest improvement with 1e-9 tolerance. Only config and forward/prune counts transfer. Refit reconstructs preprocessing/terms/coefficients from outer train; fails closed if its greedy fit cannot reach selected growth count. Refit can produce different structure at same structural clock. Comparison evaluates entire adaptive recipe; reused internal labels do not establish pristine generalization.",
+      "lines": "adaptive_hinge.py:149-177; worker_template.py:31-36"
+    },
+    {
+      "topic": "exact graph and budget",
+      "assessment": "Additive can grow only intercept-root first-degree terms; interaction can grow first-degree parents into two distinct fields. Nominal one-hot dimensions share field identity. Seven conditional quantiles, minimum24 rows each strict side, four best LS candidates evaluated by LAD, max12 paired growth gives25 terms. Different candidates and compute, not equal active capacity. Worst LP calls 1+48+300=349 per fit; max36 accepted structural transitions per fit. Engineering is 2 arms x selection/refit =4 fits,144 transitions,1396 LP calls. Failed attempted growth may add LP calls without accepted epoch and is correctly captured by solver.calls. Formal8 fits would be288/2792; combined12 is432/4188, but this helper only implements dev0 engineering.",
+      "lines": "adaptive_hinge.py:25-28,82-101,159-176; launch.py:8,35-36"
+    },
+    {
+      "topic": "LAD certificate/failure",
+      "assessment": "Sparse LP minimizes mean absolute normalized residual with current-fit positivity lower bound. Affine target scale makes physical MAE objective equivalent. Time limit10s, one native solver thread, success required; finite coefficients, max primal inequality violation, dual gap and objective/LAD agreement <=2e-7 checked. Dual bound contribution for residual lower0 is0 and coefficients free, so rhs dot inequality marginals is appropriate. No retry/approximation fallback. LP certificate is for each supplied dictionary, not global greedy search optimality. Wall-clock total is not tightly bounded by3490s because SVD/screening, preprocessing and IO are outside LP timer.",
+      "lines": "adaptive_hinge.py:64-76"
+    },
+    {
+      "topic": "save-load and numerical scope",
+      "assessment": "Pickle stores prep, terms, norms, coefficients and center/scale. Helper audits own-fit norms/digest/degrees then compares same/fresh process prediction bitwise including copied parent Iron. Fresh child loads frozen model and features/parent, no fit. Numerical checks concern frozen transformed-input and coefficient function finite differences away from kinks, not training/search/LP gradients or raw-feature preprocessing derivative. Pickle has no schema/integrity hardening and should remain own-generated local artifact only. Actual bitwise/FD outcomes remain unverified until run.",
+      "lines": "adaptive_hinge.py:103-121; worker.py:50-67; numeric_contracts.py:check_model"
+    },
+    {
+      "topic": "resource and process controls",
+      "assessment": "Hash gate before imports, launch/each arm RAM5.9GiB gate, sequential idle>=3 and parallel initial idle>=4/RAM7.5GiB. Model reserves5GiB with fit callbacks and explicit ROOT/HERE STOP. LP may hold control up to10s before callback. Launcher only waits its owned Popen children and never kills unrelated PIDs. Environment/threadpool solver set1. Exclusive launch/run markers prevent normal duplicate retries. Preimport source/input hashes and final binding rechecked.",
+      "lines": "common.py:22-36; launch.py:7-30; worker.py:10-18,65-69"
+    }
+  ],
+  "limits": [
+    {
+      "detail": "core_cap20 and reserve2 are annotations/admission estimates, not enforced affinity or hard process core cap. Fresh replay children get RAM/preimport gate but no fresh CPU idle admission. PIDs are owned in memory via Popen, not persisted in reports. This is conservative finite worker count, not complete OS resource reservation proof.",
+      "severity": "nonblocking_resource_reporting_limit",
+      "lines": "launch.py:8,15; worker.py:65-69"
+    },
+    {
+      "detail": "FRESH_RESOURCE records replay child separately. Main report min_available_gib/max_rss_gib aggregate main phases only, not maximum simultaneous aggregate RSS or fresh child reserve. Resource observations are sampled and can miss transients.",
+      "severity": "nonblocking_measurement_limit",
+      "lines": "worker.py:17,69"
+    },
+    {
+      "detail": "Root approval gate must bind source and helper before actual execution. Selective target adapter import also imports torch and validates its storage binding; no teacher fits/weights are invoked, but extra import memory and separately bound storage dependency can cause fail-closed runtime failure.",
+      "severity": "nonblocking_gate_dependency",
+      "lines": "common.py:23-34; teacher_adapter.py:8-21"
+    },
+    {
+      "detail": "Synthetic source asserts38 model and5 numeric checks on small reduced synthetic budgets. Reviewer did not run them and PASS metadata is not actual physical engineering, organizer acceptance, or scientific benefit. Actual resources, knot support, meaningful interaction selection, positive performance and own-refit reachability remain unknown.",
+      "severity": "evidence_limit"
+    }
+  ],
+  "recommendation": "Root may consider one bounded paired internal engineering after its own complete review and resource gate. This independent report neither writes approval gate nor authorizes formal research/sweep/submission. No concrete leakage or finite-budget blocker identified in inspected source."
+}

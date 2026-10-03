@@ -1,0 +1,29 @@
+{
+  "status": "INDEPENDENT_SOURCE_REVIEW_NO_BLOCKERS",
+  "scope": "Source only; no imports, fits, actual dataset reads, processes or Git operations",
+  "inspected_sha256": {
+    "main.py": "605eeac392cb55ef4c8273d7494698dffece1405bbed7c0f9b9f6d52441ce0e9",
+    "actual_engineering/run.py": "aeff48ed89221ebce4982870d4a0d22f95eff6128ae8b24b57eecd106152c926",
+    "PROTOCOL.md": "21df108607cf787e4864dd30f95e26ca01309c4b7eba0512ae0c2ae7d7dd5611",
+    "PROPOSAL.json": "c9df82b4dbb7dde7391b40cb40edcf63ec1e0ec5d72de0ce79a451a99cd1957d"
+  },
+  "supporting_source_sha256": {
+    "worker_template.py": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+    "service_objective/teacher_adapter.py": "2b83341b84f5badb28b2e5523872ba4acc7c3df6173e8c1bc89ff5b0a1e2ee42"
+  },
+  "blocker_count": 0,
+  "blockers": [],
+  "findings": [
+    "Teacher Time supervision excludes its three-fold held rows; held observed Iron is restricted to the current worker fit. Each teacher fits preprocessing and Iron normalization on its own training fold.",
+    "Original learning_calls selects with x[a]/y[a], queries x[b] and uses y[b] only for prefix choice. Independent refit uses x[tr]/y[tr] with the selected recipe; outer y[va] is never passed. Selective decoder initializes all labels to NaN and decodes only tr.",
+    "Student sees the raw-X preprocessing only, trained on equally weighted hard Time and cross-fitted soft Time targets. Parent Iron predictions are preserved. Unknown benefit is allowed; privileged fit-Iron alone provides no causal-transfer guarantee.",
+    "Selected epoch0 retains a parent model. The full learned 80-stage selection student is separately saved and checked in same and fresh processes, without further fitting. Own-refit preprocessing and fold fingerprints are checked.",
+    "Per arm at most two worker fits, six teachers and two students: eight native fits and 640 stages. Paired maximum is 16 native fits and 1280 stages. One native thread, 5.9GiB preimport gate, 5GiB callback reserve and sampled admission within min(20,cores-2) are implemented.",
+    "json_safe converts NumPy arrays and scalar values through tolist before strict allow_nan=False serialization. START and logs persist on failure; CURVES is saved before persistence checks. Arm nonzero exits produce INCOMPLETE, with no automatic repeated fit."
+  ],
+  "limits": [
+    "No execution, scientific benefit, actual runtime admission or persistence result was independently verified.",
+    "RAM is checked at fit/stage boundaries and CPU admission is sampled; these are runtime admission controls rather than a global OS resource lock.",
+    "PROPOSAL helper_status remains stale informational text saying not authored; callable execution still requires the root hash gate."
+  ]
+}

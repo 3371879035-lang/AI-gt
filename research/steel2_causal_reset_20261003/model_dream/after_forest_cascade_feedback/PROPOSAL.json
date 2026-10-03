@@ -1,0 +1,43 @@
+{
+  "family": "MODEL_DREAM_PRIVILEGED_CROSSFIT_TIME_DISTILLATION",
+  "status": "SOURCE_AND_SYNTHETIC_ONLY_ROOT_GATE_REQUIRED",
+  "module": "main.py",
+  "requires_warm_experts": false,
+  "arms": [
+    "zero_privilege",
+    "observed_iron"
+  ],
+  "fold": "dev0",
+  "seed": 2026100301,
+  "budget": {
+    "worker_fits": 4,
+    "teacher_fits_max": 12,
+    "student_fits_max": 4,
+    "total_native_fits_max": 16,
+    "total_boost_stages_max": 1280,
+    "formal_authorized": false
+  },
+  "resources": {
+    "native_threads": 1,
+    "preimport_gib": 5.9,
+    "reserve_gib": 5,
+    "total_busy_core_cap": 20,
+    "max_arm_workers": 2,
+    "installed_sklearn_version_verified": "1.8.0"
+  },
+  "input_bindings": {
+    "worker_template.py": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+    "data/dataset.npz": "bb67ba7d846f9f0cd8fb3930b02cdab968a2c7f022ff322d5d8fb2a1d9d28841",
+    "data/protocol.json": "f95e0375746ebe7ab5c9f0f6e8837eafcadb4bad50f272b4ee31bba1a7227abd",
+    "data/parents_w07/dev0/predictions.npz": "359dd541c0391db5c7c445bae4ca0ef0248e9d73e55cce2ea6db5324c7ad891e",
+    "data/parents_w07/dev0/metadata.json": "afb9961381bf4cd242349a34146af036590396fc15835583a988b36a54a47434",
+    "service_objective/teacher_adapter.py": "2b83341b84f5badb28b2e5523872ba4acc7c3df6173e8c1bc89ff5b0a1e2ee42"
+  },
+  "parent_recipe_hash": "345de1c6df289a45cb5db7737a37c28a8c114b97ffa41a7534e4db3f074872e2",
+  "approval_gate": "reviews/PRIVILEGED_DISTILLATION_SOURCE_ROOT_REVIEW.json",
+  "helper_status": "Not authored or approved yet; no real fit authorized",
+  "unknown_benefit": true,
+  "outer_scoring": false,
+  "Iron_serving": "matched parent unchanged",
+  "history_scope": "bounded specific function audit, not universal novelty"
+}

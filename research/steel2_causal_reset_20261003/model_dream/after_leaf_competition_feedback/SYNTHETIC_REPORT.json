@@ -1,0 +1,1377 @@
+{
+  "status": "PASS",
+  "count": 38,
+  "checks": {
+    "additive_positive_finite_Iron_exact": true,
+    "additive_parent_Time_independent": true,
+    "additive_batch_invariance": true,
+    "additive_physical_fit_floor": true,
+    "additive_solver_all_primal_dual_objective_certificates": true,
+    "additive_finite_LP_budget": true,
+    "additive_legal_factor_degrees": true,
+    "additive_own_same_fit_refit": true,
+    "additive_inner_labels_only_checkpoint": true,
+    "additive_prep_current_fit_only": true,
+    "additive_forward_monotone_fit_LAD": true,
+    "additive_same_process_cold": true,
+    "additive_fresh_process_cold": true,
+    "interaction_positive_finite_Iron_exact": true,
+    "interaction_parent_Time_independent": true,
+    "interaction_batch_invariance": true,
+    "interaction_physical_fit_floor": true,
+    "interaction_solver_all_primal_dual_objective_certificates": true,
+    "interaction_finite_LP_budget": true,
+    "interaction_legal_factor_degrees": true,
+    "interaction_own_same_fit_refit": true,
+    "interaction_inner_labels_only_checkpoint": true,
+    "interaction_prep_current_fit_only": true,
+    "interaction_forward_monotone_fit_LAD": true,
+    "interaction_same_process_cold": true,
+    "interaction_fresh_process_cold": true,
+    "interaction_parent_candidates_present": true,
+    "additive_only_root_growth": true,
+    "shortlist_bound": true,
+    "hinge_pair_linear_identity": true,
+    "hinge_product_response": true,
+    "nominal_unknown_reserved": true,
+    "bool_seed_rejected": true,
+    "fractional_seed_rejected": true,
+    "fractional_epoch_rejected": true,
+    "over_growth_cap_rejected": true,
+    "bad_prune_clock_rejected": true,
+    "numerical_native_threads_one": true
+  },
+  "synthetic_only": true,
+  "official_data_model_loaded": false,
+  "arms": {
+    "additive": {
+      "settings": {
+        "arm": "additive",
+        "max_growth": 3,
+        "min_support": 6,
+        "shortlist": 2,
+        "epochs": 4,
+        "forward_steps": 3,
+        "prune_steps": 1
+      },
+      "LP_calls": 28,
+      "curves": [
+        {
+          "epoch": 0,
+          "stage": "fit_intercept_origin",
+          "forward_steps": 0,
+          "prune_steps": 0,
+          "fit_time_mae_min": 5.999870349013105,
+          "LP_calls": 1,
+          "solver_certificate": {
+            "call": 1,
+            "columns": 1,
+            "rows": 96,
+            "objective_normalized_LAD": 0.5524390969136782,
+            "objective_physical_LAD_min": 5.999870349013105,
+            "max_primal_violation": 1.3877787807814457e-17,
+            "dual_gap_abs": 1.1102230246251565e-16,
+            "objective_abs_agreement": 1.1102230246251565e-16,
+            "iterations": 96,
+            "fit_min_prediction_min": 122.48440374121779
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 1,
+            "max_degree": 0,
+            "interaction_terms": 0,
+            "active_coefficients": 1,
+            "term_support_rows": [
+              96
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 122.48440374121779,
+            "raw_prediction_max": 122.48440374121779,
+            "used_fields": [],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "selection_time_mae_min": 5.2831425031757915
+        },
+        {
+          "epoch": 1,
+          "stage": "forward_pair",
+          "forward_steps": 1,
+          "prune_steps": 0,
+          "fit_time_mae_min": 5.705676640723652,
+          "LP_calls": 3,
+          "solver_certificate": {
+            "call": 3,
+            "columns": 3,
+            "rows": 96,
+            "objective_normalized_LAD": 0.5253511604965448,
+            "objective_physical_LAD_min": 5.705676640723651,
+            "max_primal_violation": 8.881784197001252e-16,
+            "dual_gap_abs": 0.0,
+            "objective_abs_agreement": 1.1102230246251565e-16,
+            "iterations": 100,
+            "fit_min_prediction_min": 119.94793646029765
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 3,
+            "max_degree": 1,
+            "interaction_terms": 0,
+            "active_coefficients": 3,
+            "term_support_rows": [
+              96,
+              48,
+              48
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 119.94793646029765,
+            "raw_prediction_max": 127.4454180860201,
+            "used_fields": [
+              "f1"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "parent": 0,
+            "feature": 1,
+            "field": "f1",
+            "knot_normalized": 0.0,
+            "parent_support_rows": 96,
+            "left_rows": 48,
+            "right_rows": 48,
+            "terms": [
+              [
+                [
+                  1,
+                  0.0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0.0,
+                  -1,
+                  1
+                ]
+              ]
+            ],
+            "screen_MSE_gain": 0.23778834379547278,
+            "serial": 11,
+            "screened_candidates": 150,
+            "exact_LAD_shortlist": 2,
+            "accepted_physical_LAD_min": 5.705676640723651
+          },
+          "selection_time_mae_min": 4.566481604964761
+        },
+        {
+          "epoch": 2,
+          "stage": "forward_pair",
+          "forward_steps": 2,
+          "prune_steps": 0,
+          "fit_time_mae_min": 5.496773944174225,
+          "LP_calls": 5,
+          "solver_certificate": {
+            "call": 4,
+            "columns": 5,
+            "rows": 96,
+            "objective_normalized_LAD": 0.5061164086916861,
+            "objective_physical_LAD_min": 5.496773944174224,
+            "max_primal_violation": 8.881784197001252e-16,
+            "dual_gap_abs": 0.0,
+            "objective_abs_agreement": 0.0,
+            "iterations": 108,
+            "fit_min_prediction_min": 117.0709897057447
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 5,
+            "max_degree": 1,
+            "interaction_terms": 0,
+            "active_coefficients": 5,
+            "term_support_rows": [
+              96,
+              48,
+              48,
+              60,
+              36
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 117.0709897057447,
+            "raw_prediction_max": 130.30722965649167,
+            "used_fields": [
+              "f0",
+              "f1"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "parent": 0,
+            "feature": 0,
+            "field": "f0",
+            "knot_normalized": -0.3775150519986242,
+            "parent_support_rows": 96,
+            "left_rows": 36,
+            "right_rows": 60,
+            "terms": [
+              [
+                [
+                  0,
+                  -0.3775150519986242,
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  -0.3775150519986242,
+                  -1,
+                  0
+                ]
+              ]
+            ],
+            "screen_MSE_gain": 0.20251040749024732,
+            "serial": 3,
+            "screened_candidates": 149,
+            "exact_LAD_shortlist": 2,
+            "accepted_physical_LAD_min": 5.496773944174224
+          },
+          "selection_time_mae_min": 4.281567375391812
+        },
+        {
+          "epoch": 3,
+          "stage": "forward_pair",
+          "forward_steps": 3,
+          "prune_steps": 0,
+          "fit_time_mae_min": 3.9662355639105265,
+          "LP_calls": 7,
+          "solver_certificate": {
+            "call": 7,
+            "columns": 7,
+            "rows": 96,
+            "objective_normalized_LAD": 0.3651918234256596,
+            "objective_physical_LAD_min": 3.9662355639105265,
+            "max_primal_violation": 1.4016565685892601e-15,
+            "dual_gap_abs": 0.0,
+            "objective_abs_agreement": 5.551115123125783e-17,
+            "iterations": 122,
+            "fit_min_prediction_min": 118.38193930506996
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 7,
+            "max_degree": 1,
+            "interaction_terms": 0,
+            "active_coefficients": 7,
+            "term_support_rows": [
+              96,
+              48,
+              48,
+              60,
+              36,
+              36,
+              60
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 118.38193930506996,
+            "raw_prediction_max": 131.52885692338333,
+            "used_fields": [
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "parent": 0,
+            "feature": 2,
+            "field": "f2",
+            "knot_normalized": 0.950722883194333,
+            "parent_support_rows": 96,
+            "left_rows": 60,
+            "right_rows": 36,
+            "terms": [
+              [
+                [
+                  2,
+                  0.950722883194333,
+                  1,
+                  2
+                ]
+              ],
+              [
+                [
+                  2,
+                  0.950722883194333,
+                  -1,
+                  2
+                ]
+              ]
+            ],
+            "screen_MSE_gain": 0.15162110494962425,
+            "serial": 17,
+            "screened_candidates": 148,
+            "exact_LAD_shortlist": 2,
+            "accepted_physical_LAD_min": 3.9662355639105265
+          },
+          "selection_time_mae_min": 3.707630846230474
+        },
+        {
+          "epoch": 4,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 1,
+          "fit_time_mae_min": 3.967368432008149,
+          "LP_calls": 13,
+          "solver_certificate": {
+            "call": 9,
+            "columns": 6,
+            "rows": 96,
+            "objective_normalized_LAD": 0.3652961324510831,
+            "objective_physical_LAD_min": 3.967368432008149,
+            "max_primal_violation": 1.7763568394002505e-15,
+            "dual_gap_abs": 5.551115123125783e-17,
+            "objective_abs_agreement": 0.0,
+            "iterations": 117,
+            "fit_min_prediction_min": 118.30230820493323
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 6,
+            "max_degree": 1,
+            "interaction_terms": 0,
+            "active_coefficients": 6,
+            "term_support_rows": [
+              96,
+              48,
+              60,
+              36,
+              36,
+              60
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 118.30230820493323,
+            "raw_prediction_max": 131.66667192889528,
+            "used_fields": [
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                1,
+                0.0,
+                -1,
+                1
+              ]
+            ],
+            "remaining_terms": 6,
+            "exact_LAD_deletions_evaluated": 6
+          },
+          "selection_time_mae_min": 3.6817895664403486
+        },
+        {
+          "epoch": 5,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 2,
+          "fit_time_mae_min": 3.9703031298566134,
+          "LP_calls": 18,
+          "solver_certificate": {
+            "call": 16,
+            "columns": 5,
+            "rows": 96,
+            "objective_normalized_LAD": 0.36556634526149623,
+            "objective_physical_LAD_min": 3.970303129856614,
+            "max_primal_violation": 4.440892098500626e-16,
+            "dual_gap_abs": 1.1102230246251565e-16,
+            "objective_abs_agreement": 1.1102230246251565e-16,
+            "iterations": 112,
+            "fit_min_prediction_min": 118.32311555742969
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 5,
+            "max_degree": 1,
+            "interaction_terms": 0,
+            "active_coefficients": 5,
+            "term_support_rows": [
+              96,
+              48,
+              60,
+              36,
+              60
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 118.32311555742969,
+            "raw_prediction_max": 131.21681567073327,
+            "used_fields": [
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                0,
+                -0.3775150519986242,
+                -1,
+                0
+              ]
+            ],
+            "remaining_terms": 5,
+            "exact_LAD_deletions_evaluated": 5
+          },
+          "selection_time_mae_min": 3.7315896672417708
+        },
+        {
+          "epoch": 6,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 3,
+          "fit_time_mae_min": 4.036795022159929,
+          "LP_calls": 22,
+          "solver_certificate": {
+            "call": 20,
+            "columns": 4,
+            "rows": 96,
+            "objective_normalized_LAD": 0.37168859771019547,
+            "objective_physical_LAD_min": 4.036795022159929,
+            "max_primal_violation": 4.440892098500626e-16,
+            "dual_gap_abs": 1.1102230246251565e-16,
+            "objective_abs_agreement": 1.6653345369377348e-16,
+            "iterations": 104,
+            "fit_min_prediction_min": 118.73756784055186
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 4,
+            "max_degree": 1,
+            "interaction_terms": 0,
+            "active_coefficients": 4,
+            "term_support_rows": [
+              96,
+              48,
+              36,
+              60
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 118.73756784055186,
+            "raw_prediction_max": 129.0983231443375,
+            "used_fields": [
+              "f1",
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                0,
+                -0.3775150519986242,
+                1,
+                0
+              ]
+            ],
+            "remaining_terms": 4,
+            "exact_LAD_deletions_evaluated": 4
+          },
+          "selection_time_mae_min": 3.966354109233268
+        },
+        {
+          "epoch": 7,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 4,
+          "fit_time_mae_min": 4.055995839662693,
+          "LP_calls": 25,
+          "solver_certificate": {
+            "call": 23,
+            "columns": 3,
+            "rows": 96,
+            "objective_normalized_LAD": 0.3734565162924658,
+            "objective_physical_LAD_min": 4.055995839662693,
+            "max_primal_violation": 8.881784197001252e-16,
+            "dual_gap_abs": 1.1102230246251565e-16,
+            "objective_abs_agreement": 1.1102230246251565e-16,
+            "iterations": 106,
+            "fit_min_prediction_min": 119.03444969871776
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 3,
+            "max_degree": 1,
+            "interaction_terms": 0,
+            "active_coefficients": 3,
+            "term_support_rows": [
+              96,
+              36,
+              60
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 119.03444969871776,
+            "raw_prediction_max": 128.7245559795744,
+            "used_fields": [
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                1,
+                0.0,
+                1,
+                1
+              ]
+            ],
+            "remaining_terms": 3,
+            "exact_LAD_deletions_evaluated": 3
+          },
+          "selection_time_mae_min": 3.9879330254629246
+        },
+        {
+          "epoch": 8,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 5,
+          "fit_time_mae_min": 4.310901665231806,
+          "LP_calls": 27,
+          "solver_certificate": {
+            "call": 27,
+            "columns": 2,
+            "rows": 96,
+            "objective_normalized_LAD": 0.3969270141339065,
+            "objective_physical_LAD_min": 4.310901665231805,
+            "max_primal_violation": 5.551115123125783e-17,
+            "dual_gap_abs": 2.220446049250313e-16,
+            "objective_abs_agreement": 2.220446049250313e-16,
+            "iterations": 93,
+            "fit_min_prediction_min": 120.0
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 2,
+            "max_degree": 1,
+            "interaction_terms": 0,
+            "active_coefficients": 2,
+            "term_support_rows": [
+              96,
+              36
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 120.0,
+            "raw_prediction_max": 130.80688785128706,
+            "used_fields": [
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                2,
+                0.950722883194333,
+                -1,
+                2
+              ]
+            ],
+            "remaining_terms": 2,
+            "exact_LAD_deletions_evaluated": 2
+          },
+          "selection_time_mae_min": 4.011699492767434
+        },
+        {
+          "epoch": 9,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 6,
+          "fit_time_mae_min": 5.999870349013105,
+          "LP_calls": 28,
+          "solver_certificate": {
+            "call": 28,
+            "columns": 1,
+            "rows": 96,
+            "objective_normalized_LAD": 0.5524390969136782,
+            "objective_physical_LAD_min": 5.999870349013105,
+            "max_primal_violation": 1.3877787807814457e-17,
+            "dual_gap_abs": 1.1102230246251565e-16,
+            "objective_abs_agreement": 1.1102230246251565e-16,
+            "iterations": 96,
+            "fit_min_prediction_min": 122.48440374121779
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 1,
+            "max_degree": 0,
+            "interaction_terms": 0,
+            "active_coefficients": 1,
+            "term_support_rows": [
+              96
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 122.48440374121779,
+            "raw_prediction_max": 122.48440374121779,
+            "used_fields": [],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                2,
+                0.950722883194333,
+                1,
+                2
+              ]
+            ],
+            "remaining_terms": 1,
+            "exact_LAD_deletions_evaluated": 1
+          },
+          "selection_time_mae_min": 5.2831425031757915
+        }
+      ],
+      "diagnostics": {
+        "rows": 36,
+        "basis_terms": 6,
+        "max_degree": 1,
+        "interaction_terms": 0,
+        "active_coefficients": 6,
+        "term_support_rows": [
+          36,
+          24,
+          20,
+          16,
+          11,
+          25
+        ],
+        "zero_query_support_terms": 0,
+        "positivity_clamp_fraction": 0.0,
+        "raw_prediction_min": 119.01120661804086,
+        "raw_prediction_max": 131.038335281829,
+        "used_fields": [
+          "f0",
+          "f1",
+          "f2"
+        ],
+        "parent_Time_used": false,
+        "origin": "current-fit cold supervised recursive hinge dictionary",
+        "mean_normals_fit_only": true
+      }
+    },
+    "interaction": {
+      "settings": {
+        "arm": "interaction",
+        "max_growth": 3,
+        "min_support": 6,
+        "shortlist": 2,
+        "epochs": 3,
+        "forward_steps": 3,
+        "prune_steps": 0
+      },
+      "LP_calls": 28,
+      "curves": [
+        {
+          "epoch": 0,
+          "stage": "fit_intercept_origin",
+          "forward_steps": 0,
+          "prune_steps": 0,
+          "fit_time_mae_min": 5.999870349013105,
+          "LP_calls": 1,
+          "solver_certificate": {
+            "call": 1,
+            "columns": 1,
+            "rows": 96,
+            "objective_normalized_LAD": 0.5524390969136782,
+            "objective_physical_LAD_min": 5.999870349013105,
+            "max_primal_violation": 1.3877787807814457e-17,
+            "dual_gap_abs": 1.1102230246251565e-16,
+            "objective_abs_agreement": 1.1102230246251565e-16,
+            "iterations": 96,
+            "fit_min_prediction_min": 122.48440374121779
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 1,
+            "max_degree": 0,
+            "interaction_terms": 0,
+            "active_coefficients": 1,
+            "term_support_rows": [
+              96
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 122.48440374121779,
+            "raw_prediction_max": 122.48440374121779,
+            "used_fields": [],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "selection_time_mae_min": 5.2831425031757915
+        },
+        {
+          "epoch": 1,
+          "stage": "forward_pair",
+          "forward_steps": 1,
+          "prune_steps": 0,
+          "fit_time_mae_min": 5.705676640723652,
+          "LP_calls": 3,
+          "solver_certificate": {
+            "call": 3,
+            "columns": 3,
+            "rows": 96,
+            "objective_normalized_LAD": 0.5253511604965448,
+            "objective_physical_LAD_min": 5.705676640723651,
+            "max_primal_violation": 8.881784197001252e-16,
+            "dual_gap_abs": 0.0,
+            "objective_abs_agreement": 1.1102230246251565e-16,
+            "iterations": 100,
+            "fit_min_prediction_min": 119.94793646029765
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 3,
+            "max_degree": 1,
+            "interaction_terms": 0,
+            "active_coefficients": 3,
+            "term_support_rows": [
+              96,
+              48,
+              48
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 119.94793646029765,
+            "raw_prediction_max": 127.4454180860201,
+            "used_fields": [
+              "f1"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "parent": 0,
+            "feature": 1,
+            "field": "f1",
+            "knot_normalized": 0.0,
+            "parent_support_rows": 96,
+            "left_rows": 48,
+            "right_rows": 48,
+            "terms": [
+              [
+                [
+                  1,
+                  0.0,
+                  1,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0.0,
+                  -1,
+                  1
+                ]
+              ]
+            ],
+            "screen_MSE_gain": 0.23778834379547278,
+            "serial": 11,
+            "screened_candidates": 150,
+            "exact_LAD_shortlist": 2,
+            "accepted_physical_LAD_min": 5.705676640723651
+          },
+          "selection_time_mae_min": 4.566481604964761
+        },
+        {
+          "epoch": 2,
+          "stage": "forward_pair",
+          "forward_steps": 2,
+          "prune_steps": 0,
+          "fit_time_mae_min": 2.6619707563047452,
+          "LP_calls": 5,
+          "solver_certificate": {
+            "call": 4,
+            "columns": 5,
+            "rows": 96,
+            "objective_normalized_LAD": 0.2451014163773563,
+            "objective_physical_LAD_min": 2.661970756304745,
+            "max_primal_violation": 9.992007221626409e-16,
+            "dual_gap_abs": 1.3877787807814457e-16,
+            "objective_abs_agreement": 1.3877787807814457e-16,
+            "iterations": 112,
+            "fit_min_prediction_min": 119.39869892528391
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 5,
+            "max_degree": 2,
+            "interaction_terms": 2,
+            "active_coefficients": 5,
+            "term_support_rows": [
+              96,
+              48,
+              48,
+              24,
+              24
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 119.39869892528391,
+            "raw_prediction_max": 171.0505989557767,
+            "used_fields": [
+              "f0",
+              "f1"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "parent": 1,
+            "feature": 0,
+            "field": "f0",
+            "knot_normalized": -0.06396445878528317,
+            "parent_support_rows": 48,
+            "left_rows": 24,
+            "right_rows": 24,
+            "terms": [
+              [
+                [
+                  1,
+                  0.0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -0.06396445878528317,
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0.0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -0.06396445878528317,
+                  -1,
+                  0
+                ]
+              ]
+            ],
+            "screen_MSE_gain": 0.6673219562905476,
+            "serial": 153,
+            "screened_candidates": 435,
+            "exact_LAD_shortlist": 2,
+            "accepted_physical_LAD_min": 2.661970756304745
+          },
+          "selection_time_mae_min": 2.318578813341591
+        },
+        {
+          "epoch": 3,
+          "stage": "forward_pair",
+          "forward_steps": 3,
+          "prune_steps": 0,
+          "fit_time_mae_min": 0.6699433740506217,
+          "LP_calls": 7,
+          "solver_certificate": {
+            "call": 6,
+            "columns": 7,
+            "rows": 96,
+            "objective_normalized_LAD": 0.06168515168076994,
+            "objective_physical_LAD_min": 0.6699433740506214,
+            "max_primal_violation": 4.440892098500626e-16,
+            "dual_gap_abs": 4.85722573273506e-17,
+            "objective_abs_agreement": 6.938893903907228e-17,
+            "iterations": 114,
+            "fit_min_prediction_min": 119.92157105290117
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 7,
+            "max_degree": 2,
+            "interaction_terms": 2,
+            "active_coefficients": 7,
+            "term_support_rows": [
+              96,
+              48,
+              48,
+              24,
+              24,
+              48,
+              48
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 119.92157105290117,
+            "raw_prediction_max": 170.77373123050512,
+            "used_fields": [
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "parent": 0,
+            "feature": 2,
+            "field": "f2",
+            "knot_normalized": 0.0,
+            "parent_support_rows": 96,
+            "left_rows": 48,
+            "right_rows": 48,
+            "terms": [
+              [
+                [
+                  2,
+                  0.0,
+                  1,
+                  2
+                ]
+              ],
+              [
+                [
+                  2,
+                  0.0,
+                  -1,
+                  2
+                ]
+              ]
+            ],
+            "screen_MSE_gain": 0.08449455148723502,
+            "serial": 17,
+            "screened_candidates": 434,
+            "exact_LAD_shortlist": 2,
+            "accepted_physical_LAD_min": 0.6699433740506214
+          },
+          "selection_time_mae_min": 1.1501017450145785
+        },
+        {
+          "epoch": 4,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 1,
+          "fit_time_mae_min": 0.6707126684626146,
+          "LP_calls": 13,
+          "solver_certificate": {
+            "call": 9,
+            "columns": 6,
+            "rows": 96,
+            "objective_normalized_LAD": 0.06175598459639988,
+            "objective_physical_LAD_min": 0.6707126684626138,
+            "max_primal_violation": 4.440892098500626e-16,
+            "dual_gap_abs": 4.85722573273506e-17,
+            "objective_abs_agreement": 0.0,
+            "iterations": 104,
+            "fit_min_prediction_min": 119.91437481245198
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 6,
+            "max_degree": 2,
+            "interaction_terms": 2,
+            "active_coefficients": 6,
+            "term_support_rows": [
+              96,
+              48,
+              24,
+              24,
+              48,
+              48
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 119.91437481245198,
+            "raw_prediction_max": 170.7496122001966,
+            "used_fields": [
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                1,
+                0.0,
+                -1,
+                1
+              ]
+            ],
+            "remaining_terms": 6,
+            "exact_LAD_deletions_evaluated": 6
+          },
+          "selection_time_mae_min": 1.1507411373301462
+        },
+        {
+          "epoch": 5,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 2,
+          "fit_time_mae_min": 0.6719784130668245,
+          "LP_calls": 18,
+          "solver_certificate": {
+            "call": 14,
+            "columns": 5,
+            "rows": 96,
+            "objective_normalized_LAD": 0.061872528249078705,
+            "objective_physical_LAD_min": 0.6719784130668253,
+            "max_primal_violation": 6.661338147750939e-16,
+            "dual_gap_abs": 0.0,
+            "objective_abs_agreement": 9.020562075079397e-17,
+            "iterations": 96,
+            "fit_min_prediction_min": 120.0
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 5,
+            "max_degree": 2,
+            "interaction_terms": 2,
+            "active_coefficients": 3,
+            "term_support_rows": [
+              96,
+              24,
+              24,
+              48,
+              48
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 120.0,
+            "raw_prediction_max": 170.80193065045523,
+            "used_fields": [
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                1,
+                0.0,
+                1,
+                1
+              ]
+            ],
+            "remaining_terms": 5,
+            "exact_LAD_deletions_evaluated": 5
+          },
+          "selection_time_mae_min": 1.1637134706226844
+        },
+        {
+          "epoch": 6,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 3,
+          "fit_time_mae_min": 0.6719784130668242,
+          "LP_calls": 22,
+          "solver_certificate": {
+            "call": 20,
+            "columns": 4,
+            "rows": 96,
+            "objective_normalized_LAD": 0.061872528249078726,
+            "objective_physical_LAD_min": 0.6719784130668244,
+            "max_primal_violation": 4.440892098500626e-16,
+            "dual_gap_abs": 6.938893903907228e-18,
+            "objective_abs_agreement": 6.938893903907228e-18,
+            "iterations": 90,
+            "fit_min_prediction_min": 120.0
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 4,
+            "max_degree": 2,
+            "interaction_terms": 1,
+            "active_coefficients": 3,
+            "term_support_rows": [
+              96,
+              24,
+              48,
+              48
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 120.0,
+            "raw_prediction_max": 170.80193065045523,
+            "used_fields": [
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                1,
+                0.0,
+                1,
+                1
+              ],
+              [
+                0,
+                -0.06396445878528317,
+                -1,
+                0
+              ]
+            ],
+            "remaining_terms": 4,
+            "exact_LAD_deletions_evaluated": 4
+          },
+          "selection_time_mae_min": 1.1637134706226862
+        },
+        {
+          "epoch": 7,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 4,
+          "fit_time_mae_min": 0.6719784130668242,
+          "LP_calls": 25,
+          "solver_certificate": {
+            "call": 25,
+            "columns": 3,
+            "rows": 96,
+            "objective_normalized_LAD": 0.06187252824907876,
+            "objective_physical_LAD_min": 0.671978413066826,
+            "max_primal_violation": 3.0531133177191805e-16,
+            "dual_gap_abs": 5.551115123125783e-17,
+            "objective_abs_agreement": 1.1102230246251565e-16,
+            "iterations": 89,
+            "fit_min_prediction_min": 120.0
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 3,
+            "max_degree": 2,
+            "interaction_terms": 1,
+            "active_coefficients": 3,
+            "term_support_rows": [
+              96,
+              24,
+              48
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 120.0,
+            "raw_prediction_max": 170.80193065045523,
+            "used_fields": [
+              "f0",
+              "f1",
+              "f2"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                2,
+                0.0,
+                -1,
+                2
+              ]
+            ],
+            "remaining_terms": 3,
+            "exact_LAD_deletions_evaluated": 3
+          },
+          "selection_time_mae_min": 1.1637134706226864
+        },
+        {
+          "epoch": 8,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 5,
+          "fit_time_mae_min": 2.774901160946977,
+          "LP_calls": 27,
+          "solver_certificate": {
+            "call": 27,
+            "columns": 2,
+            "rows": 96,
+            "objective_normalized_LAD": 0.255499502856827,
+            "objective_physical_LAD_min": 2.774901160946977,
+            "max_primal_violation": 4.440892098500626e-16,
+            "dual_gap_abs": 0.0,
+            "objective_abs_agreement": 0.0,
+            "iterations": 97,
+            "fit_min_prediction_min": 120.0
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 2,
+            "max_degree": 2,
+            "interaction_terms": 1,
+            "active_coefficients": 2,
+            "term_support_rows": [
+              96,
+              24
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 120.0,
+            "raw_prediction_max": 171.5582718970773,
+            "used_fields": [
+              "f0",
+              "f1"
+            ],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                2,
+                0.0,
+                1,
+                2
+              ]
+            ],
+            "remaining_terms": 2,
+            "exact_LAD_deletions_evaluated": 2
+          },
+          "selection_time_mae_min": 2.430056870630577
+        },
+        {
+          "epoch": 9,
+          "stage": "backward_delete",
+          "forward_steps": 3,
+          "prune_steps": 6,
+          "fit_time_mae_min": 5.999870349013105,
+          "LP_calls": 28,
+          "solver_certificate": {
+            "call": 28,
+            "columns": 1,
+            "rows": 96,
+            "objective_normalized_LAD": 0.5524390969136782,
+            "objective_physical_LAD_min": 5.999870349013105,
+            "max_primal_violation": 1.3877787807814457e-17,
+            "dual_gap_abs": 1.1102230246251565e-16,
+            "objective_abs_agreement": 1.1102230246251565e-16,
+            "iterations": 96,
+            "fit_min_prediction_min": 122.48440374121779
+          },
+          "diagnostics": {
+            "rows": 96,
+            "basis_terms": 1,
+            "max_degree": 0,
+            "interaction_terms": 0,
+            "active_coefficients": 1,
+            "term_support_rows": [
+              96
+            ],
+            "zero_query_support_terms": 0,
+            "positivity_clamp_fraction": 0.0,
+            "raw_prediction_min": 122.48440374121779,
+            "raw_prediction_max": 122.48440374121779,
+            "used_fields": [],
+            "parent_Time_used": false,
+            "origin": "current-fit cold supervised recursive hinge dictionary",
+            "mean_normals_fit_only": true
+          },
+          "structure_event": {
+            "removed_factors": [
+              [
+                1,
+                0.0,
+                1,
+                1
+              ],
+              [
+                0,
+                -0.06396445878528317,
+                1,
+                0
+              ]
+            ],
+            "remaining_terms": 1,
+            "exact_LAD_deletions_evaluated": 1
+          },
+          "selection_time_mae_min": 5.2831425031757915
+        }
+      ],
+      "diagnostics": {
+        "rows": 36,
+        "basis_terms": 7,
+        "max_degree": 2,
+        "interaction_terms": 2,
+        "active_coefficients": 7,
+        "term_support_rows": [
+          36,
+          24,
+          12,
+          12,
+          12,
+          18,
+          18
+        ],
+        "zero_query_support_terms": 0,
+        "positivity_clamp_fraction": 0.0,
+        "raw_prediction_min": 119.92265394883965,
+        "raw_prediction_max": 144.04668884641416,
+        "used_fields": [
+          "f0",
+          "f1",
+          "f2"
+        ],
+        "parent_Time_used": false,
+        "origin": "current-fit cold supervised recursive hinge dictionary",
+        "mean_normals_fit_only": true
+      }
+    }
+  }
+}
