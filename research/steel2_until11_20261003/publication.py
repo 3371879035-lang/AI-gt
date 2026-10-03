@@ -134,6 +134,22 @@ def collect():
                          'TEST_REPORT.json','ENGINEERING_REPORT.json','review/SOURCE_REVIEW.json'):
                 p=tangent/name
                 if p.is_file():paths.append(p)
+    actual_gate=ROOT/'reviews/PARENT_TANGENT_ACTUAL_ROOT_REVIEW.json'
+    if actual_gate.is_file():
+        gate=json.loads(actual_gate.read_text('utf-8'))
+        if gate['status']=='ROOT_REVIEWED_CERTIFIED_INFIT_TANGENT_INTERNAL_NEGATIVE_STOP':
+            tangent=ROOT/'line_parent_audit/tangent_audit/implementation'
+            # Explicit completed-source/aggregate list only. WORKER_SMOKE and
+            # cold bindings contain local row/provenance structures; never
+            # publish them, arrays or models. The honest_world child is separate
+            # and remains unreviewed/source-only, outside this gate.
+            for name in ('actual_smoke.py','worker_template.py','model_common.py',
+                         'ACTUAL_SUMMARY.json','ACTUAL_REVIEW.md',
+                         'ACTUAL_BENCHMARK_INITIAL.json','ACTUAL_BENCHMARK.json',
+                         'ACTUAL_ENGINEERING_ERROR_TARGET_LAYOUT.json',
+                         'review/ACTUAL_ENGINEERING_REVIEW.json'):
+                p=tangent/name
+                if p.is_file():paths.append(p)
     if (ROOT/'reviews/OBLIVIOUS_TREE_HISTORY_ROOT_REVIEW.json').is_file():
         p=ROOT/'line_mechanism/oblivious_tree/HISTORICAL_COVERAGE_AUDIT.json'
         if p.is_file():paths.append(p)

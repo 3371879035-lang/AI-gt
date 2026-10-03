@@ -1,0 +1,82 @@
+{
+  "status": "ACTUAL_ENGINEERING_EVIDENCE_SOURCE_REVIEW_PASS_NO_SCIENTIFIC_GAIN",
+  "blockers": [],
+  "review_scope": "Read-only source/JSON and file hashes; no model/data deserialization or numerical imports or reruns",
+  "hashes": {
+    "actual_smoke.py": "de34dcb59b2a7d07be8a1c8f6f062690e4f15eaca78e222d34c8316f57edae26",
+    "parent_tangent.py": "8989c3036f8f1d41222e846a929a5af9be17e5d57594befc507c105c67836173",
+    "lad_map.py": "9cbbb8fe6436e1e5bedb698a411fd191da6859bd23b6f026cdf228a4ad902cc7",
+    "stage_binding.py": "0dfdff3f289ba73cc379af984904ac6178f54b1f98eba217149bc7e1a9f09e75",
+    "worker_template.py": "b59f109a5a4bbf8d947f1f24ed8f9ced4b77912bb5bf897802e7783ef14faa51",
+    "ACTUAL_SUMMARY.json": "09b8f2130598e35de5166c564f6c8f83bf9f03e725c0596a1d4cf5f0c6c95ac3",
+    "ACTUAL_BENCHMARK_INITIAL.json": "653270532c99c2987c46b4d5b80d6955bca7d69f984236095b7b09b2bdc28eb9",
+    "ACTUAL_BENCHMARK.json": "3dce3233ded21c356ecc37f9a51a2b5ca0bf6286c15bd6dd14a7bfb50cc0eda6",
+    "WORKER_SMOKE.json": "4da207b368bbfc94b7388f5b9e8cc9602dd0058121dfeca8ccecb24685bc9ed0",
+    "actual_smoke\\body\\curves.json": "e5f615c2634324ba3fc33c8148f8d0ff0a7e81ade1911080fb29ebfd46b6cc6d",
+    "actual_smoke\\head\\curves.json": "d65f9e2aa8f882d5f2eae0b33c2b8c8333ad3985b225b25b514fdf185c090494"
+  },
+  "summary_all_referenced_hashes_match": true,
+  "original_worker_copy_hash_match": true,
+  "synthetic_tests": 12,
+  "synthetic_vs_actual": "Twelve original contracts are synthetic. Existing actual smoke separately exercises 19 original experts and all32 directions for both arms on 1100 selection-fit rows, compares only on276 internal rows, and refits selected stage0 parent on1376 rows. Stage0 refit intentionally skips derivatives/solver; do not describe it as1376-row tangent optimization.",
+  "target_scope": {
+    "decoded_row_count": 1376,
+    "layout": "Fortran",
+    "outer_materialized_values": "NaN placeholders only",
+    "reader_review": "actual_smoke.py:122-142 seeks only tr offsets; Fortran and C branches decode only authorized1376 target rows. ZIP may decompress skipped bytes; this does not decode skipped values.",
+    "calls_review": "actual_smoke.py:143-148,178 supplies None parent tuple and stage-specific warm indices; unchanged worker.learning_calls slices y[a],y[b],y[tr] only, with outer y absent from refit/predict; worker.run is not invoked.",
+    "scoring_review": "actual_smoke.py:186-195 risks use only fit rows; internal276 targets choose stage0/1; no outer target score path executes."
+  },
+  "internal_selection": {
+    "zero_mae": 4.989935768899485,
+    "body_fitted_mae": 5.0168238501231786,
+    "head_fitted_mae": 5.063133936475623,
+    "body_stage": 0,
+    "head_stage": 0,
+    "interpretation": "Both certified corrections are rejected by genuine internal comparisons. Negative result is not an engineering defect."
+  },
+  "nonzero_cold_review": "Additional body stage1 forced only via selected_settings on1100 fit rows; no selection_y argument, no query labels or outer scoring. Serialized/cold comparison uses fit X and fit predictions; separate engineering evidence, not selected candidate.",
+  "cold_checks": [
+    {
+      "report": "actual_smoke\\body\\selected_refit_COLD_REPORT.json",
+      "report_sha256": "91670aeade107dd67e37db0c4381e4e81e6569ee7476f0bd5e6b1a0dc823027c",
+      "model_sha256": "3fdcabda2ee433138170d2cfb4d75eb559ca5530185e327ef536eacb0fdab0d1",
+      "model_hash_rechecked": true,
+      "same_process_bitwise": true,
+      "fresh_process_bitwise": true,
+      "numerical_pass": true,
+      "binding_identity": "47b93ff0c740f0b45bf466d0153ae50e633cc91894aa11be3637f00c38e396a6",
+      "members": 19
+    },
+    {
+      "report": "actual_smoke\\head\\selected_refit_COLD_REPORT.json",
+      "report_sha256": "dd3207a2b98560e53e82749fb7c3af4a383b8ea50877c1da06ace187b4fb0f92",
+      "model_sha256": "03220205d298c76d493961a423aebcd6537b15f8162999e785870065377bf347",
+      "model_hash_rechecked": true,
+      "same_process_bitwise": true,
+      "fresh_process_bitwise": true,
+      "numerical_pass": true,
+      "binding_identity": "47b93ff0c740f0b45bf466d0153ae50e633cc91894aa11be3637f00c38e396a6",
+      "members": 19
+    },
+    {
+      "report": "actual_smoke\\nonzero_fit_only\\converged_body_fit_only_COLD_REPORT.json",
+      "report_sha256": "e9d2616858c5d6657658ad2cfa81c9d27acf8c815587c873e5083be80f1de412",
+      "model_sha256": "f64f506e8e491cdaef3ca5ec462f75c804b7448c38d7f84551603d1fcc819a97",
+      "model_hash_rechecked": true,
+      "same_process_bitwise": true,
+      "fresh_process_bitwise": true,
+      "numerical_pass": true,
+      "binding_identity": "7ea2fcaa5500fe7f68995f950495d1e485a83e821316139f43aaa550244b8269",
+      "members": 19
+    }
+  ],
+  "provenance_notes": [
+    "Initial benchmark binds earlier actual_smoke source8c448...; final reader repair/resume bindsde34... and explicitly preserves initial report hash. Main/solver/loader hashes match unchanged reviewed source.",
+    "Selection anchor differs from stored parent by2.84e-14, refit anchor by5.68e-14. Numerical equality is verified in recorded outputs, not bitwise parent equality.",
+    "Cold subprocess invokes actual baseline without FakeBaseline; three report model hashes are freshly verified. Absolute canonical baseline dependency remains disclosed.",
+    "Current recipe should STOP after internal rejection; no formal repeated run, submission gain or official result follows from engineering pass. Separate calibration child excluded."
+  ],
+  "reviewer_training_runs": 0,
+  "reviewer_model_data_loads": 0
+}
