@@ -1,0 +1,104 @@
+{
+  "generation": 5,
+  "status": "failed_gate",
+  "successful_run": 37095677400,
+  "commit": "0881f86958cf648ec917cd34c5ebf8e21fdb0999",
+  "summary_artifact": 11263264723,
+  "summary_sha256": "6eeb0fc5c4dd09a3b9c20fcda16cb94c8acc7e5421ff5bbc81d4405e89e73621",
+  "recomputed_from_saved_arrays": true,
+  "pooled": {
+    "matched_pc0_parent_score": 96.29651251812756,
+    "candidate_score": 96.2945479898452,
+    "delta": -0.0019645282823574917
+  },
+  "folds": {
+    "dev0": {
+      "matched_pc0_parent_score": 96.24292291630351,
+      "candidate_score": 96.24164866657709,
+      "delta": -0.001274249726421317,
+      "workers": [
+        {
+          "seed": 26100103,
+          "delta": -0.004322221798517489,
+          "selected_epochs": 19,
+          "active_transfer": true,
+          "pc0_selected_epochs": 15,
+          "correction_mae": 0.23375664962270326,
+          "correction_max_abs": 1.6034665319702128,
+          "checkpoint_sha256": "d2c20d123de97b899d5b6120b3092ca1c5d6e3b7212f4f9b97aa31a44dc58b09",
+          "roundtrip_exact": true
+        },
+        {
+          "seed": 26100104,
+          "delta": 0,
+          "selected_epochs": 0,
+          "active_transfer": false,
+          "pc0_selected_epochs": 20,
+          "correction_mae": 0,
+          "correction_max_abs": 0,
+          "checkpoint_sha256": "48cfde29bda3c56d4883e86d5d4985eebca7075738d3298857694f92017ccca2",
+          "roundtrip_exact": true
+        }
+      ]
+    },
+    "dev1": {
+      "matched_pc0_parent_score": 96.35097767523672,
+      "candidate_score": 96.34831049721708,
+      "delta": -0.00266717801963523,
+      "workers": [
+        {
+          "seed": 26100103,
+          "delta": -0.0011656590654922638,
+          "selected_epochs": 13,
+          "active_transfer": true,
+          "pc0_selected_epochs": 60,
+          "correction_mae": 0.1001658247644895,
+          "correction_max_abs": 0.30762006324388835,
+          "checkpoint_sha256": "b48a40b8c19d83221e01fc0a9d415e7cca8571c1d0bfe2486c08193b261da05b",
+          "roundtrip_exact": true
+        },
+        {
+          "seed": 26100104,
+          "delta": -0.004263687216138123,
+          "selected_epochs": 18,
+          "active_transfer": true,
+          "pc0_selected_epochs": 25,
+          "correction_mae": 0.14138456454431736,
+          "correction_max_abs": 0.6153063293045591,
+          "checkpoint_sha256": "c685c3acb20da71bc2b1f8d9cc558bbacb068b434b18945418a831340f409961",
+          "roundtrip_exact": true
+        }
+      ]
+    }
+  },
+  "gate": {
+    "required": "pooled delta > 0; both fold deltas > 0; every seed-fold delta >= 0; at least one active transfer worker per fold",
+    "passed": false
+  },
+  "decision": {
+    "stop": "matched_r09_to_w07b",
+    "reason": "The paired B-component correction does not transfer to matched pc0: both folds regress; two active dev1 workers regress and dev0 has one large regression plus one exact fallback. No seed/epoch/width retuning.",
+    "next": "g06_seed_consensus_reliability_gate"
+  },
+  "g06_feedback_evidence": {
+    "note": "Development-only feedback on the already-evaluated pc0 arrays; not independent validation and not a score prediction. Two-seed disagreement separates reliable from harmful pc0 corrections in both reused folds.",
+    "dev0": {
+      "median_seed_log_disagreement": 0.0000164470548042243,
+      "low_half_error_gain_sum_parent_minus_pc0": 0.6948758493156788,
+      "high_half_error_gain_sum_parent_minus_pc0": -0.2363907653295172,
+      "diagnostic_revert_high_delta_vs_pc0": 0.00013273574947447742
+    },
+    "dev1": {
+      "median_seed_log_disagreement": 0.000019939316644146823,
+      "low_half_error_gain_sum_parent_minus_pc0": 0.9141440738209781,
+      "high_half_error_gain_sum_parent_minus_pc0": -0.421524540882686,
+      "diagnostic_revert_high_delta_vs_pc0": 0.00024093215768061782
+    }
+  },
+  "scope": {
+    "official_receipt": 96.513,
+    "official_score_used_for_fit": false,
+    "test_data_read": false,
+    "submission_created": false
+  }
+}
