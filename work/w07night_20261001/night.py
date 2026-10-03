@@ -136,6 +136,11 @@ def model_task(folder,parents,fold,arm,out):
     groups=[[names.index(n) for n in g] for g in GROUPS];session=read(HERE/'SESSION.json');cfg=session['arms'][arm]
     dest=Path(out)/fold/arm;dest.mkdir(parents=True,exist_ok=True);records=[];preds=[]
     parent=pack['w07_valid'];bm=metric(y[va],parent)
+    if arm=='r09':
+        from g05 import run_r09
+        rec=run_r09(pack,x,y,groups,session,dest,fold,start,metric,compose,sha,fit,evaluate)
+        write(dest/'REPORT.json',rec)
+        return
     if arm=='common':
         from model import fit_common_error,evaluate_common,select_common_alpha,save_common,load_common
         inner_state=fit_common_error(x[it],y[it,1],pack['w07_inner_train'][:,1],pack['w07_components_inner_train'],groups)
@@ -186,7 +191,13 @@ def smoke(folder,fold,out):
     comp=p[:,None]*(1+np.column_stack([d1,d2,d3]));cv=np.tile(float(np.median(y[tr,1])),(8,3))
     session=read(HERE/'SESSION.json');dest=Path(out);dest.mkdir(parents=True,exist_ok=True)
     pv=np.full(8,float(np.median(y[tr,1])))
-    if 'common' in session['arms']:
+    if 'r09' in session['arms']:
+        from model import fit_transfer,evaluate_transfer,save_transfer,load_transfer
+        tm,ts=fit_transfer(x[tr],y[tr,1],comp[:,0],26100101,epochs=2)
+        f=dest/'smoke_r09.pt';save_transfer(f,tm,ts)
+        q,_=evaluate_transfer(tm,ts,x[va],cv[:,0],pv);tm2,ts2=load_transfer(f);q2,_=evaluate_transfer(tm2,ts2,x[va],cv[:,0],pv)
+        assert np.array_equal(q,q2);epochs=2
+    elif 'common' in session['arms']:
         from model import fit_common_error,evaluate_common,save_common,load_common
         state=fit_common_error(x[tr],y[tr,1],p,comp,groups);f=dest/'smoke_common.json';save_common(f,state)
         q,_=evaluate_common(state,x[va],pv,cv,alpha=1.0);state2=load_common(f);q2,_=evaluate_common(state2,x[va],pv,cv,alpha=1.0);assert np.array_equal(q,q2)
