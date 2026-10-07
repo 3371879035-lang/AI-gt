@@ -1,0 +1,8 @@
+﻿$ErrorActionPreference = 'Stop'
+$taskRoot = $PSScriptRoot
+$taskPython = 'D:\AI+钢铁5\评审复现_精简包从零_20261007_163655_fa3c5b\venv\Scripts\python.exe'
+$taskCode = Join-Path $taskRoot '冻结复赛基线\AIC-2026-53177580-求放过-复赛-张一涵\AIC-2026-53177580-算法代码\reproduce_end_to_end.py'
+$taskData = Join-Path $taskRoot '官方数据'
+$taskOutput = Join-Path $taskRoot ('experiments\baseline_' + (Get-Date -Format 'yyyyMMdd_HHmmss'))
+& $taskPython -X utf8 -B $taskCode --data-dir $taskData --mode weights --work $taskOutput
+if ($LASTEXITCODE -ne 0) { throw 'Baseline inference failed' }

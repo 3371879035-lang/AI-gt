@@ -1,0 +1,31 @@
+{
+  "复赛_train.zip": {
+    "sha256": "ff2638023a5aeaba75c98caf6f462c9793f79b2824fece478bc502a295ce585e",
+    "names": [
+      "复赛_train/",
+      "复赛_train/train_features.csv",
+      "复赛_train/train_samples.csv"
+    ],
+    "readme": {}
+  },
+  "复赛_test.zip": {
+    "sha256": "fbd32a5f3c0568292821fd2974e10978bf262c73660abaebb6ea86e0f9a32eab",
+    "names": [
+      "复赛_test/",
+      "复赛_test/data_dictionary(1).xlsx",
+      "复赛_test/data_dictionary.xlsx",
+      "复赛_test/README(1).txt",
+      "复赛_test/readme.txt",
+      "复赛_test/result_template(1).csv",
+      "复赛_test/result_template.csv",
+      "复赛_test/test_features(1).csv",
+      "复赛_test/test_features.csv",
+      "复赛_test/test_samples(1).csv",
+      "复赛_test/test_samples.csv"
+    ],
+    "readme": {
+      "复赛_test/README(1).txt": "高炉铁次预测：复赛合成数据 V2\n数据版本：synthetic_round2_v2\n\n本阶段采用合成数据，不代表新的真实生产批次。训练集与测试集使用一致的输入和预测目标定义。请完整替换旧合成版的数据与结果，不混用 R2S_TEST_*、BF4_* 和本版 R2S2_TEST_* 编号。\n\n文件说明\ntrain/train_samples.csv：2,754 条训练样本，包含 sample_id、spout_no、tap_iron、tap_time_len。\ntrain/train_features.csv：2,754 条特征记录，包含 sample_id 和 21 个数值特征。\ntest/test_samples.csv：322 条测试样本，包含 sample_id、spout_no。\ntest/test_features.csv：322 条测试特征，列名与训练特征一致。\ntest/result_template.csv：已填写 322 个 sample_id 的提交模板；两个预测列为空，必须填入模型预测后才能提交。\nROUND2_MIGRATION_GUIDE.txt：初赛到复赛的迁移与操作说明。\ndata_dictionary.xlsx / dictionary.json：字段说明及机器可读结构。\nbaseline.py / requirements_baseline.txt：可运行的参考流程。\nmanifest.json：完整包文件校验清单；独立训练/测试包分别使用 manifest_train.json、manifest_test.json。\n\n开始训练\n在数据包根目录执行：\npython3 -m pip install -r requirements_baseline.txt\npython3 baseline.py --data-dir . --output result.csv\n\n提交方式\n将 result.csv 单独放入 ZIP 根目录上传赛事平台。CSV 必须包含 sample_id、pred_tap_iron、pred_tap_time_len 三列，322 个编号与本版测试集完全一致。预测值必须为非负有限数值，无缺失、无重复。\n\n合成数据的样本行号与匿名编号不表示时间顺序。不再需要初赛的小时炉况、变料和历史实绩表的时间连接；本版任务是在给定样本级特征上预测出铁量（吨）与出铁时长（分钟）。\n\n参考代码用于展示完整工作流程，选手可选择其他模型及特征工程方法。样本和标签已更新，应重新训练；旧结果文件不适用于本版。\n",
+      "复赛_test/readme.txt": "某钢铁企业高炉铁次预测\n复赛数据集指南\n\n一、请先阅读\n\n请不要把初赛代码中的 test_a_samples.csv、test_b_samples.csv、test_c_samples.csv、operation_hourly.csv、burden_change.csv 或 tap_history_train.csv 继续接入复赛建模流程。复赛公开包已经将可用特征整理为样本级特征快照，选手不需要再做时间连接。\n\n二、初赛和复赛的主要变化\n\n初赛数据：\n1. 样本主表包含 sample_id、tap_no、spout_no、reference_time。\n2. 需要根据 reference_time 对 clock 和 cal_time 做时序对齐。\n3. operation_hourly.csv 和 burden_change.csv 是全量时间表，选手需要自行筛选可用记录。\n4. 历史铁次实绩通过 tap_history_train.csv 构造历史特征。\n\n复赛数据：\n1. 样本编号使用新的 R2S_* 编号，不与初赛 BF4_* 编号对应。\n2. 不再提供 reference_time、clock、cal_time 和 tap_no。\n3. 不再提供全量时间序列辅助表。\n4. train_features.csv 和 test_features.csv 已经是一行一个样本的特征快照。\n5. 训练集标签仍在 train/train_samples.csv 中，测试集真实标签不公开。\n6. 复赛数据为合成数据，不能解释为新的真实生产批次。\n\n三、复赛目录和文件\n\ntrain/train_samples.csv\n训练样本主表。字段为：\nsample_id：训练样本编号。\nspout_no：铁口编号，可作为类别特征使用。\ntap_iron：训练标签，预测目标一，单位为吨。\ntap_time_len：训练标签，预测目标二，单位为分钟。\n\ntrain/train_features.csv\n训练特征表。一行对应一个 sample_id，包含 21 个数值特征。它与 train_samples.csv 通过 sample_id 一对一连接。\n\ntest/test_samples.csv\n测试样本索引表。一行对应一个测试 sample_id，并提供 spout_no。共 322 条测试样本。\n\ntest/test_features.csv\n测试特征表。一行对应一个测试 sample_id，字段和 train_features.csv 的特征字段一致。它与 test_samples.csv 通过 sample_id 一对一连接。\n\ntest/result_template.csv\n结果模板。提交文件必须命名为 result.csv，字段顺序必须为：\nsample_id,pred_tap_iron,pred_tap_time_len\n\n四、特征字段\n\n复赛特征字段共 21 个：\nair_volume、cold_air_press、hot_air_press、oxygen、hot_air_temp、coal_rate、humidity、gas_rate、furnace_top_press、upper_press_diff、lower_press_diff、total_press_diff、air_press_ratio、furnace_top_temp_avg、air_speed、furnace_throat_temp、pig、all_quality、consumption、fuel_rate、coke_rate。\n\n字段的中文含义、工程单位和数据类型请以 data_dictionary.xlsx 为准。所有特征已经直接绑定到样本，不需要使用时间字段进行二次筛选。\n\n五、提交前检查\n\n1. 结果文件名必须是 result.csv。\n2. 必须提交 322 行数据，不含表头时为 322 行。\n3. sample_id 必须与 test/test_samples.csv 完全一致，一行不多一行不少。\n4. sample_id 不能重复，不能继续使用 BF4_* 编号。\n5. 结果字段必须为 sample_id、pred_tap_iron、pred_tap_time_len。\n6. 两个预测字段必须是数值，不能包含空值、文字或无穷值。\n7. 预测结果建议按照 test_samples.csv 中的 sample_id 顺序输出。\n\n六、关于数据穿越\n\n复赛不再提供 reference_time、clock、cal_time 和全量辅助表，因此不需要进行初赛中的未来数据过滤。test_features.csv 中的每一行已经是该样本可直接使用的合成特征快照。\n\n请勿把初赛公开包中的时间表、初赛测试样本行或初赛样本编号与本复赛数据进行拼接。复赛评分只认本包中的 R2S_* sample_id。\n\n七、常见错误\n\n错误 1：继续读取旧版 test_b_samples.csv。\n处理：改为读取 test/test_samples.csv 和 test/test_features.csv。\n\n错误 2：把 test_samples.csv 和 test_features.csv 按行号连接。\n处理：始终使用 sample_id 连接，并检查一对一关系。\n\n错误 3：提交旧版 BF4_* sample_id。\n处理：直接使用 test/test_samples.csv 中的 R2S_TEST_* sample_id。\n\n错误 4：把 tap_iron 和 tap_time_len 放进测试输入。\n处理：这两个字段只在训练集提供，测试集只能输出预测值。\n\n错误 5：把 spout_no 当成时间字段。\n处理：spout_no 是铁口类别字段，不承担时间截断功能。\n\n八、最终口径\n\n复赛的最小可用流程是：读取 train/train_samples.csv 和 train/train_features.csv，按 sample_id 合并训练；读取 test/test_samples.csv 和 test/test_features.csv，按 sample_id 合并预测；按照 result_template.csv 的字段生成 result.csv。初赛的时间对齐和全量辅助表处理流程在复赛中不再适用。\n"
+    }
+  }
+}
