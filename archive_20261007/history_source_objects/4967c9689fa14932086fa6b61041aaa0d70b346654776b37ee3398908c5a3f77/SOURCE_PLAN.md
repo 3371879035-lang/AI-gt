@@ -1,0 +1,5 @@
+# Helper source only
+
+run.py preserves the pinned original worker.learning_calls/selective tr-target decoder from the reviewed old helper. New arms, graph fields, budget and gate replace obsolete spline references. No helper has been executed.
+
+Private curves/diagnostics are written immediately after the two returned learning calls before cold checks; postfit cold failures do not discard curves. Selection has1026prefixes; ownrefit has chosen_epoch+1 and its own prep/median/MAD. Full terminal learner is saved separately from selected model and checked in same/fresh processes using label-free cold packs. Graph width/ownfit preprocessing and exact parent epoch0/Iron checks remain. Projected curve norms must satisfy1+1e-10; SVD counts and arm/whole budgets are finite. Root gate and input hashes run preimport and post. Native1, measured admission and5GiB reserve apply to every worker/cold process. START files are exclusive, process identity includes creation time. No outer scoring, deployment freeze, automatic submission or implicit retry.

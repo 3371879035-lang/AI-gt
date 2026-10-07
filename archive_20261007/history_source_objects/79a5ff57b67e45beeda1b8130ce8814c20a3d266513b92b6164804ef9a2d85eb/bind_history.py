@@ -1,0 +1,35 @@
+"""Read completed feedback and bind original bytes; no model/data imports."""
+from pathlib import Path
+import json,hashlib,ast
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p):return json.loads(p.read_text('utf-8'))
+def put(n,v):(HERE/n).write_text(json.dumps(v,indent=2,ensure_ascii=False,allow_nan=False)+'\n','utf-8')
+names=['POWER_ALGEBRA_ROOT_RESULT_REVIEW.json','VICINAL_ROOT_RESULT_REVIEW.json','HEREDITY_ROOT_RESULT_REVIEW.json','SLICE_COVARIANCE_ROOT_RESULT_REVIEW.json','REGIME_RISK_ROOT_RESULT_REVIEW.json','MODEL_DREAM_D1_ENGINEERING_FAMILY_ROOT_REVIEW.json','BERNSTEIN_IRON_ROOT_RESULT_REVIEW.json','SOBOLEV_COMPONENT_ROOT_ENGINEERING_RESULT_REVIEW.json']
+bindings=[]
+for n in names:
+    p=ROOT/'reviews'/n;v=read(p)
+    bindings.append(dict(path=str(p),sha256=sha(p),family=v.get('family'),status=v.get('status'),decision=v.get('decision'),diagnosis=v.get('diagnosis'),metric_scope=v.get('metric_scope'),complete_family=v.get('complete_family'),complete_internal_pair=v.get('complete_internal_pair')))
+primary=[]
+for arm in ('Signed','Monotone'):
+    for fold in ('dev0','dev1'):
+        jid='DREAM_P10_'+arm+'_'+fold;p=ROOT/'results'/(jid+'.json');r=read(p);cp=Path(r['curves_path']);c=read(cp);e=r['selected_settings']['epochs']
+        assert r['status']=='completed' and not r['outer_labels_used_for_selection']
+        assert len(c['refit'])==e+1
+        chosen=next(q for q in c['selection'] if q['epoch']==e)
+        assert chosen['selection_iron_mae_t']==min(q['selection_iron_mae_t'] for q in c['selection'])
+        primary.append(dict(job=jid,result_sha256=sha(p),curve_path=str(cp),curve_sha256=sha(cp),selected_epoch=e,executed_selection_epochs=c['selection'][-1]['epoch'],selected_inner_Iron_t=chosen['selection_iron_mae_t'],refit_final_Iron_t=c['refit'][-1]['fit_iron_mae_t'],delta_vs_W07=r['score_delta_vs_same_local_parent'],source_hash=r['source_hash'],all_curve_rows_read=True))
+old=ROOT.parent/'20261002_until22'
+coverage=[]
+for n in ('tangent_specialization.py','projection_ridge_response.py'):
+    p=old/n;s=p.read_text('utf-8');ast.parse(s);coverage.append(dict(path=str(p),sha256=sha(p),full_source_read=True))
+put('HISTORY_BINDINGS.json',dict(completed_feedback=bindings,P10_full_results_and_curves=primary,relevant_previous_source=coverage,pending_models_are_not_rewards=True,development_reused=True))
+decision=dict(status='SOURCE_AND_SYNTHETIC_READY_ACTUAL_NOT_RUN',question='Does direct served-physical-Time Hessian regularization help a cold estimator relative to the identical pure physical MAE graph?',choice='cold smooth scalar Time function with fit-only numeric Hessian energy supervision',affected_target='Time minutes',unchanged_target='Iron tonnes copied legal current-fold parent',origin='scratch physical function, fit-target median initialization, no teacher or residual origin',motivation='P10 cold Iron did learn but remained about5t behind W07; its signed increments stayed positive, so another Iron shape cone is unsupported. Completed derivative retention evidence distinguishes fit risk gain from inner benefit. Test direct scalar-function regularity rather than hidden attribution specialization or derivative teacher retention.',old_equivalence_exclusion=dict(latent_Jacobian='Earlier penalties sparsify/orthogonalize hidden-unit first input derivatives; this estimates the Hessian norm of the actual served physical scalar.',ridge_coefficient_curvature='Earlier second differences constrain knot coefficients; no full served-function numeric Hessian or softplus chain.',Sobolev_component='Earlier fit teacher-value/Jacobian retention requires canonical13 teacher origin; here no derivative targets or teacher, and curvature prior only.'),parallel_independence=dict(A='teacher raw-input deformation versus tangent',B='anchor reciprocal-field cycle projection',C='unanchored cold output second-derivative supervision'),limitations=['Fit-only regularity prior is unproven furnace physics.','Preprocessing clips at8; derivatives are only inside transformed numeric coordinates, with categorical fields fixed.','One Hutchinson probe per batch is unbiased for transformed-output Frobenius energy, with finite stochastic variance.','Penalty is an intentional training-objective/serving-metric gap; inner selection uses unregularized physical MAE only.','No claim that all arm gradients agree; penalty graph and initial parameters agree, later loss gradients differ.','Source and synthetic readiness are not actual-data evidence or independent generalization.'],stop='No seed/learning-rate/width/epoch or strength rescue under this fixed proposal; source/helper gate required before any official fit.')
+put('MODEL_DECISION.json',decision)
+proposal=dict(family='MODEL_DREAM_OPEN_C_PHYSICAL_TIME_CURVATURE',module='physical_curvature.py',control='risk_only',treatment='curvature',seed=2026100301,config_common=dict(width=32,curvature_weight=.001,max_epochs=180,patience=25,batch_size=128,lr=.001,weight_decay=.001),target_units=dict(Iron='t',Time='min'),input='official22 feature schema, all21 numeric and nominalspout',risk='physical Time MAE / fit mean Time',regularizer='.001 * mean(||H(Time/fitmean) v||²)/21; v independent seeded Rademacher; fit-X rows only',initialization='Identical seeded graph; zero head gives same positive fit-median physicalTime; own-fit preprocessing rebuilt independently on selection and refit.',selection='minimum internal physical Time MAE, earliest improvement >1e-10, patience25; epoch0 eligible; selected fixed epochs for own refit',parent='Iron exact legal samefold W07; parentTime entirely unused',training_matches_serving=False,serving='deterministic full scalar Time function, no penalty/stochastic probes',label_boundary='selective_targets only current train_idx, outer y NaN; no query-target access or external weights/data',budget=dict(actual_dev0_paired=dict(original_worker_calls=2,fits=4,max_epochs=720),prospective_two_fold_paired=dict(jobs=4,fits=8,max_epochs=1440),actual_execution_requires_root_helper_gate=True),resources=dict(preimport_ram_gib=5.9,runtime_ram_gib=5,native_threads=1,total_worker_cap=20,resource_abort_is_not_scientific_failure=True),actual_helper='actual_engineering/run.py',history='HISTORY_BINDINGS.json',source_files={},state='NOT_ACTUALLY_FITTED')
+for n in ('physical_curvature.py','test_synthetic.py','MODEL_DECISION.json','HISTORY_BINDINGS.json','SYNTHETIC_CONTRACT_RESULTS.json'):proposal['source_files'][n]=sha(HERE/n)
+put('PROPOSAL.json',proposal)
+files=['physical_curvature.py','test_synthetic.py','MODEL_DECISION.json','HISTORY_BINDINGS.json','PROPOSAL.json','SYNTHETIC_CONTRACT_RESULTS.json','actual_engineering/run.py']
+for n in ('physical_curvature.py','test_synthetic.py','actual_engineering/run.py'):ast.parse((HERE/n).read_text('utf-8'))
+put('SOURCE_MANIFEST.json',{n:sha(HERE/n) for n in files})
+print(json.dumps(dict(source_sha256=sha(HERE/'physical_curvature.py'),helper_sha256=sha(HERE/'actual_engineering/run.py'),history_bindings=len(bindings),P10_primary=len(primary),state=decision['status'])))

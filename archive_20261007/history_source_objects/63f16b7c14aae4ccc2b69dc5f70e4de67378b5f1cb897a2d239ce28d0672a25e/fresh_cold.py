@@ -1,0 +1,1 @@
+import corruption_origin as m,numpy as np;from pathlib import Path;p=Path(__file__).parent;np.save(p/'fresh.npy',m.Model.load(p/'shuffled_synthetic.pt').predict(np.load(p/'synthetic_q.npy'),np.load(p/'synthetic_parent.npy')))

@@ -1,0 +1,16 @@
+"""Standard-library-only immutable final binding, no learning/imports."""
+import pathlib,json,hashlib,ast
+HERE=pathlib.Path(__file__).resolve().parent
+def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+def write(name,v):(HERE/name).write_text(json.dumps(v,indent=2,ensure_ascii=False,allow_nan=False)+'\n','utf-8')
+def main():
+    numeric=json.loads((HERE/'SYNTHETIC_CONTRACT_RESULTS.json').read_text('utf-8'));execution=json.loads((HERE/'EXECUTION_CONTRACT_RESULTS.json').read_text('utf-8'))
+    if numeric['model_sha256']!=sha(HERE/'bayesian_partition.py') or execution['helper_sha256']!=sha(HERE/'actual_engineering/run.py'):raise ValueError('Test source binding drift')
+    for p in HERE.glob('*.py'):ast.parse(p.read_text('utf-8'))
+    proposal=json.loads((HERE/'PROPOSAL.json').read_text('utf-8'));proposal.update(status='SOURCE_SYNTHETIC_READY_PENDING_ROOT_HELPER_GATE',synthetic_contracts=39,execution_contracts=38,actual_fits_executed=False,synthetic_result_sha256=sha(HERE/'SYNTHETIC_CONTRACT_RESULTS.json'),execution_result_sha256=sha(HERE/'EXECUTION_CONTRACT_RESULTS.json'),declared_extra_limitations=['Ownfit center/std and variance-prior scale are empirical-Bayes metadata fixed within each fit; no posterior calibration guarantee.','CPU admission samples whole-machine utilization, not an atomic reservation against independently starting workers.','Gaussian likelihood is an intentionally different statistical origin, not a claim to optimize physical MAE in training.'])
+    write('PROPOSAL.json',proposal)
+    write('TEST_DEVELOPMENT_NOTES.json',dict(scope='generated only, zero official data/models loaded',initial_attempts=[dict(reason='Overstrict component-order bitwise test failed on reduction roundoff; correct invariant is1e-12 numerical tolerance.',fit_calls_before_failure=0,source_changed=False),dict(reason='Generated frozen arm batch-vs-single-row median differed by reduction order. Explicit sample-order CDF summation repaired source.',generated_original_worker_fit_calls_before_failure=2,actual_fit_calls=0)],final_current_source_run=dict(status='39contractsPASS',generated_original_worker_fit_calls=4,finite_fixed_recipe=True,no_seed_lr_width_or_clock_rescue=True),earlier_partial_not_scientific_feedback=True))
+    files=['bayesian_partition.py','test_synthetic.py','test_execution_contracts.py','build_evidence.py','finalize_manifest.py','actual_engineering/run.py','MODEL_DECISION.json','HISTORY_BINDINGS.json','PROTOCOL.json','PROPOSAL.json','SYNTHETIC_CONTRACT_RESULTS.json','EXECUTION_CONTRACT_RESULTS.json','TEST_DEVELOPMENT_NOTES.json']
+    write('MANIFEST.json',dict(state='SOURCE_ONLY_SYNTHETIC_READY_PENDING_ROOT_GATE',source_files={n:sha(HERE/n) for n in files},self_hash_not_included=True,scientific_source_sha256=sha(HERE/'bayesian_partition.py'),helper_sha256=sha(HERE/'actual_engineering/run.py'),official_data_or_model_loads=0,actual_fit_calls=0,formal_jobs_or_daemon_started=False))
+    print(json.dumps(dict(state='SOURCE_SYNTHETIC_READY',source_sha256=sha(HERE/'bayesian_partition.py'),helper_sha256=sha(HERE/'actual_engineering/run.py'),proposal_sha256=sha(HERE/'PROPOSAL.json'),manifest_sha256=sha(HERE/'MANIFEST.json'),synthetic=numeric['count'],execution=execution['count'])))
+if __name__=='__main__':main()

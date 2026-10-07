@@ -1,0 +1,7 @@
+# Nested episodic paired-reference origin
+
+Historical global ContextAttention uses memory residuals as attention values; context kernel transports residuals without a learned query/reference difference. This origin learns an antisymmetric difference of residuals on a query/reference pair, with labels absent from comparator inputs. Potential differences enforce cycle consistency; odd conditional comparisons enforce sign reversal but may have cycle defects. Median/mean aggregation reconstructs query residual from lawful FIT reference labels. Product/feature Attention and latent-state PC are alternative representations.
+
+Training uses the existing three nested FIT episodes. Every episode query is excluded from the support-memory teachers; episode targets are training FIT labels, not external selection/outer labels. Outer refits require 27 newly built nested memory teachers and 9 validated cached query teachers. All external query labels are absent. FIT normalization and feature-only reference retrieval. Original689 confirmation stays closed and development folds reused. Deployment Iron stays frozen; report Time delta only.
+
+Local Bayesian model learns own same-fold feedback in a 16-graph syntax and edits branch/batch/stop policy using recorded-tree replay. This is not a full paper implementation, arbitrary source-code self-research, or proof of policy advantage. Failures trigger a mechanism change rather than seed/epoch/neighbor-count sweeps.

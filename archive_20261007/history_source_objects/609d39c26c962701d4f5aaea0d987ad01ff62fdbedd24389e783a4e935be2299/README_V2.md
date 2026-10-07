@@ -1,0 +1,24 @@
+# Parallel model family adapter v2 — isolated source candidate
+
+Files: adapter_v2.py, test_adapter_v2.py, SMOKE_REPORT_V2.json. All writes, including durable state and synthetic fixtures, are confined to this directory. No canonical runtime state, D1 source/launcher or root review gate has been modified.
+
+Root integration after source review:
+
+1. Include adapter_v2.py, model-authored policy_v2.py, model_dream/replay.py and affected runner integration source in the root runtime review source bindings. Pin the chosen policy hash. Keep existing proposal engineering gates, snapshot hashes, full control/fold batches and executor validation.
+2. Import Adapter from dream_runtime.parallel_next.adapter_v2. Use its private STATE_V2.json (or another relative state name under this directory). Do not migrate V1 STATE.json implicitly.
+3. Read prior state from adapter.state_path. Count family attempts with sum(len(r.get('action', {}).get('select', [])) for r in prior.get('trace', [])); the former bool(select) undercounts multi-selection. Pass the remaining family budget.
+4. Pass executor statuses. Also pass external_pending_families containing the actual D1 canonical causal-family identifier while that separately launched family is pending. The adapter does not read D1 execution snapshots; caller supplies this metadata. Do not insert D1 partial metrics into the review ledger.
+5. Restrict the runner queue to response['job_ids'] as before. Apply the existing measured CPU/RAM capacity admission per job. This adapter sets no worker count or resource threshold and launches nothing.
+6. job_ids contains still-queued jobs from previously selected families plus newly model-selected independent families. Running/completed jobs are excluded. family_phases identifies await_root_review separately; no numeric feedback is exposed until an exact full-job, source-bound root review exists. A stop returns model_review_required and records the model decision; previously authorized queued jobs remain returned, with no new selection or automatic policy substitution.
+
+Policy observation retains prefix/eligible/remaining_attempts and adds active_families. Eligible entries retain frozen metadata and add source_gate_passed and independent_of_active. Reviewed complete prefix feedback adds family_complete and root_reviewed. Historical unbound rows and partial binding rows are excluded from v2 numeric feedback, while observed_prefix itself remains API-compatible. No results directory is read.
+
+A list action can explicitly select multiple distinct eligible independent families within remaining_attempts. Same-family siblings, pending children or ancestors, unknown parents, incomplete folds or controls, changed sources and escaped paths fail closed. Empty non-stop action waits; stop is durable and asks for openly reviewed model revision.
+
+Run D:\python\python.exe test_adapter_v2.py from this folder. Tests create only synthetic filesystem fixtures here, copy the restricted policy contract read-only, and never train, load a teacher, execute a worker, or consume real result data. Ten tests pass, including copied real policy_v2 and actual runner queue integration with private synthetic fixtures and no worker launch. This is engineering contract validation, not complete-paper Dream-RSI/RRSI or evidence of score gain.
+
+Concrete runner.py integration is now written (not launched). runtime_gate.py validates the separate reviews/MODEL_PARALLEL_RUNTIME_ROOT_REVIEW.json before launch, controller lock creation, or model selection. Required status is ROOT_MODEL_PARALLEL_POLICY_AND_RUNTIME_APPROVED; policy_path must equal model_dream/parallel_next/policy_v2.py; source_files must bind runner.py, dream_runtime/parallel_next/adapter_v2.py, dream_runtime/parallel_next/runtime_gate.py, model_dream/parallel_next/policy_v2.py and model_dream/replay.py. Missing/invalid/changed gates fail closed; no legacy gate fallback.
+
+D1 canonical pending identifier is MODEL_DREAM_D1_EXCLUDED_BILEVEL_BODY. Future release requires reviews/MODEL_DREAM_D1_ENGINEERING_FAMILY_ROOT_REVIEW.json with status ROOT_D1_COMPLETE_ENGINEERING_FAMILY_REVIEWED, matching family, complete_family=true, actual_report_bindings containing each current dispatch arm exactly once as {arm, path, sha256}. Paths must resolve exactly to model_execution/actual_d1/<arm>/ACTUAL_REPORT.json. Missing review remains pending; malformed/partial present review raises. No report numeric contents or partial outcomes enter the formal feedback ledger.
+
+Proposal job_seed, when present, must equal every job seed in both adapter and executor validation; older proposals without job_seed preserve compatibility. Policy invocation uses restricted load_policy/invoke, which accept multi-selection dictionaries. The historical replay() driver remains a separate sequential W=1 interface and cannot replay this multi-selection policy unchanged.

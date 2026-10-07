@@ -1,0 +1,41 @@
+import pathlib,json,hashlib,sys,importlib.util
+import numpy as np,pandas as pd,torch
+from scipy.stats import wasserstein_distance
+B=pathlib.Path(r'D:\AI+钢铁2\research\20261003_until11');H=pathlib.Path(r'D:\AI+钢铁2\research\20261001_until20');O=B/'line_parent_audit/honest_information';F=B/'line_parent_audit/full19';sys.path.insert(0,str(F));import full19_decoder as f
+f.threads();rt=f.module('_honest_canonical',F/'cache/source/runtime.py');dist=f.module('_honest_warm',F/'cache/warm_distribution.py')
+def read(p):return json.loads(p.read_text('utf-8'))
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def ih(a):return f.ih(a)
+def riskstats(p,y):
+ e=p-y;return dict(wmape=float(abs(e).sum()/y.sum()),mae=float(abs(e).mean()),signed_mean=float(e.mean()),signed_std=float(e.std()),signed_quantiles=np.quantile(e,[0,.1,.25,.5,.75,.9,1]).tolist(),absolute_quantiles=np.quantile(abs(e),[.5,.9,.99]).tolist())
+with np.load(B/'data/dataset.npz',allow_pickle=False) as data:
+ X=data['X'];names=data['names'].tolist()
+ # Target indexing is constrained to each current-fit set below; outer/query targets are never indexed.
+ Y=data['y']
+checks=[];reports=[];bind=read(F/'bindings.json')
+for fold in ['dev0','dev1']:
+ meta=read(B/f'data/parents_w07/{fold}/metadata.json');warm=read(B/f'data/warm_experts/{fold}/manifest.json');recipe=meta['source_contract']['w07_recipe'];coeff=np.array([(.15/7 if i in recipe['roles']['base6'] else 0)+(.5/16 if i in recipe['roles']['top16'] else 0) for i in range(19)])
+ for stage,tname,oofprefix in [('selection','selection_valid','selection_train_oof/'),('refit','outer_valid','outer_train_oof/')]:
+  fit=warm[stage]['fit_idx'];truth=Y[fit,1].copy();outer_query=set(warm[stage]['query_idx']);full=next(t for t in meta['fit_trace'] if t['stage']==tname);assert full['fit_idx']==fit
+  def components(t,query):
+   tr=t['fit_idx'];assert not set(tr)&outer_query
+   cm=t['detail']['outer_fit']['canonical_fit'];cache=H/'cache/canonical_data/canonical_fits'/cm['identity'][:24];fm=read(cache/'FIT.json');assert fm['identity']==cm['identity'] and fm['fit_labels_only'] and not fm['fitted_full_data_model_loaded'];assert sha(cache/'models/ARTIFACT_MANIFEST.json')==fm['models_manifest_sha256'];frame=pd.DataFrame(X[query],columns=names);frame.insert(0,'sample_id',np.arange(len(query)));_,parts=rt.predict_frame(frame,models=cache/'models',return_parts=True)
+   members=[];hashes=[]
+   for q in recipe['members']:
+    if 'rebuilt_job' not in q:members.append(parts['expert_times'][rt.SEEDS.index(q['seed'])]);continue
+    mm=next(mm for mm in t['detail']['outer_fit']['members'] if mm['job']['id']==q['rebuilt_job']);d=H/'cache/w07_members'/mm['identity'][:24];metadata=read(d/'MODEL.json');assert metadata['fit_idx']==tr and metadata['job']==recipe['jobs'][q['rebuilt_job']] and metadata['evaluation_labels_used'] is False;assert sha(d/'weights.pt')==metadata['weights_sha256']==mm['weights_sha256'];assert metadata['source_sha256']==sha(F/'cache/warm_distribution.py');z=torch.load(d/'weights.pt',map_location='cpu',weights_only=True);p=dist.validate_recipe(z['recipe']);net=dist._model(len(p['input_features']),np.ones((2,2)),z['cols'],p,z['seed']);net.load_state_dict(z['state_dict']);net.eval();a=(frame[p['input_features']].to_numpy(float)-np.asarray(z['center']))/np.asarray(z['scale'])
+    with torch.no_grad():out=np.concatenate([net(torch.tensor(a[i:i+256],dtype=torch.float32)).numpy() for i in range(0,len(a),256)])
+    members.append(out[:,0,1] if out.ndim==3 else out[:,0]);hashes.append(dict(member_id=q['rebuilt_job'],weight_path=str(d/'weights.pt'),weight_sha256=sha(d/'weights.pt'),metadata_sha256=sha(d/'MODEL.json')))
+   raw=np.asarray(members).T;fixed=.35*parts['actual_baseline_time']-t['detail']['calibration_shift_minutes'];checks.append(dict(fold=fold,stage=stage,teacher_stage=t['stage'],fit_hash=ih(tr),original_eval_hash=ih(t['eval_idx']),replay_eval_hash=ih(query),canonical_identity=cm['identity'],canonical_models_hashes=read(cache/'models/ARTIFACT_MANIFEST.json')['models'],members=hashes,query_row_exclusion=not bool(set(tr)&set(query)),within_current_fit=bool(set(tr)<=set(fit)),all19_semantic_recipe_seed_aligned=True));return raw,fixed
+  invalues,infixed=components(full,fit);oofvalues=np.empty_like(invalues);ooffixed=np.empty(len(fit));seen=np.zeros(len(fit),int);lookup={r:i for i,r in enumerate(fit)}
+  for t in meta['fit_trace']:
+   if not t['stage'].startswith(oofprefix):continue
+   assert set(t['fit_idx'])<=set(fit) and set(t['eval_idx'])<=set(fit) and not set(t['fit_idx'])&set(t['eval_idx']);q=t['eval_idx'];v,fix=components(t,q);loc=[lookup[r] for r in q];oofvalues[loc]=v;ooffixed[loc]=fix;seen[loc]+=1
+  assert (seen==1).all();inp=invalues@coeff+infixed;oop=oofvalues@coeff+ooffixed
+  with np.load(B/f'data/parents_w07/{fold}/predictions.npz') as par:reference=par['selection_train_oof' if stage=='selection' else 'train_oof'][:,1];err=float(abs(oop-reference).max());assert err<1e-8
+  delta=np.log(oofvalues)-np.log(invalues);report=dict(fold=fold,stage=stage,fit_rows=len(fit),fit_hash=ih(fit),query_targets_accessed=False,in_fit=riskstats(inp,truth),honest_oof=riskstats(oop,truth),oof_reference_replay_max_abs=err,paired_prediction_mean_abs=float(abs(oop-inp).mean()),residual_wasserstein=float(wasserstein_distance(inp-truth,oop-truth)),residual_correlation=float(np.corrcoef(inp-truth,oop-truth)[0,1]),branch_log_shift_mean=delta.mean(0).tolist(),branch_log_shift_std=delta.std(0).tolist(),branch_log_shift_mean_abs=abs(delta).mean(0).tolist(),baseline_mean_abs_shift=float(abs(ooffixed-infixed).mean()),distribution_gap_is_causal_proof=False)
+  reports.append(report);np.savez_compressed(O/f'{fold}_{stage}_fit_components.npz',fit_hash=np.array(ih(fit)),in_fit_log_members=np.log(invalues),oof_log_members=np.log(oofvalues),in_fit_fixed=infixed,oof_fixed=ooffixed,truth=truth,coefficients=coeff)
+paths=[H/'expert_contrast_features.py',H/'functional_mixture_lad.py',H/'capacity_matched_features.py',H/'expert_target_pc.py',H/'unrolled_target_pc.py',H/'B12_FEEDBACK_REVIEW.json',H/'LOCAL_SUMMARY.json',B.parent/'20261002_until22/aligned_crossfit_committee.py',B.parent/'20261002_until22/crossfit_disagreement_routing.py']
+history=read(H/'LOCAL_SUMMARY.json')['summaries'];covered=[s for s in history if any(x in s.get('experiment_id','') for x in ['Functional','Mixture','Capacity'])]
+result=dict(status='FIT_ONLY_COMPONENT_DIAGNOSTIC_COMPLETE_NO_NEW_TRAINING',reports=reports,teacher_checks=checks,source_hashes=[dict(path=str(p),sha256=sha(p)) for p in paths],history_actual=covered,coverage_conclusion='Actual complete19 OOF functional contrasts, attention/independent/amortized supervision and nominal-spout simplex/signed/global functional LAD mixtures already implemented historically. 13 aligned committees also used disjoint teacher/gate labels and same-teacher serving. Do not label complete19 OOF gating or honest supervision itself new.',next_boundary='A paired same-parameter complete19 semantic branch-log shift decoder with in-fit versus row-excluding OOF supervision could isolate supervision information, while keeping actual baseline. Alignment must be recipe+seed/log function, never hidden coordinate. Serving either full-fit (explicit train-size shift) or exact excluding committee (changes initial baseline); these are separate graphs, so an exact control must choose one before implementation.',proposal_status='NO_WORKER_IMPLEMENTED_PENDING_CAUSAL_REVIEW; generic19_OOF_conditional_pooling proposal stopped as historically covered',causal_limits=['OOF gap conflates target self-inclusion and teacher train-size; distribution shift alone does not identify cause.', 'Prior19 functional supervision has been exercised; a nonlinear gate name or restoring six members is not sufficient mechanism evidence.', 'No outer-query labels or scores used in these fit diagnostics. Historical results are provenance only, not tuning objectives.'],script_sha256=sha(pathlib.Path(__file__)))
+(O/'HONEST_INFORMATION_DIAGNOSTIC.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps({'status':result['status'],'reports':[{k:r[k] for k in ['fold','stage','in_fit','honest_oof','residual_correlation','paired_prediction_mean_abs']} for r in reports]},ensure_ascii=False))

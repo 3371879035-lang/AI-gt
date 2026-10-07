@@ -1,0 +1,33 @@
+import sys, json, importlib.util
+sys.path.insert(0, r"Z:\driver")
+from _common import load_all, t_of, REPO
+import numpy as np
+from pathlib import Path
+Z = Path("Z:/"); LOGF = Z/"logs"/"backbone_smoke.out.txt"
+def say(m):
+    import time; s = '[%s] %s' % (time.strftime('%H:%M:%S'), m); print(s, flush=True)
+    with LOGF.open('a', encoding='utf-8') as fh: fh.write(s+'\n')
+spec = importlib.util.spec_from_file_location('distbb', r"Z:\research\dist_ext\distribution_backbone.py")
+M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
+sys.path.insert(0, str(REPO/'work/v20y_final_20260926')); import core
+frames = core.read_train(REPO/'work/v20y_final_20260926/data'); NAMES = list(core.ALL_FEATURES)
+X = frames[NAMES].to_numpy(float); Y = frames[['tap_iron','tap_time_len']].to_numpy(float)
+BASE = json.loads((REPO/'work/structural_dream_20260927_r03_submission/CANDIDATES.json').read_text(encoding='utf-8'))[0]['recipe']
+FOLDS = {}
+for f, src in (('dev0','work/agent_dream_20260927_v4/evidence/r19b/dev0/PROTOCOL.json'),
+               ('dev1','work/agent_dream_20260927_v4/evidence/r19b/dev1/PROTOCOL.json'),
+               ('dev2','work/structural_dream_20260927_r11_logsmooth/runs/dev2/PROTOCOL.json')):
+    FOLDS[f] = json.loads((REPO/src).read_text(encoding='utf-8'))['fold']
+B6 = [('base', s) for s in (260927,260928,260931,260932,260933,260934)]
+ds = []
+for f in ('dev0','dev1','dev2'):
+    tr = np.asarray(FOLDS[f]['train']); va = np.asarray(FOLDS[f]['valid'])
+    try:
+        pred, meta = M.fit_predict(dict(BASE), X[tr], Y[tr], X[va], seed=262300, feature_names=NAMES)
+        a = np.asarray(pred); tt = a[:, 1] if a.ndim > 1 and a.shape[1] > 1 else a.ravel()
+        P = np.stack([t_of(t, s, f) for t, s in B6]).mean(0)
+        d = float((np.abs(Y[va,1]-tt) - np.abs(Y[va,1]-P)).mean()); ds.append(d)
+        say('backbone(mul-gated) fold %s delta %+.5f s' % (f, d))
+    except Exception as e:
+        say('backbone fold %s ERR %s' % (f, str(e)[:100]))
+if ds: say('backbone pooled %+.5f s  helps %d/3' % (float(np.mean(ds)), sum(1 for d in ds if d < 0)))

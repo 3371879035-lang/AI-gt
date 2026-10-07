@@ -1,0 +1,26 @@
+"""Source/history/JSON only; no fitted model, official data or labels decoded."""
+import ast,hashlib,json,pathlib
+HERE=pathlib.Path(__file__).resolve().parent;ROOT=HERE.parents[1];OLD=ROOT.parent/'20261003_until11'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p):return json.loads(p.read_text('utf-8'))
+def write(p,v):p.write_text(json.dumps(v,indent=2,allow_nan=False)+'\n','utf-8')
+paths=[ROOT/'model_dream/after_p11_feedback/CAUSAL_AUDIT.json',ROOT/'reviews/SOBOLEV_COMPONENT_ROOT_ENGINEERING_RESULT_REVIEW.json',OLD/'line_parent_audit/tangent_audit/implementation/parent_tangent.py',OLD/'reviews/PARENT_TANGENT_ACTUAL_ROOT_REVIEW.json',OLD/'line_parent_audit/honest_information/paired_branch/paired_decoder.py']
+bindings=[]
+for p in paths:
+    content=p.read_text('utf-8');bindings.append(dict(path=str(p),sha256=sha(p),fully_read_as_text=True))
+    if p.suffix=='.py':ast.parse(content)
+    else:json.loads(content)
+jobs=[]
+for arm in ('PAIR_H0_FrozenW07','PAIR_H1_InFitBranch','PAIR_H2_OOFBranch'):
+    for fold in ('dev0','dev1'):
+        p=OLD/'results'/(arm+'_'+fold+'.json');result=read(p);curve_path=pathlib.Path(result['curves_path']);curves=read(curve_path)
+        job=read(OLD/'jobs'/(arm+'_'+fold+'.json'))
+        for name,digest in job['source_files'].items():assert sha(pathlib.Path(job['source_directory'])/name)==digest
+        jobs.append(dict(job=arm+'_'+fold,result_sha256=sha(p),curves_sha256=sha(curve_path),source_files=job['source_files'],selected_epochs=result['selected_settings']['epochs'],delta_vs_local_parent=result['score_delta_vs_same_local_parent'],all_curve_rows={k:len(v) for k,v in curves.items() if isinstance(v,list)},full_curves_read=True))
+write(HERE/'HISTORY_BINDINGS.json',dict(status='BOUNDED_EXACT_SOURCE_AND_COMPLETED_RESULT_COVERAGE',sources=bindings,completed_jobs=jobs,mechanistic_difference='Historical tangent differentiates teacher parameters; paired_branch modifies semantic log outputs. New graph modifies raw numerical coordinates and re-evaluates unchanged physical teacher networks, exact matched raw-input tangent control.',global_novelty_proven=False,models_data_labels_loaded=False))
+prior=read(ROOT/'model_dream/after_p8_feedback/actual_engineering/SOURCE_PLAN.json')
+proposal=dict(family='MODEL_DREAM_FROZEN_PHYSICAL_INPUT_DEFORMATION',status='SOURCE_ONLY_REQUIRES_ROOT_GATE',module='main.py',requires_warm_experts=True,seed=2026100301,engineering_fold='dev0',arms=['tangent','nonlinear'],graph='Time=clip(parentTime+F13(x+u(x))-F13(x),1e-6), versus parentTime+inputJacobian(F13,x) dot u(x). Iron unchanged.',representation='Own-fit numerical median/std smooth preprocessing and nominal onehot ->64unit tanh ->zero-initialized bounded numerical displacement head. Nominal spout displacement0.',teacher_scope='13 existing own-stage frozen exported physical Time members, mass .4276785714285714, not full19. Source/checkpoint/metadata hashes and exact own-stage fit indices checked. Parent fit OOF and teacher in-fit discrepancy remains declared.',origin='Exact supplied parent at epoch0; no prelearning or approximate compression. Both tangent and nonlinear equal first order at zero.',config=dict(width=64,max_epochs=120,patience=25,batch_size=128,lr=.001,weight_decay=.001,max_displacement=.25),objective='Physical finalTime absolute error / currentfit meanTime; shared AdamW .001weightdecay is optimizerregularization, no teacher-value or Jacobian anchors.',budget=dict(engineering_arms=2,fits_per_arm=2,total_fits=4,max_epochs_per_fit=120,total_epochs_max=480,formal_authorized=False),unknowns=['In-fit teacher input geometry may overfit residuals to OOF parent','Bounded numerical input graph may lack useful displacement directions','Finite curvature may add variance rather than useful structure','All dev folds reused; no fresh holdout','Only13 component changes, remaining parent components unchanged'],resources=dict(native_threads=1,preimport_available_gib=5.9,runtime_reserve_gib=5,total_busy_core_cap=20,maximum_arm_workers=2),input_bindings=prior['input_bindings'],parent_recipe_hash=prior['parent_recipe_hash'],actual_helper='actual_engineering/run.py',approval_gate='reviews/INPUT_DEFORMATION_SOURCE_ROOT_REVIEW.json',root_gate_fields=['status=ROOT_SOURCE_APPROVED_FOR_ONE_PAIRED_INTERNAL_ENGINEERING','engineering_helper_sha256','proposal_sha256','source_files including main.py,frozen_teacher.py,SYNTHETIC_REPORT.json'],stop_rule='One fixed paired dev0engineering. Bothzero or no supported internal advantage means stop currentrecipe; no seed/epoch/width/bound/lr sweeps and no automatic formal dispatch.',real_training_started=False,generalization_benefit_established=False,official_scores_used=False,units=dict(Iron='t',Time='min'))
+write(HERE/'PROPOSAL.json',proposal)
+for p in HERE.rglob('*.py'):ast.parse(p.read_text('utf-8'))
+write(HERE/'SOURCE_MANIFEST.json',dict(files={p.relative_to(HERE).as_posix():sha(p) for p in HERE.rglob('*') if p.is_file() and p.name!='SOURCE_MANIFEST.json'},source_only=True,real_training_started=False))
+print(json.dumps(dict(main_sha256=sha(HERE/'main.py'),helper_sha256=sha(HERE/'actual_engineering/run.py'),proposal_sha256=sha(HERE/'PROPOSAL.json'),manifest_sha256=sha(HERE/'SOURCE_MANIFEST.json')),indent=2))

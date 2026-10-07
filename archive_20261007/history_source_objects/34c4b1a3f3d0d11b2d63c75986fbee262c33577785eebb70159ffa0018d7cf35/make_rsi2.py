@@ -1,0 +1,12 @@
+from pathlib import Path
+t = Path(r"Z:\driver\rsi_loop.py").read_text(encoding="utf-8")
+t = t.replace('rng = random.Random(20261002)', 'rng = random.Random(20261003)')
+t = t.replace('LOGF = Z/"logs/rsi_loop.out.txt"', 'LOGF = Z/"logs/rsi_loop2.out.txt"')
+t = t.replace('LEDGER = Z/"research/rsi_ledger.jsonl"', 'LEDGER = Z/"research/rsi_ledger2.jsonl"')
+t = t.replace('OUT = Z/"research/rsi"', 'OUT = Z/"research/rsi2"')
+t = t.replace('STATE = OUT/"state.json"', 'STATE = OUT/"state2.json"')
+t = t.replace('TICK = Path(r"D:\\AI+钢铁1\\DELIVER_22\\rsi")', 'TICK = Path(r"D:\\AI+钢铁1\\DELIVER_22\\rsi2")')
+t = t.replace('seed = 600000 + it', 'seed = 700000 + it')
+Path(r"Z:\driver\rsi_loop2.py").write_text(t, encoding="utf-8")
+import ast; ast.parse(t)
+print("rsi_loop2 written; contains rsi2:", "research/rsi2" in t, "| seed700k:", "700000" in t)

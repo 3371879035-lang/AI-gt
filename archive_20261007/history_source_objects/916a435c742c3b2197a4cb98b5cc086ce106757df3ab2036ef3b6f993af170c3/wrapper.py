@@ -1,0 +1,1 @@
+synthetic lazy wrapper fixture

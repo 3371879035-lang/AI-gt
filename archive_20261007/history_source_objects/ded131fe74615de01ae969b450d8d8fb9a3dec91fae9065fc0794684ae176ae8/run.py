@@ -1,0 +1,196 @@
+"""Root-gated mechanical runtime fix; scientific adapter/worker unchanged."""
+import os,sys,ctypes,pathlib,hashlib,json,importlib.util,subprocess,time,traceback
+sys.dont_write_bytecode=True
+for k in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[k]='1'
+H=pathlib.Path(__file__).resolve().parent;P=H.parent;R=P.parents[1]
+def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+def free():
+    class S(ctypes.Structure):
+        _fields_=[('length',ctypes.c_ulong),('load',ctypes.c_ulong)]+[(n,ctypes.c_ulonglong) for n in ('total','avail','page','availpage','virt','availvirt','extended')]
+    s=S();s.length=ctypes.sizeof(s)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(s)):raise OSError('RAM query')
+    return s.avail/2**30
+def write(p,v):
+    p=pathlib.Path(p);tmp=p.with_suffix(p.suffix+'.partial');tmp.write_text(json.dumps(v,indent=2,allow_nan=False)+'\n',encoding='utf-8');os.replace(tmp,p)
+def load(p,name):
+    spec=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+resources=load(H/'resource_guard.py','_resources')
+def identity():
+    import psutil
+    p=psutil.Process()
+    return dict(pid=p.pid,create_time=p.create_time(),executable=p.exe(),cmdline=p.cmdline(),argv=list(sys.argv),source_sha256=sha(P/'source.py'),main_sha256=sha(H/'main.py'),helper_sha256=sha(__file__),resource_sha256=sha(H/'resource_guard.py'))
+def exclusive_start(path,receipt):
+    with pathlib.Path(path).open('x',encoding='utf-8') as f:json.dump(receipt,f,indent=2)
+def new_guard():
+    import psutil
+    count=os.cpu_count() or 1
+    return resources.PeriodicGuard(free,lambda:psutil.cpu_percent(interval=.15)/100*count,count,period=1.)
+def gate():
+    p=H/'ROOT_GATE.json'
+    if not p.exists():raise ValueError('No root gate; official execution prohibited')
+    g=json.loads(p.read_text(encoding='utf-8-sig'))
+    if g['status']!='ROOT_APPROVED_ONE_PAIRED_INTERNAL_ENGINEERING' or g['helper_sha256']!=sha(__file__):raise ValueError('Root gate identity')
+    for rel,digest in g['source_files'].items():
+        target=(P/rel).resolve()
+        if not target.is_relative_to(P.resolve()) or sha(target)!=digest:raise ValueError('Source drift '+rel)
+    for rel,digest in g['input_bindings'].items():
+        target=(R/rel).resolve()
+        if not target.is_relative_to(R.resolve()) or sha(target)!=digest:raise ValueError('Input drift '+rel)
+    required={'source.py','protocol.json','adapter/main.py','adapter/run.py','adapter/resource_guard.py','adapter/MECHANICAL_REPORT.json','adapter/SYNTHETIC_REPORT.json'}
+    needed={'data/dataset.npz','data/protocol.json','data/parents_w07/dev0/predictions.npz','data/parents_w07/dev0/metadata.json','worker_template.py','service_objective/teacher_adapter.py'}
+    if not required.issubset(g['source_files']) or not needed.issubset(g['input_bindings']):raise ValueError('Incomplete gate')
+    return g
+def fixed_probe_diagnostics(module,model,fit_x):
+    """Fixed parameters/normalizer; legal fit-X only; no targets or selection."""
+    np=module.np;torch=module.torch;net=model.net;net.eval();n=min(8,len(fit_x));q=torch.from_numpy(model.prep.transform(fit_x[:n]));memory=torch.from_numpy(model.memory);labels=torch.from_numpy(model.labels);mask=torch.arange(len(memory))[None,:]==torch.arange(n)[:,None]
+    original_order=net.pool_before_decode;original_transfer=net.transfer.forward;original_label=net.label.forward
+    def gap(a,b):return dict(mean_abs_min=float((a-b).abs().mean())*model.scale,max_abs_min=float((a-b).abs().max())*model.scale)
+    try:
+        with torch.no_grad():
+            baseline=net(q,memory,labels,mask);net.pool_before_decode=not original_order;swapped=net(q,memory,labels,mask);net.pool_before_decode=original_order
+            permuted=net(q,memory,labels.flip(0),mask)
+            net.transfer.forward=lambda v:torch.zeros_like(v);no_transfer=net(q,memory,labels,mask)
+            net.label.forward=lambda v:torch.zeros((*v.shape[:-1],net.label.out_features),dtype=v.dtype,device=v.device);query_only=net(q,memory,labels,mask)
+    finally:
+        net.pool_before_decode=original_order;net.transfer.forward=original_transfer;net.label.forward=original_label
+    return dict(epoch=model.epoch,fit_probe_rows=n,fit_support_rows=len(memory),fixed_normalizer=True,fixed_parameters=True,fit_support_self_excluded=True,order_swap=gap(baseline,swapped),legal_fit_label_reverse_permutation=gap(baseline,permuted),zero_transfer=gap(baseline,no_transfer),zero_label_and_transfer_query_bypass=gap(baseline,query_only),no_additional_fit=True,no_query_labels=True,no_checkpoint_reselection=True,scope='Output reliance diagnostics, not an accuracy/causal contribution certificate; no internal target metric')
+def persist_stage(module,result,directory,stage,query_x,query_parent,fit_x=None):
+    np=module.np
+    write(directory/(stage+'_CURVES.json'),result['curves']);write(directory/(stage+'_DIAGNOSTICS.json'),result['diagnostics']);write(directory/(stage+'_SETTINGS.json'),result['selected_settings'])
+    names=('selected','selection_terminal') if stage=='selection' else ('refit','refit_terminal')
+    for name,model in zip(names,(result['model'],result['terminal_model'])):
+        model.save(directory/(name+'.pt'));np.savez(directory/(name+'_INPUT.npz'),X=query_x,parent=query_parent);np.save(directory/(name+'_EXPECTED.npy'),model.predict(query_x,query_parent))
+    files=[stage+'_CURVES.json',stage+'_DIAGNOSTICS.json',stage+'_SETTINGS.json']+[name+suffix for name in names for suffix in ('.pt','_INPUT.npz','_EXPECTED.npy')]
+    write(directory/(stage+'_PERSISTED.json'),dict(status='SUCCESSFUL_STAGE_PERSISTED',stage=stage,models=list(names),cold_attempted=False,file_sha256={name:sha(directory/name) for name in files}))
+    if fit_x is not None:
+        write(directory/(stage+'_FIXED_PROBE.json'),{name:fixed_probe_diagnostics(module,model,fit_x) for name,model in zip(names,(result['model'],result['terminal_model']))})
+class StagePersistProxy:
+    def __init__(self,module,directory,state):self.module=module;self.directory=directory;self.state=state
+    def fit_predict(self,*args,**kwargs):
+        stage='selection' if kwargs.get('selection_y') is not None else 'refit';self.state['phase']=stage
+        result=self.module.fit_predict(*args,**kwargs);self.state.setdefault('learner_returned_stages',[]).append(stage);self.state['phase']=stage+'_persist'
+        # Count stage as persisted before optional no-fit diagnostics, so an
+        # auxiliary diagnostic failure cannot erase successful learner evidence.
+        persist_stage(self.module,result,self.directory,stage,args[4],args[5]);self.state['completed_stages'].append(stage)
+        self.state['phase']=stage+'_fixed_probe';write(self.directory/(stage+'_FIXED_PROBE.json'),{name:fixed_probe_diagnostics(self.module,model,args[1]) for name,model in zip(('selected','selection_terminal') if stage=='selection' else ('refit','refit_terminal'),(result['model'],result['terminal_model']))});self.state['phase']=stage+'_complete'
+        return result
+def launch_receipt(child,cmd,destination):
+    import psutil
+    p=psutil.Process(child.pid)
+    write(destination,dict(pid=p.pid,create_time=p.create_time(),executable=p.exe(),cmdline=p.cmdline(),argv=cmd,source_sha256=sha(P/'source.py'),helper_sha256=sha(__file__)))
+def cold_checks(module,directory,label,guard):
+    np=module.np;guard.check()
+    with np.load(directory/(label+'_INPUT.npz'),allow_pickle=False) as z:
+        if set(z.files)!={'X','parent'}:raise ValueError('Cold target-free')
+        x=z['X'];parent=z['parent']
+    expected=np.load(directory/(label+'_EXPECTED.npy'),allow_pickle=False)
+    guard.check();model=module.Model.load(directory/(label+'.pt'));same=model.predict(x,parent);np.save(directory/(label+'_SAME.npy'),same);guard.check()
+    fresh_path=directory/(label+'_FRESH.npy')
+    if not fresh_path.exists():
+        guard.admission(additional=1,minimum_gib=5.9);lock=H/'COLD_RESOURCE_LOCK.json'
+        try:exclusive_start(lock,identity())
+        except FileExistsError:raise resources.ResourceDeferred('Another owned cold phase holds lock; no retrain')
+        try:
+            cmd=[sys.executable,'-X','utf8','-B',str(H/'run.py'),'--cold',str(directory),label];child=subprocess.Popen(cmd,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0));launch_receipt(child,cmd,directory/(label+'_COLD_LAUNCH.json'));code=child.wait()
+            if code==75:raise resources.ResourceDeferred('Fresh cold deferred; evidence retained')
+            if code!=0:raise RuntimeError('Fresh cold exit='+str(code))
+        finally:lock.unlink(missing_ok=True)
+    receipt_path=directory/(label+'_COLD_RECEIPT.json')
+    if not receipt_path.exists():raise RuntimeError('Fresh output lacks completed identity/resource receipt; do not fabricate cold success')
+    receipt=json.loads(receipt_path.read_text(encoding='utf-8'))
+    if receipt['identity']['helper_sha256']!=sha(__file__) or receipt['identity']['source_sha256']!=sha(P/'source.py') or receipt['identity']['main_sha256']!=sha(H/'main.py'):raise ValueError('Cold identity/source drift')
+    fresh=np.load(fresh_path,allow_pickle=False)
+    if not np.array_equal(same,expected) or not np.array_equal(fresh,expected):raise ValueError(label+' same-order cold mismatch')
+    perm=np.arange(len(x))[::-1];reorder=model.predict(x[perm],parent[perm])[np.argsort(perm)];np.save(directory/(label+'_REORDERED.npy'),reorder);guard.check()
+    scale=max(1.,model.scale,float(np.abs(expected).max(initial=0)),float(np.abs(parent).max(initial=0)));tolerance=32*np.finfo(np.float32).eps*scale;error=float(np.abs(reorder-expected).max(initial=0))
+    if error>tolerance:raise ValueError(label+' roworder compatibility failed')
+    return dict(same_order_same_cold_exact=True,same_order_fresh_cold_exact=True,row_reorder_maxabs=error,row_reorder_atol=tolerance,row_reorder_criterion='Unchanged32float32eps physical-scale compatibility; not roworder bitwise')
+def finish_cold(module,directory,guard):
+    evidence={}
+    for label in ('selected','selection_terminal','refit','refit_terminal'):
+        evidence[label]=cold_checks(module,directory,label,guard);write(directory/'COLD_PROGRESS.json',evidence)
+    write(directory/'COLD_COMPLETE.json',dict(status='PERSISTED_MODELS_COLD_VERIFIED',evidence=evidence,resources=guard.report(),identity=identity(),new_fit_calls=0))
+    return evidence
+def record_failure(directory,state,guard,error):
+    status='DEFERRED_COLD_NO_RETRAIN' if isinstance(error,resources.ResourceDeferred) and state['phase']=='cold' else 'FAILED_PRESERVED_COMPLETED_STAGES'
+    write(directory/'FAILURE.json',dict(status=status,error=repr(error),traceback=traceback.format_exc(),phase=state['phase'],completed_stages=state['completed_stages'],learner_returned_stages=state.get('learner_returned_stages',[]),resources=guard.report(),identity=identity(),missing_states_not_invented=True,automatic_fit_retry=False))
+def actual_arm(arm):
+    g=gate();guard=new_guard();guard.admission()
+    # Original main pre-numeric5.9GiB guard executes before numerical imports.
+    module=load(H/'main.py','_original_adapter');np=module.np
+    worker=load(R/'worker_template.py','_original_worker');directory=H/'PRIVATE'/arm;directory.mkdir(parents=True,exist_ok=True);exclusive_start(directory/'START.json',identity());start=time.monotonic();state=dict(phase='input',completed_stages=[])
+    try:
+        def callback():
+            guard.check()
+            if (R/'STOP').exists() or (H/'STOP').exists():raise RuntimeError('Owned STOP')
+        with np.load(R/'data/dataset.npz',allow_pickle=False) as z:x=z['X'].astype(float);names=z['names'].tolist()
+        with np.load(R/'data/parents_w07/dev0/predictions.npz',allow_pickle=False) as z:
+            indices={k:z[k].astype(int) for k in ('selection_train_idx','selection_valid_idx','train_idx','valid_idx')};parents={k:z[k].copy() for k in ('selection_train_oof','selection_valid_pred','train_oof','valid_pred')}
+        a,b,tr,va=[indices[k] for k in ('selection_train_idx','selection_valid_idx','train_idx','valid_idx')]
+        if any(len(np.unique(v))!=len(v) or (v<0).any() or (v>=len(x)).any() for v in indices.values()) or np.intersect1d(a,b).size or np.intersect1d(tr,va).size or not np.array_equal(np.sort(np.r_[a,b]),np.sort(tr)):raise ValueError('Partition')
+        meta=json.loads((R/'data/parents_w07/dev0/metadata.json').read_text(encoding='utf-8-sig'))
+        if meta.get('full_training_weights_used') is not False or meta['parent_recipe_hash']!=g['parent_recipe_hash']:raise ValueError('Parent provenance')
+        if g.get('root_verified_fit_parent_row_excluded') is not True or g.get('root_verified_query_parent_excluded') is not True:raise ValueError('Parent indirect root verification')
+        decoder=load(R/'service_objective/teacher_adapter.py','_selective');y=decoder.selective_targets(R/'data/dataset.npz',len(x),tr.tolist())
+        if not np.isnan(y[va]).all() or not np.isfinite(y[tr]).all():raise ValueError('Outer boundary')
+        selected,final=worker.learning_calls(StagePersistProxy(module,directory,state),dict(arm=arm),x,y,parents,names,indices,2026100307,callback=callback)
+        write(directory/'CURVES.json',dict(selection=selected['curves'],refit=final['curves']));write(directory/'DIAGNOSTICS.json',dict(selection=selected['diagnostics'],refit=final['diagnostics'],selected_settings=selected['selected_settings']))
+        count=sum(v['diagnostics']['actual_passes'] for v in (selected,final));steps=sum(v['diagnostics']['optimizer_updates'] for v in (selected,final))
+        if count>360 or steps>11520:raise ValueError('Unchanged arm budget')
+        if selected['curves'][0]['selection_time_mae_min']!=float(np.abs(parents['selection_valid_pred'][:,1]-y[b,1]).mean()) or not np.array_equal(final['prediction'][:,0],parents['valid_pred'][:,0]):raise ValueError('Epoch0/Iron')
+        for result,fit in ((selected,a),(final,tr)):
+            if result['model'].prep.fingerprint()!=module.Prep(x[fit],names).fingerprint() or result['diagnostics']['memory_rows']!=len(fit):raise ValueError('Own-fit reconstruction')
+        write(directory/'FIT_COMPLETE.json',dict(status='BOTH_STAGES_PERSISTED_COLD_PENDING',arm=arm,actual_passes=count,optimizer_updates=steps,selected_settings=selected['selected_settings'],initial_parameter_sha256=selected['diagnostics']['initial_parameter_sha256'],permutation_hashes=selected['diagnostics']['permutation_hashes'],outer_scored=False,outer_labels_decoded=False,convergence_proved=False))
+        state['phase']='cold';cold=finish_cold(module,directory,guard);gate();import psutil
+        process=psutil.Process();report=json.loads((directory/'FIT_COMPLETE.json').read_text(encoding='utf-8'));report.update(status='COMPLETE_INTERNAL_PAIR_ARM_LOCAL_ONLY',cold=cold,resources=guard.report(),seconds=time.monotonic()-start,peak_rss_gib=getattr(process.memory_info(),'peak_wset',process.memory_info().rss)/2**30,identity=identity());write(directory/'REPORT.json',report)
+    except BaseException as error:record_failure(directory,state,guard,error);raise
+def resume_cold(arm):
+    gate();guard=new_guard();guard.admission();module=load(H/'main.py','_zero_fit_cold_resume');directory=H/'PRIVATE'/arm
+    if not (directory/'FIT_COMPLETE.json').exists():raise ValueError('Both stages must be persisted; no fit recovery')
+    exclusive_start(directory/('COLD_RESUME_'+str(time.time_ns())+'.json'),identity());state=dict(phase='cold',completed_stages=['selection','refit'])
+    try:
+        cold=finish_cold(module,directory,guard);report=json.loads((directory/'FIT_COMPLETE.json').read_text(encoding='utf-8'));report.update(status='COMPLETE_AFTER_ZERO_FIT_COLD_RESUME',cold=cold,resources=guard.report(),identity=identity(),new_fit_calls=0);write(directory/'REPORT.json',report)
+    except BaseException as error:record_failure(directory,state,guard,error);raise
+def pair():
+    gate();guard=new_guard();guard.admission();exclusive_start(H/'PAIR_START.json',identity());pending=['decode_then_pool','pool_then_decode'];running={};results={}
+    while pending or running:
+        if pending:
+            try:
+                guard.admission(additional=1,minimum_gib=7.1)
+                arm=pending.pop(0);cmd=[sys.executable,'-X','utf8','-B',str(H/'run.py'),'--arm',arm];log=(H/(arm+'.log')).open('w',encoding='utf-8');child=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0));running[arm]=(child,log);launch_receipt(child,cmd,H/(arm+'_LAUNCH.json'))
+            except resources.ResourceDeferred:
+                if not running:break
+        for arm,(child,log) in list(running.items()):
+            code=child.poll()
+            if code is not None:log.close();del running[arm];results[arm]=dict(exit_code=code)
+        if running:time.sleep(.5)
+    reports=[]
+    for arm in ('decode_then_pool','pool_then_decode'):
+        p=H/'PRIVATE'/arm/'FIT_COMPLETE.json'
+        if p.exists():reports.append(json.loads(p.read_text(encoding='utf-8')))
+    if sum(v['actual_passes'] for v in reports)>720 or sum(v['optimizer_updates'] for v in reports)>23040:raise ValueError('Unchanged pair cap')
+    if len(reports)==2:
+        n=min(len(v['permutation_hashes']) for v in reports)
+        if reports[0]['initial_parameter_sha256']!=reports[1]['initial_parameter_sha256'] or reports[0]['permutation_hashes'][:n]!=reports[1]['permutation_hashes'][:n]:raise ValueError('Common init/prefix')
+    complete=not pending and len(results)==2 and all(v['exit_code']==0 for v in results.values());write(H/'PAIR_REPORT.json',dict(status='COMPLETE_PAIRED_INTERNAL_ENGINEERING' if complete else 'INCOMPLETE_OR_DEFERRED_NO_RETRAIN',results=results,pending=pending,persisted_fit_reports=reports,resources=guard.report(),identity=identity(),outer_scored=False,official_gain_established=False))
+def main():
+    if len(sys.argv)==4 and sys.argv[1]=='--cold':
+        gate();guard=new_guard()
+        try:guard.admission(additional=1,minimum_gib=5.9)
+        except resources.ResourceDeferred:sys.exit(75)
+        module=load(H/'main.py','_cold_original_preimport');np=module.np;directory=pathlib.Path(sys.argv[2]).resolve();label=sys.argv[3]
+        if not directory.is_relative_to((H/'PRIVATE').resolve()) or label not in ('selected','selection_terminal','refit','refit_terminal'):raise ValueError('Cold scope')
+        exclusive_start(directory/(label+'_COLD_START.json'),identity())
+        try:
+            guard.check()
+            with np.load(directory/(label+'_INPUT.npz'),allow_pickle=False) as z:
+                if set(z.files)!={'X','parent'}:raise ValueError('Cold target-free')
+                prediction=module.Model.load(directory/(label+'.pt')).predict(z['X'],z['parent'])
+            guard.check();np.save(directory/(label+'_FRESH.npy'),prediction);gate();write(directory/(label+'_COLD_RECEIPT.json'),dict(identity=identity(),resources=guard.report(),target_free=True,new_fit_calls=0))
+        except BaseException as e:write(directory/(label+'_COLD_FAILURE.json'),dict(error=repr(e),identity=identity(),resources=guard.report(),new_fit_calls=0));raise
+        return
+    if len(sys.argv)==3 and sys.argv[1]=='--arm' and sys.argv[2] in ('decode_then_pool','pool_then_decode'):actual_arm(sys.argv[2]);return
+    if len(sys.argv)==3 and sys.argv[1]=='--resume-cold' and sys.argv[2] in ('decode_then_pool','pool_then_decode'):resume_cold(sys.argv[2]);return
+    if len(sys.argv)==2 and sys.argv[1]=='--pair':pair();return
+    raise ValueError('Explicit root-gated mode required; no launch by default')
+if __name__=='__main__':main()

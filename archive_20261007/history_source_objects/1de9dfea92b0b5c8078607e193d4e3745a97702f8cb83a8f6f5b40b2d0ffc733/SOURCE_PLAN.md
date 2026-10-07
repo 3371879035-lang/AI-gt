@@ -1,0 +1,7 @@
+# Source-only helper plan
+
+run.py is adapted from the frozen cubic-edge helper, retaining original worker.learning_calls, selective train-only decoder, outer NaN verification, exact parent epoch0 comparison, ownfit prep rebuild, all curves and same/fresh selected/terminal learned persistence. New budget and arms are explicit in PROPOSAL. Full transport and gradient diagnostics are private; safe COMPACT excludes predictions, label rows, coefficients and knot arrays. No helper execution or deployment fit has occurred.
+
+The root gate must bind the actual run.py SHA256, main.py, proposal, decision and synthetic report before importing numerical modules or reading actual data. Input hashes and source gate are checked again after the pair. Native1, total20 admission cap,5.9GiB preimport/5GiB runtime reserve; at most2 arm workers, resource-dependent batching. Each START records PID, process creation time, executable, command and helper digest; it is exclusive. A cold subprocess is inference only and contains no labels. Failures remain INCOMPLETE and retain evidence; no automatic retry.
+
+Main source is not altered by the helper. Selection builds its own fit graph; ownrefit uses its own fit statistics and grid quantiles, executes only selected prefix. Both terminal selection models remain observable even if selected parent0. Before/after transport errors and convergence_proved=false must not be hidden by a positive best checkpoint. Root authorization remains required for actual execution.

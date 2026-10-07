@@ -1,0 +1,1 @@
+Unique production run for zero-gated parent-relative Dream/GRPO. The source is frozen at launch. Ten workers x two torch threads = 20 requested worker threads. Outer labels are scored only in the main process after recipe freeze. This directory is a single run and must not be mixed with smoke outputs.

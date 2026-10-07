@@ -1,0 +1,55 @@
+"""Evidence-based factorized adaptation proposal, not a trained candidate."""
+from common import ROOT,read,write,sha
+gate=read(ROOT/'FACTOR_ADAPTATION_PRIMITIVE_GATE.json')
+if not gate['passed'] or gate['numerical_checks']!=8:raise ValueError('Numerical prerequisite incomplete')
+schema=read(ROOT/'FIT_ADAPTATION_MATRIX_SCHEMA.json')
+if len(schema['matrix_shapes'])!=21 or any(row['hidden_matrices']!=[dict(name='backbone.weights.0',shape=[13,16,16])] for row in schema['matrix_shapes']):raise ValueError('Actual own-FIT matrix schema differs')
+proposal=dict(status='primary_and_actual_schema_reviewed_eight_numeric_checks_pending_full_model_tests_freeze_training',
+    parent_review='group_risk_origin_v40/ROOT_CURVE_INTERPRETATION.json',
+    parent_review_sha256=sha(ROOT/'group_risk_origin_v40/ROOT_CURVE_INTERPRETATION.json'),
+    mechanism='Freeze lawful original expert matrices and learn per-field low-rank hidden-matrix increments; change learnable parameter geometry rather than group-risk weights',
+    primary_sources=[dict(url='https://arxiv.org/pdf/2106.09685',section='4.1 eq3 and4.2',
+        used='frozen W0 plus scaled BA; random A and zero B; not external pretrained weights'),
+        dict(url='https://github.com/microsoft/LoRA/blob/main/loralib/layers.py',
+        functions='Linear.__init__, reset_parameters and forward',
+        adaptation='Use paper Gaussian initialization, no author default weight/data download; local in,out orientation explicitly transposed')],
+    observations=[
+        'V40 real-group losses, adversary and model functions truly changed; winner strong outer changes -0.00280065/-0.01081958/0 do not justify promotion.',
+        'V12 full adaptation, V39 parameter integration and V40 group-risk averaging all move the original expert coordinates without a stable stronger-parent improvement. This motivates a different constrained function-update class, not a proven explanation of failure.',
+        'All21 actual own-FIT expert schemas have one hidden tensor [13,16,16]. Rank2 factorization creates64 trainable values per field rather than256 full hidden-delta values, while preserving the existing field/product function at initialization.'],
+    homology=dict(scope='narrow four permitted task research trees; actual function_origin_v12 source read',
+        explicit_LoRA_or_frozen_matrix_factor_adapter_found=False,
+        previous_zero_output_hidden_residual_blocks_and_field_expansion_existing=True,
+        previous_low_rank_conditional_heads_tensor_models_and_SWA_existing=True,
+        proposed_difference='Replace updates of existing hidden matrices by fixed-base factorized increments, not an added zero-output block, tensor feature model, head solve or posterior average',
+        not_full_history_novelty_claim=True,required_next='Recheck exact actual matrix paths and no existing equivalent before full implementation'),
+    formula=dict(local_hidden='h is row input; W0 has [field,input,output] orientation',
+        delta='transpose(B@A), A[field,rank,input], B[field,output,rank]',
+        forward='einsum hidden with W0+transpose(B@A); existing GELU/heads/full T2 formula unchanged',
+        initialization='A Gaussian std1/sqrt(input), B0; rank2 and alpha2 fixed, alpha/r=1',
+        frozen='Original input/bias/coordinate/head/log_center/hidden base and seven references are unchanged',
+        learned='Only A/B for existing backbone.weights.0 hidden matrices; no new fields or copied query labels',
+        control='A frozen and B trainable versus learned A/B from the same actual initial factors; full hidden delta zero with all other original tensors frozen'),
+    required_controls=['actual V12 ordinary full continuation histories exact',
+        'same-FIT frozen original T2/actual row-excluded forest strong controls',
+        'unrestricted hidden-only full_delta, with original biases/input/head frozen as in factors',
+        'same-initial-function fixed-A/B-only versus learned-A/B updates; not equal active capacity',
+        'all7 complete formula restoration, Product round10 and unchanged Iron'],
+    fixed_budget='16 original-unit Time MAE epochs, same minibatch/permutation/optimizer exposure; no rank/alpha/lr/seed/epoch sweep',
+    selection='own-inner completed0/2/4/8/12/16 then source/config/epoch freeze; blind outer cannot choose step/mix',
+    data_boundary='Only actual same-FIT checkpoints; neural FIT parent is in-sample and not called OOF. No external weights or data, query truth, official score or original689 in fit/reward.',
+    required_full_checks=['Actual hidden matrix orientation and initial complete function exact',
+        'B initially has true gradient and A gradient begins after B moves; actual FIT function/update/rank motion',
+        'all frozen original tensors/references/normalization unchanged',
+        'FIT-query role isolation, fixed ignores selection, query grouping and save-load',
+        'actual ordinary full trajectories and strongest matched historical controls exact before outer metric truth',
+        'all artifact/metric/state audit plus prospectively fixed representative FIT replays'],
+    numeric_prerequisite=gate,actual_schema_sha256=sha(ROOT/'FIT_ADAPTATION_MATRIX_SCHEMA.json'),
+    limitations=['LoRA borrowing is on locally trained additive experts, not a language foundation model or complete TabPFN.',
+        'Low-rank directions can also underfit; parameter restriction does not prove a noise floor or generalization.',
+        'Fewer parameters alone are not an efficiency or score result; fixed-A/full-delta controls isolate changes.',
+        'Reused development folds and related finite replay views remain limitations.'],
+    full_model_implemented=False,actual_FIT_training_started=False,independently_frozen=False,
+    scientific_promotion=False,new_submission_created=False,no_failure_parameter_sweep=True)
+write(ROOT/'FACTOR_ADAPTATION_ORIGIN_PROPOSAL.json',proposal)
+print(dict(proposal_written=True,numeric_prerequisites=8,full_model=False,training=False))

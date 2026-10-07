@@ -1,0 +1,14 @@
+from pathlib import Path
+import json,hashlib,ast
+O=Path(__file__).resolve().parent
+p=O/'PROTOCOL.json';v=json.loads(p.read_text());v['status']='GENERATED_TENSOR_CONTRACTS_PASSED_ADAPTER_NOT_READY_NO_ACTUAL_AUTHORIZATION';v['generated_tensor_contracts_run']=23;v['generated_actual_fit_calls']=0;v['parent_world_diagnostic']='Absorbed executed zero-fit descriptive evidence; cannot replace selection parent with TR-OOF including other B labels; world factors covary.';p.write_text(json.dumps(v,indent=2),encoding='utf-8')
+report=json.loads((O/'engineering/TENSOR_CONTRACT_REPORT.json').read_text());assert report['status']=='PASS_GENERATED_TENSOR_ONLY'
+with (O/'MODEL_DECISION.md').open('a',encoding='utf-8') as f:f.write('\n## Executed generated tensor contracts\n\n23 tensor checks passed after measured preimport admission (7.1601 GiB available; whole-machine cap20/reserve2), native one thread. Same seed shared parameters match original pooled graph exactly; zero gate latent/function exact; stored capacity same with48 active gate coefficients disclosed; initial gate gradient zero and manually activated generated head yields nonzero gate gradient; masked gate gradient stays zero. Excluded support label has exact fixed-parameter output/gradient zero dependency. Gate/key/label/transfer finite differences pass with identical non-tied selected neighborhoods. Equal-marginal/different-association tensor kernel passed. No optimization/training calls; manual synthetic head/gate assignment is a gradient fixture. These are graph-only contracts; no actual worker, preprocessing, selection/refit, model serialization, or full-pipeline LOO claim.\n\nNext boundary: implement independent v3 original-worker adapter with unchanged selective TR decoding/outer NaN and parent ancestry; bind new graph/protocol and config arms; preserve dynamic CPU/RAM/STOP/no-duplicate guards, exact START PID identity, child execution mutex, immediate stage persistence and NumPy scalar JSON handling. Root source/helper review remains required before any real launch. Adapter not supplied in this delivery; graph contracts do not authorize actual fitting.\n')
+rows=[]
+for f in sorted(O.rglob('*')):
+ if f.is_file() and f.name!='MANIFEST.json':
+  raw=f.read_bytes();rows.append(dict(path=f.relative_to(O).as_posix(),sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw)))
+(O/'MANIFEST.json').write_text(json.dumps(dict(status='SOURCE_AND_GENERATED_CONTRACTS_ONLY',files=rows,actual_fits=0,model_loads=0,target_decodes=0),indent=2),encoding='utf-8')
+for f in O.rglob('*.py'):ast.parse(f.read_text(encoding='utf-8-sig'))
+print(json.dumps(dict(source_sha256=hashlib.sha256((O/'source.py').read_bytes()).hexdigest(),manifest_sha256=hashlib.sha256((O/'MANIFEST.json').read_bytes()).hexdigest(),checks=23,adapter_ready=False)))
+

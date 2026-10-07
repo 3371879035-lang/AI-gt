@@ -1,0 +1,1 @@
+First generated graph contract run failed exact query-permutation equality at the dense BLAS matrix-vector dot. No official data, fit or model checkpoint was involved. This unfrozen source now uses a fixed row-local multiplication/reduction; the contract is retained with zero tolerance. This correction is an implementation repair, not a scientific gain or new official training.

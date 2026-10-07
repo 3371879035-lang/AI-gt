@@ -1,0 +1,51 @@
+import numpy as np, sys, os, glob, csv, io, zipfile, hashlib
+sys.path.insert(0, r"Z:\driver")
+import verified_eval as VE
+from _common import load_all
+SUB=VE.SUB; y=VE.y[SUB]
+MS,M6,MEM,MDV,PARTS=VE._build()
+X,names,Y,pt,cover,folds,n=load_all()
+FL=("dev0","dev1","dev2"); FO={f:np.asarray(folds[f]["valid"]) for f in FL}
+FC=np.full(n,-1); POS=np.full(n,-1)
+for ci,f in enumerate(FL): FC[FO[f]]=ci; POS[FO[f]]=np.arange(len(FO[f]))
+def fa(a):
+    o=np.zeros(len(SUB))
+    for ci,f in enumerate(FL):
+        m=FC[SUB]==ci; o[m]=a[f][POS[SUB[m]]]
+    return o
+B=r"Z:\research"; BEST={}
+for d in ("cfgpool","rndpool","xpool","newpool2","newpool4"):
+    for p in sorted(glob.glob(B+"\\"+d+r"\pool\*.npz")):
+        bn=os.path.basename(p)
+        if "__" not in bn: continue
+        d2={}; ok=True
+        for f in FL:
+            q=p.replace("__dev0","__"+f) if "__dev0" in bn else p
+            if not os.path.exists(q): ok=False;break
+            a=np.load(q)["time"]
+            if len(a)!=len(FO[f]): ok=False;break
+            d2[f]=a
+        if ok: BEST[(d,bn.split("__")[0],bn.split("__")[1])]=fa(d2)
+for i,(t,s) in enumerate(MS): BEST[("kit",t,str(s))]=MEM[i]
+full={}
+for d in ("cfgpool","rndpool","xpool","newpool2","newpool4"):
+    for p in sorted(glob.glob(B+"\\"+d+r"\pred_*_full.npz")):
+        z=np.load(p)
+        if "pred" not in z.files or z["pred"].shape!=(322,2): continue
+        base=os.path.basename(p)[5:-9]; parts=base.split("_")
+        full[(d,"_".join(parts[:-1]),parts[-1])]=z["pred"][:,1]
+m6=float(np.abs(M6-y).mean())
+use=sorted([k for k in BEST if k in full and np.abs(BEST[k]-y).mean()<=m6+0.05])
+POOL=np.mean(np.stack([BEST[k] for k in use]),0); POOL_DEP=np.mean(np.stack([full[k] for k in use]),0)
+T2=0.5*MDV+0.5*M6
+with open(r"D:\AI+钢铁2\research\20261002_until22\user_requested_E235\package\result.csv",encoding="utf-8-sig",newline="") as f: rr=list(csv.reader(f))
+ids=[r[0] for r in rr[1:]]; iron=[r[1] for r in rr[1:]]; t2dep=np.array([float(r[2]) for r in rr[1:]])
+for w,nm in ((0.25,"RETRAINPOOL_W25"),):
+    dep=w*t2dep+(1-w)*POOL_DEP; dep=dep-(dep.mean()-t2dep.mean())
+    print("w=%.2f OOF gain %+.4f | deploy rms %.4f" % (w, np.abs(w*T2+(1-w)*POOL-y).mean()-np.abs(T2-y).mean(), float(np.sqrt(((dep-t2dep)**2).mean()))))
+    p=r"D:\AI+钢铁1\%s_result.csv"%nm; z=r"D:\AI+钢铁1\求放过_%s_bf_tap_predict_round2.zip"%nm
+    with open(p,"w",newline="",encoding="utf-8") as f:
+        f.write("sample_id,pred_tap_iron,pred_tap_time_len\n")
+        for sid,ir,tv in zip(ids,iron,dep): f.write("%s,%s,%.10f\n"%(sid,ir,tv))
+    with zipfile.ZipFile(z,"w",zipfile.ZIP_DEFLATED) as zf: zf.write(p,"result.csv")
+    print("  zip",hashlib.sha256(open(z,'rb').read()).hexdigest(),"inner",hashlib.sha256(zipfile.ZipFile(z).read("result.csv")).hexdigest())

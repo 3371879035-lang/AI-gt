@@ -1,0 +1,58 @@
+"""Refit already selected paired models; input contains no outer query targets."""
+import argparse,os,time,traceback
+from pathlib import Path
+import numpy as np
+from common import read,write,sha,block_network,disjoint
+from paired_model import PairedModel,optimize
+from expert_model import ExpertModel,optimize as optimize_expert
+from measurement_model import MeasurementModel,optimize as optimize_measurement
+from factor_model import FactorModel,optimize as optimize_factor
+from drift_model import DriftModel,optimize as optimize_drift
+from joint_model import JointModel,optimize as optimize_joint
+
+FIELDS={prefix+'_'+name for prefix in ('fit','aug') for name in ('x','y','parent','parts','ids','sizes')}
+FIELDS.update({'fit_iron','aug_iron'})
+FIELDS.update('query_'+name for name in ('x','parent','parts','ids'))
+
+def load_blind(path):
+    with np.load(path,allow_pickle=False) as z:
+        if not FIELDS.issubset(z.files) or set(z.files)-FIELDS-{'episode_count'}:
+            raise ValueError('Unexpected fields: query targets or unaudited inputs forbidden')
+        d={k:z[k].copy() for k in FIELDS}
+    disjoint(d['fit_ids'],d['query_ids']);disjoint(d['aug_ids'],d['query_ids'])
+    return d
+
+def frozen_refit(graph,d,seed,steps,mix):
+    is_joint=graph['family'].startswith('joint_')
+    is_expert=graph['family'].startswith('expert_');is_measurement=graph['family'].startswith('measurement_');is_factor=graph['family'].startswith('factor_');is_drift=graph['family'].startswith('drift_')
+    model=JointModel if is_joint else (DriftModel if is_drift else (FactorModel if is_factor else (MeasurementModel if is_measurement else (ExpertModel if is_expert else PairedModel))))
+    optimizer=optimize_joint if is_joint else (optimize_drift if is_drift else (optimize_factor if is_factor else (optimize_measurement if is_measurement else (optimize_expert if is_expert else optimize))))
+    m=model(graph,d,seed);optimizer(m,steps,callback=None,seed=seed);m.mix=mix
+    pred=m.predict(d['query_x'],d['query_parent'],d['query_parts'],d['query_ids'])
+    return m,pred
+
+def run(path):
+    j=read(path);out=Path(j['out']);out.mkdir(parents=True,exist_ok=True)
+    if (out/'RESULT.json').exists() or (out/'FAILED.json').exists():raise RuntimeError('Terminal job')
+    fd=os.open(out/'RUN.lock',os.O_CREAT|os.O_EXCL|os.O_WRONLY);os.close(fd);start=time.monotonic()
+    try:
+        for name,h in j['sources'].items():
+            if sha(Path(__file__).parent/name)!=h:raise ValueError('Frozen source changed')
+        if sha(j['data'])!=j['data_sha256']:raise ValueError('Frozen input changed')
+        block_network();d=load_blind(j['data'])
+        m,pred=frozen_refit(j['graph'],d,j['seed'],j['steps'],j['mix'])
+        if not np.isfinite(pred).all() or (pred<=0).any():raise ValueError('Invalid prediction')
+        m.save(out/'model.pkl')
+        replay=PairedModel.load(out/'model.pkl').predict(d['query_x'],d['query_parent'],d['query_parts'],d['query_ids'])
+        if not np.array_equal(pred,replay):raise ValueError('Save/load mismatch')
+        np.savez_compressed(out/'prediction.npz',prediction=pred,parent=d['query_parent'],query_ids=d['query_ids'])
+        write(out/'RESULT.json',{'status':'completed','id':j['id'],'fold':j['fold'],'role':j['role'],'graph':j['graph'],
+            'steps':j['steps'],'mix':j['mix'],'seed':j['seed'],'query_targets_present':False,'no_outer_early_stopping':True,
+            'exact_model_replay':True,'prediction_sha256':sha(out/'prediction.npz'),
+            'input_sha256':j['data_sha256'],'input_fields':sorted(d),'elapsed_seconds':time.monotonic()-start})
+    except Exception:
+        write(out/'FAILED.json',{'id':j['id'],'traceback':traceback.format_exc()});raise
+    finally:(out/'RUN.lock').unlink(missing_ok=True)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--job',required=True);run(p.parse_args().job)
