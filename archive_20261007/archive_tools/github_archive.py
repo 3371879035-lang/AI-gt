@@ -71,6 +71,10 @@ def main():
     verified={'passed':True,'repo_private':True,'release_url':f'https://github.com/{REPO}/releases/tag/{TAG}','release_id':release['id'],'tag':TAG,'assets':results,'total_remote_bytes':sum(x['bytes'] for x in results),'all_remote_sha256_verified':True,'verified_unix':time.time()}
     (BASE/'REMOTE_BACKUP_VERIFIED.json').write_text(json.dumps(verified,ensure_ascii=False,indent=2),encoding='utf-8')
     if a.publish:
-        pub=check(s.patch(API+f'/repos/{REPO}/releases/{release["id"]}',json={'draft':False},timeout=30));assert not pub['draft'];print('RELEASE_PUBLISHED',pub['html_url'],flush=True)
+        pub=check(s.patch(API+f'/repos/{REPO}/releases/{release["id"]}',json={'draft':False},timeout=30));assert not pub['draft']
+        (BASE/'RELEASE.json').write_text(json.dumps({k:pub[k] for k in ('id','html_url','tag_name','draft')},ensure_ascii=False,indent=2),encoding='utf-8')
+        verified['release_published']=True
+        (BASE/'REMOTE_BACKUP_VERIFIED.json').write_text(json.dumps(verified,ensure_ascii=False,indent=2),encoding='utf-8')
+        print('RELEASE_PUBLISHED',pub['html_url'],flush=True)
     print('REMOTE_BACKUP_VERIFIED',len(results),flush=True)
 if __name__=='__main__':main()
