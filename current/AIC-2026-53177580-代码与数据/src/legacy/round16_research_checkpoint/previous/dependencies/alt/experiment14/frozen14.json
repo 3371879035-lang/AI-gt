@@ -1,0 +1,49 @@
+{
+  "version": "round14_complementary_structure",
+  "branch13_weights": [
+    0.5,
+    0.0
+  ],
+  "corrections": [
+    {
+      "family": "curve",
+      "index": 13,
+      "key": "delta",
+      "step": 1.5,
+      "config": {
+        "target": "iron",
+        "family": "gd",
+        "center_reg": 30,
+        "scale_reg": 0
+      }
+    },
+    {
+      "family": "center",
+      "index": 37,
+      "key": "raw",
+      "step": 0.75,
+      "config": {
+        "target": "iron",
+        "center_cov": "median",
+        "center_scale": "density",
+        "cov_floor": 0.1,
+        "center_reg": 10,
+        "scale_reg": 0
+      }
+    },
+    {
+      "family": "residual",
+      "index": 47,
+      "key": "delta",
+      "step": -0.5,
+      "config": {
+        "coordinate": "ica",
+        "degree": 3,
+        "alpha": 10000,
+        "signal": "sign"
+      }
+    }
+  ],
+  "selection_scope": "Global choices selected on three reused five-fold development splits; final frozen before new three-fold evaluation. Underlying data and both families have been used in prior rounds; not independent or fully nested. Public unlabelled features used to estimate curve coordinates, like submitted R13.",
+  "fivefold_selected_score": 96.44016109122349
+}

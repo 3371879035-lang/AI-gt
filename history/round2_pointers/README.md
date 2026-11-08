@@ -1,0 +1,54 @@
+# AI-gt — 当前接手入口
+
+> **当前复赛已评分最佳：V20Y＝96.4786**  
+> Iron WMAPE `0.035057`；Time WMAPE `0.035371`；`synthetic_round2_v2`，322行。
+
+分数来自用户提供的官方评测回执，助手未独立查询排行榜。冠军唯一机器指针为 [CURRENT_BEST.json](CURRENT_BEST.json)，不以本地CV成绩替换。
+
+## 直接使用当前冠军
+
+- [独立代码＋实际训练模型ZIP](work/v20y_final_20260926/V20Y_96_4786_Code_Model.zip)
+- [完整训练／加载／验证说明](work/v20y_final_20260926/README.md)
+- [精确已提交ZIP](work/v20y_final_20260926/submission/submission.zip)
+- [精确预测CSV](work/v20y_final_20260926/submission/result.csv)
+- [官方回执及V20X失败对照](work/v20y_final_20260926/OFFICIAL_SCORE.json)
+- [GitHub独立冷训练成功记录](https://github.com/3371879035-lang/AI-gt/actions/runs/36237770251)
+- [云端数值复现核验](work/v20y_final_20260926/audit/CI_NUMERIC_VERIFICATION.json)
+
+**不是只有模型指纹：本目录实际保存了模型二进制、完整源码、必要数据、精确提交和独立代码模型ZIP。** ZIP解压后安装冻结依赖，可直接加载模型或重新训练，不依赖其他会话附件。
+
+```bash
+cd work/v20y_final_20260926
+python -m pip install -r requirements.txt
+python run.py predict --model-dir models --out-dir reproduced
+python run.py verify --generated reproduced/result.csv
+```
+
+从头训练：`python run.py train --data-dir data --model-dir models_retrained`；随后把predict的model-dir改为models_retrained。必须用新目录，防止覆盖冻结模型。运行前请看完整README。
+
+## 版本与复现
+
+公式：`I_Y=I_V18E+2.5*(I_V19A-I_V18E)`；`T_Y=T_V18E`。这是既有函数的外推＋目标级保留，不是新神经结构或历史蒸馏模型。
+
+- 精确提交ZIP SHA256：`e20b9aa7fde0e1719cd7bdb27cf29492a362c1f4f413e52c7133831f5b5c3ee7`
+- 精确CSV SHA256：`d6264a891299a8f846cd6e58e026b5ad44fa735f28d27b24391dcaafc25d8852`
+- 仓库代码模型ZIP SHA256：`e523f1394f42ed9806cd97301d549f081487bd76f35d9d16f07d54e683a9c98c`
+- 云端冷训练最大绝对预测差 `3.0002e-10`，15项测试通过。
+
+重训数值与参考在绝对容差1e-8内一致，但十位小数边界导致CSV文本SHA可能不同；不可说冷训练逐字节一致。原始提交另行按字节保存。训练不读取参考CSV，推断按特征计算、不按样本ID查表。
+
+## 其他状态
+
+- V20X双目标2.5倍：96.4731，Iron .035057，Time .035482；未晋级。
+- V19A Iron＋V18E Time：96.4769，历史冠军，原目录保留。
+- V19A原始双目标：96.4751；V18E：96.4745。
+- V19B原始候选仍未直接评分。V20X测试的是它的Time增量放大版，不能给原V19B编造官方分数。
+- 叶树探针：96.4759，未晋级；V18F：撤回未提交。
+- [完整版本账本](SUBMISSION_LEDGER.csv)、[总状态](COMPETITION_STATE.md)、[历史研究索引](releases/DREAMRSI_INDEX.md)。
+- [CPU非树研究](work/non_tree_cpu_20260926/REPORT.md)八套最终流程未通过事前大幅增益门槛。研究过程与已评分冠军分开。
+
+V2官方输入为四个样本／特征CSV；样本匿名编号不代表时间，当前任务不需要旧小时／变料表连接，见 [官方V2说明](work/round2_v2_20260922_96.2534/data/README_official.txt)。不要再据旧网页混用数据版本。
+
+本次交付解决代码模型复现。正式赛事材料仍需核对技术报告、参赛信息、上传命名等；不代替组委会的最终认可。私有仓库保持私有，赛事数据不对外公开。
+
+更新：2026-09-26。后续实验不得覆盖冻结版本。

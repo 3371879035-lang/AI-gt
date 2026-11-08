@@ -1,0 +1,54 @@
+{
+  "version": "round8_geometry_research_20261031",
+  "corrections": [
+    {
+      "model": {
+        "target": "time",
+        "warp": "sum4",
+        "strength": 1,
+        "center_reg": 3,
+        "scale_prior": 3,
+        "weight": 0
+      },
+      "step": -1.2
+    },
+    {
+      "model": {
+        "target": "iron",
+        "warp": "all2",
+        "strength": 20,
+        "center_reg": 30,
+        "scale_prior": 0,
+        "weight": 0
+      },
+      "step": 0.7
+    },
+    {
+      "model": {
+        "target": "iron",
+        "warp": "self2",
+        "strength": 1,
+        "center_reg": 30,
+        "scale_prior": 0,
+        "weight": 0
+      },
+      "step": -0.8
+    }
+  ],
+  "selection": "Greedy extension and signed extrapolation, followed by bounded coordinate/Powell refinement on three reused five-fold development partitions. Rounded to one decimal before three-fold check. No three-fold outcome used in this selector. Phase 2: geometry family/length/penalty and combined steps selected on the same reused five-fold partitions. Phase-1 three-fold outcomes already inspected; the final result is development validation, not independent.",
+  "fivefold_screening_scores": [
+    96.43313963102356,
+    96.42172987160636,
+    96.42607909300908
+  ],
+  "fivefold_screening_mean": 96.426982865213,
+  "geometry": {
+    "mode": "gaussian",
+    "neighbors": 16,
+    "dim": 8,
+    "kernel": "matern",
+    "length": 0.7,
+    "alpha": 10.0,
+    "step": -0.5
+  }
+}

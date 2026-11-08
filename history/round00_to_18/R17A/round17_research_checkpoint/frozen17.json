@@ -1,0 +1,58 @@
+{
+  "version": "round17_amplitude_posterior_additive_response",
+  "lattice": {
+    "target": "time",
+    "shape": "lattice",
+    "grid": 0.005,
+    "spread": 0,
+    "offset": true
+  },
+  "anova": {
+    "coordinate": "response",
+    "bandwidth": 1.5,
+    "order": 1,
+    "alpha": 100,
+    "signal": "sign"
+  },
+  "additive": {
+    "columns": "all",
+    "basis": "rank",
+    "alpha": 10000,
+    "signal": "sign",
+    "source": "proxy",
+    "orthogonal": true
+  },
+  "steps": {
+    "lattice": [
+      1.5,
+      0.5
+    ],
+    "anova": [
+      0.25,
+      0.5
+    ],
+    "additive": [
+      0,
+      -1
+    ],
+    "old_pair": [
+      0.25,
+      0
+    ],
+    "old_r8": [
+      0,
+      -0.25
+    ]
+  },
+  "development_seeds": [
+    20261031,
+    42,
+    20261101
+  ],
+  "confirmation_seed": 731923,
+  "inner_seed": 20261031,
+  "selection_scope": "Repeatedly reused development partitions; maximize three-fold bottleneck within simple candidate combinations with positive gains in all six partitions. Tied-amplitude and free-width additions rejected for negligible incremental gain and complexity. No confirmation labels used for selection.",
+  "validation_aggregation": "Per seed pooled OOF WMAPE, then equal mean of seed scores. No averaging raw fold scores.",
+  "unlabeled_context": "Inherited full public train and test input context; supervised fits confined to the outer training labels. Transductive input protocol, not purely inductive validation.",
+  "frozen_at_utc": "2026-10-31T16:29:33.881976+00:00"
+}

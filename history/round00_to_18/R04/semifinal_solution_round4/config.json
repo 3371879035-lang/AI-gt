@@ -1,0 +1,21 @@
+{
+  "version": "round4_candidates_20261031",
+  "gate": {"alpha": 1000.0, "scale": 0.5, "all_features": true},
+  "time_model": {
+    "kinds": ["rational4", "tanh", "softplus", "atan"],
+    "pair_kind": "rational3",
+    "spout_mode": "quadratic",
+    "spout_reg": 100,
+    "center_reg": 3
+  },
+  "candidates": {
+    "a": {"iron_gate_weight": 0.75, "new_time_weight": 0.7, "update_step": 1.0},
+    "b": {"iron_gate_weight": 0.75, "new_time_weight": 0.7, "update_step": 1.5}
+  },
+  "validation_seeds": [20261031, 42, 20261101],
+  "folds": 5,
+  "fixed_holdout": {"test_size": 0.2, "random_state": 42},
+  "validation_policy": "All listed protocols are development selection estimates. Every outer-fold fit uses only its training rows; the gate is learned from three inner out-of-fold predictions.",
+  "round3_platform_feedback": {"source": "user", "score": 96.5016, "wmape_iron": 0.034359, "wmape_time": 0.035608, "samples": 548},
+  "round4_platform_scores": {"a": null, "b": null}
+}

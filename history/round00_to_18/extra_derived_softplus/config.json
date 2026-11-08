@@ -1,0 +1,96 @@
+{
+  "version": "round2_20261031",
+  "class": "SemifinalRegressor",
+  "baseline_weight": 0.5,
+  "adaptive_weight": 0.5,
+  "component_configs": [
+    {
+      "iron_config": {
+        "raw_knots": 5,
+        "knots": "quantile",
+        "main_features": [
+          "spout_no",
+          "air_volume",
+          "oxygen",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_kind": "none",
+        "pair_knots": 4,
+        "alpha": 1,
+        "power": 0
+      },
+      "time_config": {
+        "raw_knots": 8,
+        "main_features": [
+          "spout_no",
+          "hot_air_temp",
+          "total_press_diff",
+          "air_press_ratio",
+          "furnace_throat_temp"
+        ],
+        "pair_kind": "tanhspline",
+        "pair_knots": 4,
+        "alpha": 10,
+        "power": 0
+      },
+      "beta": 0.35
+    },
+    {
+      "iron_config": {
+        "raw_knots": 8,
+        "knots": "uniform",
+        "main_features": [
+          "spout_no",
+          "air_volume",
+          "oxygen",
+          "pig",
+          "consumption",
+          "fuel_rate"
+        ],
+        "pair_kind": "none",
+        "pair_knots": 4,
+        "alpha": 10,
+        "power": 0
+      },
+      "time_config": {
+        "raw_knots": 8,
+        "main_features": [
+          "spout_no",
+          "hot_air_temp",
+          "total_press_diff",
+          "air_press_ratio",
+          "furnace_throat_temp"
+        ],
+        "pair_kind": "tanhspline",
+        "pair_knots": 4,
+        "alpha": 10,
+        "power": 0
+      },
+      "beta": 0.4
+    }
+  ],
+  "adaptive": {
+    "time_config": {
+      "n": 8,
+      "knots": "uniform",
+      "pair": 5,
+      "inflation": 1.0,
+      "interaction": "shape"
+    },
+    "iron_config": {
+      "n": 12,
+      "knots": "quantile",
+      "inflation": 1.0
+    },
+    "beta": 0.38
+  },
+  "validation_seeds": [
+    20261031,
+    42,
+    20261101
+  ],
+  "folds": 5,
+  "validation_policy": "All 2754 labeled rows are available for development. Repeated CV is a selection estimate; the former 551-row holdout is no longer independent. Hidden semifinal score unknown."
+}

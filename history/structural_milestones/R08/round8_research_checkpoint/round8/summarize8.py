@@ -1,0 +1,18 @@
+"""Build an exact experiment inventory from completed run records."""
+from common8 import *
+from collections import defaultdict
+import platform
+
+def main():
+ groups=defaultdict(lambda:dict(screening_archives=0,screening_prediction_variants=0,repeated_archives=0,repeated_prediction_variants=0,best_screening_score=-1,best_screening_name=None));rows=[]
+ for path in sorted((ROOT/'results').glob('*.json')):
+  a=json.loads(path.read_text())
+  if not isinstance(a,dict) or 'family' not in a or 'scores' not in a:continue
+  f=a['family'];s=a.get('seed',20261031);n=a.get('n',5);cat='screening' if s==20261031 and n==5 else 'repeated';g=groups[f];g[cat+'_archives']+=1;g[cat+'_prediction_variants']+=len(a['scores'])
+  for name,sc in a['scores'].items():
+   rows.append(dict(family=f,folds=n,seed=s,archive=path.name,candidate=name,score=sc))
+   if cat=='screening' and sc>g['best_screening_score']:g['best_screening_score']=sc;g['best_screening_name']=name
+ pd.DataFrame(rows).to_csv(ROOT/'results/round8_experiment_catalog.csv',index=False)
+ a=dict(scope='This round only. Archives and prediction variants are not independent model fit counts. Multiple weights/kernel penalties may share a fitted encoder or model.',families=dict(groups),screening_archives=sum(v['screening_archives'] for v in groups.values()),screening_prediction_variants=sum(v['screening_prediction_variants'] for v in groups.values()),repeated_archives=sum(v['repeated_archives'] for v in groups.values()),repeated_prediction_variants=sum(v['repeated_prediction_variants'] for v in groups.values()),other_searches=dict(two_direction_grid=225,one_branch_extension=30,continuous_step_evaluations=json.loads((ROOT/'results/final_combination_selection.json').read_text())['evaluations'],geometry_combination_evaluations=1800),full_refits=dict(outer_folds_phase1=24,outer_folds_final=24,full_data_models_before_reproduction=2,cached_round7_outer_fits=24,nested_gate_inner_models=15),method_adaptation=dict(name='History-score replay and branch pruning inspired by Dream-RSI and RRSI',original_framework_reproduced=False,limitations='Historical score catalogs are partial, not full discovery trees. This is not a controlled comparison proving the adaptation improves search efficiency. No model weights or external agent harness were self-trained.',sources=['https://www.dream-rsi.com/','https://github.com/google-research/rrsi']),retained_in_experimental_candidate=['Signed response-polynomial time correction','Pairwise response-contribution iron correction','Signed individual squared-contribution iron correction','Gaussianized Isomap coordinates and signed Matern-3/2 residual correction'],promotion_decision='Final geometry candidate improves all six reused development partitions over round7; retained as a research checkpoint only. Phase-1 candidate was not promoted because its three-fold mean declined. Goal 96.5 not reached; no platform submission.',rejected_or_not_retained=['Shared nonlinear widths and center smoothing','Sparse random-projection pursuit','Nested-OOF condition-dependent model disagreement gating','Component step/deletion stress tests','Spout-conditioned response-shape alternatives','Most nonlinear geometry variants except the frozen Isomap/Matern branch'],blocked_unevaluated=['TabICL package/checkpoint retrieval failed; no TabICL accuracy result exists.'],validation_scope='All six evaluation partitions are reused development data; candidate and step selection is not nested independent validation.',runtime_versions=dict(python=platform.python_version(),numpy=np.__version__,pandas=pd.__version__))
+ emit(a,'round8_experiment_summary.json')
+if __name__=='__main__':main()
